@@ -171,7 +171,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         Stream("inventory", "Worn items", "Character", "What you are wearing", "No inventory sent yet.");
         Stream("spellbook", "Spells", "Character", "Spells you know", "No spells sent yet.");
 
-        Add("group", "Group", "Combat", "Your other characters on this PC", PanelShape.Fit, () => Scroll(new GroupBanner(_vm)));
+        Add("group", "Group", "Combat", "Your other characters on this PC", PanelShape.Fit, () => Scroll(new GroupBanner(_vm)), BuildGroupFilter);
         Add("board", "Combat", "Combat", "Creatures here; click one to target it", PanelShape.Grow, () => Scroll(new FoeList(_game, Send, (foe, click) => ShowMenu(foe.Id.ToString(), foe.Name.Split(' ')[^1], foe.Name, click))));
         _panels["battle"] = new HudPanel("battle", "Battlefield", "Combat", "The fight drawn out; click a creature to target it", PanelShape.Grow, BuildBattle) { HeaderTools = BuildLookButton, TopHeight = 340 };
         Add("actions", "Action buttons", "Combat", "Ten buttons you name and set yourself", PanelShape.Whole, BuildActions);
@@ -381,6 +381,52 @@ public sealed partial class HudView : Grid, ILinkClicks
         };
     }
 
+    /// <summary>Who the Group panel shows: everyone, your in-game group, or a group saved with !im.</summary>
+    private Control BuildGroupFilter()
+    {
+        Button button = null!;
+        button = HudTheme.FlatButton(string.Empty, () =>
+        {
+            var flyout = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedRight };
+            void Add(string title, string filter)
+            {
+                var item = new MenuItem { Header = title, ToggleType = MenuItemToggleType.Radio, IsChecked = _vm.Hud.GroupFilter.Equals(filter, StringComparison.OrdinalIgnoreCase) };
+                item.Click += (_, _) => _vm.SetGroupFilter(filter);
+                flyout.Items.Add(item);
+            }
+
+            Add("Everyone", string.Empty);
+            Add("My group", MainWindowViewModel.MyGroup);
+            var saved = _vm.SavedGroupNames();
+            if (saved.Count > 0)
+            {
+                flyout.Items.Add(new Separator());
+                saved.ForEach(name => Add("@" + name, name));
+            }
+
+            flyout.ShowAt(button);
+        });
+        ToolTip.SetTip(button, "Which of your characters to show. My group is your group in the game; @ groups are the ones saved with !im group join.");
+        button.AttachedToVisualTree += (_, _) =>
+        {
+            _vm.GroupChanged += Name;
+            _vm.HudLoaded += Name;
+            Name();
+        };
+        button.DetachedFromVisualTree += (_, _) =>
+        {
+            _vm.GroupChanged -= Name;
+            _vm.HudLoaded -= Name;
+        };
+        return button;
+
+        void Name() => button.Content = "Show: " + _vm.Hud.GroupFilter switch
+        {
+            "" => "Everyone",
+            MainWindowViewModel.MyGroup => "My group",
+            var name => "@" + name
+        };
+    }
     /// <summary>Script controls and Lich's own commands.</summary>
     private MenuFlyout BuildLichMenu()
     {
@@ -617,7 +663,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         _roomTitle.Text = RoomName();
         _roomNumber.Text = RoomNumber();
         ToolTip.SetTip(_roomNumber, _game.RoomId.Length > 0 ? "Lich's room number, and the game's own with a u in front" : null);
-        if (_game.RoomId.Length > 0 && _maps is null)
+        if (_game.RoomId.Length > 0 && _maps is not { Rooms.Count: > 0 })
         {
             _ = LearnRoomNumbersAsync();
         }
@@ -627,7 +673,7 @@ public sealed partial class HudView : Grid, ILinkClicks
     {
         try
         {
-            if (_maps is null && await LichMapStore.LoadAsync() is { } maps && _maps is null)
+            if (await LichMapStore.LoadAsync() is { } maps && maps != _maps)
             {
                 _maps = maps;
                 _game.Touch(HudTopic.Room);

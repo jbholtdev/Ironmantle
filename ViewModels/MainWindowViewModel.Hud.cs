@@ -186,6 +186,7 @@ public sealed partial class MainWindowViewModel
         ForgetForms();
         ForgetFlags();
         ForgetInfo();
+        ForgetParty();
         FeedLines.Clear();
         foreach (var lines in _streams.Values)
         {
@@ -215,9 +216,10 @@ public sealed partial class MainWindowViewModel
         InitializeForms();
         InitializeFlags();
         InitializeSex();
+        InitializeParty();
         _reader.RoomChanged += () => _typedScript?.OnRoomChanged();
         _reader.Intercept = TakeLichLine;
-        _reader.Quiet = text => TakeFlagLine(text) || TakeInfoLine(text);
+        _reader.Quiet = text => TakeFlagLine(text) || TakeInfoLine(text) || TakePartyLine(text);
         _reader.StreamCleared += stream =>
         {
             if (StreamPanels.TryGetValue(stream, out var panel))
@@ -240,9 +242,9 @@ public sealed partial class MainWindowViewModel
             _typedScript?.OnGameLine(string.Concat(line.Segments.Select(segment => segment.Text)));
         }
 
-        if (stream.Length == 0 && _groupQuestion is not null)
+        if (stream.Length == 0)
         {
-            _groupAnswer.Append(string.Concat(line.Segments.Select(segment => segment.Text))).Append('\n');
+            WatchParty(string.Concat(line.Segments.Select(segment => segment.Text)));
         }
 
         if (_updating is not null)
@@ -304,7 +306,6 @@ public sealed partial class MainWindowViewModel
     {
         _typedScript?.OnPrompt();
         Battle.OnPrompt();
-        FinishGroupQuestion();
         if (_initialLookSent || _client?.IsConnected != true)
         {
             return;

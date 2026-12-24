@@ -194,6 +194,9 @@ public sealed class HudSettings
     /// <summary>Leaves familiars, spirits, pets and shopkeepers out of the Battlefield panel.</summary>
     public bool HideFriendlies { get; set; } = true;
 
+    /// <summary>Who the Group panel shows: empty for everyone, * for your in-game group, or a saved group's name.</summary>
+    public string GroupFilter { get; set; } = string.Empty;
+
     /// <summary>Shuts the list of quests you could take, in the Quests panel.</summary>
     public bool HideOfferedQuests { get; set; }
 
