@@ -1,0 +1,35 @@
+{
+  "id": "kobold",
+  "name": "kobold",
+  "noun": "kobold",
+  "level": 1,
+  "family": "Kobold",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Briar Thicket",
+    "Lower Dragonsclaw",
+    "Old Mine Road",
+    "Southern Snowfields",
+    "Plains of Vornavis"
+  ],
+  "terrain": ["forest", "tunnels", "snow", "grassland"],
+  "carries": [
+    "a javelin",
+    "a ratty sack",
+    "a short sword",
+    "a wooden shield",
+    "some light leather"
+  ],
+  "look": "Smaller than a dwarf and even many halflings, she has ruddy skin and a hairless pate topped with small horns. Long-limbed for her size, the kobold eschews any display of brute strength and relies on what agility she pretends to have. The kobold stares back at you with beady little black eyes, sizing you up as a foe. Appraisal: The kobold is small in size, about three feet high in his current state, appears to be of weak constitution, is in a forward stance, and is in relatively good shape.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/kobold"
+}

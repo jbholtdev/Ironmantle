@@ -1,0 +1,26 @@
+{
+  "id": "dreadnought_raptor",
+  "name": "dreadnought raptor",
+  "noun": "raptor",
+  "level": 43,
+  "family": "Bird",
+  "body": "bird",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Gyldemar Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [],
+  "look": "The dreadnought raptor is a large, distinctly marked bird, with a wingspan twice the height of a giantman. Glossy black feathers and white markings on its broad wings and rounded tail give the raptor an ominous appearance, and feathers cover its legs to its feet. A dark ruff borders the dreadnought raptor's bald red head and neck. Its hooked bill and powerful talons are well suited for hunting.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/dreadnought_raptor"
+}

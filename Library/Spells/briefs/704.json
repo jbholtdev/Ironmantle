@@ -1,0 +1,12 @@
+{
+  "id": 704,
+  "name": "Phase",
+  "circle": "Sorcerer Base",
+  "type": "Utility",
+  "effect": "void",
+  "wiki": "https://gswiki.play.net/Phase_(704)",
+  "duration": "Special",
+  "description": "Phase is a versatile spell with several combat and non-combat uses. Each cast costs four (4) mana and typically makes physical matter less substantial under various guises. Given that some of its applications are enhanced with further training in Sorcerous Lore, Demonology, one supposes that matter from Elanthia is temporarily shifted to another plane or valence. In the case of Phase's application to material objects, items made of mithril, which are enruned, and/or with glyphs (including the glyph trap) will resist this spell. Some items with runes or silver in their description may resist this spell. Some herbs, wands, and scrolls have also be known to resist the effects of this magic.",
+  "messaging": ">evoke kit\nYou gesture at a monogrammed herb kit.\nSuddenly you notice the kit's form dim slightly as it becomes less substantial. You quickly stick your hand inside it and fish around for something to grab.\nYou grab hold of something and pull it out!\nYou found a beryl-inset platinum clasp!\nMiscellaneous Applications:\nPREP 704 | CAST {item}\nTreasure:\nPhase can be used to diagnose some items found within the treasure system. When CAST at a given item, if it becomes momentarily insubstantial and appears lighter (becomes shifting) rather than resisting the magic, the following applies to different categories:\nGems: Indicates it is an orb gem, suitable for use with Holy Receptacle (325) and Charge Item (517).\nVarious magic items: Indicates items such as wands; black, blue and white crystals; and crystal, glass and ruby amulets are fresh.\nScrolls: Indicates it is fresh and suitable for use with Scroll Infusion (714).\nAlthough magic items and scrolls found directly by the caster are certainly known to be fresh, the status or properties of items bought from the pawnshop, given to the caster, or forgotten about may be readily and easily assessed with Phase.\nTraps:",
+  "art": "Spells/704.png"
+}

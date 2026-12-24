@@ -1,0 +1,12 @@
+{
+  "id": 701,
+  "name": "Blood Burst",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "blood",
+  "wiki": "https://gswiki.play.net/Blood_Burst_(701)",
+  "target": "Single",
+  "damage": "Hitpoint, Major Bleed",
+  "description": "Blood Burst causes the victim's jugular to burst, applying Major Bleed to the target. The amount of bleed damage scaling with the warding margin. Like other applications of Major Bleed, applications of Blood Burst can stack Major Bleed on a target. Targets that do not bleed (undead, elemental, golem/construct, etc.) will not be affected. This spell is modified by training in Sorcerous Lore, Necromancy. This spell is commonly found in polished bloodwood wands.",
+  "art": "Spells/701.png"
+}

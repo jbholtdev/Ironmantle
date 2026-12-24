@@ -1,0 +1,23 @@
+{
+  "id": "cloud_sprite_meddler",
+  "name": "cloud sprite meddler",
+  "noun": "meddler",
+  "level": 27,
+  "family": "Fey",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Cloud Forest"
+  ],
+  "terrain": ["jungle"],
+  "carries": [],
+  "look": "Diminutive in size and with long, spindly limbs, a cloud sprite meddler has enormous almond-shaped eyes that peer curiously out of a heart-shaped face. Tresses of chestnut brown hair fall in a wild mane to just beneath her shoulders, complementing her nut brown skin.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/cloud_sprite_meddler"
+}

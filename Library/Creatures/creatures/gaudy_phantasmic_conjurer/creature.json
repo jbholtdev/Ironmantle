@@ -1,0 +1,27 @@
+{
+  "id": "gaudy_phantasmic_conjurer",
+  "name": "gaudy phantasmic conjurer",
+  "noun": "conjurer",
+  "level": 106,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Moonsedge"
+  ],
+  "terrain": ["castle"],
+  "carries": [
+    "a glowing ethereal staff capped with a flickering crystal sphere"
+  ],
+  "look": "A pale, silver-blue aura wavers around the phantasmic conjurer's form, muting the hues of his brightly colored robes. Though insubstantial, the garments' hues are a loud clash of vibrant reds and strident greys. On his head, he wears a jaunty cap adorned with a flagrant white plume. The conjurer's ghostly form is uninjured save for a jagged line across his neck. Appraisal : The phantasmic conjurer is medium in size and about five feet high in her current state.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/gaudy_phantasmic_conjurer"
+}

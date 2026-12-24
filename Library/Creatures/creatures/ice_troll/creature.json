@@ -1,0 +1,36 @@
+{
+  "id": "ice_troll",
+  "name": "ice troll",
+  "noun": "troll",
+  "level": 29,
+  "family": "Troll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 9,
+  "undead": false,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "living",
+    "element based",
+    "boss"
+  ],
+  "zones": [
+    "Glatoph",
+    "Ice Plains"
+  ],
+  "terrain": ["snow", "cave"],
+  "carries": [
+    "a badly torn rusted chain hauberk",
+    "a massive icicle",
+    "an enruned ice-covered battle axe",
+    "an ice club",
+    "an ice spear",
+    "an ice-covered two-handed sword",
+    "an ice-crusted steel chain hauberk"
+  ],
+  "look": "Glistening in the light, the troll's ice white skin is covered in slush and snow. Seemingly carved from living ice, the ice troll is a stark, imposing creature. Instead of hair, the ice troll has a field of icicles growing from its head and face.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ice_troll"
+}

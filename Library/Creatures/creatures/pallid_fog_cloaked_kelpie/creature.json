@@ -1,0 +1,25 @@
+{
+  "id": "pallid_fog_cloaked_kelpie",
+  "name": "pallid fog-cloaked kelpie",
+  "noun": "kelpie",
+  "level": 112,
+  "family": "Equine",
+  "body": "quadruped",
+  "body_is_a_guess": true,
+  "size": null,
+  "height_ft": null,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "undead"
+  ],
+  "zones": [
+    "Sailor's Grief"
+  ],
+  "terrain": ["coast"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/pallid_fog-cloaked_kelpie"
+}

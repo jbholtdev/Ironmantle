@@ -1,0 +1,11 @@
+{
+  "id": 602,
+  "name": "Resist Elements",
+  "circle": "Ranger Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Resist_Elements_(602)",
+  "description": "Resist Elements creates an area of near-constant temperature around the target. It provides a bonus of +15 to fire, ice, steam and lightning bolt spell defensive strength and resistance to climate damage. The spell provides a bonus to resisting damage caused by inclement weather conditions (e.g. Icemule Trace, Underground Lake outside the Monastery) and lessens the damage caused by elementally-based maneuver attacks. The spell also provides a small chance to avoid taking damage from dead Elemental creatures that cause damage on SEARCH or LOOT actions.",
+  "messaging": "Start\nThe air about you shimmers slightly.\nEnd\nThe air about you stops shimmering.",
+  "art": "Spells/602.png"
+}

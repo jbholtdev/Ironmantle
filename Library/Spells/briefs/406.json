@@ -1,0 +1,11 @@
+{
+  "id": 406,
+  "name": "Elemental Defense II",
+  "circle": "Minor Elemental",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Elemental_Defense_II_(406)",
+  "description": "Elemental Defense II is a defensive enhancement spell. It is often referred to as brights. It provides a boost of +10 to defensive strength and elemental target defense.",
+  "messaging": "Start\nA bright luminescence surrounds you.\nEnd\nThe bright luminescence fades from around you.",
+  "art": "Spells/406.png"
+}

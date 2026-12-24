@@ -1,0 +1,28 @@
+{
+  "id": "triton_assassin",
+  "name": "triton assassin",
+  "noun": "assassin",
+  "level": 96,
+  "family": "Triton",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Atoll"
+  ],
+  "terrain": ["coast"],
+  "carries": [
+    "a twisted soot black runestaff capped with a gold-caged crystal drop of water"
+  ],
+  "look": "Dressed in grey-on-black, a triton assassin watches the area intently. The assassin bares her sharply serrated teeth, and her thick tail twitches silently with each breath. Inked upon one muscular forearm is a broken ivory trident overlaying a series of spiky runes.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/triton_assassin"
+}

@@ -1,0 +1,15 @@
+{
+  "id": 518,
+  "name": "Cone of Elements",
+  "circle": "Major Elemental",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Cone_of_Elements_(518)",
+  "target": "All creatures",
+  "damage": "Hitpoint",
+  "critical": "Variable",
+  "duration": "Instant",
+  "description": "AOE/Multi-target spells underwent a revamp in December 2020. Until this article is updated, be sure to read the saved posts Cone of Elements (Cone) causes a bolt of elemental energy to arc to a large number of enemies in the room, multi-casting a variety or any one of eight bolt spells based on the caster's attunement or Elemental Lore training on multiple targets. When CAST normally, Cone will ignore other player characters (PCs) in the room. When EVOKEd, Cone will cast a group-friendly version against more potential targets, including hidden and invisible ones, which will become visible upon a successful hit. The caster's Elemental Mana Control skill will determine how many targets are hit depending on how the spell is activated. Being attuned to a specific element will automatically cast the respective bolt specified below. If the caster has no attunement set, or if the caster is attu",
+  "messaging": "Fire specification\n>evoke fire\nYou gesture.\nYou hurl a stream of fire at a bandit!\nBurst of flames char abdomen a crispy black.\nThe bandit is stunned!\nThe bandit falls out of hiding as a result of the attack!\nExtreme heat causes a bandit's right leg to expand and snap. That must hurt!\nThe bandit is knocked to the ground!\nFlames incinerate left arm to the bone. Not a pleasant sight.\nAir specification (vacuum bolt)\n>incant 518 airYou intone a phrase of elemental power while raising your hands, invoking Cone of Elements...\nYour spell is ready.\nYou unleash a compact swirling vortex at a hill troll!\nChest expands and ribs snap, piercing lungs!\nThe hill troll is stunned!\nBones in left arm shatter violently leaving behind a bloody stump!\nThe troll's wooden shield falls to the ground.\nAir specification (Lightning Attuned)\nYou intone a phrase of elemental power while raising your hands, invoking Cone of Elements...\nYou hurl a powerful lightning bolt at an Ithzir scout!\nArcing bolt of electricity galvanizes left arm to elbow. Won't be using it for awhile.\nThe scout's grey shield falls to the ground.\nThe Ithzir scout falls to the ground in a crumpled heap.\n(Continued Damage in conjunction with Minor Water (903))\nTiny arcs of lightning dance across an Ithzir adept's skin!\nHeavy spark to chest. Bet that hurts.",
+  "art": "Spells/518.png"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "blackened_decaying_tumbleweed",
+  "name": "blackened decaying tumbleweed",
+  "noun": "tumbleweed",
+  "level": 39,
+  "family": "Tumbleweed",
+  "body": "plant",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Abandoned Farm"
+  ],
+  "terrain": ["grassland", "snow"],
+  "carries": [],
+  "look": "Not exactly the best representative of its Species, let alone its Genus, none-the-less, the inclusion of this particular tumbleweed would make a fine addition to anyone's tumbleweed collection. Just for its uniqueness if nothing else. Of course unlike most tumbleweed, this one might object to being collected, VIGOUROUSLY. Assess The decaying tumbleweed is medium in size and about three feet high in its current state.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/blackened_decaying_tumbleweed"
+}

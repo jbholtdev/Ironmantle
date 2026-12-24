@@ -1,0 +1,26 @@
+{
+  "id": "tundra_giant",
+  "name": "tundra giant",
+  "noun": "giant",
+  "level": 34,
+  "family": "Giant",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 15,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Ice Plains"
+  ],
+  "terrain": ["snow"],
+  "carries": [],
+  "look": "Standing twice as tall as as the tallest giantman, the ice giant trails frost and snow in its wake. Seemingly carved from living ice and snow, icy blue eyes set beneath a heavily furrowed brow and a tangled mop of icy blue hair provide a splash of color against the ice giant's dull white frost-covered skin.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/tundra_giant"
+}

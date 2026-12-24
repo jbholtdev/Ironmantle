@@ -1,0 +1,13 @@
+{
+  "id": 1015,
+  "name": "Song of Depression",
+  "circle": "Bard Base",
+  "type": "Attack",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Song_of_Depression_(1015)",
+  "target": "Ungrouped",
+  "duration": "Immediate; Manual RENEW",
+  "description": "AOE/Multi-target spells underwent a revamp in December 2020. Until this article is updated, be sure to read the saved posts Song of Depression is an open cast warding spellsong that will attempt to cause all not joined to the singer to become depressed, decreasing their ability to ward against magic and attack. All affected will suffer -20 to target defense (TD) and additional roundtime (RT) when performing actions. The duration of the song versus player targets is capped at 30 seconds.",
+  "messaging": "You weave another verse into your harmony.\nYou begin singing a harmony of depression and lethargy.\nXXX appears to be struggling with the debilitating force!\nWarding failed!\nXXX appears slower and looks depressed.\nTarget view:\nXXX skillfully begins to weave another verse into her harmony.\nXXX sings a harmony of depression and lethargy.\nYou struggle with the debilitating force!\nThe evanescent shield shrouding you fades briefly.\nYou feel yourself slowing down in a depressed state!\nYou swing an ancient illthorn runestaff at XXX!\nA clean miss.",
+  "art": "Spells/1015.png"
+}

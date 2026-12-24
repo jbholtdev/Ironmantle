@@ -1,0 +1,32 @@
+{
+  "id": "fenghai",
+  "name": "fenghai",
+  "noun": "fenghai",
+  "level": 23,
+  "family": "Fey",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "magical",
+    "boss"
+  ],
+  "zones": [
+    "Vornavian Coast"
+  ],
+  "terrain": ["coast", "forest", "cave"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a greatsword",
+    "a scimitar"
+  ],
+  "look": "The fenghai seems to be a furry little ball with feet. Sparkling eyes peer out from a mop of russet fur, looking about with a happy curiousity. Stubby arms end in pudgy little hands that appear dextrous despite their dimensions, and the round-toed feet are covered in hair and dirt. While comical in appearance, it is obvious that the furball can take care of itself.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/fenghai"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 735,
+  "name": "Ensorcell",
+  "circle": "Sorcerer Base",
+  "type": "Utility",
+  "effect": "curse",
+  "wiki": "https://gswiki.play.net/Ensorcell_(735)",
+  "duration": "4 hours real time (temporary)",
+  "description": "This page has collapsed tables for gear difficulty modifiers. Click here to toggle all content. Ensorcell allows sorcerers to enhance weapons, runestaves, shields, and armor by infusing necrotic energy into them. Items may be either temporarily or permanently ensorcelled, with varying benefits depending on the nature of the item and the strength of the ensorcellment. Most weapons, runestaves, shields, and armor are able to accept an ensorcellment (provided they do not resist magic in general), though the difficulty of the skill check increases based on the item's exact properties. One thing of note is that an ensorcelled weapon may also be blessed.",
+  "messaging": "Bonuses:\nThe flares appear basically similar, besides their respective messages of feeling. For example, an acuity flare\n** Necrotic energy from your <weapon> overflows into you! **\nYou feel energized!\nAcuity is the only flare which also wears off (whether used or unused)\nYou feel the unnatural surge of necrotic power wane away.\nUnused acuity flares will take the hit when dispel magic and hex curses are cast at you (spells without warding rolls)\nA hooded figure gestures at you!\nThe elemental aura around you wavers.\nAn eidolon points a spectral finger at you!\nAs the tendril of swirling gray magic leaves the eidolon, it is deflected away from you and dissipates harmlessly into the air.\nUnused acuity flares will be applied to the hidden CS roll of Pestilence (716) reactive flares",
+  "art": "Spells/735.png"
+}

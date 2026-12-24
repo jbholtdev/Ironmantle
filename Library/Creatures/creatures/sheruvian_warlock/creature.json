@@ -1,0 +1,23 @@
+{
+  "id": "sheruvian_warlock",
+  "name": "Sheruvian warlock",
+  "noun": "",
+  "level": 44,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "The Broken Lands"
+  ],
+  "terrain": ["desert", "temple", "cave"],
+  "carries": [],
+  "look": "The Sheruvian warlock stands proudly, his coal black eyes scanning the room as a nobleman would haughtily survey his domain. His long, black hair courses wildly about his face and spills down over the upturned collar of his flaring cape. His taut lips twist into a malignant sneer and his eyes narrow suspiciously. Undecipherable runes, tattooed over his entire face, stand out starkly against his pale, white skin.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/sheruvian_warlock"
+}

@@ -1,0 +1,10 @@
+{
+  "id": 304,
+  "name": "Bless",
+  "circle": "Cleric Base",
+  "type": "Offensive",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Blessing",
+  "description": "This article is about blessing items to use against the undead. For the cleric ability related to Holy Receptacle (325), see BLESS (verb). For the lore skill, see Spiritual Lore, Blessings. Blessed weapons, shields, and armor are capable of fully harming the undead, who are otherwise moderately resistant to ordinary physical attacks. Common methods of blessing an item include: Bless (304) cast by a Cleric Symbol of Blessing by a member of the Order of Voln POUR a pure potion on the item Armaments with an enchantment bonus require the casting cleric to have at least 40 ranks in the Cleric Base spell circle, or the Voln member to have rank at least half the enchantment bonus (for example, a rank 10 member can bless items of up to +20 bonus). Pure potions work regardless of enchantment. Certain materials with antimagic properties such as veil iron are also not usually blessable, though ther",
+  "art": "Spells/304.png"
+}

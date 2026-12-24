@@ -1,0 +1,29 @@
+{
+  "id": "spectral_miner",
+  "name": "spectral miner",
+  "noun": "miner",
+  "level": 40,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": true,
+  "see_through": true,
+  "boss": "miniboss",
+  "kinds": [
+    "non corporeal undead",
+    "boss"
+  ],
+  "zones": [
+    "Shadow Valley"
+  ],
+  "terrain": ["desert", "tunnels"],
+  "carries": [
+    "a mining pick",
+    "some ragged leather work clothing"
+  ],
+  "look": "This somewhat orc-like looking humanoid creature is surrounded with an eerie white glow and appears to be transparent. An abundance of excessively wrinkled skin and long bushy grey eyebrows serve to make spectral miner appear ancient.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/spectral_miner"
+}

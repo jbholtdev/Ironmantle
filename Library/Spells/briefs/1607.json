@@ -1,0 +1,11 @@
+{
+  "id": 1607,
+  "name": "Rejuvenation",
+  "circle": "Paladin Base",
+  "type": "Utility",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Rejuvenation_(1607)",
+  "duration": "Immediate",
+  "description": "By focusing spiritual magic through the Rejuvenation spell, the Paladin is able to restore health and stamina. This spell is self-cast only. The base version of the spell restores 15 Health & Stamina Points at a cost of 7 Mana Points (MP). The amount of health and stamina restored increases with training in Spiritual Lore, Blessings, but the mana cost does not increase. The spell will also impart a health and stamina regeneration bonus to the caster, equal to 10% of his maximum stamina, with a minimum of 1. This bonus is reduced by 1% of his maximum stamina every 30 seconds, until it reaches 0% after five minutes. When EVOKEd, Rejuvenation will restore health without triggering the stamina restoration/buff mechanic. Rejuvenation in its most effective form may only be cast once every 5 minutes. Subsequent casts within the same 5-minute period will only return health (including lore bonuse",
+  "art": "Spells/1607.png"
+}

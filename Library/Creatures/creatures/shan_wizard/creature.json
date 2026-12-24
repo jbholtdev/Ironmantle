@@ -1,0 +1,29 @@
+{
+  "id": "shan_wizard",
+  "name": "shan wizard",
+  "noun": "wizard",
+  "level": 42,
+  "family": "Shan",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Vornavian Coast"
+  ],
+  "terrain": ["coast", "forest", "cave"],
+  "carries": [
+    "a flowing grey robe",
+    "a long dagger",
+    "a spiked tower shield"
+  ],
+  "look": "The shan wizard stands in a half-crouch, his long, knotty legs giving him that lanky, dangerous look of a wolf. Walking upright, the body covered with mottled grey fur and his long arms conclude in large, clawed hands with semi-opposable thumbs. The shan wizard's dog-like visage is fierce, with slavering jaws and eyes that glow like something out of a bad dream.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/shan_wizard"
+}

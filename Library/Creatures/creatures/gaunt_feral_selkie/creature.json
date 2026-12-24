@@ -1,0 +1,25 @@
+{
+  "id": "gaunt_feral_selkie",
+  "name": "gaunt feral selkie",
+  "noun": "selkie",
+  "level": 57,
+  "family": "Fey",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Crawling Shore"
+  ],
+  "terrain": ["coast", "cave"],
+  "carries": [
+    "a woven twine necklace adorned with yellowed shark teeth"
+  ],
+  "look": "Clad in sealskin and sailcloth, the feral selkie is a half-krolvin in his middle years. Her hair is unkempt and her eyes are wild and unfocused. Rattling bones, dried iceblossoms, and bits of kelp adorn her ritualistic attire, held in place by bits of fraying twine. Unwashed and obviously addled, the selkie looks as if she has one foot firmly in a world that you cannot see. Or: The selkie's large, dark eyes hold more than a glimmer of unnatural intellect. His fur is soft and sleek over an agile musculature more suited to the water than dry land. The selkie's sharp teeth are yellowed and an overwhelming odor of fish guts rises from his mouth in a noxious cloud. Appraisal: The feral selkie is medium in size, about six feet high in his current state.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/gaunt_feral_selkie"
+}

@@ -1,0 +1,11 @@
+{
+  "id": 303,
+  "name": "Prayer of Protection",
+  "circle": "Cleric Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Prayer_of_Protection_(303)",
+  "description": "Prayer of Protection is a defensive enhancement spell. It provides a base bonus of +10 to physical, ranged and bolt spell defensive strength. For each rank of Cleric Base spells known: the duration of the spell is extended by 60 seconds from its base 2 hour duration. the DS bonus is increased by +1 for every 2 ranks known over 303. The DS bonus is capped at the caster's level. DS increase = [10 + ((Cleric Spell Ranks - 3) ÷ 2)] The DS bonus at 99 Cleric Spell Ranks is 58.",
+  "messaging": "Start\nA pure white aura sparkles around you.\nEnd\nA white glow rushes away from you.",
+  "art": "Spells/303.png"
+}

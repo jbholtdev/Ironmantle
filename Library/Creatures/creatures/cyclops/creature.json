@@ -1,0 +1,29 @@
+{
+  "id": "cyclops",
+  "name": "cyclops",
+  "noun": "cyclops",
+  "level": 27,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 15,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "magical"
+  ],
+  "zones": [
+    "Noman's Land"
+  ],
+  "terrain": ["grassland", "tunnels", "cave"],
+  "carries": [
+    "a fetid urgh hide",
+    "a splintered tree trunk"
+  ],
+  "look": "Towering twice the height of the tallest giantman, the cyclops myopically observes the surrounding terrain through its solitary eye. Aside from these features, the cyclops would appear as any other giantman and is often found wearing animal hides. Blessed with gargantuan strength, the cyclops can wield a 100 pound tree trunk with the same effort that an adventurer wields a dagger. The cyclops, however, is cursed with poor depth perception, limiting the effect of its attack. It is not a good practice to tease the cyclops by calling it 'One Eye.'",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/cyclops"
+}

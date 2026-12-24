@@ -1,0 +1,30 @@
+{
+  "id": "plains_orc_warrior",
+  "name": "plains orc warrior",
+  "noun": "warrior",
+  "level": 16,
+  "family": "Orc",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Yegharren Plains"
+  ],
+  "terrain": ["grassland", "forest"],
+  "carries": [
+    "a crude iron morning star",
+    "a crude leather helm",
+    "a heavy iron handaxe",
+    "some heavy iron chainmail"
+  ],
+  "look": "As tall as a giantman and twice as muscular as most, the plains orc warrior is taller and more agile than his more primitive orcish brothers, and judging by the cleverness in his beady yellow eyes, probably quite a bit more intelligent as well. Leathery brown skin covers his bulging limbs, the same color as the crude armor that protects his massive torso, and a scraggly red beard frames his heavy jowls.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/plains_orc_warrior"
+}

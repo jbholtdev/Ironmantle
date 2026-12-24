@@ -1,0 +1,15 @@
+{
+  "id": 616,
+  "name": "Spike Thorn",
+  "circle": "Ranger Base",
+  "type": "Attack",
+  "effect": "vines",
+  "wiki": "https://gswiki.play.net/Spike_Thorn_(616)",
+  "target": "Individual",
+  "damage": "Hitpoint",
+  "critical": "Puncture",
+  "duration": "Immediate",
+  "description": "Spike Thorn (616) will cause large, spiked thorns to grow underneath the target and very likely cause damage. The amount of damage inflicted depends not only on the ranger's level and dedication to the ranger spell circle, but also the target's level, and the conditions under which it was cast. Overtraining in Ranger base increases the effectiveness of the spell. Targets much higher in level than the caster may completely dodge this attack altogether. Both Dexterity and Agility bonuses aid in defending against Spike Thorn. While this spell will work indoors, it is more powerful when used where there is already vegetation present in the area. The spell Nature's Touch (625) will alleviate the penalties for casting the spell indoors.",
+  "messaging": "This section has not been added yet; please add to it now!",
+  "art": "Spells/616.png"
+}

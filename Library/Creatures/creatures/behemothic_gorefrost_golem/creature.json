@@ -1,0 +1,25 @@
+{
+  "id": "behemothic_gorefrost_golem",
+  "name": "Behemothic gorefrost golem",
+  "noun": "golem",
+  "level": 104,
+  "family": "Golem",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 40,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [
+    "a firewheel arrow fletched with plain white feathers"
+  ],
+  "look": "The golem stands taller than a two-story building, a crude and blocky humanoid shape of ice that glows with an unsavory sanguine aura. Clouds of frozen blood and bits of viscera are trapped in its frosty depths. All are lifeless and still save for a single preserved organ at the golem's core: a humanoid heart. The heart is shrouded in a swirl of slushy red fluid and, impossibly, it pulses with a sluggish, uneven beat, giving off coruscations of sanguine light.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/Behemothic_gorefrost_golem"
+}

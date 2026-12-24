@@ -1,0 +1,12 @@
+{
+  "id": 550,
+  "name": "Time Stop",
+  "circle": "Major Elemental",
+  "type": "Utility",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Time_Stop_(550)",
+  "duration": "Immediate",
+  "description": "This article is a work in progress! Time Stop will remove a base 60 seconds of roundtime from the caster and reduce the duration of negative effects by the same amount (e.g. stuns, Bind (214), etc). It can be activated while in roundtime and while under most status conditions (stunned, webbed, immobile, etc) with the STOP TIME command. It may be used at a base of once per day and uses resets at midnight ET. Additional uses may be unlocked by training in Elemental Lore, Earth. Training in Elemental Lore, Air will increase the amount removed from roundtime and negative effects. Elemental Wave effects of increasing power may be unlocked by training in Elemental Lore, Water and Elemental Lore, Fire.",
+  "messaging": "Tapping into the lines of elemental energies traversing the world, you reach out and twist a few to your bidding. A golden hourglass materializes in front of you and you quickly turn it over, temporarily halting the flow of time in your immediate vicinity.\nYou are now in a defensive stance.",
+  "art": "Spells/550.png"
+}

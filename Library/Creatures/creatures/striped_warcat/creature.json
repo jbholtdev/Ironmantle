@@ -1,0 +1,26 @@
+{
+  "id": "striped_warcat",
+  "name": "striped warcat",
+  "noun": "warcat",
+  "level": 20,
+  "family": "Feline",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Lysierian Hills",
+    "Dubh Brugh"
+  ],
+  "terrain": ["tunnels", "forest"],
+  "carries": [],
+  "look": "The striped warcat is a large ornery cat. It is fairly large, standing roughly a head over a halfling. Wide, tapering grey stripes run down the side of its black fur. Its amber eyes gleam hypnotically as it stares back in your direction.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/striped_warcat"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "dark_panther",
+  "name": "dark panther",
+  "noun": "panther",
+  "level": 22,
+  "family": "Feline",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Karazja Jungle",
+    "Vipershroud"
+  ],
+  "terrain": ["jungle"],
+  "carries": [],
+  "look": "The dark panther is a large, black cat with a slender body and long tail. The dark panther often approaches and strikes silently, affording her prey little warning. Powerful jaws bite and sharp claws rend as the dark panther attempts to secure enough food for another day. Even when satiated, though, the dark panther enjoys killing just for the pleasure of it.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/dark_panther"
+}

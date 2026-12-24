@@ -1,0 +1,28 @@
+{
+  "id": "skayl",
+  "name": "skayl",
+  "noun": "skayl",
+  "level": 54,
+  "family": "Elemental",
+  "body": "blob",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "element based",
+    "magical",
+    "boss"
+  ],
+  "zones": [
+    "Volcano",
+    "Eye of V'Tull"
+  ],
+  "terrain": ["volcano", "cave"],
+  "carries": [],
+  "look": "Flame suddenly hisses and spits from thin air, which shimmers in the resulting smoke like reflective crystal. Then abruptly, the air roils and begins to take on form. In mere heartbeats, it becomes obvious that the transparent bubble of conflagration is a sentient being. The skayl opens its gaping maw of fire and bellows a malign growl that is more felt than heard. In the next instant, the skayl melts down then reforms a short distance away, leaving a drift of smoke in its wake like a fraying shadow.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/skayl"
+}

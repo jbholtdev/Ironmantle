@@ -1,0 +1,15 @@
+{
+  "id": 1206,
+  "name": "Telekinesis",
+  "circle": "Minor Mental",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Telekinesis_(1206)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Crush or Impact (Random)",
+  "duration": "Instantaneous",
+  "description": "Telekinesis levitates and hurls a specified or random object at a target to inflict damage. This is a bolt spell attack and uses the caster's Spell Aiming skill. If Telekinesis is cast at an inanimate object, it will hurl that object at the caster's current TARGET. If TARGET has not been set or is not currently in the room, then it will select a random creature in the room. If the specified object is in the caster's hand, it will be immediately returned after the cast. If the spell is cast without specifying an object (either by casting directly at a creature, or incanting), it will attempt to find a random object on the ground to throw at the target. If outside and no valid objects can be found, random environment objects will be used (rocks, sticks, etc.). Telekinesis can be optionally fueled with extra mana for more powerful attacks. You may MEDITATE TELEKINESIS [6-10] to set if you w",
+  "messaging": "If you get custom bolt messaging with the spell, it will not be used if you specify an object when casting the spell. This way you can decide which to use.\nSpell Messaging:\nStandard cast with no object specified\n>prep 1206\nYou take a deep breath and focus inward, raising a hand and quietly murmuring the words of the Telekinesis spell...\nYour spell is ready.\n>cast nymph\nYou gesture at a sea nymph.\nYou levitate a mossy rock at a sea nymph!\nPoke to the left eye continues into the brain!\nThe sea nymph falls to the ground and dies.\nStandard cast with an object specified\n>cast runestaff\nYou gesture at a dark brown orase runestaff.\nYou levitate a dark brown orase runestaff at a giant ant!\nGood blow to neck!\nSomething snaps!\nThe giant ant falls to the ground and dies, its feelers twitching.\nAfter a few moments, you summon the orase runestaff back to your hand.",
+  "art": "Spells/1206.png"
+}

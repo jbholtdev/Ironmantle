@@ -1,0 +1,28 @@
+{
+  "id": "wall_guardian",
+  "name": "wall guardian",
+  "noun": "guardian",
+  "level": 11,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Thurfel's Island"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [
+    "a coral-shafted military pick",
+    "a salt-stained chain hauberk"
+  ],
+  "look": "The wall guardian is a bit taller than a halfling, but not by much. Filthy, stinky and smelly, she looks as if she hasn't bathed in years. A faint smirk is etched on the face of the guardian.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/wall_guardian"
+}

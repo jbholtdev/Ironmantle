@@ -1,0 +1,15 @@
+{
+  "id": 635,
+  "name": "Nature's Fury",
+  "circle": "Ranger Base",
+  "type": "Attack",
+  "effect": "vines",
+  "wiki": "https://gswiki.play.net/Nature%27s_Fury_(635)",
+  "target": "Ungrouped",
+  "damage": "Hitpoint",
+  "critical": "Depends on climate and terrain",
+  "duration": "Immediate",
+  "description": "AOE/Multi-target spells underwent a revamp in December 2020. Until this article is updated, be sure to read the saved posts Nature's Fury is a powerful mass warding attack spell allows a ranger to call upon the chaotic forces of nature to smite his foes. All not joined to the caster must pass a visible check and must pass another warding check each critical damage cycle to avoid the spell's effects. The spell will first cause hitpoint only damage followed by a critical damage cycle. Training in Spiritual Lore, Summoning provides a chance to increase the number of critical damage cycles. The type of critical damage is determined by the climate and terrain at the caster's location but will often include puncture and impact damage. Targets are subject to a -15 Target Defense pushdown.",
+  "messaging": "15 + (230 - 100) × 0.200) = 41\nThis is then followed by four critical damage cycles against the first target.\nYou gesture at a triton executioner.\nYou close your eyes in a moment of intense concentration, channeling the pure natural power of your surroundings. As you continue to gather the energy, a low thrumming resounds through the area. Suddenly, a multitude of sharp pieces of debris splinter off from underfoot, savagely assailing everything around you!.\nThe surroundings advance upon a triton combatant with relentless fury!.\nWarding failed!\nOne of the large, pointed slivers of mist-covered debris hits a triton combatant!\nAwesome shot shatters ribs and punctures lung!\nAwesome shot shatters spine and punctures lung!\nIt is knocked to the ground!\nBlow shatters knee and severs lower leg!\nBoiling steam strike to the triton combatant's chest causes major heartburn.. and lungburn..\nThe triton combatant gurgles once and goes still, a wrathful look on his face.\nThe surroundings advance upon a triton executioner with relentless fury!\nA cluster of mist-covered debris collides with a triton executioner!.\nImpact removes the right hand in a spray of red mist!\nThe executioner's sharply tapered longsword falls to the ground.\nThe triton executioner is stunned!\nRight leg collapses as the bones turn to dust!\nA triton executioner falls to the ground grasping his mangled right leg!\nLeft leg collapses as the bones turn to dust!",
+  "art": "Spells/635.png"
+}

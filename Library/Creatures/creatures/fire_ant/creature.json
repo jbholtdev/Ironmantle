@@ -1,0 +1,25 @@
+{
+  "id": "fire_ant",
+  "name": "fire ant",
+  "noun": "ant",
+  "level": 1,
+  "family": "Ant",
+  "body": "insect",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Barefoot Hill"
+  ],
+  "terrain": ["grassland"],
+  "carries": [],
+  "look": "The fire ant looks like a giant armored version of a common ordinary ant except for the faint wisps of smoke floating off its feelers. Its faceted eyes stare back at you with apparent disinterest.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/fire_ant"
+}

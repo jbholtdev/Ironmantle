@@ -1,0 +1,11 @@
+{
+  "id": 112,
+  "name": "Water Walking",
+  "circle": "Minor Spiritual",
+  "type": "Utility",
+  "effect": "water",
+  "wiki": "https://gswiki.play.net/Water_Walking_(112)",
+  "description": "Water Walking allows the target to walk on water. This only works on smooth water and is ineffective on large open lakes, a rapid river or an ocean, however it is good for submerged areas frequently found in deep dungeons. Don't get caught out there!",
+  "messaging": "Cast\nA misty halo surrounds you.\nExpiration\nThe misty halo fades from you.",
+  "art": "Spells/112.png"
+}

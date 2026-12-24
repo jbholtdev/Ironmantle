@@ -1,0 +1,43 @@
+{
+  "id": "hobgoblin",
+  "name": "hobgoblin",
+  "noun": "hobgoblin",
+  "level": 3,
+  "family": "Goblin",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Graveyard",
+    "Upper Dragonsclaw",
+    "Southern Snowfields",
+    "Ocoma Vale",
+    "Cairnfang",
+    "Muddy Village"
+  ],
+  "terrain": ["grassland", "forest", "graveyard", "mountain"],
+  "carries": [
+    "a chain hauberk",
+    "a claidhmore",
+    "a feather decorated bone spear",
+    "a leather breastplate",
+    "a leather helm",
+    "a leather skull cap",
+    "a metal aventail",
+    "a morning star",
+    "a rapier",
+    "a visored helm",
+    "a wooden shield",
+    "an iron battle axe"
+  ],
+  "look": "This is a large humanoid creature, similar to its smaller cousin the goblin. It has a snub nose and wide mouth with large and very sharp teeth and a greenish-yellow, leathery skin. Reputed to be uncommonly fond of collecting treasure, these are among the most hunted beings known to exist. But many are the whitening skulls that adorn the crude dwellings of the hobgoblin, for treasure is not all they collect.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/hobgoblin"
+}

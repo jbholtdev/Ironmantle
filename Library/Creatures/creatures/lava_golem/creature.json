@@ -1,0 +1,28 @@
+{
+  "id": "lava_golem",
+  "name": "lava golem",
+  "noun": "golem",
+  "level": 56,
+  "family": "Golem",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 13,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "magical",
+    "element based"
+  ],
+  "zones": [
+    "Eye of V'Tull"
+  ],
+  "terrain": ["volcano", "cave"],
+  "carries": [
+    "a firewheel arrow fletched with plain white feathers"
+  ],
+  "look": "The lava golem is a mammoth construct of molten red hot rock and white hot eyes. Towering over twelve feet in height, it surely weighs several tons.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lava_golem"
+}

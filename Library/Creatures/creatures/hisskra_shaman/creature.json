@@ -1,0 +1,28 @@
+{
+  "id": "hisskra_shaman",
+  "name": "hisskra shaman",
+  "noun": "shaman",
+  "level": 33,
+  "family": "Hisskra",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "The Ruined Tower"
+  ],
+  "terrain": ["castle", "desert"],
+  "carries": [
+    "a slimy trident"
+  ],
+  "look": "Nearly as tall as a typical human, the humanoid reptilian hisskra shares many characteristics with mankind. A long snout filled with an array of sharp teeth dominates the hisskra's facial features, giving him the appearance of a bipedal iguana. Well-defined pectorals and a muscular torso are nearly man-like, but for the dull, dark green scales that fade to a paler shade at the throat, and the ridge of mottled, boney spines that runs from between the hisskra shaman's shoulder blades to the tip of his four-foot tail. The hisskra's muscular limbs end in thick-fingered, partially-webbed hands and feet tipped with blackened claws, which are formidable weapons should the creature lose his more civilized martial implements. A primitive necklace formed of the bones of various sea creatures hangs around the shaman's neck, signifying his rank.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/hisskra_shaman"
+}

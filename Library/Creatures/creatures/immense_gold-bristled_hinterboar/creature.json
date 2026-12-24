@@ -1,0 +1,23 @@
+{
+  "id": "immense_gold-bristled_hinterboar",
+  "name": "immense gold-bristled hinterboar",
+  "noun": "hinterboar",
+  "level": 102,
+  "family": "Suine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 25,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [],
+  "look": "Squinty eyes the color of molten copper dart here and there as if the immense boar is always on the alert for predators, but given its tremendous mass, it likely has little cause for worry. The hinterboar's pelt is a glittering, metallic golden in hue, but is shot through with a hypnotic pattern of duskier bristles. The line of raised bristles down the center of the beast's spine seems to radiate faint luminescence, warm and honey-hued.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/Immense_gold-bristled_hinterboar"
+}

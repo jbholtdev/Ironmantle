@@ -1,0 +1,29 @@
+{
+  "id": "plains_orc_scout",
+  "name": "plains orc scout",
+  "noun": "scout",
+  "level": 17,
+  "family": "Orc",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Yegharren Plains"
+  ],
+  "terrain": ["grassland", "forest"],
+  "carries": [
+    "a bone-hilted iron longsword",
+    "a crude feather talisman",
+    "some rough iron-scaled leathers"
+  ],
+  "look": "As tall as a giantman and twice as muscular as most, the plains orc scout is taller and more agile than her more primitive orcish brothers, and judging by the cleverness in her beady yellow eyes, probably quite a bit more intelligent as well. Leathery brown skin covers her bulging limbs, the same color as the crude armor that protects her massive torso, and a scraggly red beard frames her heavy jowls.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/plains_orc_scout"
+}

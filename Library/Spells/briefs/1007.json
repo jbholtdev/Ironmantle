@@ -1,0 +1,12 @@
+{
+  "id": 1007,
+  "name": "Kai's Triumph Song",
+  "circle": "Bard Base",
+  "type": "Offensive",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Kai%27s_Triumph_Song_(1007)",
+  "duration": "As long as the Bard",
+  "description": "Kai's Triumph Song increases the attack strength (AS) of a bard and their group by a base of +10. For every Bard Base rank above 7, the AS bonus increases by +1, up to a total bonus of +20 AS. Training in Mental Lore, Telepathy provides an additional bonus. The max AS benefit the song can provide, lore training and Spellsong ranks included, is +31. At 19 Bard Base ranks, the group also receives +1 increased hitpoint (HP) recovery. This song will also help a person recover from an Undead's sheer fear once afflicted, but will not help warding it off in the first place. Mana (MP) cost = 7 + 1 per additional Bard Base rank (up to 17)",
+  "messaging": "Start\nYour spirit is lifted by the verses praising Kai.\nEnd\nYour spirits are no longer lifted by stories of Kai's Triumphs.",
+  "art": "Spells/1007.png"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 706,
+  "name": "Tenebrous Tether",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "bind",
+  "wiki": "https://gswiki.play.net/Tenebrous_Tether_(706)",
+  "target": "Single",
+  "duration": "variable to 10 seconds",
+  "description": "Tenebrous Tether summons shadowy chains that root the target in place. While the caster maintains concentration, the target will remain rooted and all damage over time effects currently afflicting the target from Energy Maelstrom (710), Pestilence (716), or Torment (718) will trigger every second. The time-based duration for each damage over time effect remains the same, resulting in the possibility of extra damage rounds. If the target dies while tethered, any remaining effects of 710, 716, and 718 on the target may be transferred to another creature in the room. Transfer is subject to a (hidden) warding check. If warded, the next eligible target is attempted until either a transfer target is chosen or all eligible transfer targets have warded the transfer successfully. On transfer of DoTs during 706 concentration, the caster's target is updated to the transfer target. This spell can co",
+  "messaging": "Successful cast (no DoT)\nYou gesture at a lesser faeroth.\nCracks form in the air around a lesser faeroth, glowing a rich and lurid violet, and black vapor seeps through.\nWarding failed!\nA lesser faeroth is rooted in place!\nHissing tendrils of shadow lash out from the glowing cracks in the air, solidifying into blackened metal chains that wind around a lesser faeroth and hold it fast!\nShifting and slithering to maintain their hold, the tenebrous chains binding a lesser faeroth clench ever tighter.\nThe violet cracks in the air flare once and abruptly seal as your concentration on the spell is broken.\nWith a sound like breaking glass, the blackened chains tethering a lesser faeroth shatter and dissolve into black mist.\nWith effort, a lesser faeroth lurches into motion, unfettered.\nSuccessful cast (preexisting 710 DoT)\nLarge rocks swirl around a lesser faeroth.\nGood blow to right leg!\nA heated breeze rushes towards a lesser faeroth.\nFlames incinerate scalp completely and blacken skullcap. Not very fashionable.\nBrilliant flashes of lightning surround a lesser faeroth.\nHeavy jolt to abdomen causes skin to break open exposing liver. Yuck!\nViolent winds tighten around a lesser faeroth.\nKnee shatters under sudden decompression!\nA lesser faeroth unleashes a shriek, grasping his right leg!\nIt is knocked to the ground!\nLarge hailstones pound relentlessly on a lesser faeroth.\nCold compresses will help the swelling of the lesser faeroth's right eye!",
+  "art": "Spells/706.png"
+}

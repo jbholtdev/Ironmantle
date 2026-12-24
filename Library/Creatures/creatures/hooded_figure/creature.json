@@ -1,0 +1,38 @@
+{
+  "id": "hooded_figure",
+  "name": "hooded figure",
+  "noun": "figure",
+  "level": 30,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Broken Lands"
+  ],
+  "terrain": ["desert", "temple", "cave"],
+  "carries": [
+    "a broadsword",
+    "a chain hauberk",
+    "a dagger",
+    "a falchion",
+    "a flail",
+    "a hooded cloak",
+    "a leather breastplate",
+    "a mace",
+    "a metal breastplate",
+    "a quarter staff",
+    "a rapier",
+    "a reinforced shield"
+  ],
+  "look": "It is hard to see much of the hooded figure because of the voluminous hooded cloak. However, the figure does appear to be that of a young human, or humanoid, male. His skin is very pale, almost an opalescent white in color and his eyes are an ominous dull grey. You can see a few locks of curly black hair streaked with stark white tufts concealed by the hood of his cloak. When he glances in your direction, you can feel his gaze almost as a physical blow. He holds himself erect, a tall and imposing figure giving evidence of great pride.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/hooded_figure"
+}

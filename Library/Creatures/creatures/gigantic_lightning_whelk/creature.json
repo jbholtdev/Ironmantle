@@ -1,0 +1,23 @@
+{
+  "id": "gigantic_lightning_whelk",
+  "name": "gigantic lightning whelk",
+  "noun": "whelk",
+  "level": 107,
+  "family": "Whelk",
+  "body": "crab",
+  "body_is_a_guess": true,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Sailor's Grief"
+  ],
+  "terrain": ["coast"],
+  "carries": [],
+  "look": ";Out of Shell The lightning whelk's spiraled shell is a marvel of natural artistry. Each ridge and every curve shimmers with iridescent hues like a storm of empyrean color captured in glass. Beneath its luminous armor, the mollusk's incandescent flesh pulses with electrical charges that awaken stunning colors beneath its semitranslucent skin. In a striking contrast to its natural beauty, the whelk's underbelly emits a constant froth of bubbling mucus to facilitate its locomotion. ;In Shell The lightning whelk's spiraled shell is a marvel of natural artistry. Each ridge and every curve shimmers with iridescent hues like a storm of empyrean color captured in glass. Most of the whelk's body is coiled into its shell for protection, though its visible flesh is slightly incandescent and pulses with electrical charges that awaken stunning colors beneath its semitranslucent skin. In a striking contrast to its natural beauty, the whelk's underbelly emits a constant froth of bubbling mucus to facilitate its locomotion.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/gigantic_lightning_whelk"
+}

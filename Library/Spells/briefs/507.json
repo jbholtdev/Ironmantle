@@ -1,0 +1,11 @@
+{
+  "id": 507,
+  "name": "Elemental Deflection",
+  "circle": "Major Elemental",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Elemental_Deflection_(507)",
+  "description": "Elemental Deflection is a defensive enhancement spell. It provides a bonus of +20 to defensive strength. For each rank of Major Elemental spells known: the duration of the spell is extended by 60 seconds from its base duration. the DS bonus is increased by +1 for every 2 ranks known over 507 when selfcast. The spell will protect the user from an SMRv1 maneuver if the maneuver is able to be defended against by a shield. For example, soul golems pushing a character into steam vents can be deflected by a shield, so this spell would give the user protection. The spell is selfcast only. The DS bonus is capped at the caster's level. DS increase = [20 + ((Major Elemental Spell Ranks - 7) ÷ 2)] The DS bonus at 100 Major Elemental Spell Ranks is 67.",
+  "messaging": "Start\nYou are surrounded by a shimmering field of energy.\nEnd\nFirst Person\nYou feel a slight tingling as the shimmering field fades away.\nThird Person\nWizard is no longer protected by the shimmering field of energy.\nReflected Bolt\nA wraith gestures at you!\nA wraith hurls a powerful lightning bolt at you!\n**A shimmering field of energy flashes around you, reflecting the magic at a wraith!**\nGlancing blow to the stomach.\nGood thing it won't be eating soon.",
+  "art": "Spells/507.png"
+}

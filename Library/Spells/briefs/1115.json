@@ -1,0 +1,15 @@
+{
+  "id": 1115,
+  "name": "Wither",
+  "circle": "Empath Base",
+  "type": "Attack",
+  "effect": "blood",
+  "wiki": "https://gswiki.play.net/Wither_(1115)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Disintegration",
+  "duration": "Instantaneous",
+  "description": "Wither is a warding attack spell that draws upon an empath's spiritual connection to summon the stray spirits within an area. These spirits will surround the empath's target, causing it to wither from disintegration damage. There are three disintegration cycles followed by one health damage cycle. The spirits focus on a specific body part until it is no more or the target dies. If the body part is destroyed before death or the spell's ending, the spirits will attack the next closest location. Increased damage is possible when CHANNELing the spell from a higher stance and having an open hand. Wither is effective against most living creatures as well as non-corporeal undead. Some creature types are immune to the spell, including many in the golem and elemental families.",
+  "messaging": "Your mental command surges outward, echoing your need to the stray spirits nearby...\nWarding failed!\nA nebulous haze shimmers into view around a jungle troll, plunging inward to envelop his left eye!\nEyebrow and eyelashes of left eye melted off.\nTrendy!\nPrecise shot vaporizes left eye and much of brain behind while leaving skull intact.\nThe jungle troll falls to the ground as the stillness of death overtakes him.\nThe deep blue glow leaves a jungle troll.\nYou channel at a giant fog beetle.\nA nebulous haze shimmers into view around a giant fog beetle, plunging inward to envelop its right arm!\nUnpleasant wound to right arm!\nSmall patches of right forearm disappear into red mist.\nStrike bores into right arm, causing now-weakened bones to crack.\nThe beetle clicks its mouthparts wildly and waves its mangled limb around uselessly.\nInstant Kill\nYou focus your thoughts while chanting the mystical phrase for Wither...\nYour spell is ready.\nYou channel at a stone giant.\nA nebulous haze shimmers into view around a stone giant, plunging inward in a dizzying spiral to envelop her completely! Silhouetted within the shifting spiritual miasma, the giant's form withers, wasting away to an attenuated mockery of herself. Even this pale shadow disintegrates, dissolving on the air as the last cloudy tendrils vanish.\nAs the last of the stone giant disappears, a tiny white pearl, a twisted wand, and a glint of silver takes her place.\nAttacking a creature that is immune to Wither",
+  "art": "Spells/1115.png"
+}

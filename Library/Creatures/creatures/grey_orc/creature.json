@@ -1,0 +1,34 @@
+{
+  "id": "grey_orc",
+  "name": "grey orc",
+  "noun": "orc",
+  "level": 14,
+  "family": "Orc",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Yander's Farm",
+    "Upper Trollfang",
+    "Liath Bheinn and Aillidh Brae"
+  ],
+  "terrain": ["mountain", "grassland", "forest", "cave"],
+  "carries": [
+    "a blackened composite bow",
+    "a deerskin quiver",
+    "a mace",
+    "a metal aventail",
+    "some double leather",
+    "some studded urgh-hide leathers"
+  ],
+  "look": "This orc, midway in size between a lesser and a greater orc, the grey orc has a greyish cast to its skin, lending an unhealthy pallor to an already hideous countenance. Dim intelligence flickers behind the narrow eyes and a mocking grin shows blackened and rotting teeth.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/grey_orc"
+}

@@ -1,0 +1,11 @@
+{
+  "id": 1104,
+  "name": "Head Repair",
+  "circle": "Empath Base",
+  "type": "Healing",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Head_Repair_(1104)",
+  "duration": "Instantaneous",
+  "description": "The Head Repair spell only heals the caster's own wounds. To heal other people, use the TRANSFER verb. Reduces the severity of the caster's head or neck wounds. Initially, this spell can only cure minor wounds. Once an Empath has at least nine (9) Empath spell ranks, this spell can cure medium and major wounds at the cost of nine (9) mana points. This spell can also be cast using the CURE verb.",
+  "art": "Spells/1104.png"
+}

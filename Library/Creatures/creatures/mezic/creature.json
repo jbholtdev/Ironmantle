@@ -1,0 +1,30 @@
+{
+  "id": "mezic",
+  "name": "mezic",
+  "noun": "mezic",
+  "level": 33,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "magical"
+  ],
+  "zones": [
+    "Vornavian Coast"
+  ],
+  "terrain": ["coast", "forest", "cave"],
+  "carries": [
+    "a ball",
+    "some tattered rags",
+    "a ball and chain"
+  ],
+  "look": "Hunched shoulders and a stooping posture, the mezic is humanoid in appearance, her clothes ill-fitting and made of simple cloth. Dark, beady eyes stare at you from beneath a mass of tangled grey hair as the mezic shuffles her hunched form back and forth. Its long, gnarled fingers contort in magical configurations as it glances maliciously about the area.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/mezic"
+}

@@ -1,0 +1,10 @@
+{
+  "id": 411,
+  "name": "Elemental Blade",
+  "circle": "Minor Elemental",
+  "type": "Offensive",
+  "effect": "blade",
+  "wiki": "https://gswiki.play.net/Elemental_Blade_(411)",
+  "description": "Elemental Blade (commonly referred to as \"eblade\") provides a plain weapon or runestaff with a +20 bonus to enchantment and one of 5 types of elemental flares: air, earth, fire, water, or lightning (see below for identification means). Weapons and staves must be completely free of most item properties, including other flares and scripts (functional or non-functional). However, Elemental Blade may be cast on master-fletched arrows (which have an innate +5 bonus above the material's bonus), and invar-based items (innate +2 bonus) at the base version of the spell. Weighting on a weapon will reduce the effectiveness of Elemental Blade, including reduction to the AS bonus, flare potency, and/or charges, and any weapon that assesses at heavy weighting or higher will not be able to be ebladed at all. Elemental Blade can be cast on blessed items. Training in an Elemental Lore specific to a desir",
+  "art": "Spells/411.png"
+}

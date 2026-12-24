@@ -1,0 +1,25 @@
+{
+  "id": "patchwork_flesh_monstrosity",
+  "name": "patchwork flesh monstrosity",
+  "noun": "monstrosity",
+  "level": 98,
+  "family": "Chimeric",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 15,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Shadow of the Sanctum"
+  ],
+  "terrain": ["temple", "desert"],
+  "carries": [],
+  "look": "A patchwork flesh monstrosity is near as tall as a giant and twice as broad, a lumbering monstrosity cobbled together from spare parts in tactless parody of a human form. Red-tinged serum leaks constantly from the straining stitches that maintain the monster's integrity. Only the barest glimmer of intelligence lurks in the monstrosity's eyes, and that, perhaps, is a blessing: anything with even half of a brain would be horrified to be such an abominable figure. From the looks of it, the monstrosity's has barely a quarter of one.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/patchwork_flesh_monstrosity"
+}

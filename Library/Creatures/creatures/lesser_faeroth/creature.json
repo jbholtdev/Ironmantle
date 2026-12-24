@@ -1,0 +1,26 @@
+{
+  "id": "lesser_faeroth",
+  "name": "lesser faeroth",
+  "noun": "faeroth",
+  "level": 46,
+  "family": "Faeroth",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Gyldemar Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [],
+  "look": "The lesser faeroth looks as though she is a near relative to a monkey. Standing on powerful forelimbs, her body is lifted entirely off the ground. Two atrophied legs with filthy claws dangle loosely below the body and look to be double-jointed. A spark of malevolent intelligence burns in her eyes.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lesser_faeroth"
+}

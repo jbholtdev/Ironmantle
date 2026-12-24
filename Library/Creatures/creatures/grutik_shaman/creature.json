@@ -1,0 +1,29 @@
+{
+  "id": "grutik_shaman",
+  "name": "grutik shaman",
+  "noun": "shaman",
+  "level": 29,
+  "family": "Grutik",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Zaerthu Tunnels"
+  ],
+  "terrain": ["tunnels"],
+  "carries": [
+    "a crude roa'ter-toothed necklace",
+    "a dirty tattered robe",
+    "a gnarled wooden staff"
+  ],
+  "look": "This misshapen humanoid has large luminous eyes from many years of living underground. It's dressed in scraps of mismatched cloth in an apparent attempt to make a crude patchwork robe. While not overly muscled, its eyes shine with a crude intelligence.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/grutik_shaman"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "iridescent_kiramon_shardmind",
+  "name": "iridescent kiramon shardmind",
+  "noun": "",
+  "level": null,
+  "family": "Kiramon",
+  "body": "insect",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "The Hive"
+  ],
+  "terrain": ["cave"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/iridescent_kiramon_shardmind"
+}

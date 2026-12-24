@@ -1,0 +1,27 @@
+{
+  "id": "krag_dweller",
+  "name": "krag dweller",
+  "noun": "dweller",
+  "level": 72,
+  "family": "Dweller",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 9,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Stormpeak",
+    "Krag Slopes",
+    "The Hidden Plateau"
+  ],
+  "terrain": ["mountain", "cave", "temple"],
+  "carries": [
+    "a bruised left eye"
+  ],
+  "look": "The krag dweller appears to be a cross between a troll and elemental rock. It towers over 8 feet tall with massive limbs. Jet black hairs grow between the plates of its brown scaly hide while long razor sharp fangs and claws provide the krag dweller with all the weapons it will ever need. Even darker than the blackest night, its eyes reveal the smouldering malice within.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/krag_dweller"
+}

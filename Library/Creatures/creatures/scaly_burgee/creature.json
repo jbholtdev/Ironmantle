@@ -1,0 +1,26 @@
+{
+  "id": "scaly_burgee",
+  "name": "scaly burgee",
+  "noun": "burgee",
+  "level": 29,
+  "family": "Reptilian",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Teorainn Dale",
+    "Greymist Woods"
+  ],
+  "terrain": ["forest", "jungle", "mountain"],
+  "carries": [],
+  "look": "The dark, beady eyes of the scaly burgee gleam with feral menace beneath two jutting ridges. Flexible diamond-shaped scales cover its carapace and its small, triangular head. Thinly coated around its surprisingly wide mouth is a greyish substance.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/scaly_burgee"
+}

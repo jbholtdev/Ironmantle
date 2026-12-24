@@ -1,0 +1,10 @@
+{
+  "id": 916,
+  "name": "Invisibility",
+  "circle": "Wizard Base",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Invisibility_(916)",
+  "description": "Invisibility causes the caster to turn invisible. Powerful air wizards can hide an entire group from sight for a short period of time. Invisibility eliminates a passive character's presence from being noticed. Invisible characters will not be seen or heard when passing from room to room, and most personal actions will go unnoticed. Other actions can give away an invisible's character's presence by producing sound, causing items to disappear, or dispelling their invisibility all together. As a rule, an aggressive action will dispel one's invisibility, such as attacking, stealing, or casting offensive spells. Most defensive spells will not break invisibility. While Invisibility sounds like it would be a powerful combat spell, that is not the case. Most creatures will find an invisible character with little to no effort. Player characters can detect invisible characters with Presence (402) ",
+  "art": "Spells/916.png"
+}

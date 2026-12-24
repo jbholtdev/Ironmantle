@@ -1,0 +1,31 @@
+{
+  "id": "skeletal_lord",
+  "name": "skeletal lord",
+  "noun": "lord",
+  "level": 41,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": "boss",
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Castle Varunar"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [
+    "a splintered lance",
+    "a tarnished visored helm",
+    "a tattered flowing cloak",
+    "some rusting chain mail",
+    "some tattered riding boots"
+  ],
+  "look": "The skeletal lord still stands proudly erect. Skilled in the art of battle, it takes its time, carefully measuring each powerful attack to strike at the enemy's most exposed point. Its body reduced to shreds of flesh, eye sockets now empty, the skeletal lord still attacks with amazing accuracy.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/skeletal_lord"
+}

@@ -1,0 +1,10 @@
+{
+  "id": 509,
+  "name": "Strength",
+  "circle": "Major Elemental",
+  "type": "Offensive",
+  "effect": "blade",
+  "wiki": "https://gswiki.play.net/Strength",
+  "description": "This article is about the strength statistic. For the Major Elemental spell Strength, see Strength (509). Strength is a physical statistic. The bonus from strength directly affects a character's melee attack strength, in addition, it is a factor in encumbrance, maximum stamina, the character's weight, and the defensive strength derived from block and parry defense. Strength also is a factor in roundtime reduction when using ranged or thrown weapons.",
+  "art": "Spells/509.png"
+}

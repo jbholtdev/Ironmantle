@@ -1,0 +1,29 @@
+{
+  "id": "triton_warden",
+  "name": "triton warden",
+  "noun": "warden",
+  "level": 102,
+  "family": "Triton",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Atoll"
+  ],
+  "terrain": ["coast"],
+  "carries": [
+    "a dried seaweed-wrapped longbow",
+    "a mildewed rough leather quiver"
+  ],
+  "look": "A faded coat of sun-bleached oilskin graces the muscular shoulders of a triton warden, the rusted ornamentations covered in grey-cast barnacles and dried kelp. His trident-branded knuckles are exposed through his desiccated leather gloves, the shreds of hide clinging tightly to his green-tinged forearms. The warden growls softly through his clenched teeth, the sharp protrusions biting down on a broken driftwood pipe.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/triton_warden"
+}

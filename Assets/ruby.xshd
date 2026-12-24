@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<SyntaxDefinition name="Ruby" extensions=".lic;.rb" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="#7F9A7A" />
+  <Color name="String" foreground="#E0B07A" />
+  <Color name="Keyword" foreground="#D3AB58" fontWeight="bold" />
+  <Color name="Lich" foreground="#7DB4FF" />
+  <Color name="Constant" foreground="#7FE3CD" />
+  <Color name="Variable" foreground="#BFAAFF" />
+  <Color name="Number" foreground="#FF9D9D" />
+  <RuleSet>
+    <Span color="Comment" multiline="true" begin="^=begin\b" end="^=end\b.*" />
+    <Span color="Comment" begin="(?&lt;![&quot;'\w$/\\])\#(?!\{)" />
+    <Span color="String" multiline="true">
+      <Begin>"</Begin>
+      <End>"</End>
+      <RuleSet>
+        <Span begin="\\" end="." />
+        <Span begin="\#\{" end="\}" foreground="#D9DFE7" />
+      </RuleSet>
+    </Span>
+    <Span color="String" multiline="true">
+      <Begin>(?&lt;!\w)'</Begin>
+      <End>'</End>
+      <RuleSet>
+        <Span begin="\\" end="." />
+      </RuleSet>
+    </Span>
+    <Span color="String">
+      <Begin>(?&lt;=(^|[=~(,|&amp;!]|\bwhen|\bif|\band|\bor|\bunless|\bwhile|\buntil)\s*)/(?=\S)</Begin>
+      <End>/[imxounse]*</End>
+      <RuleSet>
+        <Span begin="\\" end="." />
+      </RuleSet>
+    </Span>
+    <Keywords color="Keyword">
+      <Word>alias</Word><Word>and</Word><Word>begin</Word><Word>break</Word><Word>case</Word><Word>class</Word><Word>def</Word>
+      <Word>defined?</Word><Word>do</Word><Word>else</Word><Word>elsif</Word><Word>end</Word><Word>ensure</Word><Word>false</Word>
+      <Word>for</Word><Word>if</Word><Word>in</Word><Word>loop</Word><Word>module</Word><Word>next</Word><Word>nil</Word><Word>not</Word>
+      <Word>or</Word><Word>private</Word><Word>raise</Word><Word>redo</Word><Word>require</Word><Word>rescue</Word><Word>retry</Word>
+      <Word>return</Word><Word>self</Word><Word>super</Word><Word>then</Word><Word>true</Word><Word>unless</Word><Word>until</Word>
+      <Word>when</Word><Word>while</Word><Word>yield</Word><Word>attr_accessor</Word><Word>attr_reader</Word>
+    </Keywords>
+    <Keywords color="Lich">
+      <Word>put</Word><Word>fput</Word><Word>dothis</Word><Word>dothistimeout</Word><Word>echo</Word><Word>respond</Word><Word>get</Word>
+      <Word>waitfor</Word><Word>waitrt</Word><Word>waitcastrt</Word><Word>matchtimeout</Word><Word>matchwait</Word><Word>match</Word>
+      <Word>pause</Word><Word>sleep</Word><Word>move</Word><Word>multimove</Word><Word>before_dying</Word><Word>start_script</Word>
+      <Word>stop_script</Word><Word>kill_script</Word><Word>wait_while</Word><Word>wait_until</Word><Word>script</Word><Word>clear</Word>
+      <Word>checkprep</Word><Word>checkroom</Word><Word>empty_hands</Word><Word>fill_hands</Word><Word>status_tags</Word><Word>hide_me</Word>
+      <Word>no_kill_all</Word><Word>no_pause_all</Word>
+    </Keywords>
+    <Rule color="Variable">(@@?|\$)[A-Za-z_]\w*</Rule>
+    <Rule color="Number">\b\d[\d_]*(\.\d+)?\b</Rule>
+    <Rule color="Constant">\b[A-Z]\w*</Rule>
+    <Rule color="Variable">(?&lt;![:\w]):[a-z_]\w*[?!]?</Rule>
+  </RuleSet>
+</SyntaxDefinition>

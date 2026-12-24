@@ -1,0 +1,28 @@
+{
+  "id": "ogre_sentry",
+  "name": "ogre sentry",
+  "noun": "sentry",
+  "level": null,
+  "family": "Ogre",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 10,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Hornwort Cavern"
+  ],
+  "terrain": ["cave"],
+  "carries": [
+    "a slatted reinforced wooden shield",
+    "a thin-bladed steel handaxe"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/ogre_sentry"
+}

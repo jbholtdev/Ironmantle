@@ -1,0 +1,28 @@
+{
+  "id": "shelfae_soldier",
+  "name": "shelfae soldier",
+  "noun": "soldier",
+  "level": 7,
+  "family": "Shelfae",
+  "body": "hybrid",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Coastal Cliffs",
+    "Plains of Vornavis"
+  ],
+  "terrain": ["coast", "grassland", "cave", "forest"],
+  "carries": [
+    "a trident"
+  ],
+  "look": "The shelfae soldier is the vanguard of the shelfae reptilian forces. Bipedal, it stands approximately five feet tall with orange-tinged scales and clawed hands and feet. The shelfae soldier does not range very far from its commanding officer, and usually can be found guarding strategic points in the defensive system. It views the world through cold reptilian eyes and shows little mercy when confronting an enemy to its lands.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/shelfae_soldier"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "martial_eagle",
+  "name": "martial eagle",
+  "noun": "eagle",
+  "level": 28,
+  "family": "Bird",
+  "body": "bird",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Sorcerer's Isle"
+  ],
+  "terrain": ["darkwood"],
+  "carries": [],
+  "look": "Larger than a typical halfling, this powerfully built raptor has glossy brown feathers over its wings, which extend for at least four feet to either side of its stocky body. Its head and upper chest are the same dark brown, making its golden eyes all the more dramatic. Its underparts are pale, streaked with black, matching its flight feathers. The majestic bird's powerful talons are well equipped to trap and maul prey.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/martial_eagle"
+}

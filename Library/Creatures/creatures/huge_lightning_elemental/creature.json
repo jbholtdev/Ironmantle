@@ -1,0 +1,26 @@
+{
+  "id": "huge_lightning_elemental",
+  "name": "huge lightning elemental",
+  "noun": "elemental",
+  "level": 100,
+  "family": "Elemental",
+  "body": "elemental",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 15,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "extraplanar",
+    "magical"
+  ],
+  "zones": [
+    "Elemental Confluence"
+  ],
+  "terrain": ["rift"],
+  "carries": [],
+  "look": "The lightning elemental is a crackling mass of solidified power, definitely alien to Elanthia. Nearly gelatinous in substance, solid bolts of lightning weave themselves into the skeletal form of some horrible beast, only to arc in an instant to a vaguely humanoid form and then back again.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/huge_lightning_elemental"
+}

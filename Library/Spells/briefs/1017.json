@@ -1,0 +1,12 @@
+{
+  "id": 1017,
+  "name": "Song of Noise",
+  "circle": "Bard Base",
+  "type": "Utility",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Song_of_Noise_(1017)",
+  "duration": "As long as the Bard is singing the song",
+  "description": "Calling upon the echoes of every song ever sung, the bard creates a cacophony of sound, disrupting the magical forces in the area, and preventing all in the room from casting spells. Due to the difficulty in singing this song, the bard may experience trouble renewing or singing other spellsongs while this song is in effect. Training in Bard Base spell ranks adds to the effectiveness of Song of Noise by an unknown factor.",
+  "messaging": "Sing/Idle\nThe surroundings respond to your piercing voice, disrupting the normal flow of mana.\nSuccess\nA kobold shepherd rubs her hands together!\nThe disruption of the noise in the area is barely enough to keep the spell from working.\nExpiration\nThe cacophony of sound finally passes away from the area.",
+  "art": "Spells/1017.png"
+}

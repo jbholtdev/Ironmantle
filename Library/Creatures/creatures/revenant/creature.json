@@ -1,0 +1,31 @@
+{
+  "id": "revenant",
+  "name": "revenant",
+  "noun": "revenant",
+  "level": 4,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Glaise Cnoc Cemetery",
+    "The Graveyard",
+    "Cairnfang"
+  ],
+  "terrain": ["graveyard", "tunnels", "forest", "grassland"],
+  "carries": [
+    "a broadsword",
+    "a wooden shield",
+    "some reinforced leather"
+  ],
+  "look": "The revenant howls in pain, excruciatingly remembering its grisly demise. It presents a ghostly visage of skin shredded by the torturer's whip to display exposed muscles, shriveled organs, and protruding bones. This gaunt creature strikes quickly in its attempt to eradicate all that is living, thereby making sure its enemies die as well. Look: You see a fairly typical revenant. It appears to be undead. It appears to be in good shape. It has a wooden shield, a broadsword and some reinforced leather (worn). Assess: The revenant is medium in size and about five feet high in its current state.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/revenant"
+}

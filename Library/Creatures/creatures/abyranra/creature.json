@@ -1,0 +1,23 @@
+{
+  "id": "abyranra",
+  "name": "abyran'ra",
+  "noun": "abyran'ra",
+  "level": null,
+  "family": "Demon",
+  "body": "biped",
+  "body_is_a_guess": true,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "extraplanar"
+  ],
+  "zones": [],
+  "terrain": [],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/Abyran%27ra"
+}

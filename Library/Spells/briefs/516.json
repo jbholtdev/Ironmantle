@@ -1,0 +1,14 @@
+{
+  "id": 516,
+  "name": "Mana Leech",
+  "circle": "Major Elemental",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Mana_Leech_(516)",
+  "target": "Single",
+  "damage": "Mana",
+  "duration": "Instantaneous",
+  "description": "Mana Leech is a warding spell that creates a dull grey ray between the caster and its target to steal mana from the target and transfer it back to the caster. The target must have mana for the spell to function, and Mana Leech can never steal more mana than the target possesses. Successfully warding a target costs one (1) mana, while a failed warding check costs the expected sixteen (16) mana. Four skills determine various aspects of the spell: Major Elemental spell ranks determine the maximum amount of mana that can be leeched. Harness Power determines the maximum mana a player can leech without any recovery. Elemental Mana Control determines the recovery rate and amount of mana drained each cast. Elemental Lore, Water provides a chance to add an additional 20 mana to the amount drained from the target each time it is cast. Mana drained from target = (1/3 warding success) + (MjE ranks ÷",
+  "messaging": "Cooldown end\nYou no longer feel the effect of casting mana leech.",
+  "art": "Spells/516.png"
+}

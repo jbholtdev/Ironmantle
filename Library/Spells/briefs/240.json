@@ -1,0 +1,12 @@
+{
+  "id": 240,
+  "name": "Spirit Slayer",
+  "circle": "Major Spiritual",
+  "type": "Offensive",
+  "effect": "blade",
+  "wiki": "https://gswiki.play.net/Spirit_Slayer_(240)",
+  "duration": "30 sec",
+  "description": "Spirit Slayer summons a spirit which appears as a \"mote of white light\" surrounding the caster. This spirit lies dormant for the duration but can \"flare with blinding brilliance,\" re-casting single-target offensive spells cast by its wearer. The effect also imparts a bonus of 25 to the bolt attack strength (AS) or casting strength (CS) during subsequent attacks. This bonus can be increased with training in Spiritual Mana Control. The spirit will cease its assault immediately if the original target dies. Each attack made has a chance to ignite the spirit, causing it to repeat the attack. The possibility of recasts will continue through the duration of the spell, and can be improved with training in Spiritual Lore, Summoning. Lore training will only increase the probability of the first recast. Once the first recast has been triggered, additional recasts are possible based on the level of ",
+  "messaging": "Start\nYou gesture.\nA small mote of bright white light swirls into existence around you.\nEnd\nThe mote of white light next to you disappears.",
+  "art": "Spells/240.png"
+}

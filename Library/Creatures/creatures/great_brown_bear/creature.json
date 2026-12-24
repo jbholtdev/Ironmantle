@@ -1,0 +1,25 @@
+{
+  "id": "great_brown_bear",
+  "name": "great brown bear",
+  "noun": "bear",
+  "level": 14,
+  "family": "Bear",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Upper Trollfang"
+  ],
+  "terrain": ["forest", "mountain", "cave"],
+  "carries": [],
+  "look": "The great brown bear weighs around 500 pounds and is about eight feet long. This bear is dark brown in color and has a characteristic muscle hump over the shoulders and longer claws on her front paws than on her rear paws.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/great_brown_bear"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "elder_tree_spirit",
+  "name": "elder tree spirit",
+  "noun": "spirit",
+  "level": 30,
+  "family": "Tree",
+  "body": "plant",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 12,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Abandoned Farm"
+  ],
+  "terrain": ["grassland", "snow"],
+  "carries": [],
+  "look": "The undead tree spirit resides among its living brethren, barely distinguishable from them until it is awakened from its slumber. It resembles many different types of towering trees, for a tree spirit is able to take on the shape and appearance of the forest around it. Being spirit, though, it is not quite solid, not quite sharply defined, and its appearance shifts slightly as it moves. Many are fooled by a tree spirit's soft, soothing whispering, only to realize with horror that it is the preparation of a lethal spell.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/elder_tree_spirit"
+}

@@ -1,0 +1,11 @@
+{
+  "id": 405,
+  "name": "Elemental Detection",
+  "circle": "Minor Elemental",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Elemental_Detection_(405)",
+  "duration": "Immediate",
+  "description": "Elemental Detection, has many uses, depending on the target of the spell and the status of the target. If the target is a player character or a non-player character, such as a creature, Elemental Detection will reveal which spells have been cast upon the target, though, Elemental Detection will not always reveal every spell. When cast on an item, the spell will reveal if the item has been imbedded with a spell or if the item can be imbedded with a spell if one has not already been imbedded. Elemental Detection will also reveal if the item has been duplicated through the Wizard Base spell, Duplicate (918), and will give information about an item's properties relevant to enchantment. Elemental Detection is also the easiest method of determining how many layers of Ensorcell (735) are on an item. The amount of information revealed by Elemental Detection is related to how many ranks the caste",
+  "art": "Spells/405.png"
+}

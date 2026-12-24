@@ -1,0 +1,28 @@
+{
+  "id": "ancient_ghoul_master",
+  "name": "ancient ghoul master",
+  "noun": "master",
+  "level": 21,
+  "family": "Ghoul",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "The Graveyard"
+  ],
+  "terrain": ["graveyard", "tunnels"],
+  "carries": [
+    "a blackened battle axe",
+    "some blackened platemail"
+  ],
+  "look": "The ancient ghoul master is a mass of blackened muscle in humanoid form. Striding boldly upright and with a determined gaze, the ancient ghoul master marches through the world of the dead, seeking the bodies of the recently deceased. Though, in fact, dead itself, its putrid breath reveals its consumption of a steady diet of decayed flesh. If none can be found, the ancient ghoul master is more than happy to cause the living to become the recently deceased.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ancient_ghoul_master"
+}

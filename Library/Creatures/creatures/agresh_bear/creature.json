@@ -1,0 +1,25 @@
+{
+  "id": "agresh_bear",
+  "name": "Agresh bear",
+  "noun": "bear",
+  "level": 16,
+  "family": "Bear",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Grasslands"
+  ],
+  "terrain": ["grassland", "forest"],
+  "carries": [],
+  "look": "The Agresh bear is all muscle and bone and presents a formidable appearance when standing on his hindlegs. He is a tawny gold in color allowing him to blend more easily into his surroundings or at least as much as a 600 pound bear can. The deadly claws that tip each front paw completes the total package of death known as the Agresh bear.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/agresh_bear"
+}

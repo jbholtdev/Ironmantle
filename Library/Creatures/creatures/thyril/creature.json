@@ -1,0 +1,32 @@
+{
+  "id": "thyril",
+  "name": "thyril",
+  "noun": "thyril",
+  "level": 2,
+  "family": "Thyril",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Rambling Meadows",
+    "Catacombs",
+    "Frozen Garden"
+  ],
+  "terrain": ["grassland", "tunnels", "snow"],
+  "carries": [
+    "a leather helm",
+    "a scimitar",
+    "a wooden shield",
+    "some full leather"
+  ],
+  "look": "This soldier of the small mammal legions resembles an overgrown mole, except that it stands upright. Intelligence is apparent in its bulbous, yellow eyes, and its clawed feet give it exceptional agility in moist areas. The skin of the thyril is a muddy, mottled mass of light brown and dark brown hair, allowing it to blend in well with the decayed vegetation and soil in underground lairs and other dank locales.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/thyril"
+}

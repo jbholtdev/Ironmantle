@@ -1,0 +1,33 @@
+{
+  "id": "illoke_elder",
+  "name": "Illoke elder",
+  "noun": "elder",
+  "level": 86,
+  "family": "Giant",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 21,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Bowels of Thanatoph"
+  ],
+  "terrain": ["cave"],
+  "carries": [
+    "a giant granite sledgehammer",
+    "a gleaming ora aegis",
+    "a grey stone crescent symbol",
+    "a heavy stone hammer",
+    "a rusted dark iron aegis",
+    "an enormous stalagmite"
+  ],
+  "look": "The enormous form of the Illoke elder occupies a large section of the area, over twenty feet at his full height. He carries himself with an air of confident superiority, casting a hate-filled gaze around him. Thick and rough grey skin covers him from head to toe, providing protection against all but the strongest of blows. A deep crimson symbol of Illoke is chiseled into his forehead, bathing his face in a lurid illumination.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/illoke_elder"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "writhing_icy_bush",
+  "name": "writhing icy bush",
+  "noun": "bush",
+  "level": 36,
+  "family": "Bush",
+  "body": "plant",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Abandoned Farm"
+  ],
+  "terrain": ["grassland", "snow"],
+  "carries": [],
+  "look": "When planting a garden or a yard, often one will plant these to prevent unwanted guests and prying eyes. If that was the case for these, they apparently have taken their job a bit too seriously. Assess The icy bush is medium in size and about three feet high in its current state.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/writhing_icy_bush"
+}

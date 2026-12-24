@@ -1,0 +1,33 @@
+{
+  "id": "wind_witch",
+  "name": "wind witch",
+  "noun": "witch",
+  "level": 16,
+  "family": "Witch",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Stormpeak",
+    "Vornavian Coast",
+    "Northern Slopes of Wehntoph"
+  ],
+  "terrain": ["mountain", "coast", "cave", "forest"],
+  "carries": [
+    "a bolt-etched bone knife",
+    "a long knife",
+    "a razor-sharp wavy dagger",
+    "some flowing robes"
+  ],
+  "look": "Standing in the center of a swirling whorl of wind, the wind witch cackles evilly. Dull grey eyes stare out at you from under an unruly mop of tangled grey hair. The wind witch's bluish skin stands out against the tattered robes it wears.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/wind_witch"
+}

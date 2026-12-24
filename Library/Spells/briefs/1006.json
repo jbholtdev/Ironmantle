@@ -1,0 +1,12 @@
+{
+  "id": 1006,
+  "name": "Song of Luck",
+  "circle": "Bard Base",
+  "type": "Utility",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Song_of_Luck_(1006)",
+  "duration": "As long as the Bard",
+  "description": "Song of Luck improves the overall luck of a bard and their group by giving an increased chance of success at performing certain actions, such as creature maneuvers, Combat Maneuvers, and Disarming Traps. The spell does not always increase the luck of the bard and their party; however, increased training in the Bard Base circle increases the chances that this spell will activate. Instead of outright raising the chance for an event to occur (or not occur), the spell will grant a second roll. The higher of the two rolls will be the one factored into the event. Activation can vary from system to system, but generally (such as with the standard maneuver roll), bards have a base 50% chance + 1% per 3 spellsongs while non-Bards have a flat 33% chance for a reroll. Provided by GM Estild Mana (MP) cost = 6 + 1 for every 4 Bard Base ranks above 1006",
+  "messaging": "Start\nAs you sing, the air sparkles briefly with tiny flashing motes of light before returning to normal. You feel strangely lucky!\nEnd\nThe air stops shimmering around you.\nBard Service - Luck Talismans:\nBards may craft a Luck Talisman when they reach level 30 and have learned 30 ranks in the Bard spell circle. When worn, the item will grant a chance to reroll combat rolls for a better result. There are 6 total tiers. The first 5 tiers each grants a 4% chance of a reroll. This reaches a maximum of a 20% chance of a reroll. The 6th tier enables the use of \"Fated Fortune\".\nThe % chance to reroll applies to AS/DS, CS/TD, UCS, and SMR rolls when attacking or defending. Each of these attacks will have a (tier * 4%) chance to reroll, and the final result will be the higher of the two rolls. This is especially beneficial for mitigating SMR open rolls.\nThe Luck Talisman will not lose charges IF worn/used by the same bard who last tiered the item up. This perk does not apply to recharges.\nFated Fortune:",
+  "art": "Spells/1006.png"
+}

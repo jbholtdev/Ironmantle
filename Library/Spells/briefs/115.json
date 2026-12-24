@@ -1,0 +1,11 @@
+{
+  "id": 115,
+  "name": "Fasthr's Reward",
+  "circle": "Minor Spiritual",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Fasthr%27s_Reward_(115)",
+  "description": "Fasthr's Reward is a reward granted by the Arkati of Liabo to Fasthr. It provides a base 50% chance for a second warding attempt after a failed warding roll against a Spiritual sphere spell, with reduced chance for spells from other spheres. The most favorable of the two rolls will be kept. The base chance for activation vs. spells of different spheres is as follows: There is a 50% chance of activation against a spiritual sphere spell. There is a 25% chance of activation against a semi-spiritual sphere spell (for example, Sorcerer Base). There is a 12.5% chance of activation against a non-spiritual sphere spell (for example, Major Elemental). The chance of activation for all spheres increases with training in Spiritual Lore, Blessings. If the second warding roll results in the spell being successfully warded off, the warding shield will dissipate (i.e., once a character has received a be",
+  "messaging": "Cast\nA dull golden nimbus surrounds you.\nExpiration\nThe dull golden nimbus fades from around you.",
+  "art": "Spells/115.png"
+}

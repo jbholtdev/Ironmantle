@@ -1,0 +1,29 @@
+{
+  "id": "arachne_priest",
+  "name": "arachne priest",
+  "noun": "priest",
+  "level": 26,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Spider Temple"
+  ],
+  "terrain": ["temple"],
+  "carries": [
+    "a reinforced shield",
+    "a scimitar",
+    "a short sword"
+  ],
+  "look": "The Arachne priest's lithe body is covered by heavy silk robes that also cowl most of the facial features. A single visible image of a black spider over a crimson background is clearly emblazoned upon the backside. Draped in their macabre attire, the Arachne priest goes about its zealous duties in worship of Arachne. Upon close inspection, one can make out partial shapes of sigils formed by welts and mutilations on the hands and face.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/arachne_priest"
+}

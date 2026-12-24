@@ -1,0 +1,28 @@
+{
+  "id": "sacristan_spirit",
+  "name": "sacristan spirit",
+  "noun": "spirit",
+  "level": 25,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Lunule Weald"
+  ],
+  "terrain": ["darkwood"],
+  "carries": [
+    "a twisted black steel half moon",
+    "some tanned dark grey leathers"
+  ],
+  "look": "Draped in tattered robes, the spirit forever wanders the forests and swamps in search of the sacred objects he once guarded in life. Forever frustrated in his attempts to find his cherished but long-destroyed artifacts, the spirit lashes out violently at all those who would dare trespass into his unholy domain.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/sacristan_spirit"
+}

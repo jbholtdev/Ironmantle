@@ -1,0 +1,26 @@
+{
+  "id": "tattooed_gigas_berserker",
+  "name": "tattooed gigas berserker",
+  "noun": "berserker",
+  "level": 103,
+  "family": "Gigas",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 30,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [
+    "a suit of tanned boarhide adorned with crudely etched bronze disks",
+    "an immense fel-hafted handaxe"
+  ],
+  "look": "A tattooed gigas berserker is a hulking brute of a gigas, standing more than four times the height of a man and with the immense muscle mass to match. His vast biceps are ringed with intricate tattoos in auroral colors: glacial blues and flashfire greens that are bright enough to have been stolen from cut jewels. The rest of him is unlovely, from his matted beard to the look of murder in his bulging eyes.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/Tattooed_gigas_berserker"
+}

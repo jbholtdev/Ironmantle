@@ -1,0 +1,15 @@
+{
+  "id": 715,
+  "name": "Curse",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "curse",
+  "wiki": "https://gswiki.play.net/Curse_(715)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Unbalance",
+  "duration": "30s vs players and 60s vs creatures",
+  "description": "Cure was updated in August 2024 as part of the sorcerer review. Curse imparts one of eight dangerous curses upon a target. Use the CURSE verb to control which curse or nightmare is cast. If the Curse spell is cast directly without using the verb, then one of six possible curses will be selected based on the caster's stance. The spell may also be cast directly upon items. Any damage inflicted by Curse is generally somewhat minor; it is more commonly used as a disabling spell. In the case of Curse of the Star, it can also be used to boost bolt attack strength (AS).",
+  "messaging": "Clumsy\nInitial cast:\nYou gesture at a hill troll.\nWarding failed!\nA thread of pure black magic issues forth from your hand toward the hill troll. It coils itself around the troll, whirling malevolently before disappearing within its body.\nA hill troll begins to move erratically and looks extremely clumsy!\nOngoing:\nA hill troll suddenly trips and falls over!\nA hill troll was injured in the fall!\nPop! Kneecap wrenched.\nEnding:\nThe hill troll looks much more coordinated.\nWeakness\nA thread of deep crimson magic issues forth from your hand toward the hill troll. It coils itself around the troll, whirling malevolently before disappearing within its body.\nA hill troll trembles noticeably and looks extremely weak!\nThe hill troll shakes slightly, looking very weak.\nThe hill troll flinches in pain!\nLight blow to left arm.\nThe hill troll no longer looks so weak.\nDarkness\nA thread of blood red magic issues forth from your hand toward the hill troll. It coils itself around the troll, whirling malevolently before disappearing within its body.\nA hill troll trembles slightly and looks very weak!\n(No ongoing messaging.)\nThe hill troll no longer appears so weak.\nItch\nA thread of swirling gray magic issues forth from your hand toward the hill troll. It coils itself around the troll, whirling malevolently before disappearing within its body.\nA hill troll shivers weakly and looks very uncomfortable!\nThe hill troll shakes slightly, looking quite weak.\nA hill troll scratches itself uncontrollably!",
+  "art": "Spells/715.png"
+}

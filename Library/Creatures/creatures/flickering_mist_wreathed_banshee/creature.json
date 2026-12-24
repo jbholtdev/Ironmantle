@@ -1,0 +1,27 @@
+{
+  "id": "flickering_mist_wreathed_banshee",
+  "name": "flickering mist-wreathed banshee",
+  "noun": "banshee",
+  "level": 102,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Moonsedge"
+  ],
+  "terrain": ["castle"],
+  "carries": [
+    "a tattered grey gown"
+  ],
+  "look": "Mists pirouette about the tattered hem of the mist-wreathed banshee's gown so that it is unclear where the garment ends and they begin. Though there are the remnants of loveliness to her visage, the banshee's cheeks are sunken and her eyes are empty chasms of shadow. Dark hair, wild and unkempt, swirls around her face as if constantly blown by a howling breeze. The banshee's form is barely substantial and light filters grimly through her. Appraisal: The mist-wreathed banshee is medium in size and about five feet high in her current state.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/flickering_mist-wreathed_banshee"
+}

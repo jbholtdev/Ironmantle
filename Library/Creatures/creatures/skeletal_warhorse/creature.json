@@ -1,0 +1,29 @@
+{
+  "id": "skeletal_warhorse",
+  "name": "skeletal warhorse",
+  "noun": "warhorse",
+  "level": 37,
+  "family": "Equine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": "boss",
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Castle Varunar"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [
+    "a rusted steel chanfron",
+    "some rotting studded leather barding",
+    "some rusted steel barding"
+  ],
+  "look": "A bulky skeleton belies the skeletal warhorse's speed and quick reflexes. Even encased in heavy steel barding and lacking its muscular body, the warhorse charges, stomps and bites with the same ferocity it displayed in life. Now, long decomposed, its hide has turned to a moldy gray and the once-proud mane hangs in tattered strands.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/skeletal_warhorse"
+}

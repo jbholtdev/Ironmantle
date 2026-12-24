@@ -1,0 +1,26 @@
+{
+  "id": "fire_sprite",
+  "name": "fire sprite",
+  "noun": "sprite",
+  "level": 64,
+  "family": "Fey",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "tiny",
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Eye of V'Tull"
+  ],
+  "terrain": ["volcano", "cave"],
+  "carries": [],
+  "look": "At first glance, the fire sprite looks like nothing more than a ball of whirling flame, spitting smoke and ricocheting about the rocks like a dervish. Gradually, her form coalesces, extending elongated arms and fingers, and short gnarled legs from the sphere of fire. The fire sprite's hideous features are pulled into a grimace of hate, and her eyes are like two glowing coals, which spout sparks as the creature wavers in and out of her tenuous configuration.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/fire_sprite"
+}

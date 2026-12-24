@@ -1,0 +1,28 @@
+{
+  "id": "tree_spirit",
+  "name": "tree spirit",
+  "noun": "spirit",
+  "level": 26,
+  "family": "Tree",
+  "body": "plant",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 10,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Lunule Weald",
+    "Upper Trollfang",
+    "Abandoned Farm",
+    "Vornavian Coast"
+  ],
+  "terrain": ["forest", "darkwood", "grassland", "coast"],
+  "carries": [],
+  "look": "The undead tree spirit resides among its living brethren, barely distinguishable from them until it is awakened from its slumber. It resembles many different types of towering trees, for a tree spirit is able to take on the shape and appearance of the forest around it. Being spirit, though, it is not quite solid, not quite sharply defined, and its appearance shifts slightly as it moves. Many are fooled by a tree spirit's soft, soothing whispering, only to realize with horror that it is the preparation of a lethal spell.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/tree_spirit"
+}

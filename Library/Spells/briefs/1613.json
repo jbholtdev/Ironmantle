@@ -1,0 +1,12 @@
+{
+  "id": 1613,
+  "name": "Aid the Fallen",
+  "circle": "Paladin Base",
+  "type": "Utility",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Aid_the_Fallen_(1613)",
+  "duration": "Instantaneous",
+  "description": "When cast upon a dead adventurer, the paladin calls upon his deity to transport a fallen corpse to a predetermined safe haven. The paladin must have an appropriate anchor set in order for the dead body to be successfully transferred. These anchors may be set in any properly dedicated area which can be determined by SENSE as well as any common landing locations for Spirit Guide (130). It is possible for the paladin to have more than one anchor set, as long as the anchors are in different realms. Additionally, the corpse must be held by the paladin (in their group, with the casting paladin as group leader), or else the spell will fail. Since the corpse is transported away from the paladin into a potentially vacant location, it is a good idea to lifekeep the corpse first, but this is no longer a requirement. Upon learning this spell, the paladin also gains the innate ability Divine Vengeanc",
+  "messaging": "Arkati/Spirit\nMessaging\nPantheon of Liabo\nCharl\nA radiant sea blue beacon encompassed by a translucent emerald corona rapidly descends from above, striking TARGET in the chest. It soon expands to encompass his entire body before finally beginning to wane. The beacon shines brightly one last time and tapers into nonexistence, taking TARGET with it.\nCholen\nThis section has not been added yet; please add to it now!\nEonak\nImaera\nJastev\nKai\nKoar\nLorminstra\nLumnis\nOleani\nPhoen\nA radiant bright golden beacon encompassed by a translucent blue corona rapidly descends from above, striking PERSON in the chest. It soon expands to encompass his entire body before finally beginning to wane. The beacon shines brightly one last time and tapers into nonexistence, taking PERSON with it.\nRonan\nA radiant night black beacon encompassed by a translucent silver corona rapidly descends from above, striking Barge in the chest. It soon expands to encompass his entire body before finally beginning to wane. The beacon shines brightly one last time and tapers into nonexistence, taking Person with it.\nTonis\nPantheon of Lornon\nAndelas\nEorgina\nFash'lo'nae\nIvas\nLuukos\nMarlu\nMularos\nSheru\nV'tull\nPantheon of Neutrality\nGosaena",
+  "art": "Spells/1613.png"
+}

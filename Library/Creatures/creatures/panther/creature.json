@@ -1,0 +1,25 @@
+{
+  "id": "panther",
+  "name": "panther",
+  "noun": "panther",
+  "level": 15,
+  "family": "Feline",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Plains of Vornavis"
+  ],
+  "terrain": ["grassland", "forest"],
+  "carries": [],
+  "look": "The panther is a large, black cat with a slender body and long tail. Often approaching and striking silently, he affords his prey little warning. Powerful jaws bite and sharp claws rend as the panther attempts to secure enough food for another day. Even when satiated, though, the panther enjoys killing just for the pleasure of it.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/panther"
+}

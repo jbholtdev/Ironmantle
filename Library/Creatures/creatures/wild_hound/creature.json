@@ -1,0 +1,25 @@
+{
+  "id": "wild_hound",
+  "name": "wild hound",
+  "noun": "",
+  "level": 31,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Orcswold"
+  ],
+  "terrain": ["grassland", "forest"],
+  "carries": [],
+  "look": "The large canine is obviously closely related to her domestic cousins, but her vicious growl and the feral gleam in her intelligent eyes speak of her far wilder nature. Ticks and burs speckle her matted, dusty fur, and her wolflike tail sweeps from side to side as she prepares to spring on her intended prey.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/wild_hound"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 1203,
+  "name": "Powersink",
+  "circle": "Minor Mental",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Powersink_(1203)",
+  "target": "Base single,",
+  "description": "AOE/Multi-target spells underwent a revamp in December 2020. Until this article is updated, be sure to read the saved posts Powersink increases the time needed for the target to prepare a spell. This spell is difficult to defend against. It lasts 120 seconds vs. creature targets, and 60 seconds vs. character targets.",
+  "messaging": "Successful Cast\n>pre 1203\nYou take a deep breath and focus inward, raising a handand quietly murmuring the words of the Powersink spell...\nYour spell is ready.\n>cast <Target>\nYou gesture at <Target>.\nThe rainbow streams of light continue to seep out from <Target>.\nEnding\nThe rainbow streams stop leaking from <Target>.\nTarget Sees\nThe rainbow streams of light continue to seep out from you and your control of the mana weave is still impeded.\n>pre 101\nYou gesture while calling upon the lesser spirits to aid you with the Spirit Warding I spell...\n>cast\nThat spell isn't ready to be cast yet!\nFailed Cast\n<Target> appears unaffected.",
+  "art": "Spells/1203.png"
+}

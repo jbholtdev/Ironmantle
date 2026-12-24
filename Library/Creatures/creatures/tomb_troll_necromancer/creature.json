@@ -1,0 +1,27 @@
+{
+  "id": "tomb_troll_necromancer",
+  "name": "tomb troll necromancer",
+  "noun": "necromancer",
+  "level": 54,
+  "family": "Troll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 9,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Marsh Keep"
+  ],
+  "terrain": ["castle", "swamp"],
+  "carries": [
+    "a slime-covered willow runestaff"
+  ],
+  "look": "Similar in appearance to the common tomb troll, the pale skinned necromancer shares the same patches of lanky yellow hair that sporadically cover his squat form. His oversize eyes are filled with a greater intelligence than his cousins', granting him comprehension of the darker arts of necromancy, and making the troll a terror with the magics in the realm of death. Around his wide, disgusting and oily waist, the necromancer wears a string of pouches intermingled with rotting digits of dead kinsmen.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/tomb_troll_necromancer"
+}

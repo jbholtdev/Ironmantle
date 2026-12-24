@@ -1,0 +1,12 @@
+{
+  "id": 225,
+  "name": "Transference",
+  "circle": "Major Spiritual",
+  "type": "Utility",
+  "effect": "gate",
+  "wiki": "https://gswiki.play.net/Transference_(225)",
+  "duration": "Instantaneous",
+  "description": "Transference allows the caster to transport to another player character in the same realm instantly and with no ill effects. With restrictions, this spell may also target someone not in the same realm but in the same teleportation zone. For out-of-realm situations, if the caster is wearing a standard Chronomage gold ring, there is a small chance of interception by the Chronomages resulting in the loss of the ring, any in-pocket silvers, and failure to reach the destination (same base chance as using a gold ring to teleport). For this functionality, the caster must be physically wearing the gold ring as keeping it in a container or ring-holder does not count. If the caster is not wearing a gold ring, then the default out-of-realm interception chance is 80%, minus 1% per 2 ranks of Spiritual Lore, Blessings beyond 75 ranks (to a minimum interception chance of 5%). If intercepted without a ",
+  "messaging": "A silvery fog envelops you. You feel a sudden lurching motion, and as the fog dissipates you see...\nA cloud of dense silvery fog suddenly appears. The fog quickly dissipates to reveal Zuzana.",
+  "art": "Spells/225.png"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 1019,
+  "name": "Song of Mirrors",
+  "circle": "Bard Base",
+  "type": "Defensive",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Song_of_Mirrors_(1019)",
+  "duration": "as long as Bard",
+  "description": "A Bard's Song of Mirrors spellsong creates an illusion of multiples images of the Bard in the room. This illusion makes it so that the Bard is much harder to hit by providing the equivalent of +20 Dodge ranks to the Bard. Further training in the Bard Base spell list provides another +1 Dodge rank for every 2 spellsongs known above 1019. The increased bonus also means that there is an increased mana cost. The base mana cost is 19, with an additional +1 for every 5 Bard spellsongs known above 1019.",
+  "messaging": "Initial singing:\nAs you begin to sing a sibilant melody, shimmering mirror images of you appear in the area.\nThis is one of the few songs that add a message to renewals (whether automatic or manually triggered):\nThe mirror images surrounding you undulate and grow stronger.\nSong ending (first / third):\nThe mirror images surrounding you undulate and fade away.\nThe mirror images of an athletic dark-eyed incubus undulate and fade away.",
+  "art": "Spells/1019.png"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1708,
+  "name": "Mystic Impedance",
+  "circle": "Arcane",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Mystic_Impedance_(1708)",
+  "target": "Single target",
+  "duration": "180 seconds",
+  "description": "Mystic Impedance impedes the target's ability to cast high-level spells. The total number of spell levels restricted in this manner is based on the caster's Arcane Symbols or Magic Item Use skill, depending on the method of activation. The top-level restriction is calculated according to (20 - summation seed 1 of (caster's ranks/2)). For example, a caster with 50 Magic Item Use ranks waving a smooth amber wand at a target will cause it to be unable to cast spells of level 14 or higher. The mechanic works similar to Sounds (607) - auto success up to a certain margin above the caster's level, then there's a % chance of failure until you get far above the level of the caster, then auto failure. If cast natively using an Spell knowledge item, the spell defaults to using your Arcane Symbols ranks to determine the highest level of spells nullified. Mystic Impedance (1708) is found on scrolls g",
+  "messaging": "Initial cast:\nSuccess:\nA dizzying array of golden runes surround and suffuse you before being absorbed into your body.\nA dizzying array of golden runes surround and suffuse a rolton before being absorbed into his body.\nFailure:\nA dizzying array of runes surround Target. With a sudden flash, they shoot off in every direction, leaving Target unchanged.\nWearing off:\nGolden runes enscribe themselves upon your body, quickly fading into nothingness.\nExternal Links:\nArcane Spell Circle: Mystic Impedance, on Play.net",
+  "art": "Spells/1708.png"
+}

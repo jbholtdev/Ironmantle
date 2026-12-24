@@ -1,0 +1,30 @@
+{
+  "id": "vourkha",
+  "name": "vourkha",
+  "noun": "vourkha",
+  "level": 39,
+  "family": "Wraith",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Yegharren Plains"
+  ],
+  "terrain": ["grassland", "forest"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a completely severed left arm",
+    "a completely severed left hand"
+  ],
+  "look": "Empty black soulless eyes gaze from the gaunt, grey form of the wraithlike vourkha. His thin-lipped mouth gaped in a silent howl, he grasps at the fetid air with gnarled, clawed hands as he glides just above the ground, trailing tendrils of thick white ectoplasm that seem to seep from his shredded clothing. The creature seems to fade in and out of corporeal existence as if he walked in an eternal patch of shadow.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/vourkha"
+}

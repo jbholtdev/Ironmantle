@@ -1,0 +1,52 @@
+using System;
+using System.Collections.Generic;
+
+namespace Ironmantle.Models;
+
+/// <summary>What one Ironmantle window tells the others on this PC about its character.</summary>
+public sealed record GroupMember
+{
+    /// <summary>One per window.</summary>
+    public string Id { get; init; } = string.Empty;
+
+    /// <summary>Empty while nobody is logged in there.</summary>
+    public string Name { get; init; } = string.Empty;
+
+    public double Health { get; init; }
+
+    public string HealthText { get; init; } = string.Empty;
+
+    public double Mana { get; init; }
+
+    public string ManaText { get; init; } = string.Empty;
+
+    /// <summary>Their picture in the Battlefield panel, as "class/variant".</summary>
+    public string Look { get; init; } = string.Empty;
+
+    public string RoomId { get; init; } = string.Empty;
+
+    /// <summary>The game's own names: PRONE, STUNNED, BLEEDING, POISONED and so on.</summary>
+    public List<string> Indicators { get; init; } = [];
+
+    public List<GroupInjury> Injuries { get; init; } = [];
+
+    /// <summary>UTC. Every window is on the same clock.</summary>
+    public DateTime RoundtimeEnds { get; init; }
+
+    /// <summary>The last spell they cast. A new time means a new cast.</summary>
+    public GroupCast? Cast { get; init; }
+
+    /// <summary>The window closed.</summary>
+    public bool Gone { get; init; }
+}
+
+/// <summary>A spell's picture, and the creature or window id it went to: empty for the caster.</summary>
+public sealed record GroupCast(string Effect, string Target, DateTime At);
+
+public sealed record GroupInjury(string Area, int Rank, bool Scar);
+
+/// <summary>A command one window asks others to run. To holds window ids.</summary>
+public sealed record GroupCommand(string From, List<string> To, string Text);
+
+/// <summary>One line between windows: either a status or a command.</summary>
+public sealed record GroupMessage(GroupMember? Status = null, GroupCommand? Command = null);

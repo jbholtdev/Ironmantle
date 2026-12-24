@@ -1,0 +1,25 @@
+{
+  "id": "massive_troll_king",
+  "name": "massive troll king",
+  "noun": "king",
+  "level": 63,
+  "family": "Troll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 11,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Darkstone Castle"
+  ],
+  "terrain": ["castle"],
+  "carries": [],
+  "look": "Massive troll kings are the largest, ugliest, dumbest, and most powerful creatures in the troll family. This fierce monster is roughly humanoid, standing nearly 9 feet tall, with long arms ending in razor-sharp claws. Dark green and covered with ugly warts, this hideous being appears unintelligent yet incredibly strong.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/massive_troll_king"
+}

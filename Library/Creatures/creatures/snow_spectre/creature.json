@@ -1,0 +1,29 @@
+{
+  "id": "snow_spectre",
+  "name": "snow spectre",
+  "noun": "spectre",
+  "level": 9,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead",
+    "element based"
+  ],
+  "zones": [
+    "High Plains"
+  ],
+  "terrain": ["snow"],
+  "carries": [
+    "a leather helm",
+    "a woven cloak"
+  ],
+  "look": "The snow spectre floats easily over the ground, seeming to move through solid obstacles with little effort. Its appearance alternates between a flickering, semi-transparent apparition and a near-blinding, white, icy solidity. Its face is permanently twisted into a tortured, leering grin and its eyes stare far ahead, as if transfixed on something horrible in the distance.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/snow_spectre"
+}

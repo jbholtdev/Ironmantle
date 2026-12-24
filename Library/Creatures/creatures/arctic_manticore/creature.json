@@ -1,0 +1,25 @@
+{
+  "id": "arctic_manticore",
+  "name": "arctic manticore",
+  "noun": "manticore",
+  "level": 29,
+  "family": "Chimeric",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Ice Plains"
+  ],
+  "terrain": ["snow"],
+  "carries": [],
+  "look": "The first thing that will strike you about the manticore is its noxious smell. Looking much like a snow-white lion, if such a thing could naturally exist, it appears somewhat like an unkempt lion, but after you wipe away the tears brought to your eyes by its vile stench, you will see that its head is more like that of a man, and it has a long segmented tail like that of a scorpion.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/arctic_manticore"
+}

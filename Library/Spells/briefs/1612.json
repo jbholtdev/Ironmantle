@@ -1,0 +1,11 @@
+{
+  "id": 1612,
+  "name": "Faith's Clarity",
+  "circle": "Paladin Base",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Faith%27s_Clarity_(1612)",
+  "description": "The Paladin's faith is said to have the power to lift the burden from their shoulders. When cast, this spell calls upon divine influence to improve the center of focus for spell casting, effectively reducing the potential hindrance any armor might impose. Additionally, the negative effect of spell knowledge on redux is reduced when Faith's Clarity is active (for Paladins only). Faith's Clarity grants a reduction of 1% to Paladin base spell hindrance for every 5 Paladin spells known, up to a maximum of 10% reduction at 50 Paladin spell ranks. In addition, the spell reduces Minor Spiritual spell hindrance to match the caster's Paladin spell hindrance. As such, a Paladin with 50 ranks of the Paladin spell circle who is fully trained for full plate armor will have 3% spell hindrance when casting Paladin or Minor Spiritual spells. The benefit from Faith's Clarity is NOT cumulative with the pa",
+  "messaging": "Casting:\nThe divine power grants you lucid understanding of the spiritual and you become much more clearly focused.\nFalling:\nYour sense of clarity fades.",
+  "art": "Spells/1612.png"
+}

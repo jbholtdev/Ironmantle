@@ -1,0 +1,26 @@
+{
+  "id": "tree_viper",
+  "name": "tree viper",
+  "noun": "viper",
+  "level": 24,
+  "family": "Reptilian",
+  "body": "snake",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Karazja Jungle",
+    "Vipershroud"
+  ],
+  "terrain": ["jungle"],
+  "carries": [],
+  "look": "The tree viper is a striking, brilliant green, complemented by its pale yellow underbelly that is usually only seen when the viper drapes over a tree branch. Much larger than a typical snake, the viper is nearly ten feet long, and it is quite capable of slaying foes as large as a human. The snake's lazy movement belies its ability to strike rapidly when threatened.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/tree_viper"
+}

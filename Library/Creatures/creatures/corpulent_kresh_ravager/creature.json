@@ -1,0 +1,23 @@
+{
+  "id": "corpulent_kresh_ravager",
+  "name": "corpulent kresh ravager",
+  "noun": "ravager",
+  "level": 106,
+  "family": "Kiramon",
+  "body": "insect",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 18,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "The Hive"
+  ],
+  "terrain": ["cave"],
+  "carries": [],
+  "look": "Hugely bloated, the abdomen of the kresh ravager is fleshy and sickly white-yellow. It jiggles as the ravager skitters around on undersized legs that, while thin and short, appear to possess enough strength to support the ticklike monstrosity's great bulk. By contrast, the ravager's forelegs are powerful and armored in a glittering substance that resembles diamond. Comically undersized mandibles frame its small mouth, which constantly drips an unsavory yellow-green ichor.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/corpulent_kresh_ravager"
+}

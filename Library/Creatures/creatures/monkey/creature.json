@@ -1,0 +1,40 @@
+{
+  "id": "monkey",
+  "name": "monkey",
+  "noun": "monkey",
+  "level": 6,
+  "family": "Primate",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Citadel",
+    "Muddy Village",
+    "Thurfel's Island"
+  ],
+  "terrain": ["castle", "tunnels", "town", "swamp"],
+  "carries": [
+    "a bright gold-buttoned coat",
+    "a jaunty yellow bowtie",
+    "a length of coiled red vine",
+    "a long flowing red evening gown",
+    "a strand of faux pearls",
+    "a striped silver-clasped coat",
+    "a tall dark felt hat",
+    "a thin oaken cudgel",
+    "a vibrant yellow jacket",
+    "a wide-brimmed yellow hat",
+    "an iron-tipped wooden cane",
+    "some sensible red boots"
+  ],
+  "look": "The monkey descriptions incorporate their various fur colors. Examples: The green monkey is a short humanoid creature, covered in green fur and very agile. He has a long tail that he uses to help climb things and hold things. The monkey looks very smart and seems to be full of mischief. The pink monkey is a short humanoid creature, covered in pink fur and very agile. He has a long tail that he uses to help climb things and hold things. The monkey looks very smart and seems to be full of mischief. The orange monkey is a short humanoid creature, covered in orange fur and very agile. He has a long tail that he uses to help climb things and hold things. The monkey looks very smart and seems to be full of mischief. look monkey You see a fairly typical green monkey. He appears to be in good shape. He has a jaunty yellow bowtie (worn), a wide-brimmed yellow hat (worn), a vibrant yellow jacket (worn) and an iron-tipped wooden cane.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/monkey"
+}

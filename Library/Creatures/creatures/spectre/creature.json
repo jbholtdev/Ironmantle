@@ -1,0 +1,32 @@
+{
+  "id": "spectre",
+  "name": "spectre",
+  "noun": "spectre",
+  "level": 14,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Vornavian Coast",
+    "Wolves' Den",
+    "Plains of Bone"
+  ],
+  "terrain": ["cave", "coast", "graveyard", "forest"],
+  "carries": [
+    "a pitted battle axe",
+    "a rusty metal breastplate",
+    "a halberd",
+    "some double leather"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/spectre"
+}

@@ -1,0 +1,11 @@
+{
+  "id": 911,
+  "name": "Mass Blur",
+  "circle": "Wizard Base",
+  "type": "Defensive",
+  "effect": "wind",
+  "wiki": "https://gswiki.play.net/Mass_Blur_(911)",
+  "description": "Mass Blur is a defensive enhancement spell. It provides: a base bonus of +20 ranks of Dodging. It is a mass spell and will affect all the characters within the same group as the caster when cast.",
+  "messaging": "Initial cast:\nYour form blurs.\nWearing off:\nYou become solid again.",
+  "art": "Spells/911.png"
+}

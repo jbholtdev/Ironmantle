@@ -1,0 +1,14 @@
+{
+  "id": 1713,
+  "name": "Death Cloud",
+  "circle": "Arcane",
+  "type": "Attack",
+  "effect": "acid",
+  "wiki": "https://gswiki.play.net/Death_Cloud_(1713)",
+  "target": "Ungrouped",
+  "damage": "Hitpoint",
+  "critical": "Lightning",
+  "duration": "140 seconds",
+  "description": "Death Cloud produces a much more potent version of Stun Cloud (1704). Like stun cloud, the cloud blasts its targets with lightning bolts. The death cloud delivers. Death clouds do not weaken over time; until they are dispelled or dissipate on their own, every bolt can easily kill anything it connects with; use with extreme caution! The cloud is unpredictable and can move into an adjacent area at anytime. Cloud spells will dissipate if their caster is not in the same room. Spells such as Spirit Dispel (119), Elemental Dispel (417), Mental Dispel (1218), Breeze (612), Hand of Tonis (505) and Call Wind (912) will cause it to instantly disperse. Killing the caster is also an effective means to rid a room of a cloud. This spell can commonly be found in a handful of deathstone granules available through the treasure system, and can also appear on scrolls. This spell is native to the Wizard Bas",
+  "art": "Spells/1713.png"
+}

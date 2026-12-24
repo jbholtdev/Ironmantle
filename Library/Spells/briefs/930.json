@@ -1,0 +1,12 @@
+{
+  "id": 930,
+  "name": "Familiar Gate",
+  "circle": "Wizard Base",
+  "type": "Utility",
+  "effect": "void",
+  "wiki": "https://gswiki.play.net/Familiar_Gate_(930)",
+  "duration": "Special",
+  "description": "Familiar Gate creates a magical portal between a wizard and their familiar. Anyone can step through the portal before the caster does, allowing transport for a group of individuals to the location of the familiar, or from the location of the familiar to the location of the caster. The caster's training affects how long the portal stays open and how many can pass through it. Also, the caster can drag a corpse through the rift allowing for rescues. The portal closes the moment the caster steps through. The number of people who can pass through the portal is dependent upon Wizard Base circle ranks and Elemental Mana Control. Familiar Gate does have a chance to fail and harm the caster. There is always a minimum of 5% failure with chance to cast. Training also helps mitigate the damage done to the caster on a failure. The factors contributing to the rate of failure are the caster's training ",
+  "messaging": "Familiar Gate was released early during the Vvrael quest. Daephron Illian had sealed himself into a temporal rift using an enruned box, and the assistant of the Ashrim royal mage Malaphor fled to Wehnimer's Landing through a familiar gate from Ruin Creek.\nPortal:\n>look portal\nEthereal wisps of essence shroud the shifting portal, glowing with the shared luminescence of its bright, white outline. Within, dark blue and black essence swirls in a turbulent storm of hazy transluscence, giving the occasional glimpse of the portal's opposite side.\nPortal Opening In Room:\nPale, swirling mist begins to billow out from nothingness before you, and quickly coalesces into a small orb of shifting essence. Suddenly, the orb expands and forms an elliptical portal of swirling blues and blacks, its edges shrouded in dancing blue-white mist.\nPortal Closing:\nThe swirling mist begins to speed up as it spirals back into the opening and fades away.\nCasting With Familiar:\nYou trace a series of glowing runes while chanting the phrase for Familiar Gate...\nYour spell is ready.\nYou gesture.\nA swirling grey-blue mist slowly fills the area. It begins to spin faster and faster, congealing into a large upright disk. The mist slows its spinning and within the swirling vapors you can make out an opening.\nCasting Without Familiar: (Temporal Rift)\nXXX gestures.",
+  "art": "Spells/930.png"
+}

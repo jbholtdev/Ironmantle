@@ -1,0 +1,11 @@
+{
+  "id": 1611,
+  "name": "Patron's Blessing",
+  "circle": "Paladin Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Patron%27s_Blessing_(1611)",
+  "description": "Patron's Blessing bestows a refined combat knowledge upon the paladin, increasing effective Combat Maneuvers ranks for purposes of the Combat Maneuver List (CML), SMR Defense, and Attack Strength (AS). The caster's effective Combat Maneuvers rank is increased by +10, with an additional +0.75 for every Paladin spell rank beyond 11. The Combat Maneuvers bonus scales up to 100 Paladin Spell Ranks. There are two benefits: AS derived from the bonus combat maneuvers. This is not capped the same way that the next benefit is capped. Combat Maneuver calculations that do not directly use AS, such as CMAN skills, will not provide benefits beyond 2x training.",
+  "messaging": "Cast\nAn unbridled power surges through you, infusing your body with might and improving your reactions.\n(Caster's eye color) energy surrounds (caster), dancing off (his/her) body without harm.\nExpiration\nYou feel your abilities diminish as the energy provided by your patron fades from around you.\n(Caster) loses the flickering (caster's eye color) energy surrounding (him/her).",
+  "art": "Spells/1611.png"
+}

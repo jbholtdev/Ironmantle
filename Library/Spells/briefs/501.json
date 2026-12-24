@@ -1,0 +1,13 @@
+{
+  "id": 501,
+  "name": "Sleep",
+  "circle": "Major Elemental",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Sleep_(501)",
+  "target": "Single",
+  "duration": "Instantaneous",
+  "description": "\"Sleep\" redirects here. For other uses, see Sleep (disambiguation). Sleep is a warding spell that causes the target to become overwhelmed with relaxation, possibly to the point that the creature falls unconscious. Creatures that do not sleep naturally, such as constructs and undead, are not affected by this spell. The duration of the Sleep effect is based on the standard negative duration formula. The mana cost is based on target level (see below). Training in Elemental Lore, Air provides a chance for the target to be groggy if awakened. Sleep is considered a spell of war.",
+  "messaging": ">incant 501\nYou intone a phrase of elemental power while raising your hands, invoking Sleep...\nYour spell is ready.\nYou gesture at a krag yeti.\nWarding failed!\nA krag yeti's eyes glass over as a distant look takes over its expression.",
+  "art": "Spells/501.png"
+}

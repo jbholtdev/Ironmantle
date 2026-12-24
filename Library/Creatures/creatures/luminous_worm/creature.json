@@ -1,0 +1,25 @@
+{
+  "id": "luminous_worm",
+  "name": "luminous worm",
+  "noun": "worm",
+  "level": 16,
+  "family": "Worm",
+  "body": "worm",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Hornwort Cavern"
+  ],
+  "terrain": ["cave"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/luminous_worm"
+}

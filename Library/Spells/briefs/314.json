@@ -1,0 +1,11 @@
+{
+  "id": 314,
+  "name": "Relieve Burden",
+  "circle": "Cleric Base",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Relieve_Burden_(314)",
+  "description": "Relieve Burden negates the encumbrance associated with silvers in the pockets and chests of the target. Training in Spiritual Lore, Blessings increases the amount of coin encumbrance that will be negated. Only silvers in excess of the spell's ability will apply to encumbrance. For example, if a cleric can negate 12,000 silvers and is carrying 14,000 silvers, only 2,000 apply to encumbrance. When cast upon others, the duration is 2 minutes and the target is relieved of only the base 10,000 silvers burden. If the target of the spell is dead, it will reduce the corpse's weight by a base 50% to better aid in dragging.",
+  "messaging": "Start\nA glittering golden collection bowl materializes above you. It slowly tips upside down, causing a shower of silver sparks to rain down upon your body, then vanishes.\nEnd\nAn ethereal golden collection bowl drifts out of your body, then vanishes.",
+  "art": "Spells/314.png"
+}

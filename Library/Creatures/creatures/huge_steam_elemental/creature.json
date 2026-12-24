@@ -1,0 +1,26 @@
+{
+  "id": "huge_steam_elemental",
+  "name": "huge steam elemental",
+  "noun": "elemental",
+  "level": 99,
+  "family": "Elemental",
+  "body": "elemental",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 15,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "extraplanar",
+    "magical"
+  ],
+  "zones": [
+    "Elemental Confluence"
+  ],
+  "terrain": ["rift"],
+  "carries": [],
+  "look": "The steam elemental is a dense cloud of solid steam, occasionally manifesting a mouth or tendrils with which to affect its surroundings. It constantly expands and contracts, but never loses its unbearably hot aura.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/huge_steam_elemental"
+}

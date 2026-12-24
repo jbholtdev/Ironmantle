@@ -1,0 +1,78 @@
+using System;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Data.Converters;
+using Avalonia.Input;
+using Avalonia.Media;
+using Ironmantle.Controls;
+using Ironmantle.ViewModels;
+
+namespace Ironmantle.Views;
+
+public partial class LoginView : UserControl
+{
+    // Fades instead of hiding so the text under the bar doesn't jump.
+    public static readonly IValueConverter BusyOpacity = new FuncValueConverter<bool, double>(busy => busy ? 1 : 0);
+
+    public LoginView()
+    {
+        InitializeComponent();
+    }
+
+    private void Form_OnKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter && e.Source is TextBox && DataContext is MainWindowViewModel { IsLoginBusy: false } viewModel)
+        {
+            viewModel.FetchCharactersCommand.Execute(null);
+            e.Handled = true;
+        }
+    }
+}
+
+/// <summary>Forged plate behind the login: riveted iron, lit from above, with a brass edge.</summary>
+public sealed class LoginBackdrop : Control
+{
+    private static readonly IBrush Glow = new RadialGradientBrush
+    {
+        Center = new RelativePoint(0.5, 0.18, RelativeUnit.Relative),
+        GradientOrigin = new RelativePoint(0.5, 0.18, RelativeUnit.Relative),
+        RadiusX = new RelativeScalar(0.75, RelativeUnit.Relative),
+        RadiusY = new RelativeScalar(0.7, RelativeUnit.Relative),
+        GradientStops =
+        {
+            new GradientStop(Color.Parse("#2B333D"), 0),
+            new GradientStop(Color.Parse("#151A20"), 0.5),
+            new GradientStop(Color.Parse("#080A0D"), 1)
+        }
+    }.ToImmutable();
+
+    public override void Render(DrawingContext context)
+    {
+        var all = new Rect(Bounds.Size);
+        context.FillRectangle(Glow, all);
+
+        const double width = 132, height = 152;
+        var dark = new Pen(HudTheme.Solid("#59000000"), 1.5);
+        var light = new Pen(HudTheme.Solid("#0DFFFFFF"));
+        var rivet = HudTheme.Solid("#24D3AB58");
+        for (var row = 0; row * height * 0.75 < all.Height + height; row++)
+        {
+            for (var column = -1; column * width < all.Width + width; column++)
+            {
+                var x = (column * width) + (row % 2 * width / 2);
+                var y = (row * height * 0.75) - (height / 4);
+                var top = new Point(x + (width / 2), y);
+                var left = new Point(x, y + (height / 4));
+                var foot = new Point(x, y + (height * 0.75));
+                context.DrawLine(dark, top, left);
+                context.DrawLine(dark, left, foot);
+                context.DrawLine(dark, top, new Point(x + width, y + (height / 4)));
+                context.DrawLine(light, top + new Point(0, 1.5), left + new Point(0, 1.5));
+                context.DrawEllipse(rivet, null, left, 2.5, 2.5);
+            }
+        }
+
+        context.DrawRectangle(new Pen(HudTheme.Solid("#6B5A36"), 1), all.Deflate(5.5));
+        context.DrawRectangle(new Pen(HudTheme.Solid("#33D3AB58"), 1), all.Deflate(8.5));
+    }
+}

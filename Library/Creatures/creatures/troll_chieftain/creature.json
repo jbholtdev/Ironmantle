@@ -1,0 +1,35 @@
+{
+  "id": "troll_chieftain",
+  "name": "troll chieftain",
+  "noun": "chieftain",
+  "level": 27,
+  "family": "Troll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 8,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Hidden Vale"
+  ],
+  "terrain": ["cave"],
+  "carries": [
+    "a battle axe",
+    "a flail",
+    "a leather helm",
+    "a military pick",
+    "a vine-wrapped rusting bastard sword",
+    "a visored helm",
+    "an augmented breastplate",
+    "some brigandine armor",
+    "some chain mail"
+  ],
+  "look": "Similar to most trolls, the grey muscular body of the troll chieftain displays immense strength from head to toe. It is different from its lesser-ranked brethren in two respects, however. First, there is a glimmer of intelligence in its small, close-set, pink eyes. Second, two long, inflamed scars run from its chest, down its forearms, to end at its elbows. These signify the testing the troll shamans have put the troll chieftain through to ensure it is qualified for its rank. It is rumored that no one ever again sees those that do not qualify.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/troll_chieftain"
+}

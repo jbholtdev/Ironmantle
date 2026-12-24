@@ -1,0 +1,28 @@
+{
+  "id": "skeletal_soldier",
+  "name": "skeletal soldier",
+  "noun": "soldier",
+  "level": 34,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Miasmal Forest"
+  ],
+  "terrain": ["swamp"],
+  "carries": [
+    "a crude black iron morning star",
+    "some decaying grey-hued leathers"
+  ],
+  "look": "Clad in broken chain armor, the soldier's pale white bones are exposed in certain points in which the armor has completely rusted away. Dark leather gloves cover its bony hands. A very small glimmer of life can be seen in the depths of the soldier's eye sockets.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/skeletal_soldier"
+}

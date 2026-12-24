@@ -1,0 +1,26 @@
+{
+  "id": "lesser_ghoul",
+  "name": "lesser ghoul",
+  "noun": "ghoul",
+  "level": 1,
+  "family": "Ghoul",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Glaise Cnoc Cemetery",
+    "The Graveyard"
+  ],
+  "terrain": ["graveyard", "tunnels"],
+  "carries": [],
+  "look": "Resembling a decaying corpse more than anything else, the lesser ghoul is hunched over so that its long arms trail along the ground. Sharp claw-like nails tip both hands and feet and the stench of corruption wafts thickly from the sodden rags of clothing that cling to its leprous body. Strings of gnawed flesh drop from the creature's loose-lipped mouth as it continues to chew on something better left unknown.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lesser_ghoul"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "soul_golem",
+  "name": "soul golem",
+  "noun": "golem",
+  "level": 63,
+  "family": "Golem",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Dark Palisade"
+  ],
+  "terrain": ["temple"],
+  "carries": [],
+  "look": "A fiercely sculptured reptilian head curves sinuously into a rigid glaes body. A mixture of ophidian grace and rock hard volcanic glass with the impassive frigidity of both, the soul golem radiates power and malice. Standing about eight feet tall and four feet wide at the shoulder, its massive frame dominates the area. Within the chest of the golem, a pure white mist is frozen solid in the glass, pulsing with a sickly glow. As a contrast to the frozen horror of its chest, its soulstone eyes flare with a brilliant viridian light.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/soul_golem"
+}

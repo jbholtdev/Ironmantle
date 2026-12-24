@@ -1,0 +1,707 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Data;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.VisualTree;
+using Ironmantle.Controls;
+using Ironmantle.Models;
+using Ironmantle.Services;
+using Ironmantle.ViewModels;
+
+namespace Ironmantle.Views;
+
+/// <summary>The game screen: a slim header, the docks, and the compass, vitals and command line.</summary>
+public sealed partial class HudView : Grid, ILinkClicks
+{
+    private static readonly string[] Shelves = ["Streams", "Character", "Combat", "World", "Tools", "Script windows"];
+
+    private readonly MainWindowViewModel _vm;
+    private readonly GameState _game;
+    private readonly Dictionary<string, HudPanel> _panels = [];
+    private readonly Dictionary<string, Border> _scriptHosts = [];
+    private readonly List<StoryView> _texts = [];
+    private readonly StoryView _story;
+    private readonly HudDock _dock;
+    private readonly MeterStack _vitals;
+    private readonly Border _picker = new() { IsVisible = false, ZIndex = 60 };
+    private readonly TextBlock _roomTitle;
+    private readonly TextBlock _roomNumber = new() { FontSize = 14, Foreground = HudTheme.Dim, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
+    private LichMaps? _maps;
+    private readonly Button _panelsButton;
+    private Paperdoll? _doll;
+    private EffectList? _effects;
+
+    public HudView(MainWindowViewModel vm)
+    {
+        _vm = vm;
+        _game = vm.Game;
+        RowDefinitions = new RowDefinitions("26,*");
+        Background = HudTheme.Ground;
+
+        CommandBox = BuildCommandBox();
+        _story = Text(vm.FeedLines, null, isStory: true);
+        _vitals = new MeterStack(_game, HudTopic.Vitals, sideBySide: true, 28, 0, MeterStack.Vitals);
+        DefinePanels();
+
+        _roomTitle = new TextBlock
+        {
+            FontFamily = HudTheme.Caps,
+            FontWeight = FontWeight.Bold,
+            FontSize = 17,
+            Foreground = ViewModelColors.Room,
+            VerticalAlignment = VerticalAlignment.Center,
+            TextTrimming = TextTrimming.CharacterEllipsis
+        };
+        _panelsButton = HudTheme.FlatButton(string.Empty, TogglePicker, "hud-plate");
+        _dock = new HudDock(_panels, vm.Hud.Layout, BuildFooter(), OnLayoutChanged);
+        Grid.SetRow(_dock, 1);
+        Children.Add(BuildHeader());
+        Children.Add(_dock);
+
+        _picker.HorizontalAlignment = HorizontalAlignment.Right;
+        _picker.VerticalAlignment = VerticalAlignment.Top;
+        Grid.SetRow(_picker, 1);
+        Children.Add(_picker);
+
+        InitializeForms();
+        AddHandler(PointerPressedEvent, OnAnyPress, RoutingStrategies.Tunnel);
+        vm.IsPanelOpen = _dock.IsOpen;
+        vm.HudLoaded += OnHudLoaded;
+        vm.FigureFound += () => SetFigure(_vm.Hud.Figure);
+        vm.PanelRequested += id =>
+        {
+            if (!_dock.IsShowing(id))
+            {
+                _dock.Open(id);
+            }
+        };
+        vm.ScrollRequested += where =>
+        {
+            switch (where)
+            {
+                case "lineup":
+                    _story.LineBy(-1);
+                    break;
+                case "linedown":
+                    _story.LineBy(1);
+                    break;
+                default:
+                    _story.ToEnd(top: where == "buffertop");
+                    break;
+            }
+        };
+        vm.ScriptWindowChanged += OnScriptWindow;
+        vm.ScriptWindowClosed += OnScriptWindowClosed;
+        _game.Changed += OnGameChanged;
+        OnLayoutChanged();
+        OnGameChanged(HudTopic.All);
+    }
+
+    public TextBox CommandBox { get; }
+
+    public HudDock Dock => _dock;
+
+    /// <summary>Handles keys that belong to the HUD itself.</summary>
+    public bool TryKey(Key key)
+    {
+        switch (key)
+        {
+            case Key.Escape when _picker.IsVisible:
+                TogglePicker();
+                return true;
+            case Key.Escape when CloseTopForm():
+                return true;
+            case Key.PageUp:
+                _story.PageBy(-1);
+                return true;
+            case Key.PageDown:
+                _story.PageBy(1);
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    // ---- panels ---------------------------------------------------------------------------
+
+    private void DefinePanels()
+    {
+        void Add(string id, string title, string shelf, string about, PanelShape shape, Func<Control> build, Func<Control>? tools = null) =>
+            _panels[id] = new HudPanel(id, title, shelf, about, shape, build) { HeaderTools = tools };
+
+        void Stream(string id, string title, string shelf, string about, string empty)
+        {
+            Add(id, title, shelf, about, PanelShape.Grow, () => Text(_vm.StreamLines(id), empty));
+            CountUnread(id, _vm.StreamLines(id));
+        }
+
+        Add("story", "Story", "Streams", "Main game text", PanelShape.Grow, () => _story);
+        Stream("thoughts", "Thoughts", "Streams", "The thought net", "No thoughts yet.");
+        Stream("speech", "Speech", "Streams", "Speech and whispers near you", "Nobody has spoken yet.");
+        Stream("arrivals", "Arrivals", "Streams", "Players logging on and off", "No arrivals yet.");
+        Stream("deaths", "Deaths", "Streams", "Death announcements", "No deaths yet.");
+        Stream("announce", "Announcements", "Streams", "Gamewide announcements", "No announcements.");
+        Stream("familiar", "Familiar", "Streams", "What your familiar sees", "No familiar is out.");
+        Stream("ambient", "Atmospherics", "Streams", "Ambient messaging", "Nothing yet.");
+
+        Add("vitals", "Vitals", "Character", "Health, mana, stamina and spirit", PanelShape.Whole, () => new MeterStack(_game, HudTopic.Vitals, false, 23, 52, MeterStack.Vitals));
+        Add("mind", "Mind", "Character", "How full your head is", PanelShape.Slim, () => Bar(HudTopic.Mind, new MeterRow("Mind", MeterStyle.Mind, game => game.Mind)));
+        Add("stance", "Stance", "Character", "Current stance", PanelShape.Slim, () => Bar(HudTopic.Stance, new MeterRow("Stance", MeterStyle.Stance, game => game.Stance)));
+        Add("enc", "Encumbrance", "Character", "Current load", PanelShape.Slim, () => Bar(HudTopic.Encumbrance, new MeterRow("Enc", MeterStyle.Encumbrance, game => game.Encumbrance)));
+        Add("chips", "State", "Character", "Posture and active conditions", PanelShape.Whole, () => new StateStrip(_game));
+        Add("hands", "Hands", "Character", "What you hold and your prepared spell", PanelShape.Whole, () => new HandsList(_game));
+        Add("body", "Injuries", "Character", "Wounds and scars", PanelShape.Whole, () => _doll = new Paperdoll(_game, Send) { Female = _vm.Hud.Figure == "female" });
+        Add("effects", "Effects", "Character", "Buffs and debuffs together", PanelShape.Fit, () => Scroll(_effects = new EffectList(_game, "No active effects")), EffectCounts);
+        Add("spells", "Active spells", "Character", "Spells only", PanelShape.Fit, () => Scroll(new EffectList(_game, "No active spells", GameState.SpellGroup)));
+        Add("buffs", "Buffs", "Character", "Beneficial effects only", PanelShape.Fit, () => Scroll(new EffectList(_game, "No buffs", GameState.BuffGroup)));
+        Add("debuffs", "Debuffs", "Character", "Harmful effects only", PanelShape.Fit, () => Scroll(new EffectList(_game, "No debuffs", GameState.DebuffGroup)));
+        Add("cool", "Cooldowns", "Character", "Ability cooldowns", PanelShape.Fit, () => Scroll(new EffectList(_game, "No cooldowns", GameState.CooldownGroup)));
+        Add("xp", "Exp", "Character", "Level and training points", PanelShape.Fit, () => Scroll(new ExperienceCard(_game, _vm.OpenGoals)));
+        Stream("inventory", "Worn items", "Character", "What you are wearing", "No inventory sent yet.");
+        Stream("spellbook", "Spells", "Character", "Spells you know", "No spells sent yet.");
+
+        Add("group", "Group", "Combat", "Your other characters on this PC", PanelShape.Fit, () => Scroll(new GroupBanner(_vm)));
+        Add("board", "Combat", "Combat", "Creatures here; click one to target it", PanelShape.Grow, () => Scroll(new FoeList(_game, Send, (foe, click) => ShowMenu(foe.Id.ToString(), foe.Name.Split(' ')[^1], foe.Name, click))));
+        _panels["battle"] = new HudPanel("battle", "Battlefield", "Combat", "The fight drawn out; click a creature to target it", PanelShape.Grow, BuildBattle) { HeaderTools = BuildLookButton, TopHeight = 340 };
+        Add("actions", "Action buttons", "Combat", "Ten buttons you name and set yourself", PanelShape.Whole, BuildActions);
+
+        Add("room", "Room", "World", "Room description and exits", PanelShape.Grow, BuildRoom);
+        Add("map", "Map", "World", "Lich's area map, centred on you; double-click a room to walk there", PanelShape.Grow, BuildMap, BuildMapTools);
+        Add("bounty", "Quests", "World", "Bounty, society task and quests, with progress", PanelShape.Fit, () => Scroll(new QuestCard(_vm, Send)));
+        CountUnread("bounty", _vm.StreamLines("bounty"));
+        Stream("loot", "Loot", "World", "Loot messages", "Nothing yet.");
+        Add("container", "Container", "World", "Contents of your stow container", PanelShape.Grow, () => Text(_game.ContainerLines, "No container open."));
+
+        Add("running", "Running scripts", "Tools", "Scripts running now, with Restart and Kill", PanelShape.Grow, () => new RunningScriptList(_vm));
+        Add("notes", "Notes", "Tools", "Your notes for this character", PanelShape.Grow, BuildNotes);
+        Add("log", "Session log", "Tools", "Connection and app messages", PanelShape.Grow, () => Text(_vm.StatusLines, "Nothing yet."));
+        CountUnread("log", _vm.StatusLines);
+    }
+
+    private MeterStack Bar(HudTopic topic, MeterRow row) => new(_game, topic, false, 23, 58, row);
+
+    private static ScrollViewer Scroll(Control content) => new()
+    {
+        Content = content,
+        HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+        VerticalScrollBarVisibility = ScrollBarVisibility.Auto
+    };
+
+    private StoryView Text(ObservableCollection<FeedLineViewModel> lines, string? empty, bool isStory = false)
+    {
+        var view = new StoryView(lines, this, _vm.Hud.StorySize - (isStory ? 0 : 1), empty);
+        _texts.Add(view);
+        return view;
+    }
+
+    private void CountUnread(string id, ObservableCollection<FeedLineViewModel> lines) =>
+        lines.CollectionChanged += (_, e) =>
+        {
+            if (e.Action == NotifyCollectionChangedAction.Add)
+            {
+                _dock?.AddUnread(id);
+            }
+        };
+
+    private void Send(string command) => _ = _vm.SendFromHudAsync(command);
+
+    private Control BuildActions()
+    {
+        // Rebuilt in place when another character's buttons load.
+        var host = new Border { Child = new ActionPad(_vm.Hud, Send, _vm.QueueHudSave) };
+        _vm.HudLoaded += () => host.Child = new ActionPad(_vm.Hud, Send, _vm.QueueHudSave);
+        return host;
+    }
+
+    private Control BuildNotes()
+    {
+        var box = new TextBox { AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Text = _vm.Hud.Notes, Watermark = "Notes for this character", Classes = { "hud-notes" } };
+        box.TextChanged += (_, _) =>
+        {
+            if (box.Text != _vm.Hud.Notes)
+            {
+                _vm.Hud.Notes = box.Text ?? string.Empty;
+                _vm.QueueHudSave();
+            }
+        };
+        _vm.HudLoaded += () => box.Text = _vm.Hud.Notes;
+        return box;
+    }
+
+    private Control BuildRoom()
+    {
+        var stack = new StackPanel { Margin = new Thickness(6, 2), Spacing = 3 };
+        void Fill()
+        {
+            stack.Children.Clear();
+            if (_game.RoomTitle.Length > 0)
+            {
+                stack.Children.Add(new StoryLine(new FeedLineViewModel(string.Empty, [new FeedTextSegmentViewModel(RoomName(), ViewModelColors.Room) { Strong = true }, new FeedTextSegmentViewModel("  " + RoomNumber(), HudTheme.Dim)], ViewModelColors.Room), 14, this));
+            }
+
+            foreach (var part in new[] { "desc", "objs", "players", "exits" })
+            {
+                if (_game.RoomParts.TryGetValue(part, out var line) && line.Segments.Any(segment => !string.IsNullOrWhiteSpace(segment.Text)))
+                {
+                    stack.Children.Add(new StoryLine(line, 13, this));
+                }
+            }
+        }
+
+        _game.Changed += topics =>
+        {
+            if (topics.HasFlag(HudTopic.Room))
+            {
+                Fill();
+            }
+        };
+        Fill();
+        return Scroll(stack);
+    }
+
+    private Control EffectCounts()
+    {
+        var row = new StackPanel { Orientation = Orientation.Horizontal };
+        ToggleButton Count(string mark, string tip, bool harmful, string style)
+        {
+            var button = new ToggleButton { Focusable = false, IsChecked = _effects?.OnlyHarmful == harmful, Classes = { "hud-count", style } };
+            ToolTip.SetTip(button, tip);
+            void Show()
+            {
+                var now = DateTime.UtcNow;
+                button.Content = $"{mark} {_game.Combined(now).Count(effect => effect.Harmful == harmful && effect.Remaining(now) > 0)}";
+            }
+
+            void OnChanged(HudTopic topics)
+            {
+                if (topics.HasFlag(HudTopic.Effects))
+                {
+                    Show();
+                }
+            }
+
+            var timer = new Avalonia.Threading.DispatcherTimer(TimeSpan.FromSeconds(1), Avalonia.Threading.DispatcherPriority.Background, (_, _) => Show());
+            button.AttachedToVisualTree += (_, _) =>
+            {
+                Show();
+                _game.Changed += OnChanged;
+                timer.Start();
+            };
+            button.DetachedFromVisualTree += (_, _) =>
+            {
+                _game.Changed -= OnChanged;
+                timer.Stop();
+            };
+            button.Click += (_, _) =>
+            {
+                _effects!.OnlyHarmful = button.IsChecked == true ? harmful : null;
+                foreach (var other in row.Children.OfType<ToggleButton>().Where(other => other != button))
+                {
+                    other.IsChecked = false;
+                }
+            };
+            return button;
+        }
+
+        row.Children.Add(Count("▲", "Show buffs only", false, "good"));
+        row.Children.Add(Count("▼", "Show debuffs only", true, "bad"));
+        return row;
+    }
+
+    // ---- frame ----------------------------------------------------------------------------
+
+    private Control BuildHeader()
+    {
+        var crest = new Crest { Width = 16, Height = 18, Margin = new Thickness(6, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
+        var name = new TextBlock { FontFamily = HudTheme.Caps, FontWeight = FontWeight.ExtraBold, FontSize = 18, Foreground = HudTheme.Gold, VerticalAlignment = VerticalAlignment.Center };
+        name.Bind(TextBlock.TextProperty, new Binding(nameof(MainWindowViewModel.CharacterName)) { Source = _vm });
+
+        var menu = HudTheme.FlatButton("Menu", () => { }, "hud-flat");
+        menu.Flyout = BuildMenu();
+        Button lich = null!;
+        lich = HudTheme.FlatButton("Lich", () =>
+        {
+            FlyoutBase.SetAttachedFlyout(lich, BuildLichMenu());
+            FlyoutBase.ShowAttachedFlyout(lich);
+        }, "hud-flat");
+        lich.Bind(IsVisibleProperty, new Binding(nameof(MainWindowViewModel.IsThroughLich)) { Source = _vm });
+        var left = HudTheme.FlatButton("Left dock", () => _dock.ToggleSide(true));
+        var right = HudTheme.FlatButton("Right dock", () => _dock.ToggleSide(false));
+
+        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*,Auto,Auto,Auto,Auto,Auto") };
+        var room = new DockPanel { HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(12, 0) };
+        DockPanel.SetDock(_roomNumber, Avalonia.Controls.Dock.Right);
+        room.Children.Add(_roomNumber);
+        room.Children.Add(_roomTitle);
+        Control[] cells = [crest, name, room, _panelsButton, left, right, lich, menu];
+        for (var i = 0; i < cells.Length; i++)
+        {
+            Grid.SetColumn(cells[i], i);
+            row.Children.Add(cells[i]);
+        }
+
+        return new Border { Child = row, Background = HudTheme.Down("#20252C", "#13171C"), BorderBrush = HudTheme.BrassLine, BorderThickness = new Thickness(0, 0, 0, 1) };
+    }
+
+    private MenuFlyout BuildMenu()
+    {
+        MenuItem Item(string header, System.Windows.Input.ICommand command) => new() { Header = header, Command = command };
+        var exit = new MenuItem { Header = "Exit" };
+        exit.Click += (_, _) => (TopLevel.GetTopLevel(this) as Window)?.Close();
+        return new MenuFlyout
+        {
+            Placement = PlacementMode.BottomEdgeAlignedRight,
+            Items =
+            {
+                Item("Sign in...", _vm.ShowLoginCommand),
+                Item("Refresh room", _vm.RefreshSessionCommand),
+                new Separator(),
+                Item("Key bindings", _vm.OpenProfileKeyBindingsCommand),
+                Item("Scripts", _vm.OpenProfileScriptsCommand),
+                Item("Highlights", _vm.OpenProfileHighlightsCommand),
+                Item("Game settings", _vm.OpenProfileGameCommand),
+                Item("Flags", _vm.OpenProfileFlagsCommand),
+                Item("Advanced", _vm.OpenProfileAdvancedCommand),
+                new Separator(),
+                new MenuItem { Header = "Import", Items = { Item("Wrayth...", _vm.OpenWraythImportCommand) } },
+                new Separator(),
+                exit
+            }
+        };
+    }
+
+    /// <summary>Script controls and Lich's own commands.</summary>
+    private MenuFlyout BuildLichMenu()
+    {
+        var flyout = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedRight };
+        MenuItem Do(string header, Action action)
+        {
+            var item = new MenuItem { Header = header };
+            item.Click += (_, _) => action();
+            return item;
+        }
+
+        flyout.Items.Add(new MenuItem { Header = "Scripts...", Command = _vm.OpenProfileScriptsCommand });
+        flyout.Items.Add(new MenuItem { Header = "Running scripts", Command = _vm.ShowRunningScriptsCommand });
+        flyout.Items.Add(Do("Pause all scripts", () => Send(";pause all")));
+        flyout.Items.Add(Do("Unpause all scripts", () => Send(";unpause all")));
+        flyout.Items.Add(Do("Kill all scripts", () => Send(";kill all")));
+        flyout.Items.Add(new Separator());
+        flyout.Items.Add(Do("Check for a Lich update", () => Send(";lich5-update --announce")));
+        flyout.Items.Add(Do("Lich help", () => Send(";help")));
+        return flyout;
+    }
+
+    private Control BuildFooter()
+    {
+        var command = new Panel { Height = 34, Background = HudTheme.Solid("#0B0E13") };
+        command.Children.Add(new TimerStrip(_game));
+        command.Children.Add(CommandBox);
+
+        var lines = new StackPanel();
+        lines.Children.Add(_vitals);
+        lines.Children.Add(command);
+
+        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*") };
+        row.Children.Add(new CompassRose(_game, Send));
+        Grid.SetColumn(lines, 1);
+        row.Children.Add(lines);
+        return new Border { Child = row, Background = HudTheme.Dock, BorderBrush = HudTheme.BrassLine, BorderThickness = new Thickness(0, 1, 0, 0) };
+    }
+
+    private TextBox BuildCommandBox()
+    {
+        var box = new TextBox { Watermark = "Enter a command", Classes = { "hud-command" }, Name = "CommandBox" };
+        box.Bind(TextBox.TextProperty, new Binding(nameof(MainWindowViewModel.CommandText)) { Source = _vm, Mode = BindingMode.TwoWay });
+        return box;
+    }
+
+    // ---- picker ---------------------------------------------------------------------------
+
+    private void TogglePicker()
+    {
+        _picker.IsVisible = !_picker.IsVisible;
+        if (_picker.IsVisible)
+        {
+            FillPicker();
+        }
+    }
+
+    private void OnAnyPress(object? sender, PointerPressedEventArgs e)
+    {
+        if (_picker.IsVisible && e.Source is Visual source &&
+            !_picker.IsVisualAncestorOf(source) && source != _picker &&
+            !_panelsButton.IsVisualAncestorOf(source) && source != _panelsButton)
+        {
+            _picker.IsVisible = false;
+        }
+    }
+
+    private void FillPicker()
+    {
+        var options = new WrapPanel { Margin = new Thickness(0, 0, 0, 6) };
+        void Heading(string text) => options.Children.Add(new TextBlock { Text = text, Classes = { "caps-heading" }, Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center });
+        void Choice(string text, bool on, Action pick, bool last = false)
+        {
+            var button = HudTheme.FlatButton(text, () =>
+            {
+                pick();
+                FillPicker();
+            }, "hud-choice");
+            button.Classes.Set("on", on);
+            button.Margin = new Thickness(0, 0, last ? 22 : 4, 0);
+            options.Children.Add(button);
+        }
+
+        Heading("Paperdoll");
+        Choice("Male", _vm.Hud.Figure != "female", () => SetFigure("male"));
+        Choice("Female", _vm.Hud.Figure == "female", () => SetFigure("female"), last: true);
+        Heading("Text size");
+        Choice("–", false, () => SetTextSize(_vm.Hud.StorySize - 1));
+        options.Children.Add(new TextBlock { Text = _vm.Hud.StorySize.ToString("0"), Width = 22, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center, FontWeight = FontWeight.SemiBold });
+        Choice("+", false, () => SetTextSize(_vm.Hud.StorySize + 1), last: true);
+        Heading("Start over with");
+        Choice("Left dock", false, () => UsePreset("leftdock"));
+        Choice("Two docks", false, () => UsePreset("twodocks"));
+        Choice("Right dock", false, () => UsePreset("rightdock"), last: true);
+
+        var width = Math.Min(900, Math.Max(420, Bounds.Width - 12));
+        var columnCount = width > 760 ? 3 : 2;
+        var columns = new Grid { ColumnDefinitions = new ColumnDefinitions(string.Join(",", Enumerable.Repeat("*", columnCount))), ColumnSpacing = 16 };
+        var stacks = Enumerable.Range(0, columnCount).Select(_ => new StackPanel()).ToArray();
+        for (var i = 0; i < stacks.Length; i++)
+        {
+            Grid.SetColumn(stacks[i], i);
+            columns.Children.Add(stacks[i]);
+        }
+
+        foreach (var shelf in Shelves)
+        {
+            var items = _panels.Values.Where(panel => panel.Shelf == shelf).ToList();
+            if (items.Count == 0)
+            {
+                continue;
+            }
+
+            // Put each shelf under the shortest column so far.
+            var stack = stacks.MinBy(candidate => candidate.Children.Count)!;
+            stack.Children.Add(new TextBlock { Text = shelf, Classes = { "caps-heading" }, Margin = new Thickness(0, 6, 0, 2) });
+            foreach (var panel in items)
+            {
+                stack.Children.Add(PickerRow(panel));
+            }
+        }
+
+        var body = new StackPanel();
+        body.Children.Add(options);
+        body.Children.Add(new Border { Height = 1, Background = HudTheme.BrassDark });
+        body.Children.Add(columns);
+        _picker.Width = width;
+        _picker.Margin = new Thickness(0, 2, 4, 8);
+        _picker.Padding = new Thickness(12, 8, 12, 12);
+        _picker.Background = HudTheme.Solid("#12161B");
+        _picker.BorderBrush = HudTheme.Solid("#8D7440");
+        _picker.BorderThickness = new Thickness(1);
+        _picker.BoxShadow = BoxShadows.Parse("0 10 40 0 #C0000000");
+        _picker.Child = Scroll(body);
+    }
+
+    private Control PickerRow(HudPanel panel)
+    {
+        var on = _dock.IsOpen(panel.Id);
+        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*"), ColumnSpacing = 8 };
+        var dot = new Border
+        {
+            Width = 9,
+            Height = 9,
+            BorderThickness = new Thickness(1),
+            BorderBrush = HudTheme.Solid("#C2A05A"),
+            Background = on ? HudTheme.Solid("#E0B04C") : HudTheme.Clear,
+            RenderTransform = new RotateTransform(45),
+            VerticalAlignment = VerticalAlignment.Center,
+            Margin = new Thickness(3, 0, 0, 0)
+        };
+        var title = new TextBlock { Text = panel.Title, FontWeight = FontWeight.SemiBold, Foreground = on ? HudTheme.White : HudTheme.Muted };
+        var about = new TextBlock { Text = panel.About, FontSize = 13, Foreground = HudTheme.Dim, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
+        Grid.SetColumn(title, 1);
+        Grid.SetColumn(about, 2);
+        row.Children.AddRange([dot, title, about]);
+        var button = new Button { Content = row, Focusable = false, Classes = { "hud-row" }, IsEnabled = panel.Id != "story" };
+        button.Click += (_, _) =>
+        {
+            _dock.Toggle(panel.Id);
+            FillPicker();
+        };
+        return button;
+    }
+
+    private void SetFigure(string figure)
+    {
+        _vm.Hud.Figure = figure;
+        if (_doll is not null)
+        {
+            _doll.Female = figure == "female";
+        }
+
+        _vm.QueueHudSave();
+    }
+
+    private void SetTextSize(double size)
+    {
+        _vm.Hud.StorySize = Math.Clamp(size, 11, 20);
+        ApplyTextSize();
+        _vm.QueueHudSave();
+    }
+
+    private void ApplyTextSize()
+    {
+        foreach (var text in _texts)
+        {
+            text.TextSize = _vm.Hud.StorySize - (text == _story ? 0 : 1);
+        }
+    }
+
+    private void UsePreset(string name)
+    {
+        _vm.Hud.Layout = DockLayout.Preset(name);
+        _dock.SetLayout(_vm.Hud.Layout);
+        OnLayoutChanged();
+    }
+
+    // ---- events ---------------------------------------------------------------------------
+
+    private void OnLayoutChanged()
+    {
+        _panelsButton.Content = $"Panels {_panels.Keys.Count(_dock.IsOpen)} of {_panels.Count}";
+
+        // The vitals row steps aside when the Vitals panel is showing the same bars.
+        _vitals.IsVisible = !_dock.IsOpen("vitals");
+        _vm.QueueHudSave();
+    }
+
+    private void OnHudLoaded()
+    {
+        SetFigure(_vm.Hud.Figure);
+        ApplyTextSize();
+        foreach (var id in _scriptHosts.Keys)
+        {
+            _panels.Remove(id);
+        }
+
+        _scriptHosts.Clear();
+        _dock.SetLayout(_vm.Hud.Layout);
+        OnLayoutChanged();
+    }
+
+    private void OnGameChanged(HudTopic topics)
+    {
+        if (topics.HasFlag(HudTopic.Room))
+        {
+            ShowRoom();
+        }
+    }
+
+    private void ShowRoom()
+    {
+        _roomTitle.Text = RoomName();
+        _roomNumber.Text = RoomNumber();
+        ToolTip.SetTip(_roomNumber, _game.RoomId.Length > 0 ? "Lich's room number, and the game's own with a u in front" : null);
+        if (_game.RoomId.Length > 0 && _maps is null)
+        {
+            _ = LearnRoomNumbersAsync();
+        }
+    }
+
+    private async Task LearnRoomNumbersAsync()
+    {
+        try
+        {
+            if (_maps is null && await LichMapStore.LoadAsync() is { } maps && _maps is null)
+            {
+                _maps = maps;
+                _game.Touch(HudTopic.Room);
+                _game.Publish();
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        {
+            // The game's own number still shows.
+        }
+    }
+
+    // A game flag puts the number at the end of the name as well.
+    private string RoomName() =>
+        _game.RoomId.Length > 0 && _game.RoomTitle.EndsWith(" - " + _game.RoomId, StringComparison.Ordinal) ? _game.RoomTitle[..^(_game.RoomId.Length + 3)] : _game.RoomTitle;
+
+    /// <summary>"228 (u7120)", or just "(u7120)" for a room Lich does not know.</summary>
+    private string RoomNumber() =>
+        _game.RoomId.Length == 0 ? string.Empty
+        : _maps is not null && long.TryParse(_game.RoomId, out var id) && _maps.LichIds.TryGetValue(id, out var lich) ? $"{lich} (u{_game.RoomId})"
+        : $"(u{_game.RoomId})";
+
+    private void OnScriptWindow(string dialog, string title, Control content, bool bringUp)
+    {
+        var id = "window:" + dialog;
+        if (_scriptHosts.TryGetValue(id, out var host))
+        {
+            host.Child = content;
+            if (_panels[id].Title != title)
+            {
+                _panels[id].Title = title;
+                _dock.Rebuild();
+            }
+
+            return;
+        }
+
+        _scriptHosts[id] = host = new Border { Child = content };
+        _panels[id] = new HudPanel(id, title, "Script windows", "Opened by a Lich script", PanelShape.Fit, () => host);
+        if (bringUp)
+        {
+            _dock.Open(id);
+        }
+    }
+
+    private void OnScriptWindowClosed(string dialog)
+    {
+        // The layout keeps its place, so the window comes back where you left it.
+        var id = "window:" + dialog;
+        if (_scriptHosts.Remove(id))
+        {
+            _panels.Remove(id);
+            _dock.Rebuild();
+            OnLayoutChanged();
+        }
+    }
+}
+
+internal static class ViewModelColors
+{
+    public static readonly IBrush Room = HudTheme.Solid("#FF7AA6");
+}
+
+/// <summary>The Ironmantle shield.</summary>
+public sealed class Crest : Control
+{
+    private static readonly Geometry Shield = Geometry.Parse("M1 2 L8 0.5 L15 2 L14 11 L8 17 L2 11 Z");
+    private static readonly Geometry Sword = Geometry.Parse("M8 3 L8 14 M4.5 6.5 L11.5 6.5");
+
+    public override void Render(DrawingContext context)
+    {
+        var scale = Math.Min(Bounds.Width / 16, Bounds.Height / 18);
+        using var _ = context.PushTransform(Matrix.CreateScale(scale, scale));
+        context.DrawGeometry(HudTheme.Down("#268A7E", "#124A44"), new Pen(HudTheme.Brass, 1.2), Shield);
+        context.DrawGeometry(null, new Pen(HudTheme.Gold, 1.3), Sword);
+    }
+}

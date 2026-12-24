@@ -1,0 +1,25 @@
+{
+  "id": "crystal_golem",
+  "name": "crystal golem",
+  "noun": "golem",
+  "level": 12,
+  "family": "Golem",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 9,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "magical"
+  ],
+  "zones": [
+    "Crystal Caves"
+  ],
+  "terrain": ["cave"],
+  "carries": [],
+  "look": "Towering about three yards tall, a crystal golem's form is nothing short of massive. Deeply set fires glimmer coldly from its eye sockets, throwing a myriad of colors throughout the large crystal spikes jutting sharply away from its thick crystalline skin. As it moves, the rainbow color flickers through the facets of its body in a dizzying array of color.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/crystal_golem"
+}

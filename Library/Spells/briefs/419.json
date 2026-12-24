@@ -1,0 +1,11 @@
+{
+  "id": 419,
+  "name": "Mass Elemental Defense",
+  "circle": "Minor Elemental",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Mass_Elemental_Defense_(419)",
+  "description": "Mass Elemental Defense creates a brilliant luminescence around the caster and each member of their group, providing them with a +20 bonus to all types of defensive strength, as well as a +15 bonus to elemental target defense. The duration of this spell is not dependent on the members of the group remaining joined to the caster.",
+  "messaging": "Initial cast\nA brilliant luminescence surrounds you.\nWearing off\nThe brilliant luminescence fades from around you.",
+  "art": "Spells/419.png"
+}

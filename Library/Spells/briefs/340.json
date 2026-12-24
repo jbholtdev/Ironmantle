@@ -1,0 +1,11 @@
+{
+  "id": 340,
+  "name": "Symbol of the Proselyte",
+  "circle": "Cleric Base",
+  "type": "Offensive",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Symbol_of_the_Proselyte_(340)",
+  "description": "Symbol of the Proselyte is a tool for clerics to convert new followers to their flock and to punish the unrepentant. By using a portion of their spirit, a cleric is able to imbue (add charges to) a holy symbol with the blessing of their patron arkati (for the purpose of this article, the cleric who made the symbol is referred to as the \"creator\"). The symbol can then be worn and activated via CHANT {item} to impart a bonus to the user's next attack spell. Symbols can also be refreshed with additional charges by casting at the symbol again. The bonus to spiritual casting strength (CS) or bolt attack strength (AS) is: If the attack is made against a target of the symbol creator's opposing alignment, an additional bonus equal to the creator's trunc(Wisdom (WIS) bonus ÷ 3) is applied (e.g., the Wisdom bonus is activated with Lorminstra symbols for attacks against the undead). Generally, the ",
+  "messaging": ">prep 340\nYou raise your hand while murmuring a soft orison, focusing on the Symbol of the Proselyte spell...\nYour spell is ready.\n>cast\nYou gesture.\nThis cast message changes based upon your CONVERT status. See table below.\n>chant symbol\nThis chant message changes based upon your CONVERT status. See table below.\n>incant 201\nYou trace a sign while beseeching the spirits to empower you with the Calm spell...\nYou gesture at a giant rat.\nWarding failed!\nA calm washes over a giant rat.\nThe divine power suffusing your actions wanes, leaving you bereft of <Arkati/Spirit>'s aid.\nArkati/Spirit\nMessaging\nPantheon of Liabo\nCharl\nCholen\nEonak\nImaera\nJastev\nKai\nKoar\nLorminstra\nLumnis\nOleani\nPhoen\nRonan\nTonis\nPantheon of Lornon\nAndelas\nEorgina\nFash'lo'nae\nIvas\nLuukos\nMarlu\nMularos\nSheru\nV'tull\nPantheon of Neutrality\nGosaena\nZelia\nLesser Spirits\nAeia\nAmasalen\nArachne\nGhezresh\nThe Huntress\nJaston\nKuon\nLaethe\nLeya\nNiima\nOnar\nTilamaire\nVoaris\nVoln\nYou rest your hand atop your onyx shield talisman. A blinding glow shields your hand, and the talisman, in a perfectly white, impenetrable, light.\nOther",
+  "art": "Spells/340.png"
+}

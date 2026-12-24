@@ -1,0 +1,11 @@
+{
+  "id": 1118,
+  "name": "Herb Production",
+  "circle": "Empath Base",
+  "type": "Utility",
+  "effect": "vines",
+  "wiki": "https://gswiki.play.net/Herb_Production_(1118)",
+  "duration": "Instantaneous",
+  "description": "Herb Production when cast causes a random herb to grow in the current room. The spell must be cast outdoors.",
+  "art": "Spells/1118.png"
+}

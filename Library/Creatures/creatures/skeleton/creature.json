@@ -1,0 +1,31 @@
+{
+  "id": "skeleton",
+  "name": "skeleton",
+  "noun": "skeleton",
+  "level": 1,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Glaise Cnoc Cemetery",
+    "The Graveyard",
+    "Southern Snowfields"
+  ],
+  "terrain": ["graveyard", "tunnels", "snow"],
+  "carries": [
+    "a dagger",
+    "a woven cloak",
+    "some light leather"
+  ],
+  "look": "The skeleton clatters noisily about as if lost in the world of the living. Bleached bones, barely connected by stiff, crystallized tendons, tell a story of flesh long rotted away. Cockroaches, maggots and other insect types, perhaps still feeding on the rotting remains of the brain of the skeleton, scuttle and slither liberally in and out of the cranial sockets.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/skeleton"
+}

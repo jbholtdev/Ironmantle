@@ -1,0 +1,27 @@
+{
+  "id": "savage_fork-tongued_wendigo",
+  "name": "savage fork-tongued wendigo",
+  "noun": "wendigo",
+  "level": 105,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 8,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [
+    "a firewheel arrow fletched with plain white feathers",
+    "a twisted obsidian dagger",
+    "a riveted golden targe"
+  ],
+  "look": "The wendigo looks to have once been humanoid. Magics have contorted and stretched its form into an atrocity of exposed bone and raw tissues that stands several heads taller than a giantman. Sprouting antlers of bloodstained bone breach up from the sparse flesh of the wendigo's skull. Its eyes are misty pools of light that cast the rest of the wendigo's face in haunted shadow. The abomination's maw is forced open by multifarious rows of shark-like teeth, but its tongue is forked like that of a snake.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/Savage_fork-tongued_wendigo"
+}

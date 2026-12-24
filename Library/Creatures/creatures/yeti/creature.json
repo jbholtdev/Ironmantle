@@ -1,0 +1,26 @@
+{
+  "id": "yeti",
+  "name": "yeti",
+  "noun": "yeti",
+  "level": 67,
+  "family": "Yeti",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 12,
+  "undead": false,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Griffin's Keen"
+  ],
+  "terrain": ["snow"],
+  "carries": [],
+  "look": "Standing almost twelve feet tall, the yeti is a large humanoid creature covered in long, stringy black and red hair. His domed pate is matted with twigs and dirt, and his heavy brow forms a shelf over his tiny black eyes. With arms nearly long enough to brush the ground, the yeti has a ferociously strong grip and excellent leverage for the tossing of heavy objects. Broad, flat feet provide stability and traction in the icy, mountainous environments that are his normal habitat.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/yeti"
+}

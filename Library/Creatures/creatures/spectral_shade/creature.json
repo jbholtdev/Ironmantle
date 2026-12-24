@@ -1,0 +1,29 @@
+{
+  "id": "spectral_shade",
+  "name": "spectral shade",
+  "noun": "shade",
+  "level": 35,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Vornavian Coast"
+  ],
+  "terrain": ["coast", "forest", "cave"],
+  "carries": [
+    "a blackened scythe",
+    "a bruised left eye",
+    "some tattered rags"
+  ],
+  "look": "The spectral shade is a mere shadow of a creature most of the time, yet it can resolve itself into immediate solidity when on the attack. Possessed of both potent physical and magical attacks, the spectral shade calls upon its many offensive capabilities to strike the living whenever possible. The spectral shade is best hunted in the daytime, as it blends easily into the darkness of night.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/spectral_shade"
+}

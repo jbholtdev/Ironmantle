@@ -1,0 +1,27 @@
+{
+  "id": "greater_krynch",
+  "name": "greater krynch",
+  "noun": "krynch",
+  "level": 84,
+  "family": "Krynch",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Bowels of Thanatoph"
+  ],
+  "terrain": ["cave"],
+  "carries": [
+    "a massive pitted iron pavis"
+  ],
+  "look": "Veins of mica and quartz crystal run along and through the towering krynch's barrel chest and thick, powerful limbs, causing it to shimmer in even the dimmest light. A crown of rough rock and crystal spikes protrude from the top of its otherwise perfectly spherical head, adding to the creature's powerful stature. Its mouth is fixed in a perpetual scowl, and glossy black eyes glare at you with malevolent intensity.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/greater_krynch"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "seething_pestilent_vision",
+  "name": "seething pestilent vision",
+  "noun": "vision",
+  "level": 70,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": true,
+  "size": "medium",
+  "height_ft": 10,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Abbey"
+  ],
+  "terrain": ["temple", "snow"],
+  "carries": [],
+  "look": "Writhing green smoke comprises the form of a seething pestilent vision. It has only the suggestion of a humanoid form, and a buzzing like that of countless swarming flies fills the air around it. Where eyes ought to be, it has only a pair of luminous orbs that pulse between phosphorescent white and toxic green.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/seething_pestilent_vision"
+}

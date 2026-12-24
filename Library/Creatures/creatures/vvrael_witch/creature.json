@@ -1,0 +1,34 @@
+{
+  "id": "vvrael_witch",
+  "name": "Vvrael witch",
+  "noun": "witch",
+  "level": 80,
+  "family": "Vvrael",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "extraplanar",
+    "anti mana",
+    "boss"
+  ],
+  "zones": [
+    "The Rift"
+  ],
+  "terrain": ["rift"],
+  "carries": [
+    "a midnight black curved dagger",
+    "a midnight black morning star",
+    "a midnight black ora choker",
+    "a midnight black spiked whip",
+    "a midnight black tower shield",
+    "some flowing midnight-black robes"
+  ],
+  "look": "The Vvrael witch rises from the ground in a pillar of shadow, tall and slim, the outline of her perfect form frayed by a strange atmospheric disturbance. Her face is a vision of beauty. However, darkness fills her features like a secret biding in her glance, lending her visage an indistinct appearance. Her eyes are dark and wide, framed with fringes of long lashes, and in the depths of those expressive wells there flickers highlights of energy. Or perhaps they are coals of hatred waiting to be unearthed. The witch's hands move constantly, her long fingers and elegant nails making constant motions as if they have manic agendas of their own.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/vvrael_witch"
+}

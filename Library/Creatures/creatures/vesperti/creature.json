@@ -1,0 +1,30 @@
+{
+  "id": "vesperti",
+  "name": "vesperti",
+  "noun": "vesperti",
+  "level": 38,
+  "family": "Vesperti",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "anti mana"
+  ],
+  "zones": [
+    "Deep Woods"
+  ],
+  "terrain": ["forest"],
+  "carries": [
+    "a barbed whip",
+    "a blackened cutlass",
+    "a spiked flail",
+    "a spiked shield"
+  ],
+  "look": "The vesperti stands roughly six feet tall, with coarse black fur covering his willowy frame. A veined membrane of skin extends from his ankle up to his wrists, edges scalloped like those of a bat's wings. Capping off the wings are taloned hands and feet, the long, tapered digits bearing glossy black claws. Intense eyes stare out from beneath a mane of tousled hair, looking far too sentient for any measure of comfort.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/vesperti"
+}

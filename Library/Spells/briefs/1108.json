@@ -1,0 +1,13 @@
+{
+  "id": 1108,
+  "name": "Empathy",
+  "circle": "Empath Base",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Empathy_(1108)",
+  "target": "Single",
+  "duration": "5 sec + 1 sec per 2 warding failure,",
+  "description": "When successfully cast, Empathy will stimulate a target to induce a panic reaction. It has been rumored this spell can cause temporary indecision as well. This spell is considered a fear-based attack and many creatures have a +TD modifier (up to about +20 TD). On warding failures of 50 or less (endroll of 100-150), the creature may briefly hesitate (incurring minor roundtime), or the creature may flee from the caster to an adjacent room. Higher warding margins may cause the target to become immobilized for a couple seconds, or may run off permanently (which counts as a kill for the purposes of experience or bounty). Undead are normally immune to the effects of Empathy, but with advanced training in Mental Lore, Telepathy they can be made susceptible. The caster must have at least half of an undead's level in ranks of Telepathy to have a chance to affect the undead target. This scales up ",
+  "messaging": "Immobilization messaging:\nYou gesture at a hobgoblin.\nWarding failed!\nThe hobgoblin is frozen with fear!\nInstant death messaging:\nIn a panic, the hobgoblin discards his gear to aid his flight!\nHe tosses an acid-pitted silver chest aside!\nThe hobgoblin blinks for a moment, then runs off!",
+  "art": "Spells/1108.png"
+}

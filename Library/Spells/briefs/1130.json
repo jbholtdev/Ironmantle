@@ -1,0 +1,11 @@
+{
+  "id": 1130,
+  "name": "Intensity",
+  "circle": "Empath Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Intensity_(1130)",
+  "description": "This spell allows the Empath to increase their intensity by providing +20 to both Attack Strength and Defense Strength (Bolt, Melee, and Ranged AS/DS), +1 AS/DS for every two Empath spell ranks known beyond 30, capped at level. The maximum bonus at level 100 is +55 to AS and DS. This spell is selfcast only.",
+  "messaging": "Spell Starting:\nYou feel an intense resolve fill your mind, and concentrate on improving your efforts to guard yourself.\nCaster gets an intense expression on his face.",
+  "art": "Spells/1130.png"
+}

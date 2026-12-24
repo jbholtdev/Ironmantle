@@ -1,0 +1,32 @@
+{
+  "id": "snow_crone",
+  "name": "snow crone",
+  "noun": "crone",
+  "level": 36,
+  "family": "Witch",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Glatoph",
+    "Sleeping Lady Mountains"
+  ],
+  "terrain": ["snow", "cave"],
+  "carries": [
+    "a flowing white robe",
+    "an ice-white palache",
+    "an icy dagger",
+    "some tattered white robes"
+  ],
+  "look": "Glistening in the light, the crone's snow white skin is covered with frost and snow. Seemingly formed of living snow, the crone is a cold, imposing creature. The snow crone has a mop of tangle ice blue hair sticking out wildly in all directions.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/snow_crone"
+}

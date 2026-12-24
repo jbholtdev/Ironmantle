@@ -1,0 +1,23 @@
+{
+  "id": "battle_worn_empyrean_captain",
+  "name": "battle-worn empyrean captain",
+  "noun": "captain",
+  "level": 120,
+  "family": "Goliath",
+  "body": "biped",
+  "body_is_a_guess": true,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Empyrean Onslaughts"
+  ],
+  "terrain": ["town", "grassland"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/battle-worn_empyrean_captain"
+}

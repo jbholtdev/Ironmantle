@@ -1,0 +1,11 @@
+{
+  "id": 105,
+  "name": "Poison Resistance",
+  "circle": "Minor Spiritual",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Poison_Resistance_(105)",
+  "description": "Poison Resistance provides an additional spirit warding against any poison if the first one fails. Some warding rolls may be hidden.",
+  "messaging": "Cast\nThere is a dim flash around you.\nYou feel a strengthening of your blood flow.\nExpiration\nYou notice your blood flow go back to normal.\nZuzana becomes unbalanced for a second, then recovers.",
+  "art": "Spells/105.png"
+}

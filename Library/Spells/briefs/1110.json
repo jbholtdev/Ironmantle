@@ -1,0 +1,15 @@
+{
+  "id": 1110,
+  "name": "Empathic Assault",
+  "circle": "Empath Base",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Empathic_Assault_(1110)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Plasma",
+  "duration": "Instantaneous",
+  "description": "Empathic Assault is a bolt spell that hurls plasma at a single target. If successful, the target will be subject to additional warding cycles over time that deal non-critical HP damage. The first warding cycle occurs immediately after the spell hits, with subsequent cycles (if any) occurring every 6 seconds afterwards until the spell reaches the maximum number of cycles as determined by the caster's lore (see below) or the target wards off any cycle, immediately ending the spell. Some targets such as undead and golems are only vulnerable to the initial bolt, being immune to the empathic connection and subsequent warding attacks. If the caster and target move to different rooms from each other, the spell continues to its normal duration but the target has increased TD to ward off the effect. Creatures killed while the caster is not in the same room still grant normal experience and treasu",
+  "messaging": "You focus your thoughts while chanting the mystical phrase for Empathic Assault...\nYour spell is ready.\nYou gesture at a black forest ogre.\nYou hurl a radiant ball of energy at a black forest ogre!\nPowerful blast to the black forest ogre's abdomen parboils internal organs!\nThe black forest ogre is stunned!\nSuccess! Establishing a connection with the black forest ogre, your awareness of her physical condition expands as your essence fuses with her own!\nYou mentally attempt to locate your implanted essence within the black forest ogre...\nWarding failed!\nYou maintain a nearly perfect connection with the black forest ogre, blocking all sensory impulses to self-sustaining functions!",
+  "art": "Spells/1110.png"
+}

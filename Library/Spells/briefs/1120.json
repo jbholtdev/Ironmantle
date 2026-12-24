@@ -1,0 +1,13 @@
+{
+  "id": 1120,
+  "name": "Sympathy",
+  "circle": "Empath Base",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Sympathy_(1120)",
+  "target": "Multi-target",
+  "duration": "10-60 sec.",
+  "description": "Sympathy shows how strongly Empaths are considered the \"masters of emotions\" by being able to extend it towards others. Each targeted creature or individual must pass a warding check in order to not be affected by the the Empath's sympathy. All creatures that fail the warding check will become unable to attack the Empath, or his group, and attempt to attack each other instead. Also, all player characters that fail the warding check will also be unable to harm the Empath or his group; however, they will not attempt to attack other player characters if the spell was cast by a player character. Training in Spiritual and/or Mental Mana Controls will increase the possible number of targets. Sympathy is considered a disabling spell. It is considered a contribution to an attack for purposes of experience gain or treasure determination. A creature that is killed by a Sympathetic creature will on",
+  "messaging": "Casting Sympathy:\nYou gesture at a kiramon defender.\nClosing your eyes and expanding your mind outward, you attempt to instill a sense of sympathy into those within the area...\nWarding failed!\nA kiramon worker's eyes begin to glow black.\nA kiramon defender's eyes begin to glow black.\nYou open your eyes, feeling less focused.\nNote: The color that the eyes glow is dependent on the eye color of the caster as long as the caster's eye color descriptor is under 14 characters in length. If the character's eye color field is 14 or more characters, the eye glow will default to purple.\nWearing off:\nA kiramon defender's eyes cease to glow.",
+  "art": "Spells/1120.png"
+}

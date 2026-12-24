@@ -1,0 +1,26 @@
+{
+  "id": "wooly_mammoth",
+  "name": "wooly mammoth",
+  "noun": "mammoth",
+  "level": 52,
+  "family": "Elephantid",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 12,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Great Mountain Aenatumgana",
+    "Pinefar Forests"
+  ],
+  "terrain": ["snow"],
+  "carries": [],
+  "look": "Very few creatures stand in the path of a wooly mammoth for long. This huge mammal is covered with long, thick, dark brown hair that protects him against freezing conditions. His flexible trunk is flanked by two heavy ivory tusks that curl up and back toward his wide, flapping ears. An angered wooly mammoth has been known to pick up a reckless adventurer and throw the hapless person out of sight.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/wooly_mammoth"
+}

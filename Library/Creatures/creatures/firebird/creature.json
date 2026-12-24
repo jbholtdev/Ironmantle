@@ -1,0 +1,27 @@
+{
+  "id": "firebird",
+  "name": "firebird",
+  "noun": "firebird",
+  "level": 85,
+  "family": "Bird",
+  "body": "bird",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based",
+    "magical"
+  ],
+  "zones": [
+    "Volcanic Flats"
+  ],
+  "terrain": ["volcano"],
+  "carries": [],
+  "look": "Smoldering black eyes and a sharp golden beak display the fury of the firebird. A golden crest of feathers adorn the head of this large but nimble avian that continues down its long craning neck, transitioning to orange around its sleek body, then deep red along its narrow legs that end in wickedly sharp black talons. Flames dance from the firebird's wide arcing wings that leave a trail with its long tail feathers in its wake.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/firebird"
+}

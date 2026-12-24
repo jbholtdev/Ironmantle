@@ -1,0 +1,15 @@
+{
+  "id": 1106,
+  "name": "Bone Shatter",
+  "circle": "Empath Base",
+  "type": "Attack",
+  "effect": "blood",
+  "wiki": "https://gswiki.play.net/Bone_Shatter_(1106)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Impact",
+  "duration": "Instantaneous",
+  "description": "Study of anatomy reveals the importance of bone structure. By utilizing this knowledge and the perceived state of need from such a mechanism for a number of living beings, empaths manipulate the bones in their target causing them to instantly, and painfully, shatter. Training in Mental Lore, Manipulation provides for a chance to completely abolish the target's bone structure, resulting in instant death. Less experienced targets have a more difficult time resisting this spell. There is a TD pushdown for lower-level empaths. For each level under 35, the creature receives a -1 point penalty to their normal Spiritual TD. Bone Shatter will only work on targets that have bones. This includes the corporeal undead. For non-corporeal undead, Phase (704) or Kai's Smite can cause them to \"phase in,\" allowing them to be vulnerable to Bone Shatter. Most insects and elemental creatures are completely ",
+  "messaging": "Using on a target with no bones\nYou gesture at a mud wasp.\nYou concentrate intently on a mud wasp. A pulse of pearlescent energy ripples toward it but dissipates harmlessly, finding no bones within to break.\nNormal attack\nYou channel at a jungle troll.\nYou concentrate intently on a jungle troll, and a pulse of pearlescent energy ripples toward it!\nWarding failed!\nThe jungle troll shudders with severe convulsions as pearlescent ripples envelop its body.\nBlow to right eye destroys it!\nThe jungle troll is stunned!\nGood blow to the abdomen!\nInstant kill\nYou concentrate intently on a sand devil, and a pulse of pearlescent energy ripples toward it!\nThe internal skeletal structure of a sand devil implodes inward upon itself, leaving behind no support for its body or life. The sand devil falls to the ground in a lifeless mass of flesh and fractured bones.",
+  "art": "Spells/1106.png"
+}

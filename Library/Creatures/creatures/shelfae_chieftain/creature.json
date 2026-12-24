@@ -1,0 +1,28 @@
+{
+  "id": "shelfae_chieftain",
+  "name": "shelfae chieftain",
+  "noun": "chieftain",
+  "level": 11,
+  "family": "Shelfae",
+  "body": "hybrid",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Coastal Cliffs",
+    "Plains of Vornavis"
+  ],
+  "terrain": ["coast", "grassland", "cave", "forest"],
+  "carries": [
+    "a halberd"
+  ],
+  "look": "Similar to the shelfae soldier but taller by nearly two feet, the shelfae chieftain guides the legions of shelfae in combat. Its taller stature, significantly brighter orange coloration, and protruding crest mark it as an officer. Although formidably armed, the shelfae chieftain prefers to bring its opponents down first by sweeping its tail to produce a quake effect.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/shelfae_chieftain"
+}

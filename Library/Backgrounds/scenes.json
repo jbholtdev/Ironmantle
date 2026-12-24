@@ -1,0 +1,19 @@
+[
+  {"scene":"graveyard","file":"the_graveyard.png","inside":false},
+  {"scene":"forest","file":"lower_dragonsclaw.png","inside":false,"terrain":[6,7]},
+  {"scene":"coast","file":"vornavian_coast.png","inside":false,"terrain":[3]},
+  {"scene":"cave","file":"dark_caverns.png","inside":true},
+  {"scene":"mountain","file":"stormpeak.png","inside":false,"terrain":[10,12]},
+  {"scene":"snow","file":"southern_snowfields.png","inside":false,"climate":[5,6]},
+  {"scene":"tunnels","file":"scenes/tunnels.png","until":"dark_caverns.png","inside":true},
+  {"scene":"temple","file":"scenes/temple.png"},
+  {"scene":"castle","file":"scenes/castle.png"},
+  {"scene":"grassland","file":"scenes/grassland.png","inside":false,"terrain":[4,11,13]},
+  {"scene":"swamp","file":"scenes/swamp.png","inside":false,"terrain":[9]},
+  {"scene":"desert","file":"scenes/desert.png","inside":false,"terrain":[5]},
+  {"scene":"volcano","file":"scenes/volcano.png","until":"glatoph.png","inside":false},
+  {"scene":"darkwood","file":"scenes/darkwood.png","inside":false},
+  {"scene":"jungle","file":"scenes/jungle.png","inside":false,"terrain":[8]},
+  {"scene":"town","file":"scenes/town.png","inside":false,"terrain":[1]},
+  {"scene":"rift","file":"scenes/rift.png"}
+]

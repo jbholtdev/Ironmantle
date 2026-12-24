@@ -1,0 +1,33 @@
+{
+  "id": "manticore",
+  "name": "manticore",
+  "noun": "manticore",
+  "level": 9,
+  "family": "Chimeric",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Old Mine Road",
+    "Vornavian Coast",
+    "Slope",
+    "Liath Bheinn and Aillidh Brae"
+  ],
+  "terrain": ["forest", "coast", "mountain", "tunnels"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a completely severed left foreleg",
+    "a completely severed right foreleg"
+  ],
+  "look": "The first thing that strikes you about the manticore is its noxious smell. At first it appears somewhat like an unkempt lion, but after you wipe away the tears brought to your eyes by its vile stench, you see that its head is more like that of a man, and it has a long segmented tail like that of a scorpion. The manticore is large in size and about three feet high.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/manticore"
+}

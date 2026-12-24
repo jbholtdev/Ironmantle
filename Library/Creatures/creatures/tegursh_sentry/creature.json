@@ -1,0 +1,34 @@
+{
+  "id": "tegursh_sentry",
+  "name": "tegursh sentry",
+  "noun": "sentry",
+  "level": 30,
+  "family": "Tegursh",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Sorcerer's Isle"
+  ],
+  "terrain": ["darkwood"],
+  "carries": [
+    "a belt pack",
+    "a bruised left eye",
+    "a bruised right eye",
+    "a completely severed left arm",
+    "a pitted iron falchion",
+    "a pitted iron jeddart-axe",
+    "a spiraled ram's horn",
+    "a wood buckler"
+  ],
+  "look": "Taller than a common human and of substantially heavier build, the tegursh sentry is a solid mass of bone and gristle overlaid with bony plates that cover most of his torso, legs, and arms. Beady, black eyes rimmed in red peer out from a twisted, deformed face, clearly orcish but with an elongated snout. The sentry's arms are as thick as tree branches, ending in three incredibly sharp claws. Unlike any orc you have seen, this creature has an armored tail tipped with pointy spikes.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/tegursh_sentry"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 530,
+  "name": "Elemental Disjunction",
+  "circle": "Major Elemental",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Elemental_Disjunction_(530)",
+  "target": "Single target",
+  "duration": "Instantaneous",
+  "description": "Elemental Disjunction weakens the target's connection to the elements. This results in a random number of spells being dispelled from the target. Elemental spells will be dispelled before spells from other spheres of magic. Diligent training in the Major Elemental spell circle helps to increase the minimum number of spells dispelled. Caster and target levels are also factored in determining the number of spells dispelled. At minimum, two spells will be dispelled (provided at least two spells are active on the target). For purposes of determining sphere nativity, hybrid spell circles are considered to be in all spheres for which they are connected. That is, Sorcerer spells are in-sphere for Elemental and Spiritual, while Bard Spellsongs are in-sphere for Elemental and Mental. The benefit from overtraining in the Major Elemental circle is not capped at level. For each spell dispelled, the ",
+  "art": "Spells/530.png"
+}

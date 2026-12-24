@@ -1,0 +1,30 @@
+{
+  "id": "neartofar_orc",
+  "name": "neartofar orc",
+  "noun": "orc",
+  "level": 11,
+  "family": "Orc",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Neartofar Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [
+    "a cracked leather helm",
+    "a reinforced shield",
+    "a rusted morning star",
+    "some dirt-caked dark iron armor"
+  ],
+  "look": "Taller than a common human and of a substantially heavier build, the Neartofar orc has a build of solid bone and gristle. Piercing, yellow eyes glare angrily out from under a thick ridge of bone on his forehead. Irregular clumps of rank hair litter his oddly striking brown and green hued-body from head to toe. His arms resemble thick and twisted tree trunks, ending in ragged claws crusted with dried gore.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/neartofar_orc"
+}

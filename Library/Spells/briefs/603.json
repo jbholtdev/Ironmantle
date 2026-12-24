@@ -1,0 +1,15 @@
+{
+  "id": 603,
+  "name": "Wild Entropy",
+  "circle": "Ranger Base",
+  "type": "Attack",
+  "effect": "vines",
+  "wiki": "https://gswiki.play.net/Wild_Entropy_(603)",
+  "target": "Single",
+  "damage": "Health",
+  "critical": "Disintegration (Nature)",
+  "duration": "8 sec",
+  "description": "In casting Wild Entropy, the Ranger draws upon their affinity to Nature and its inevitable cycle to cause damage and diminish the target's resistance to attacks that deal Nature damage (such as Sun Burst (609), Moonbeam (611), and Spike Thorn (616)). The spell deals initial disintegration-based Nature damage followed by 4 additional cycles of minor damage at 2-second intervals. Each instance of damage inflicts a negative Nature resistance effect with a magnitude of 10, with additional based on training in Spiritual Lore, Summoning. This debuff stacks with diminishing returns equal to half of the previous magnitude (10 + 5 + 2 + 1 + 0 ...). The duration of the debuff is a refreshable 30 seconds. On a successful cast of the spell at a target that is already affected by Wild Entropy, any remaining damage cycles will immediately fire.",
+  "messaging": ">inc 603\nYou gesture while summoning the spirits of nature to aid you with the Wild Entropy spell...\nYour spell is ready.\nYou gesture at TARGET.\nDusty, discolored flecks bloom on TARGET and ripen the air with the redolence of decay.\nWarding failed!\nThe rot takes root and spreads, eroding TARGET before your eyes.\nSurface of left leg etched to little effect.\nAn earthy, sweet aroma wafts from TARGET in a murky haze.\nPatches of discolored rot spread further, eroding TARGET before your eyes.\nThe murky haze surrounding TARGET seems to accelerate the violent decay!\nGrazing blast to the right arm melts skin away, exposing twitching tendons.\nTARGET is stunned!\nThe earthy, sweet aroma clinging to TARGET grows more pervasive.\nPatches of discolored rot spread further, eating away at TARGET!\nPortions of musculature disappear, revealing bones beneath!\nTARGET shrieks as it slumps to the ground and licks at its wounded left foreleg.\nWide segment of skin disappears from chest.\nGroove etched into skin of chest and quickly fills with blood.\nNature resist debuff fade\nThe earthy, sweet aroma surrounding TARGET dwindles as the murky haze disperses.",
+  "art": "Spells/603.png"
+}

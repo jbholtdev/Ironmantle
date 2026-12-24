@@ -1,0 +1,21 @@
+{
+  "id": "spectral_black_warhorse",
+  "name": "spectral black warhorse",
+  "noun": "warhorse",
+  "level": null,
+  "family": null,
+  "body": "quadruped",
+  "body_is_a_guess": true,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [],
+  "terrain": [],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/spectral_black_warhorse"
+}

@@ -1,0 +1,15 @@
+{
+  "id": 1210,
+  "name": "Thought Lash",
+  "circle": "Minor Mental",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Thought_Lash_(1210)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Grapple",
+  "duration": "Instantaneous",
+  "description": "Thought Lash creates a crackling whip of psychic energy that strikes the target for damage and leaves a residue energy that increases subsequent critical damage on the target. This effectively gives the target negative critical padding. The residual energy will last for a duration of 30 seconds. The initial damage from a successful cast will result in a grapple critical. These criticals will often result in injuring, knocking down and stunning the target. Training in Mental Lore, Manipulation increases the critical damage of subsequent attacks. The lore increase is based on skill, with \"100 skill adding a little less than half a crit rank\" (see saved posts). This is a mental warding spell. The base rank of the grapple critical produced by a successful warding with Thought Lash is 3 + (success margin / 15). The actual result may vary by one rank in either direction.",
+  "messaging": "Initial cast:\n>>incant 1210\nYou take a deep breath and focus inward, raising a hand and quietly murmuring the words of the Thought Lash spell...\nYour spell is ready.\nYou gesture at a giant marmot.\nA crackling whip of energy lashes out at the a giant marmot!\nWarding failed!\nHard blow to chest knocks the giant marmot back and winds it.\nIt is knocked to the ground!\nThe giant marmot is stunned!\nThe residual psychic energy from the attack surrounds a giant marmot.\nResidue energy effect:\nThe psychic energy surrounding a giant marmot intensifies the attack!\nWearing off:\nThe psychic energy surrounding a giant marmot dissipates.\nFailed cast:\nThe residual psychic energy from the attack disperses.",
+  "art": "Spells/1210.png"
+}

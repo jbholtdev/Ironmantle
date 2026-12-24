@@ -1,0 +1,15 @@
+{
+  "id": 1709,
+  "name": "Minor Cold",
+  "circle": "Arcane",
+  "type": "Attack",
+  "effect": "ice",
+  "wiki": "https://gswiki.play.net/Minor_Cold_(1709)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Impact or Cold",
+  "duration": "Immediate",
+  "description": "Minor Cold will send a chunk of ice from the palm of the caster or tip of a wand to slam into an opponent with powerful force. In addition to the initial concussive damage, either impact or cold critical injuries may also occur with a successful attack. The Attack Strength for this spell is primarily a function of the caster's Spell Aiming skill and Dexterity bonus, although other spells, such as Elemental Focus (513) and Elemental Targeting (425), can add significantly to its effectiveness. Successful attacks will cause the target to sustain hitpoint damage and possibly impact or cold critical injuries. This spell is native to the Wizard Base Spell Circle and may be cast by wizards with at least 10 ranks of Elemental Lore, Water. When a target is rooted by Cold Snap (512), Water Lore training will allow Minor Water (903) to be cast a number of times (depending on Lore ranks), and the ca",
+  "messaging": ">wave wand at troll\nYou wave your blue wand at a hill troll.\n1d100: 26 + Modifiers: 197 == 223\nYou hurl a chunk of ice at a hill troll!\nMassive blow to temple drops the hill troll in her tracks!\nThe hill troll falls to the ground and dies.\nThe deep blue glow leaves a hill troll.\nExternal Links:\nArcane Spell Circle: Minor Cold, on Play.net",
+  "art": "Spells/1709.png"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 1040,
+  "name": "Troubadour's Rally",
+  "circle": "Bard Base",
+  "type": "Utility",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Troubadour%27s_Rally_(1040)",
+  "duration": "Immediate",
+  "description": "With the shout of a vociferous cry, Troubador's Rally will allow the Bard to attempt to rally his comrades out of the affects of various status ailments. A strong enough shout will awaken sleeping members of the bard's group, bestir the calmed, unstun the stunned, return lost mobility, and even bring a prone or kneeling comrade to his or her feet. Even though a bard cannot assist his group members while he is stunned or immobile, he can still attempt to rally himself, however, it will be at a more difficult base rate. The spell will attempt to remove the following conditions from every group member of the Bard caster: calm, sleep, stun, immobility, web, and prone/sitting. Calm and sleep conditions on group members are removed with guaranteed success. Stun, immobility, and web effects are removed at a base rate of 90%, -3% per second remaining in the effect's duration, +3% based on Mental",
+  "messaging": "Success:\n!S>shout 1040\nTranslucent streams of mana cascade across your sight as you let loose with a rallying cry!\nYou break free from your senseless daze!\nTranslucent streams of mana cascade across Bard's form as he lets loose with a rallying cry!\nBard frees himself from the webbing that was surrounding him!\nFailure to break stun, but standing:\n!PSR>shout 1040\nYou attempt to call out with a rallying cry, but are unable to properly focus your thoughts.\nA sense of invigoration courses through your legs as you rise smoothly to your feet!\n!SR>\nBard struggles against the webbing surrounding him.\nBard rises smoothly to his feet!\nFailure:",
+  "art": "Spells/1040.png"
+}

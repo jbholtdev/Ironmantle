@@ -1,0 +1,13 @@
+{
+  "id": 210,
+  "name": "Silence",
+  "circle": "Major Spiritual",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Silence_(210)",
+  "target": "Single, Multi-target",
+  "duration": "30 sec + 1 sec per warding failure",
+  "description": "Silence influences the spirits of sound to place a pall of silence over the target, subject to a warding roll. While silenced, the target will be unable to speak, sing, or prepare or cast a spell. Not all creatures will react to, or be affected by Silence. In addition, Silence only prevents spells that require a preparation. It will not stop spell-like effects from creature maneuvers, such as some variants of Major Elemental Wave. The open cast version of Silence will attempt to affect multiple targets starting at a base maximum of 3, increasing with training in Spiritual Mana Control. It will also ignore targets that are already under the effects of Silence.",
+  "messaging": "Start:\nA pall of silence settles over {Target}.\nEnd:\nA pall of silence leaves {Target}.",
+  "art": "Spells/210.png"
+}

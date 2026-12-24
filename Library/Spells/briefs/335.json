@@ -1,0 +1,15 @@
+{
+  "id": 335,
+  "name": "Divine Wrath",
+  "circle": "Cleric Base",
+  "type": "Attack",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Divine_Wrath_(335)",
+  "target": "Multi-target",
+  "damage": "HP, Critical",
+  "critical": "Variable (deity-based)",
+  "duration": "12 sec.",
+  "description": "A faithful servant is rewarded by their deity's attention. By invoking their god's name, the Cleric may summon the wrath of their divine master. Utilizing the caster's strength, this multi-target spell will cause direct damage to unlucky targets with a secondary critical effect. The spell activates with one immediate round, followed by two more rounds with 6 seconds interval between rounds as long as the cleric remains in the same room. On each round, affected targets who fail a warding check take health damage plus a critical type dependent on the caster's chosen deity. The critical strength increases with each round. There is no cooldown between casts, but a cleric can only have one Divine Wrath active at a time. By default, the spell only affects creatures. If evoked, the spell is group-friendly but can affect player characters outside the caster's group. Those converted to the same p",
+  "messaging": "Arkati/Spirit\nMessaging\nPantheon of Liabo\nCharl\nAs you pour your soul into an appeal to Charl, you know that you are heard. A briny gust of sea breeze swirls around you, infusing the air with the scent of the sea and droplets of saltwater.\nA deafening thunderclap splits the air! Rather than fading away, the sound's echoes grow, and they gather into a rhythmic, crashing pulse like the sound of storm-tossed waves breaking on a desolate shore. The power of Charl has answered your prayer.\nThe sounds of crashing waves increase to an almost deafening level until, suddenly, a powerful wave surges into the area, violently slamming directly into TARGET.\nWhite sparks flicker around you, and you sense electrical energy gathering in the instant before a massive bolt of lightning spears toward TARGET.\nA final rumble of thunder rolls through the area, and, as its last echoes fade away, your skin ceases to tingle as your connection to Charl lessens.\nThis section has not been added yet; please add to it now!\nCholen\nAs you pour your soul into an appeal to Cholen, you know that you are heard. Sudden heady joy courses through you, lifting your heart and strengthening your spirit, and your mouth fills with the taste of exquisitely fine wine. You feel yourself grinning in spite of yourself.",
+  "art": "Spells/335.png"
+}

@@ -1,0 +1,11 @@
+{
+  "id": 1635,
+  "name": "Divine Intervention",
+  "circle": "Paladin Base",
+  "type": "Utility",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Divine_Intervention_(1635)",
+  "duration": "Immediate",
+  "description": "Divine Intervention calls the patron to the Paladin's aid, assisting in freeing her from her plight. The patron Arkati removes one status effect from the Paladin when she uses the BESEECH command, at a cost of 35 Mana Points (MP), to call for assistance. Such effects include, but are not limited to web, stun, bind, poison, disease, and curse. Because the deity is removing the effect and not the Paladin, there is no spell hindrance. The Paladin cannot be asleep when using this ability. Note: Using the BESEECH command at any other time will not cost the paladin 35 MPs.",
+  "art": "Spells/1635.png"
+}

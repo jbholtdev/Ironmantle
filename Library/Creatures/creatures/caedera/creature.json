@@ -1,0 +1,29 @@
+{
+  "id": "caedera",
+  "name": "caedera",
+  "noun": "caedera",
+  "level": 82,
+  "family": "Worm",
+  "body": "worm",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "magical"
+  ],
+  "zones": [
+    "The Rift"
+  ],
+  "terrain": ["rift"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye"
+  ],
+  "look": "The caedera looms malevolently over its prey. Yellow ichor drips from its slavering jaws as its massive head lolls blindly from side to side. Keen senses of smell and sound lead this gargantuan worm to the location of its next meal. Its segmented body contracts and expands powerfully, allowing the beast to burrow through rock and soil with the same ease that other creatures move through the air. Each segment is dark orange with mottled brown spots, though the rings where the segments join are a charcoal grey.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/caedera"
+}

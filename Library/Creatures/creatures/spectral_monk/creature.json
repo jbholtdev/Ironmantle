@@ -1,0 +1,31 @@
+{
+  "id": "spectral_monk",
+  "name": "spectral monk",
+  "noun": "monk",
+  "level": 25,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Lysierian Hills"
+  ],
+  "terrain": ["forest", "tunnels"],
+  "carries": [
+    "a black skull-cap",
+    "a long blackened scythe",
+    "a rusty claidhmore",
+    "some black coiled prayer beads",
+    "some burnished black leathers"
+  ],
+  "look": "A tattered black cowl obscures the spectral monk's face. Given the burning green eyes and foul stench he exudes, perhaps that is for the best. Tattered rags cloak his shimmering pellucid form. Its ghostly body flickers in and out of existance, as if only his desire to destroy keeps him bound to this plane.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/spectral_monk"
+}

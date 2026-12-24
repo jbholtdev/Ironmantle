@@ -1,0 +1,15 @@
+{
+  "id": 1707,
+  "name": "Minor Steam",
+  "circle": "Arcane",
+  "type": "Attack",
+  "effect": "water",
+  "wiki": "https://gswiki.play.net/Minor_Steam_(1707)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Steam",
+  "duration": "Immediate",
+  "description": "Minor Steam, which results from the combined effects of the elements water and fire, is a bolt spell that sends a seething blast of steam from the palm of the caster or tip of a wand. This is an elemental attack spell and uses the Spell Aiming skill. This spell is native to the Wizard circle, and can be cast when Minor Water (903) is EVOKEd by a wizard with 20 ranks of Elemental Lore, Fire for 5 mana. This spell can commonly be found in green coral wands available through the treasure system.",
+  "messaging": "You hurl a seething blast of steam at a human robber!\nThe human robber cringes from a scalding blast to right arm!\nThe human robber is stunned!",
+  "art": "Spells/1707.png"
+}

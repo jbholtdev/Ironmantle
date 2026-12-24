@@ -1,0 +1,11 @@
+{
+  "id": 508,
+  "name": "Elemental Bias",
+  "circle": "Major Elemental",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Elemental_Bias_(508)",
+  "description": "Elemental Bias is a defensive enhancement spell. It provides a bonus of +20 to elemental target defense. The spell is selfcast only.",
+  "messaging": "Initial cast\nYou feel more magically aware.\nActivation\nYour magical awareness grows more acute for an instant!\nWearing off\nYou feel your extra magical awareness leave you.",
+  "art": "Spells/508.png"
+}

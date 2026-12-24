@@ -1,0 +1,15 @@
+{
+  "id": 510,
+  "name": "Hurl Boulder",
+  "circle": "Major Elemental",
+  "type": "Attack",
+  "effect": "earth",
+  "wiki": "https://gswiki.play.net/Hurl_Boulder_(510)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Impact",
+  "duration": "Instantaneous",
+  "description": "Hurl Boulder shoots a small boulder from the palm of the caster and slams into an opponent with devastating force. This is a bolt spell that uses the Spell Aiming skill. In addition to hitpoint damage this spell can potentially cause impact critical injuries with their associated stuns, knockdowns, and instant deaths.",
+  "messaging": "Successful cast:\nYou intone a phrase of elemental power while raising your hands, invoking Hurl Boulder...\nYour spell is ready.\nYou gesture at a hill troll.\nYou hurl a large boulder at a hill troll!\nImpact removes the right hand in a spray of red mist!\nThe troll's war mattock falls to the ground.\nThe hill troll is stunned!",
+  "art": "Spells/510.png"
+}

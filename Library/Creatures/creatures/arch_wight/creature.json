@@ -1,0 +1,35 @@
+{
+  "id": "arch_wight",
+  "name": "arch wight",
+  "noun": "wight",
+  "level": 20,
+  "family": "Wight",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Castle Anwyn",
+    "Plains of Bone",
+    "The Graveyard",
+    "Abbey"
+  ],
+  "terrain": ["graveyard", "castle", "temple", "desert"],
+  "carries": [
+    "a blackened scimitar",
+    "a corroded steel scimitar",
+    "a scimitar",
+    "a war hammer",
+    "some cuirbouilli leather",
+    "some tattered gilt-edged silk robes"
+  ],
+  "look": "The arch wight moves along ponderously, its gaunt humanoid frame often bent nearly double as it walks through the corridors of the deceased. Massive upper arms contrast with a thin torso and narrow hips. Its liquid golden eyes seem to be filled with tiny red sparks, and the lack of flesh on its face causes the arch wight to sport a horrific toothy grin. Very proficient in the ways of magic, the arch wight feasts upon the flesh of the deceased, but often cooks the living to death before indulging in its grisly meal.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/arch_wight"
+}

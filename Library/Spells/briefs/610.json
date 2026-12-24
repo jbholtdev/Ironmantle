@@ -1,0 +1,15 @@
+{
+  "id": 610,
+  "name": "Tangleweed",
+  "circle": "Ranger Base",
+  "type": "Attack",
+  "effect": "vines",
+  "wiki": "https://gswiki.play.net/Tangleweed_(610)",
+  "target": "Creatures",
+  "damage": "Hitpoint",
+  "critical": "Grapple",
+  "duration": "variable",
+  "description": "Tangleweed is a stance-based maneuver spell that will cause a vine to animate (or grow) in a particular area and begin to lash about at creatures present. The vine will attempt to knock over a target that is struck, regardless of caster stance. If the the vine's target is already prone, it will attempt to root the foe in place, hampering combat. It is also possible to direct the vine's wrath by casting the spell at a particular target. Casting from a neutral or more defensive stance will result in a vine that only drags the target to the ground. Casting from a forward or more offensive may result in a vine that does grapple critical damage with its associated stuns and injuries in addition to the target being dragged to the ground. This is naturally an outdoor spell, but may be cast indoors if the ranger has the Nature's Touch (625) spell active, and the same stance rules will apply. A s",
+  "messaging": "Creature entangled by vine\nYou see a fairly typical massive pyrothag that is lying down.\nIt has some minor cuts and bruises on its left arm.\nIt is stunned.\nIt is entangled by a long thorny vine.",
+  "art": "Spells/610.png"
+}

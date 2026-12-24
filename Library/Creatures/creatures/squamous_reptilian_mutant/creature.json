@@ -1,0 +1,26 @@
+{
+  "id": "squamous_reptilian_mutant",
+  "name": "Squamous reptilian mutant",
+  "noun": "mutant",
+  "level": 109,
+  "family": "Reptilian",
+  "body": "biped",
+  "body_is_a_guess": true,
+  "size": "huge",
+  "height_ft": 22,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [
+    "a yellowed brittle bone cudgel",
+    "some greying corroded rags"
+  ],
+  "look": "Clad in thick, pooling garb that conceals the worst of her tortured form, the mutant was once a being of great stature. Now her body is hunched and bent beneath the weight of her transformation. Her skin sloughs in places, revealing scaling reminiscent of a lizard's, the lamina pale but faintly tinged with cold color. The monstrous alterations to the mutant's form have not spared her features. They are an uneven mass of tumorous growths and molting, squamous skin into which two slit-pupiled eyes of monstrous golden hue are deeply set. Pronounced venom sacs, far from symmetrical, bulge from the sides of the mutant's neck as if to match the uneven distension of her cranium.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/Squamous_reptilian_mutant"
+}

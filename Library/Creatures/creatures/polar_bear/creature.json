@@ -1,0 +1,26 @@
+{
+  "id": "polar_bear",
+  "name": "polar bear",
+  "noun": "bear",
+  "level": 44,
+  "family": "Bear",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Great Mountain Aenatumgana",
+    "Pinefar Forests"
+  ],
+  "terrain": ["snow"],
+  "carries": [],
+  "look": "The polar bear is the largest of all bears, weighing in at close to 2000 pounds with an overall body length of around nine feet long. The bear has a distinctive all white coat, triangular profile, long neck, and small ears. The polar bear's nose, lips and all skin under his fur are black. This bear's front paws are very wide for paddling through arctic waters. Heavy fur, dense underfur, and thick layer of insulating fat allow the bear to maintain a normal body temperature when the outside temperature drops far below freezing.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/polar_bear"
+}

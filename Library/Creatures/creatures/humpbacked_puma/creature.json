@@ -1,0 +1,25 @@
+{
+  "id": "humpbacked_puma",
+  "name": "humpbacked puma",
+  "noun": "puma",
+  "level": 15,
+  "family": "Feline",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Liath Bheinn and Aillidh Brae"
+  ],
+  "terrain": ["mountain"],
+  "carries": [],
+  "look": "The humpbacked puma is a muscular and athletic animal. Covered with a uniform coat of greyish-brown fur, his long, lithe body is equipped with powerful legs, displaying a proportionately greater difference in the length of the forelegs compared to the extenuated hind legs. The feline's head is topped with rounded ears, and a very long, balancing tail completes the puma's physique.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/humpbacked_puma"
+}

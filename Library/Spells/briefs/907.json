@@ -1,0 +1,15 @@
+{
+  "id": 907,
+  "name": "Major Cold",
+  "circle": "Wizard Base",
+  "type": "Attack",
+  "effect": "ice",
+  "wiki": "https://gswiki.play.net/Major_Cold_(907)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Cold",
+  "duration": "Instantaneous",
+  "description": "Major Cold is a ball spell based on the cold element. Training in Elemental Lore, Water increases the spell's damage factor and potential splash targets. Potential splash targets are also affected by Multi Opponent Combat.",
+  "messaging": "This section has not been added yet; please add to it now!",
+  "art": "Spells/907.png"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "lost_soul",
+  "name": "lost soul",
+  "noun": "soul",
+  "level": 91,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead",
+    "extraplanar"
+  ],
+  "zones": [
+    "The Rift"
+  ],
+  "terrain": ["rift"],
+  "carries": [
+    "a gleaming silvery scythe",
+    "a scorched black ball",
+    "a shimmering black shield"
+  ],
+  "look": "The lost soul appears as the flickering shade of a normal humanoid, his face contorted into a soundless, agonized scream. His flesh slowly melts off his frame, bubbling, dripping to the ground, and his clothing turns into rags, dropping off in shreds, until nothing is left but a skeleton with hate-filled red eyes. Slowly the flesh reforms, the clothing regains its form, all in nearly reverse order, until the lost soul is once again whole. Then, horribly, he begins to deteriorate again.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lost_soul"
+}

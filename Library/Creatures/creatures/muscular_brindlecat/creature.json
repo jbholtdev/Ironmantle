@@ -1,0 +1,23 @@
+{
+  "id": "muscular_brindlecat",
+  "name": "muscular brindlecat",
+  "noun": "brindlecat",
+  "level": null,
+  "family": "Feline",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Black Weald"
+  ],
+  "terrain": ["darkwood"],
+  "carries": [],
+  "look": "The muscular brindlecat is a large, tawny brown animal of the cat family with a slender body and long tail. Larger than her cougar and puma cousins, her sleek build disguises her power. Both claws and jaws are to be feared, as the muscular brindlecat strikes quickly with each. Prized for her soft pelt, this feline is a proud and fierce hunter of the great eastern plains.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/muscular_brindlecat"
+}

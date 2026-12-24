@@ -1,0 +1,234 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using Ironmantle.Services;
+
+namespace Ironmantle.ViewModels;
+
+[Flags]
+public enum HudTopic
+{
+    None = 0,
+    Vitals = 1,
+    Mind = 2,
+    Stance = 4,
+    Encumbrance = 8,
+    Status = 16,
+    Hands = 32,
+    Injuries = 64,
+    Effects = 128,
+    Foes = 256,
+    Exits = 512,
+    Room = 1024,
+    Experience = 2048,
+    Timers = 4096,
+    Container = 8192,
+    CreatureStates = 16384,
+    Objectives = 32768,
+    All = 0xFFFF
+}
+
+public sealed record Gauge(double Percent, string Text)
+{
+    public static readonly Gauge Empty = new(0, "--");
+}
+
+public sealed record ActiveEffect(string Id, string Name, bool Harmful, bool Cooldown, double Percent, double StartSeconds, DateTime? EndsAt)
+{
+    public double Remaining(DateTime now) =>
+        EndsAt is { } end ? Math.Max(0, (end - now).TotalSeconds) : double.PositiveInfinity;
+
+    /// <summary>The server sends a percentage once, so scale it down as the timer runs.</summary>
+    public double Fill(DateTime now) =>
+        EndsAt is null || StartSeconds <= 0 ? 100 : Math.Clamp(Percent * Remaining(now) / StartSeconds, 0, 100);
+}
+
+public sealed record Foe(string Id, string Name, string Status, bool IsTarget, bool IsCurrent);
+
+/// <summary>A creature's health and conditions as the game last gave them. Max is 0 when it does not say.</summary>
+public sealed record CreatureVitals(int Health, int Max, IReadOnlyList<string> Flags)
+{
+    public static readonly CreatureVitals Unknown = new(0, 0, []);
+}
+
+/// <summary>The game's own description of a room's surroundings.</summary>
+public sealed record RoomSetting(int Terrain, int Climate, bool Inside);
+
+/// <summary>What the server has told us about the character. Read and written on the UI thread only.</summary>
+public sealed class GameState
+{
+    public const string SpellGroup = "Active Spells";
+    public const string BuffGroup = "Buffs";
+    public const string DebuffGroup = "Debuffs";
+    public const string CooldownGroup = "Cooldowns";
+
+    private HudTopic _pending;
+    private double? _serverOffset;
+
+    public event Action<HudTopic>? Changed;
+
+    public Dictionary<string, Gauge> Vitals { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public Gauge Mind { get; set; } = Gauge.Empty;
+
+    public Gauge Stance { get; set; } = Gauge.Empty;
+
+    public Gauge Encumbrance { get; set; } = Gauge.Empty;
+
+    public HashSet<string> Indicators { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public string LeftHand { get; set; } = string.Empty;
+
+    public string RightHand { get; set; } = string.Empty;
+
+    public string PreparedSpell { get; set; } = string.Empty;
+
+    /// <summary>Body area id to (rank, isScar).</summary>
+    public Dictionary<string, (int Rank, bool Scar)> Injuries { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public Dictionary<string, List<ActiveEffect>> Effects { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public List<Foe> Creatures { get; } = [];
+
+    public Dictionary<string, CreatureVitals> CreatureStates { get; } = [];
+
+    public HashSet<string> TargetIds { get; } = [];
+
+    public string? CurrentTargetId { get; set; }
+
+    // Kept from room to room, unlike the conditions: a familiar walks along with you.
+    private readonly HashSet<string> _friends = [];
+
+    /// <summary>The game describes this creature and has not marked it hostile.</summary>
+    public bool IsFriendly(string id) => _friends.Contains(id) && !TargetIds.Contains(id);
+
+    public void NoteSide(string id, IReadOnlyCollection<string> flags)
+    {
+        if (flags.Contains("hostile"))
+        {
+            _friends.Remove(id);
+        }
+        else if (!flags.Contains("dead"))
+        {
+            _friends.Add(id);
+        }
+    }
+
+    public HashSet<string> Exits { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public string RoomTitle { get; set; } = string.Empty;
+
+    public string RoomId { get; set; } = string.Empty;
+
+    /// <summary>What the ground here is like, as the game numbers it. Null until it says.</summary>
+    public RoomSetting? Setting { get; set; }
+
+    /// <summary>Your bounty, society task and quests, in the game's order.</summary>
+    public List<Objective> Objectives { get; } = [];
+
+    /// <summary>Room text by part: "desc", "objs", "players", "exits".</summary>
+    public Dictionary<string, FeedLineViewModel> RoomParts { get; } = [];
+
+    /// <summary>Experience labels in the order the server first sent them.</summary>
+    public List<(string Id, string Text)> Experience { get; } = [];
+
+    /// <summary>How far through the current level you are.</summary>
+    public double LevelPercent { get; set; }
+
+    public ObservableCollection<FeedLineViewModel> ContainerLines { get; } = [];
+
+    public DateTime RoundtimeEnds { get; private set; }
+
+    public DateTime CastEnds { get; private set; }
+
+    public void Touch(HudTopic topic) => _pending |= topic;
+
+    /// <summary>Raises one change event for everything touched since the last call.</summary>
+    public void Publish()
+    {
+        if (_pending == HudTopic.None)
+        {
+            return;
+        }
+
+        var topics = _pending;
+        _pending = HudTopic.None;
+        Changed?.Invoke(topics);
+    }
+
+    public void Reset()
+    {
+        Vitals.Clear();
+        Mind = Stance = Encumbrance = Gauge.Empty;
+        Indicators.Clear();
+        LeftHand = RightHand = PreparedSpell = string.Empty;
+        Injuries.Clear();
+        Effects.Clear();
+        Creatures.Clear();
+        CreatureStates.Clear();
+        _friends.Clear();
+        TargetIds.Clear();
+        CurrentTargetId = null;
+        Exits.Clear();
+        RoomTitle = RoomId = string.Empty;
+        Setting = null;
+        Objectives.Clear();
+        RoomParts.Clear();
+        Experience.Clear();
+        LevelPercent = 0;
+        ContainerLines.Clear();
+        RoundtimeEnds = CastEnds = default;
+        _serverOffset = null;
+        Touch(HudTopic.All);
+    }
+
+    // Prompt times are whole seconds, rounded down, so the largest offset seen is the closest.
+    public void SyncClock(long serverSeconds)
+    {
+        var offset = serverSeconds - UnixNow();
+        _serverOffset = _serverOffset is { } known && Math.Abs(known - offset) < 5 ? Math.Max(known, offset) : offset;
+    }
+
+    public void SetRoundtime(long serverEnd)
+    {
+        RoundtimeEnds = ToLocal(serverEnd);
+        Touch(HudTopic.Timers);
+    }
+
+    public void SetCastTime(long serverEnd)
+    {
+        CastEnds = ToLocal(serverEnd);
+        Touch(HudTopic.Timers);
+    }
+
+    public static int SecondsLeft(DateTime end, DateTime now) =>
+        end <= now ? 0 : (int)Math.Ceiling((end - now).TotalSeconds - 0.05);
+
+    public IEnumerable<ActiveEffect> EffectsIn(params string[] groups) =>
+        groups.SelectMany(group => Effects.TryGetValue(group, out var list) ? list : []);
+
+    /// <summary>Everything on you, soonest to expire first. A buff the server lists twice shows once.</summary>
+    public List<ActiveEffect> Combined(DateTime now) =>
+        EffectsIn(SpellGroup, BuffGroup, DebuffGroup)
+            .GroupBy(effect => (effect.Harmful, effect.Name))
+            .Select(group => group.MaxBy(effect => effect.Remaining(now))!)
+            .OrderBy(effect => effect.Remaining(now))
+            .ToList();
+
+    public void RefreshTargets()
+    {
+        for (var i = 0; i < Creatures.Count; i++)
+        {
+            var foe = Creatures[i];
+            Creatures[i] = foe with { IsTarget = TargetIds.Contains(foe.Id), IsCurrent = foe.Id == CurrentTargetId };
+        }
+
+        Touch(HudTopic.Foes);
+    }
+
+    private DateTime ToLocal(long serverSeconds) =>
+        DateTime.UtcNow.AddSeconds(serverSeconds - (UnixNow() + (_serverOffset ?? 0)));
+
+    private static double UnixNow() => (DateTime.UtcNow - DateTime.UnixEpoch).TotalSeconds;
+}

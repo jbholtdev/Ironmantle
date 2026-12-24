@@ -1,0 +1,15 @@
+{
+  "id": 702,
+  "name": "Mana Disruption",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Mana_Disruption_(702)",
+  "target": "Single",
+  "damage": "Health",
+  "critical": "Disruption",
+  "duration": "Instantaneous",
+  "description": "Mana Disruption is the most universal Sorcerer Base warding attack spell. It inflicts damage by causing the mana in and around the target to be violently disturbed. There are two damage cycles inflicted: the first is a hitpoint loss, and the other is an injury with additional blood loss. The severity of the strike depends heavily on the warding endroll. In addition, targets that are stunned or similarly incapacitated are more susceptible to damage. Likewise, using the CHANNEL command can potentially increase the overall damage. If channeling, more offensive stances as well as having one or both hands empty also have the potential to increase the damage inflicted. This spell is commonly found in twisted wands.",
+  "messaging": "The severity of the injury(ies) and any status effect(s) are found in the disruption critical table. In the following cast the injury is a rank 2 abdominal critical and a 3-round stun:\nYou trace an intricate sign that contorts in the air while forcefully invoking Mana Disruption...\nYour spell is ready.\nYou gesture at a frost giant.\nWarding failed!\nThe frost giant's stomach muscles ripped apart violently.\nThe frost giant is stunned!\nIn the next example the results are rank 2 wound to the right arm, and the status effect is a 2-round stun. In addition, the Spirit Warding I on the frost giant will be dispelled for 15 seconds:\nMajor bones in the frost giant's right arm crack loudly!\nThe aura about a frost giant begins to waver.\nThe light blue glow leaves a frost giant.\nDispel effect ending\nThe aura about a frost giant returns to normal.",
+  "art": "Spells/702.png"
+}

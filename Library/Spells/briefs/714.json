@@ -1,0 +1,11 @@
+{
+  "id": 714,
+  "name": "Scroll Infusion",
+  "circle": "Sorcerer Base",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Scroll_Infusion_(714)",
+  "duration": "Several minutes",
+  "description": "Scroll Infusion allows a sorcerer to utilize magical runestones to fully harness the magic found within scrolls. Sorcerers able to successfully utilize this spell will be able to increase the incantations found on a scroll many times over, granting the scrolls a much longer life than is normally expected. There are two aspects of scroll infusion: the unlocking of a scroll using unlocking runestones, and the charging of the scroll using both the spell, a charging runestone, and the INFUSE verb. A scroll must be unlocked prior to charging, and scrolls that have been used even once cannot be unlocked (i.e., scrolls must be fresh). An unlocked scroll will continue to accept mana infusions until it has been worn out or locked (from failure). Experience is gained at 10 xp per charge infused, with a 500 xp cap per hour. Success in unlocking a spell is dependent on training in Magic Item Use and",
+  "art": "Spells/714.png"
+}

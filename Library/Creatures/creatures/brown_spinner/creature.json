@@ -1,0 +1,25 @@
+{
+  "id": "brown_spinner",
+  "name": "brown spinner",
+  "noun": "spinner",
+  "level": 9,
+  "family": "Arachnid",
+  "body": "spider",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Citadel"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [],
+  "look": "This servant of the huntress is both guardian and warrior for its mistress. Its brown coloring and smaller size makes it seem less dangerous than other, larger spiders. However, the fine brown hair on its body is probably used to seek out hidden spies, and its spinnaret to immobilize them.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/brown_spinner"
+}

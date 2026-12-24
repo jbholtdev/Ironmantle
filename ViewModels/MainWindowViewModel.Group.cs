@@ -1,0 +1,146 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Avalonia.Threading;
+using Ironmantle.Models;
+using Ironmantle.Services;
+
+namespace Ironmantle.ViewModels;
+
+/// <summary>Your other characters on this PC, one Ironmantle window each.</summary>
+public sealed partial class MainWindowViewModel
+{
+    private const HudTopic SharedTopics = HudTopic.Vitals | HudTopic.Status | HudTopic.Injuries | HudTopic.Room | HudTopic.Timers;
+
+    private readonly LocalGroup _group = new();
+    private readonly Dictionary<string, GroupMember> _members = [];
+    private readonly HashSet<string> _announced = new(StringComparer.OrdinalIgnoreCase);
+    private bool _groupQueued;
+    private GroupCast? _lastCast;
+
+    public event Action? GroupChanged;
+
+    /// <summary>Everyone else, by name. Not this window's own character.</summary>
+    public IReadOnlyList<GroupMember> GroupMembers { get; private set; } = [];
+
+    private void InitializeGroup()
+    {
+        Game.Changed += topics =>
+        {
+            if ((topics & SharedTopics) != 0)
+            {
+                QueueGroupStatus();
+            }
+        };
+        _group.MemberChanged += member => Dispatcher.UIThread.Post(() => OnMember(member));
+        _group.CommandReceived += command => Dispatcher.UIThread.Post(() => OnGroupCommand(command));
+        _group.Start();
+    }
+
+    private void OnMember(GroupMember member)
+    {
+        if (member.Gone || member.Name.Length == 0)
+        {
+            if (_members.Remove(member.Id, out var left))
+            {
+                AppendLines(StatusLines, DimTextBrush, $"{left.Name}'s Ironmantle is no longer linked.");
+            }
+        }
+        else
+        {
+            var isNew = !_members.TryGetValue(member.Id, out var before) || before.Name != member.Name;
+            _members[member.Id] = member;
+            if (!isNew && member.Cast is { } cast && cast.At != before!.Cast?.At)
+            {
+                ShowCast(member, cast);
+            }
+
+            if (isNew)
+            {
+                AppendLines(StatusLines, DimTextBrush, $"{member.Name}'s Ironmantle is linked.");
+            }
+
+            // In the story once each: links come and go when the first window closes.
+            if (isNew && _announced.Add(member.Name))
+            {
+                AppendLines(FeedLines, ScriptAccentBrush, $"* {member.Name}'s Ironmantle is linked. The Group panel shows them; !im sends them commands.");
+            }
+        }
+
+        GroupMembers = _members.Values.OrderBy(other => other.Name, StringComparer.OrdinalIgnoreCase).ToList();
+        GroupChanged?.Invoke();
+    }
+
+    /// <summary>Other windows only see the words of a cast, not which spell it was, so tell them.</summary>
+    private void ShareCast(BattleAct act)
+    {
+        if (act is { From: BattleReader.Me, Effect: { } effect })
+        {
+            _lastCast = new GroupCast(effect, act.To == BattleReader.Me ? string.Empty : act.To, DateTime.UtcNow);
+            QueueGroupStatus();
+        }
+    }
+
+    private void ShowCast(GroupMember member, GroupCast cast)
+    {
+        if (member.RoomId.Length > 0 && member.RoomId == Game.RoomId)
+        {
+            var target = cast.Target.Length == 0 ? member.Id : cast.Target == _group.Id ? BattleReader.Me : cast.Target;
+            Battle.Show(new BattleAct(member.Id, target, cast.Effect));
+        }
+    }
+
+    public void SetLook(string look)
+    {
+        Hud.Look = look;
+        QueueHudSave();
+        QueueGroupStatus();
+        GroupChanged?.Invoke();
+    }
+
+    public void SetHideFriendlies(bool hide)
+    {
+        Hud.HideFriendlies = hide;
+        QueueHudSave();
+        GroupChanged?.Invoke();
+    }
+
+    /// <summary>A burst of game text becomes one message.</summary>
+    private void QueueGroupStatus()
+    {
+        if (_groupQueued)
+        {
+            return;
+        }
+
+        _groupQueued = true;
+        DispatcherTimer.RunOnce(SendGroupStatus, TimeSpan.FromMilliseconds(100));
+    }
+
+    private void SendGroupStatus()
+    {
+        _groupQueued = false;
+        if (_client?.IsConnected != true)
+        {
+            _group.Publish(new GroupMember());
+            return;
+        }
+
+        var health = Game.Vitals.GetValueOrDefault("health", Gauge.Empty);
+        var mana = Game.Vitals.GetValueOrDefault("mana", Gauge.Empty);
+        _group.Publish(new GroupMember
+        {
+            Name = CharacterName,
+            Health = health.Percent,
+            HealthText = health.Text,
+            Mana = mana.Percent,
+            ManaText = mana.Text,
+            Look = Hud.Look,
+            RoomId = Game.RoomId,
+            Indicators = Game.Indicators.Order().ToList(),
+            Injuries = Game.Injuries.OrderBy(injury => injury.Key).Select(injury => new GroupInjury(injury.Key, injury.Value.Rank, injury.Value.Scar)).ToList(),
+            RoundtimeEnds = Game.RoundtimeEnds,
+            Cast = _lastCast
+        });
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "id": 711,
+  "name": "Pain",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "blood",
+  "wiki": "https://gswiki.play.net/Pain_(711)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "No critical damage",
+  "duration": "Instantaneous",
+  "description": "Pain is a warding attack spell that will cause the target extreme amounts of pain resulting in (1) a minimum health loss of 20% of the target's maximum health, and (2) the potential to placing the target in 3 to 7 seconds of roundtime (RT), temporarily incapacitating it. Pain does not cause any critical wounds. A higher warding failure and training in Sorcerous Lore, Necromancy can increase both health loss and the target's RT penalty. Pain is capped at 200 damage per cast. The tables are a product of Gespry's research on Pain.",
+  "messaging": "Damage\nMessaging\nRT\n20%\n{Target} cringes in pain.\n0\n23%\n{Target} shudders in pain.\n26%\n{Target} twists in great pain!\n3\n29%\n{Target} is wracked with painful spasms!\n4\n32%\n{Target} shudders and twists in intense pain!\n6\n35%\n{Target} contorts in excruciating agony!\n7",
+  "art": "Spells/711.png"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "triton_fanatic",
+  "name": "triton fanatic",
+  "noun": "fanatic",
+  "level": 100,
+  "family": "Triton",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Atoll"
+  ],
+  "terrain": ["coast"],
+  "carries": [
+    "a corroded bronze Hammer of Kai"
+  ],
+  "look": "A triton fanatic visibly twitches as he clutches a contorted driftwood fetish within his sigil-gouged fingers, his crazed bloodshot eyes darting to and fro beneath a shredded miter of dark oilskin. The last vestiges of a hair-sewn tunic barely cling to his emaciated form, stained in rust-colored splotches from collar to knee, and lashed together with knots of thick sinew. Branded across his forehead is the image of a broken trident, the forks splayed between his brows.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/triton_fanatic"
+}

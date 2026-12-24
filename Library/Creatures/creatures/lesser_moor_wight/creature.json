@@ -1,0 +1,29 @@
+{
+  "id": "lesser_moor_wight",
+  "name": "lesser moor wight",
+  "noun": "wight",
+  "level": 37,
+  "family": "Wight",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "corporeal undead",
+    "boss"
+  ],
+  "zones": [
+    "Miasmal Forest",
+    "Yegharren Plains"
+  ],
+  "terrain": ["swamp", "grassland", "forest"],
+  "carries": [
+    "a blackened twisted steel longsword"
+  ],
+  "look": "Once beautiful beyond comprehension, the moor wight before you is now as disgusting as it was once charming. The wight has a slender, decaying body hidden by tattered and fading robes. Plainly written across the moor wight's face is an expression of eternal anguish and pain, silently speaking of the horrofic events which unfolded during its life to bring it to this sad state.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lesser_moor_wight"
+}

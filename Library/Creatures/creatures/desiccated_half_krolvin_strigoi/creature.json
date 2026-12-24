@@ -1,0 +1,27 @@
+{
+  "id": "desiccated_half_krolvin_strigoi",
+  "name": "desiccated half-krolvin strigoi",
+  "noun": "strigoi",
+  "level": 61,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Crawling Shore"
+  ],
+  "terrain": ["coast", "cave"],
+  "carries": [
+    "some tattered hide clothing adorned with bone buttons"
+  ],
+  "look": "The corpse-like face of the half-krolvin strigoi bears little resemblance to a living half-krolvin save in its heavy brow and dense brows. Eyes like pits of shadow stare out from the sunken hollows of the strigoi's altered visage, hungry and hateful. The strigoi has yellowed fangs that distend her lips in an ugly fashion. Her motions are distinctly unnatural, fluid in a way that a living being's are not. Appraisal: The half-krolvin strigoi is medium in size, about six feet high in her current state.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/desiccated_half-krolvin_strigoi"
+}

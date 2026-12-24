@@ -1,0 +1,28 @@
+{
+  "id": "hunch_backed_dogmatist",
+  "name": "hunch-backed dogmatist",
+  "noun": "dogmatist",
+  "level": 70,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Temple Wyneb"
+  ],
+  "terrain": ["temple"],
+  "carries": [
+    "a silver-edged black silk sack",
+    "a tarnished invar kaskara"
+  ],
+  "look": "A hunch-backed dogmatist's frail frame has seen many years of toil and abuse. Evidence of such hardship appears in the stooped posture of the dogmatist. A defined hump protrudes from behind the dogmatist's head, easily discerned through layers of clothing and leather armor. The hunch-backed dogmatist's eyes glance frequently from side-to-side, as if constantly waiting for something to appear.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/hunch-backed_dogmatist"
+}

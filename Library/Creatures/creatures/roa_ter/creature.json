@@ -1,0 +1,29 @@
+{
+  "id": "roa_ter",
+  "name": "roa'ter",
+  "noun": "roa'ter",
+  "level": 41,
+  "family": "Worm",
+  "body": "worm",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": "boss",
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Castle Varunar",
+    "Darkstone Castle",
+    "Vornavian Coast",
+    "Czeroth Caverns",
+    "The Hive"
+  ],
+  "terrain": ["cave", "castle", "coast", "tunnels"],
+  "carries": [],
+  "look": "This massive worm is probably over twenty to thirty feet long, making it an easy target to hit, but having incomparable force and strength. Dark red in color, it seems to have no eyes, but its keen sense of smell quickly finds targets.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/roa'ter"
+}

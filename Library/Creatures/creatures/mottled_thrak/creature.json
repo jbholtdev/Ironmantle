@@ -1,0 +1,23 @@
+{
+  "id": "mottled_thrak",
+  "name": "mottled thrak",
+  "noun": "",
+  "level": 8,
+  "family": "Reptilian",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [],
+  "terrain": [],
+  "carries": [],
+  "look": "This mottled thrak looks unnatural, as though some wizard had been meddling with its shape. It looks like a large, 4-foot-long lizard, with a variegated pattern of brown patches covering its body. Its vicious look is only enhanced by the uncomfortably large variety of teeth in its long snout.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/mottled_thrak"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 206,
+  "name": "Tend Lore",
+  "circle": "Major Spiritual",
+  "type": "Utility",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Tend_Lore_(206)",
+  "duration": "60 sec",
+  "description": "Tend Lore is a utility spell that gives the caster +20 ranks of the First Aid skill to TEND wounds or to DIAGNOSE someone. It also reduces the roundtime incurred from tending by 25%. This spell costs six mana to cast, lasts 60 seconds, and gains a benefit from training in Spiritual Lore, Blessings. Tend Lore does not have any effect on skinning.",
+  "messaging": "Start\nYou feel a knowledge of the treatment of injuries flow through you.\nEnd\nYou feel the knowledge of the treatment of injuries dissipate.",
+  "art": "Spells/206.png"
+}

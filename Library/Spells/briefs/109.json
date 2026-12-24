@@ -1,0 +1,11 @@
+{
+  "id": 109,
+  "name": "Dispel Invisibility",
+  "circle": "Minor Spiritual",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Dispel_Invisibility_(109)",
+  "duration": "Instantaneous",
+  "description": "Dispel Invisibility dispels invisibility on all characters and creatures in the room which fail a hidden spirit warding check. Does not work on invisible objects (which are rare).",
+  "art": "Spells/109.png"
+}

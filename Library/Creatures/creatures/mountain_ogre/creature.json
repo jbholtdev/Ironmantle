@@ -1,0 +1,32 @@
+{
+  "id": "mountain_ogre",
+  "name": "mountain ogre",
+  "noun": "ogre",
+  "level": 16,
+  "family": "Ogre",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 8,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Upper Trollfang",
+    "Abbey",
+    "Liath Bheinn and Aillidh Brae"
+  ],
+  "terrain": ["mountain", "forest", "temple", "snow"],
+  "carries": [
+    "a crude pine mattock",
+    "a cudgel",
+    "some full leather",
+    "some unevenly stitched pale leathers"
+  ],
+  "look": "Nearly as big as a large boulder and as thick as the rock in one, the mountain ogre spends the majority of its time pounding around, killing, eating and sleeping, not necessarily in order of importance. Its skin is a blotchy mix of light brown and slate grey, much of which is hidden by its long, matted dirt-brown hair. A huge, protruding lower lip hides the pointed rending teeth of the mountain ogre, and its claws are kept nicely sharpened by constant dragging over the hard rock surfaces.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/mountain_ogre"
+}

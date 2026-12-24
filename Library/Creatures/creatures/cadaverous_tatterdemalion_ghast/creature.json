@@ -1,0 +1,27 @@
+{
+  "id": "cadaverous_tatterdemalion_ghast",
+  "name": "cadaverous tatterdemalion ghast",
+  "noun": "ghast",
+  "level": 101,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Moonsedge"
+  ],
+  "terrain": ["castle"],
+  "carries": [
+    "some faded sackcloth garments"
+  ],
+  "look": "Clad in the dilapidated remains of homespun clothing, the ghast's form is only passingly humanoid. Death has transformed his features, filming over his eyes and leaving him with only a sloughing remnant of a nose. His hind legs are powerfully muscled, but his hands have atrophied into long talons that are unsettlingly spare of flesh. He is a scabrous and unwholesome beast, and the smear of dried blood and effluvia around his mouth hints at distasteful appetites. Appraisal: The tatterdemalion ghast is medium in size and about five feet high in her current state.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/cadaverous_tatterdemalion_ghast"
+}

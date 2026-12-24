@@ -1,0 +1,25 @@
+{
+  "id": "bighorn_sheep",
+  "name": "bighorn sheep",
+  "noun": "sheep",
+  "level": 18,
+  "family": "Caprine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Emerald Forest"
+  ],
+  "terrain": ["forest", "mountain"],
+  "carries": [],
+  "look": "The bighorn sheep's body is compact and muscular with a short, stubby tail. His triangular-shaped head features a narrow pointed muzzle and short, flopppy ears. The fur is almost deerlike in nature and is shaded brown with the occasional whitish rump patches. The sheep's fur is smooth and composed of an outer coat of brittle guard hairs and short, gray, crimped fleece underfur. Atop his head rest two massive brown horns twisted in a full curl. Each looks out of place on the small triangular-shaped head let alone both. Together they form a symmetry that just looks right.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/bighorn_sheep"
+}

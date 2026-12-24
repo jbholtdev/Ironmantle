@@ -1,0 +1,29 @@
+{
+  "id": "zombie",
+  "name": "zombie",
+  "noun": "zombie",
+  "level": 23,
+  "family": "Zombie",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "corporeal undead",
+    "boss"
+  ],
+  "zones": [
+    "Upper Trollfang",
+    "Abandoned Farm"
+  ],
+  "terrain": ["forest", "grassland", "mountain", "snow"],
+  "carries": [
+    "some tattered rags"
+  ],
+  "look": "Pity the poor zombie, an animated corpse abandoned long ago by her creator. The skin of the zombie has turned a sickly grey, her clothing hangs in tattered ribbons, and she barely keeps control over her death-stiffened muscles. Her mouth, once sewn shut to hold the salt necessary in the animation process, has broken open again, salt dribbling from the parched, thread-covered lips. The zombie verbally threatens and attacks anyone she believes may interfere with her quest to return to the grave.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/zombie"
+}

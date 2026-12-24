@@ -1,0 +1,32 @@
+{
+  "id": "greater_spider",
+  "name": "greater spider",
+  "noun": "spider",
+  "level": 8,
+  "family": "Arachnid",
+  "body": "spider",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Graveyard",
+    "Vornavian Coast",
+    "Crystal Caves",
+    "Sea Caverns"
+  ],
+  "terrain": ["cave", "graveyard", "coast", "tunnels"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a completely severed left foreleg"
+  ],
+  "look": "With a spread of nearly eight feet from leg-tip to leg-tip, the greater spider needs fear little as she squats, silent and deadly in her massive web. Shockingly fast for all her bulk, she responds instantly to any vibration along the thousand strands of the web she controls. Her glossy black carapace glistens with the lustre of fine onyx and her multiple eyes stare out at the world with cunning and patience.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/greater_spider"
+}

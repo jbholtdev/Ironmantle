@@ -1,0 +1,25 @@
+{
+  "id": "three_toed_tegu",
+  "name": "three-toed tegu",
+  "noun": "tegu",
+  "level": 33,
+  "family": "Reptilian",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Teorainn Dale"
+  ],
+  "terrain": ["forest", "mountain"],
+  "carries": [],
+  "look": "Despite its lumbering appearance, this heavily plated creature can show surprising bursts of speed. Each of the three toes on the tegu's forelegs are incredibly sharp, capable of slicing through the toughest hide. The armored tail of this male tegu is tipped with pointy spikes.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/three-toed_tegu"
+}

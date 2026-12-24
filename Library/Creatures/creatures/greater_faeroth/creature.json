@@ -1,0 +1,26 @@
+{
+  "id": "greater_faeroth",
+  "name": "greater faeroth",
+  "noun": "faeroth",
+  "level": 50,
+  "family": "Faeroth",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Gyldemar Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [],
+  "look": "The greater faeroth looks as though he might be a relative to a yeti, although his fur is a mottled dingy brown and carries a pungent stench. Similar to its lesser cousin, the greater faeroth stands on mighty forelimbs that lift his entire body into the air. Much more powerful hind legs dangle with sharp, filthy claws extruding. The beast stands at least seven feet tall, with a face that might look human if not for the heavy brow and deeply set eyes. Black lips curl over ivory white teeth that appear to drip some sort of vile green liquid.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/greater_faeroth"
+}

@@ -1,0 +1,15 @@
+{
+  "id": 709,
+  "name": "Grasp of the Grave",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "bind",
+  "wiki": "https://gswiki.play.net/Grasp_of_the_Grave_(709)",
+  "target": "Room",
+  "damage": "Hitpoint",
+  "critical": "Grapple",
+  "duration": "Instantaneous",
+  "description": "AOE/Multi-target spells underwent a revamp in December 2020. Until this article is updated, be sure to read the saved posts When CAST, Grasp of the Grave causes 5-6 arms to emerge and immediately attempt to pull all non-flying targets to the ground. Most arms appear as a singular \"arm,\" but there is a 25% chance to get a \"pair of arms,\" which is beneficial to those with Sorcerous Lore, Necromancy training. Grasp of the Grave uses a standard maneuver roll, with the caster getting a bonus based upon their sorcerer spell ranks, and Aura and Wisdom stat bonuses. Defenders get a bonus based upon Dodge ranks, Agility and Dexterity stat bonuses, but are also subject to a 5% chance of fumbling. In addition, defenders get a 1% chance to dodge regardless of anything else. A failed attempt to avoid the arms will result in the Staggered status condition, and a knockdown if the target isn't already p",
+  "messaging": "Cast\nYou gesture at a triton combatant.\nNumerous grotesque limbs in varying states of decay suddenly burst out of the floor! With startling speed and ferocity, the arms grab at whatever they can!\nThe arms snatch viciously at a triton magus and drag her down to the floor!\nThe arms snatch viciously at a triton combatant and drag her down to the floor!\nThe arms snatch viciously at a water elemental and drag it down to the floor!\nA gnarled arm quickly snatches at a triton combatant, holding her down before retreating into the floor!\nA pair of three-fingered arms quickly snatch at a triton combatant, holding her down before retreating into the floor!\nA fleshless arm quickly snatches at a triton combatant, holding her down before retreating into the floor!\nA decayed arm thrashes about briefly before decaying into dust.\nA pair of putrid arms thrash about briefly before decaying into dust.\nSTOP\n>stop 709\nA a fleshless arm flails briefly before decaying into dust.\nA a bloody arm flails briefly before decaying into dust.",
+  "art": "Spells/709.png"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "black_bear",
+  "name": "black bear",
+  "noun": "bear",
+  "level": 16,
+  "family": "Bear",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Neartofar Forest",
+    "Lysierian Hills",
+    "Slope"
+  ],
+  "terrain": ["forest", "tunnels"],
+  "carries": [],
+  "look": "The black bear is a medium sized bear with a body about six feet long and appears to weigh around 440 pounds. Mostly blackish in color, asone would expect from a black bear, its muzzle is somewhat lighter and a distinct V-shaped patch of cream colored fur can be found on the chest. Also of note are the ears which appear much larger than those of other bears.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/black_bear"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 1011,
+  "name": "Song of Peace",
+  "circle": "Bard Base",
+  "type": "Utility",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Song_of_Peace_(1011)",
+  "duration": "As long as the Bard is singing the song",
+  "description": "Song of Peace creates a minor sanctuary where all creatures and players are held passive due to the soothing rhythmic sounds of the song. While this spell is in effect, most creatures will avoid entering the area of the spell. Persons or creatures that are in the area will not be able to attack or steal from others. Any unfriendly creature in the room above the caster's level will contribute (based on level difference) to the failure chance of the spell. Additionally, any unfriendly creatures in the room that are equal to or less than the caster's level (but no more than 10 levels below the caster's) will contribute a small amount to the failure chance of the spell. Training in Mental Lore, Telepathy will reduce the failure chance of the spell. Minor demons are beasts of chaos that are capable of interfering with a Song of Peace. Imps can even break existing sanctuaries created by Song o",
+  "messaging": "Success:\nYou change your tune slightly, adding the element for Song of Peace to your song...\nYour spellsong is ready.\nYou weave another verse into your harmony.\nA sense of peace and calm settles over the area.\nFailure:\nYou attempt to sing a peaceful song but instead you are overwhelmed with aggression!\nFailure Due To Minor Demon Interference, First Cast:\nYou attempt to sing a peaceful song but the chaotic nature of an agitated frosty white imp interferes with your song so that the words warp to bear no meaning.\nFailure Due To Minor Demon Interference, Subsequent Casts:\nYou strain to sing your peaceful song, but some force in the area warps your words so they bear no meaning!",
+  "art": "Spells/1011.png"
+}

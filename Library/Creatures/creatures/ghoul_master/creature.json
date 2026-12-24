@@ -1,0 +1,32 @@
+{
+  "id": "ghoul_master",
+  "name": "ghoul master",
+  "noun": "master",
+  "level": 16,
+  "family": "Ghoul",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 7,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "The Graveyard",
+    "Plains of Bone"
+  ],
+  "terrain": ["graveyard", "tunnels", "desert"],
+  "carries": [
+    "a battered wooden shield",
+    "a metal aventail",
+    "a wooden shield",
+    "some black double chain",
+    "some double chain"
+  ],
+  "look": "Broader and taller then the more common ghouls, this one stands with some cold bearing of command and power. Tattered rags of velvet and silk still drape the corrupt form and a keen light of evil will and force dominates the ruined face now rotting and festered. The aura of its power tingles along your nerves and brings a cold sweat to your brow as you gaze into eyes, now vacant, which seem to stare back at you with cruel disdain. The ghoul master is large in size and about seven feet high in its current state.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ghoul_master"
+}

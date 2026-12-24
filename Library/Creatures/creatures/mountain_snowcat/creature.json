@@ -1,0 +1,26 @@
+{
+  "id": "mountain_snowcat",
+  "name": "mountain snowcat",
+  "noun": "snowcat",
+  "level": 3,
+  "family": "Feline",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Upper Dragonsclaw",
+    "Southern Snowfields"
+  ],
+  "terrain": ["mountain", "snow"],
+  "carries": [],
+  "look": "With its distinctive markings, the reclusive mountain snowcat is endowed with an almost uncanny ability to blend into the rocky vastness she inhabits. Adapted to living in the rugged mountains, she has large forepaws, short forelimbs, well-developed chest muscles and a long, elegant tail. Smaller than her cousin the snow leopard, the snowcat's fur shows many of the same beautiful combinations of dark spots that mark the snow leopards. Small ears crown the snowcat's head.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/mountain_snowcat"
+}

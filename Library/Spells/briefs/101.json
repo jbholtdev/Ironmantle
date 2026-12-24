@@ -1,0 +1,11 @@
+{
+  "id": 101,
+  "name": "Spirit Warding I",
+  "circle": "Minor Spiritual",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Spirit_Warding_I_(101)",
+  "description": "Spirit Warding I provides a base bonus of +10 to spiritual target defense and bolt spell defensive strength. This spell is commonly known as \"light blues\" for its visual effect.",
+  "messaging": "Cast\nA light blue glow surrounds (target).\nExpiration\nThe light blue glow leaves (target).",
+  "art": "Spells/101.png"
+}

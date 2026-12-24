@@ -1,0 +1,11 @@
+{
+  "id": 114,
+  "name": "Unpoison",
+  "circle": "Minor Spiritual",
+  "type": "Utility",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Unpoison_(114)",
+  "duration": "Instantaneous",
+  "description": "Unpoison will remove one poison from a given target.",
+  "art": "Spells/114.png"
+}

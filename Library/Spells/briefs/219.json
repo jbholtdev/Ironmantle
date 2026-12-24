@@ -1,0 +1,11 @@
+{
+  "id": 219,
+  "name": "Spell Shield",
+  "circle": "Major Spiritual",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Spell_Shield_(219)",
+  "description": "Spell Shield is a defensive enhancement spell. It provides a bonus of +30 to bolt spell defensive strength and spiritual target defense. This spell is selfcast only.",
+  "messaging": "Start:\nAn opalescent aura surrounds you.\nEnd:\nThe opalescent aura fades from around you.",
+  "art": "Spells/219.png"
+}

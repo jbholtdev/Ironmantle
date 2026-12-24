@@ -1,0 +1,10 @@
+{
+  "id": 725,
+  "name": "Minor Summoning",
+  "circle": "Sorcerer Base",
+  "type": "Utility",
+  "effect": "void",
+  "wiki": "https://gswiki.play.net/Minor_Summoning_(725)",
+  "description": "In one swift motion, the demonologist pierces the veil between valences, seeks a suitable being to enslave for menial chores, pulls them through the tear, and finally links them to their original existence so they may be returned there. Runes are used as the focus for this magic, and more complex runes can be used to target more specific archetypes of minor demons. Once summoned into this realm, these servants are capable of performing a myriad of utility functions such as carrying the sorcerer's eye which will allow them to see remotely. Other highlights include carrying objects, silvers, and mana, or finding and delivering messages to other characters, and even guarding their master's pockets from thieves. Demons summoned by this spell are not dangerous unless retaliating at a pickpocket, and otherwise cannot participate in the combat system.",
+  "art": "Spells/725.png"
+}

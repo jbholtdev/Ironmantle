@@ -1,0 +1,38 @@
+{
+  "id": "frost_giant",
+  "name": "frost giant",
+  "noun": "giant",
+  "level": 38,
+  "family": "Giant",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 15,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Glatoph",
+    "Icemule Trail",
+    "Sleeping Lady Mountains",
+    "Ice Plains"
+  ],
+  "terrain": ["snow", "cave"],
+  "carries": [
+    "a frost-covered battle axe",
+    "a frost-covered battle-axe",
+    "a fur-lined horned helm",
+    "a horned helm",
+    "a massive ice club",
+    "a morning star",
+    "an ice spear",
+    "some brigandine armor"
+  ],
+  "look": "Standing more than twice as tall as the tallest giantman, the frost giant trails frost and snow in his wake. Seemingly carved from living ice and snow, icy blue eyes set beneath a heavily furrowed brow and a tangled mop of icy blue hair provide a splash of color against the frost giant's dull white frost-covered skin.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/frost_giant"
+}

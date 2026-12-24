@@ -1,0 +1,11 @@
+{
+  "id": 401,
+  "name": "Elemental Defense I",
+  "circle": "Minor Elemental",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Elemental_Defense_I_(401)",
+  "description": "Elemental Defense I is a defensive enhancement spell. It is often referred to as silveries. It provides a boost of +5 to defensive strength and elemental target defense.",
+  "messaging": "Start\nA silvery luminescence surrounds you.\nEnd\nThe silvery luminescence fades from around you.",
+  "art": "Spells/401.png"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fire_ogre",
+  "name": "fire ogre",
+  "noun": "ogre",
+  "level": 28,
+  "family": "Ogre",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 10,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Volcanic Flats"
+  ],
+  "terrain": ["volcano"],
+  "carries": [
+    "a deep black spiked flail",
+    "a scorched black oak-hafted flail"
+  ],
+  "look": "Easily three times as large as the largest giantman, this brutish creature glares about with fire red eyes. The fire ogre has black, soot-covered skin and fiery orange hair. Steam pours from her nose as she flexes her massive claws.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/fire_ogre"
+}

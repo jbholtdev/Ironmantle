@@ -1,0 +1,23 @@
+{
+  "id": "colossal_boreal_undansormr",
+  "name": "Colossal boreal undansormr",
+  "noun": "undansormr",
+  "level": 111,
+  "family": "Worm",
+  "body": "worm",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 45,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [],
+  "look": "Gleaming scales protect the vermiform body of a colossal boreal undansormr. Most of the undansormr's natural armor is of cinereous hue, but there are occasional glints of striking teal or shocking blue, especially along the creature's raised spine. the undansormr's visage boasts a trio of glowing amber eyes. The two smaller ones are laterally placed, while the largest dominates the center of the undansormr's serpentine head. More eyes dot the sinuous length of the beast, though with less regular configuration and sizing.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/Colossal_boreal_undansormr"
+}

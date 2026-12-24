@@ -1,0 +1,15 @@
+{
+  "id": 135,
+  "name": "Searing Light",
+  "circle": "Minor Spiritual",
+  "type": "Attack",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Searing_Light_(135)",
+  "target": "Multi-target",
+  "damage": "HP, Critical",
+  "critical": "Plasma",
+  "duration": "Instantaneous",
+  "description": "Spiritual magic is closely aligned with light. In fact, the Spirit Realm is teeming with areas that are overwhelmingly bright. It is this powerful light that the spiritual caster is able to summon with the Searing Light spell. An enormous flash of brilliant light fills the area, subjecting all potential targets to a warding check. Failure results in light to moderate plasma damage, disorientation, and for those targets that can see, blinding flash burns to their eyes. This blinding effect has a 90% chance to cause the target to lose any PREPAREd spell, as well as suffer immense difficulty casting any newly prepared spell. Additionally, it is much easier to evade, block and parry the attacks of a blinded target and to avoid maneuvers that they attempt. The direct damage from this spell is typically not deadly; however, extremely high endrolls can result in fatal criticals. While creatures",
+  "messaging": "Cast (open hands)\nYou hold your two open hands before you, fingers splayed, as a brilliant white ball of light forms between them. When the ball glows so brightly that it begins to singe your skin, you unleash the radiance before you and it instantaneously spreads throughout the entire area!\nCast (runestaff)\nA brilliant white ball of light forms just above the top of your crimson orase runestaff. It quickly grows in size until you lightly jerk your runestaff, causing the radiance to instantaneously spread throughout the entire area!\nThe radiant burst of light engulfs a crested basilisk!\nWarding failed!\nThe bright light sears the basilisk for 10 damage!\nFiery blast of plasma blows the crested basilisk's leg into a bloody spray!\nThe crested basilisk screams loudly as it drops to the ground in agony and favors its mangled left hind leg.\nThe crested basilisk is stunned!\nFlash burns to eye momentarily blind the crested basilisk.\nThe radiant burst of light engulfs a black centaur ranger!\nThe bright light sears the ranger for 10 damage!\nSkin and muscle roasted away leaving the ribs exposed on the black centaur ranger's back!\nThe black centaur ranger is stunned!\nFlash burns to eye momentarily blind the black centaur ranger.\nExpiration\nA black centaur ranger steadies himself as he recovers from his blindness.\nBackground:",
+  "art": "Spells/135.png"
+}

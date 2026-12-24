@@ -1,0 +1,32 @@
+{
+  "id": "krolvin_warfarer",
+  "name": "krolvin warfarer",
+  "noun": "warfarer",
+  "level": 25,
+  "family": "Krolvin",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Sea Caves",
+    "Lysierian Hills",
+    "Luinne Bheinn"
+  ],
+  "terrain": ["coast", "forest", "mountain", "cave"],
+  "carries": [
+    "a falchion",
+    "a reinforced shield",
+    "some full leather"
+  ],
+  "look": "As tall as the average human, the warfarer has the characteristic long-fingered hands and sturdy musculature that denote most of the krolvin race. The warfarer also sports the trademark grey-blue skin and thick, coarse, white hair covers his head and spreads across his shoulders and down his back.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/krolvin_warfarer"
+}

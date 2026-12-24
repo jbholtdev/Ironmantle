@@ -1,0 +1,12 @@
+{
+  "id": 230,
+  "name": "Spiritual Abolition",
+  "circle": "Major Spiritual",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Spiritual_Abolition_(230)",
+  "target": "Single target",
+  "duration": "Instantaneous",
+  "description": "Spiritual Abolition weakens the target's connection to the lesser spirits. This results in a random number of spells being dispelled from the target. Spiritual spells will be dispelled before spells from other spheres of magic. Diligent training in the Major Spiritual spell circle helps to increase the minimum number of spells dispelled. Caster and target levels are also factored in determining the number of spells dispelled. At minimum, two spells will be dispelled (provided at least two spells are active on the target). For purposes of determining sphere nativity, hybrid spell circles are considered to be in all spheres for which they are connected. That is, Empath spells are in-sphere for Spiritual and Mental, while Sorcerer spells are in-sphere for Spiritual and Elemental. The benefit from overtraining in the Major Spiritual circle is not capped at level. For each spell dispelled, th",
+  "art": "Spells/230.png"
+}

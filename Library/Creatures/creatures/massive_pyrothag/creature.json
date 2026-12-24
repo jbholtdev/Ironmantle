@@ -1,0 +1,29 @@
+{
+  "id": "massive_pyrothag",
+  "name": "massive pyrothag",
+  "noun": "pyrothag",
+  "level": 58,
+  "family": "Pyrothag",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 10,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "magical",
+    "element based"
+  ],
+  "zones": [
+    "Volcano"
+  ],
+  "terrain": ["volcano"],
+  "carries": [
+    "a massive glaes club"
+  ],
+  "look": "The pyrothag is a huge creature, towering over the tallest of giantmen. Scorched black by the heat of its environment, its thick skin protects it from blows and the hostile lava flows. The most striking thing aside from its size, is the lack of facial features. A smooth face matching its smooth black skin leaves one wondering how such a thing could have evolved.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/massive_pyrothag"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "black_forest_ogre",
+  "name": "black forest ogre",
+  "noun": "ogre",
+  "level": 60,
+  "family": "Ogre",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 10,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Blighted Forest",
+    "Aradhul Road"
+  ],
+  "terrain": ["darkwood", "forest"],
+  "carries": [
+    "a rust-covered dhara",
+    "a rust-covered kite shield",
+    "some dusty leather armor"
+  ],
+  "look": "A black forest ogre plods through the countryside, her immense arm and leg muscles rippling with each wide step. An oversized, slavering lower jaw and two long, pointed, lower teeth give the ogre a constant toothy sneer. The thick bones of her protruding forehead shade beady black eyes, and if there is any intelligence in those eyes, it is completely obscured by the black forest ogre's vicious malevolence. Short, coal black hair covers the creature's body and appendages, though in many places the hair is broken by long, deep scars.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/black_forest_ogre"
+}

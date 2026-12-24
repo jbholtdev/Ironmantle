@@ -1,0 +1,15 @@
+{
+  "id": 720,
+  "name": "Implosion",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "void",
+  "wiki": "https://gswiki.play.net/Implosion_(720)",
+  "target": "Single or Room",
+  "damage": "{{{dtype}}}",
+  "critical": "Impact",
+  "duration": "Instantaneous",
+  "description": "Implosion creates a violent tear in the fabric of the material word, causing an evacuation of all of the air around the target(s), subjecting them to vacuum injuries. This is especially horrific to the target who is next to the empty fissure, but can be damaging and disorienting to others within the vicinity.",
+  "messaging": "You gesture at a cardboard cutout big ugly kobold.\nWith an abrupt and splitting report, the very air behind a cardboard cutout big ugly kobold collapses inward, leaving behind a sucking void of fathomless, unutterable darkness.\nThe cutout big ugly kobold violently recoils from the void, flattening itself to the ground!\nCaught in its ambit, a cardboard cutout big ugly kobold is jerked back toward the void's sucking maw!\nThe void's inexorable draw ravages a cardboard cutout big ugly kobold for 400 damage!\nRight arm explodes into thousands of pieces!\nBlow to abdomen breaks the cutout big ugly kobold almost in two!\nThe cutout big ugly kobold keels over and twitches on the ground a few times before dying.\nA nauseating, subsonic thrum accompanies a sudden fracturing around the void as it splits wider and warps the air around it!\nA cardboard cutout white spider is buffeted by the turbulent winds spiraling inward to the void and is knocked to the ground.\nA cardboard cutout white spider is disoriented.\nA cardboard cutout ice spider is buffeted by the turbulent winds spiraling inward to the void and is knocked to the ground.\nEye bursts and decompression takes most of the cutout ice spider's head with it!\nThe cutout ice spider's body jerks one last time and dies.\nA cardboard cutout war griffin is buffeted by the turbulent winds spiraling inward to the void.\nBlood vessels in eyes burst!\nA cardboard cutout war griffin is disoriented.",
+  "art": "Spells/720.png"
+}

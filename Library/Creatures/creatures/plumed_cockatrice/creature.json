@@ -1,0 +1,25 @@
+{
+  "id": "plumed_cockatrice",
+  "name": "plumed cockatrice",
+  "noun": "cockatrice",
+  "level": 13,
+  "family": "Basilisk",
+  "body": "hybrid",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Neartofar Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [],
+  "look": "A smaller relative of the basilisk, the plumed cockatrice has a snake-like body, plumes of feathers spearing up from its head, dapple grey wings, and short, stout legs. Its cold, penetrating gaze is not nearly as deadly as that of its larger cousin but the plumed cockatrice should not be treated lightly. Its vicious use of its sharp beak and raking claws make it a fierce opponent even in the best of situations.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/plumed_cockatrice"
+}

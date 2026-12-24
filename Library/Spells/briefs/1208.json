@@ -1,0 +1,11 @@
+{
+  "id": 1208,
+  "name": "Mindward",
+  "circle": "Minor Mental",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Mindward_(1208)",
+  "description": "Mindward protects from mental warding spells. It provides a bonus of +20 to mental target defense. the spell provides a bonus of +1 to mTD for every 2 Minor Mental spell ranks above 8, up to a maximum of +40 at 48 spell ranks. Overtraining in Minor Mental spell ranks does not yield additional bonus past the caster's level. When Mindward is cast upon others, the bonus is a flat +20 MTD.",
+  "messaging": "Initial Cast:\npre 1208\nYou fold your hands and deeply intone a sonorous mantra, focusing your mind upon the Mindward spell...\nYour spell is ready.\n>cast\nYou gesture.\nYou feel your forehead pulse as your mind hardens to deter invading thoughts.\nInitial Cast, third person view utilizing the character's eye color:\nA series of [eye color] lines spirals outward from the center of Person's forehead, but quickly fade away.\nWearing Off:\nYou feel your forehead pulse as your mind relaxes.\nWearing Off, third person view utilizing the character's eye color:\nA series of [eye color] lines suddenly appears on Person's face, quickly racing towards the center of his forehead before detaching and dissipating in the air.",
+  "art": "Spells/1208.png"
+}

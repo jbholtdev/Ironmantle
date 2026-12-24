@@ -1,0 +1,29 @@
+{
+  "id": "vvrael_destroyer",
+  "name": "Vvrael destroyer",
+  "noun": "destroyer",
+  "level": 108,
+  "family": "Vvrael",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "extraplanar",
+    "anti mana"
+  ],
+  "zones": [
+    "The Rift"
+  ],
+  "terrain": ["rift"],
+  "carries": [
+    "a crackling black steel maul",
+    "some acid-pitted black steel full plate"
+  ],
+  "look": "A Vvrael destroyer can be found in the Scatter in the Rift. This is a greater servant of the Vvrael, sent to dispatch the strongest of their foes. These are warrior type creatures; very powerful and highly destructive. A strong jawline and shrewd, narrowed eyes are prominent in the features of the Vvrael destroyer's countenance, creating of his mouth a severe line and of his gaze an openly vicious stare. All the malice caught in the creature's eyes make promises to be answered by the muscular, though ephemeral physique obvious even below his segmented pieces of armor. Despite the bulk of his form, the destroyer moves with the militant grace of a seasoned warrior, precise and purposeful.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/vvrael_destroyer"
+}

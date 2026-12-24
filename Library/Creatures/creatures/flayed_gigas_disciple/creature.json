@@ -1,0 +1,26 @@
+{
+  "id": "flayed_gigas_disciple",
+  "name": "flayed gigas disciple",
+  "noun": "disciple",
+  "level": 113,
+  "family": "Gigas",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 30,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [
+    "a crude wooden cudgel",
+    "a tattered hide cloak painted with dark sigils"
+  ],
+  "look": "A flayed gigas disciple is a hugely imposing figure. His monumental physique is all the more evident because his skin has been torn away, revealing wet and weeping tendons and raw muscle beneath. With no lips to conceal his teeth, the disciple appears to be ever grinning, but above his ruined nose are scarlet eyes ablaze with hateful zeal. A flayed gigas disciple wears a hooded shroud, ragged and threadbare, that is stained through with his own blood.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/flayed_gigas_disciple"
+}

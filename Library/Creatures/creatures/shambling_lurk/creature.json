@@ -1,0 +1,28 @@
+{
+  "id": "shambling_lurk",
+  "name": "shambling lurk",
+  "noun": "lurk",
+  "level": 95,
+  "family": "Zombie",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Shadow of the Sanctum"
+  ],
+  "terrain": ["temple", "desert"],
+  "carries": [
+    "a case of sporadic convulsions",
+    "some rotting sun-bleached garb"
+  ],
+  "look": "Not dead so long that its body has begun to lose the unwinnable war against decay, a shambling lurk is firmly in the grip of rigor mortis. Its face is paralyzed in a slack-jawed smile that reveals broken teeth and a dry and swollen tongue. From the viridian firelight dancing in its eyes, it is clear that it is beyond the services of a cleric, except perhaps to grant the blessing of a swift release.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/shambling_lurk"
+}

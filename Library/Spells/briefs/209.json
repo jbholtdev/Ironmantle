@@ -1,0 +1,12 @@
+{
+  "id": 209,
+  "name": "Untrammel",
+  "circle": "Major Spiritual",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Untrammel_(209)",
+  "duration": "Instantaneous",
+  "description": "Untrammel allows the caster to dispel webs. Also, when used directly on webbing spiders, it prevents them from spinning more webs, subject to a warding roll. Fine opaline dust can be created by cleric and empath alchemists to dispel webs without training in Magic Item Use.",
+  "messaging": "Persistent lore effect cast start\nA faint slick sheen makes the air about you visible for the briefest of moments, then sinks into you and disappears.\nPersistent lore effect in action\nCaster gestures at Cleric.\nCloudy wisps swirl about Cleric.\nWarding failed!\nThe air about Cleric shifts abruptly, taking on an opalescent sheen that attempts to resist the web!\nThe wisps solidify into thick strands of webbing that tighten about his body!\nPersistent lore effect end\nThe air shivers about you, glistening faintly before stilling to normalcy.\nPreventing a spider from webbing\nThe spider quivers as its abdomen shrinks slightly.\nMessaging saying that the spider can web again\nThe abdomen of the greater spider swells, apparently full of silk.",
+  "art": "Spells/209.png"
+}

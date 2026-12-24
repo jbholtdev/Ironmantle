@@ -1,0 +1,11 @@
+{
+  "id": 606,
+  "name": "Phoen's Strength",
+  "circle": "Ranger Base",
+  "type": "Offensive",
+  "effect": "blade",
+  "wiki": "https://gswiki.play.net/Phoen%27s_Strength_(606)",
+  "description": "Phoen's Strength provides a base bonus of +10 to melee attack strength by boosting Strength Bonus (but does not directly enhance the Strength stat.) Phoen's Strength may not be cast indoors unless combined with Nature's Touch (625). The Strength enhancement will reduce encumbrance. The Strength enhancement will reduce ranged weapon roundtime. (Both COCKing and FIRing) This spell is selfcast only.",
+  "messaging": "Start\nYour body suddenly fills with a warm strength.\nEnd\nYou feel the inner strength leave you.",
+  "art": "Spells/606.png"
+}

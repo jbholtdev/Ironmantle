@@ -1,0 +1,39 @@
+{
+  "id": "greater_orc",
+  "name": "greater orc",
+  "noun": "orc",
+  "level": 8,
+  "family": "Orc",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Citadel",
+    "Upper Trollfang",
+    "Foothills of Zeltoph",
+    "Vornavian Coast",
+    "Cairnfang"
+  ],
+  "terrain": ["forest", "mountain", "cave", "castle"],
+  "carries": [
+    "a chain hauberk",
+    "a mace",
+    "a scimitar",
+    "a short sword",
+    "a war mattock",
+    "a wooden shield",
+    "some cuirbouilli leather",
+    "some double chain",
+    "some double leather"
+  ],
+  "look": "Taller than a human and of substantially heavier build, the greater orc is a solid mass of bone and gristle. Red-rimmed eyes glare angrily out from under a thick bony forehead. Irregular clumps of rank hair cover its body and head. Its arms resemble thick and twisted tree trunks, ending in ragged claws crusted with dried gore.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/greater_orc"
+}

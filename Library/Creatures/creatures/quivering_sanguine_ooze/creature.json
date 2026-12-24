@@ -1,0 +1,23 @@
+{
+  "id": "quivering_sanguine_ooze",
+  "name": "Quivering sanguine ooze",
+  "noun": "ooze",
+  "level": 107,
+  "family": "Ooze",
+  "body": "blob",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 12,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [],
+  "look": "A quivering sanguine ooze is a vast blob of partially coagulated goop that wobbles and squelches its way across the ground, leaving behind a sticky crimson trail. Suspended within is a constellation of detritus and bones, some still with flesh attached. Dripping pseudopods test the air, suggesting that the ooze bears at least rudimentary intelligence, though hopefully not enough to consider its abominable state.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/Quivering_sanguine_ooze"
+}

@@ -1,0 +1,11 @@
+{
+  "id": 1202,
+  "name": "Iron Skin",
+  "circle": "Minor Mental",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Iron_Skin_(1202)",
+  "description": "Iron Skin transforms the caster's skin into a thick hide that acts like armor. It provides a bonus to AsG when wearing robes (AsG 2). The caster gains the defensive benefits of wearing heavier armor without suffering the penalties. Wearing any armor heavier than robes (AsG 2) will completely nullify this effect! The base effect is to create a full leather equivalent (Armor Subgroup (AsG) 6), and can be increased to more powerful armor with training. The AsG increases by one according to seed 1 of one fifth the caster's ranks in Mental Lore, Transformation. Monks also receive an innate bonus to the AsG of seed 1 of one fifth the caster's level. For example, a level 15 Monk (15/5 = 3, seed 1 gives a bonus of 2) with 5 ranks of Mental Lore, Transformation (5/5 = 1, seed 1 gives a bonus of 1) can cast Iron Skin to create the equivalent of leather breastplate (AsG 9 = 6 +2 + 1). This spell is",
+  "messaging": "Leather Armor Group (Asg 6/7/8):\nYou feel your skin grow tight all across your body and your complexion takes on a leathery quality.\nScale Armor Group (AsG 9/10/11/12):\nYou feel your skin grow tight all across your body and your complexion takes on a scaly quality.\nChain Armor Group (AsG 13/14/15/16):\nYou feel your skin grow tight all across your body and your complexion takes on a rippled quality.\nPlate Armor Group (AsG 17+):\nYou feel your skin grow tight all across your body and your complexion takes on a metallic quality.\nWearing Off:\nYou feel the tension in your skin ease and notice that your complexion returns to normal.",
+  "art": "Spells/1202.png"
+}

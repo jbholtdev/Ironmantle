@@ -1,0 +1,30 @@
+{
+  "id": "csetairi",
+  "name": "csetairi",
+  "noun": "csetairi",
+  "level": 81,
+  "family": "Csetairi",
+  "body": "hybrid",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "magical"
+  ],
+  "zones": [
+    "The Rift"
+  ],
+  "terrain": ["rift"],
+  "carries": [
+    "a green-black spiked collar",
+    "a green-black spiked helm",
+    "a razor-sharp green-black scimitar"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/csetairi"
+}

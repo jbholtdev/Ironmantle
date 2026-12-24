@@ -1,0 +1,11 @@
+{
+  "id": 1616,
+  "name": "Vigor",
+  "circle": "Paladin Base",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Vigor_(1616)",
+  "description": "Vigor endows the Paladin with great vitality, allowing him to last longer in battle by increasing Constitution by +4. Training in additional Paladin spell ranks yields an additional +1 bonus for every 4 Paladin spells known above 16, to a maximum of +10 at 40 spell ranks. This spell also provides a bonus to Maximum Health Points (HP) equal to twice the Constitution bonus beginning at +8, with a maximum of +20 at 40 spell ranks. This spell is selfcast only.",
+  "messaging": "Cast\nThe blood in your veins thickens and pulses with renewed life!\nExpiration\nYou feel slightly weakened as the blood in your veins thins.",
+  "art": "Spells/1616.png"
+}

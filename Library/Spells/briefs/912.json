@@ -1,0 +1,13 @@
+{
+  "id": 912,
+  "name": "Call Wind",
+  "circle": "Wizard Base",
+  "type": "Attack",
+  "effect": "wind",
+  "wiki": "https://gswiki.play.net/Call_Wind_(912)",
+  "target": "Ungrouped",
+  "duration": "Special",
+  "description": "AOE/Multi-target spells underwent a revamp in December 2020. Until this article is updated, be sure to read the saved posts Call Wind causes a fierce wind to rip through the area. This can knock down, stun, force the target into a more offensive stance, and apply Staggered and Disengaged. As an area of effect spell, everyone outside of the caster's group in the room is subject to a hidden roll to determine the magnitude of the effects. This spell is strongly influenced by level and the number of Wizard Base spell ranks known. The change in stance is determined by the magnitude of the failure of a hidden roll. The encumbrance of the target of the spell is also a factor. Elemental Lore, Air gives a chance of forming a windy vortex when casting Call Wind, possibly causing additional RT.",
+  "messaging": "This section has not been added yet; please add to it now!",
+  "art": "Spells/912.png"
+}

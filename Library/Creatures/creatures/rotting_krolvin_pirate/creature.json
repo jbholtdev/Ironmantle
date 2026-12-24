@@ -1,0 +1,28 @@
+{
+  "id": "rotting_krolvin_pirate",
+  "name": "rotting krolvin pirate",
+  "noun": "pirate",
+  "level": 18,
+  "family": "Krolvin",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "The Citadel"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [
+    "a corroded long-handled gaff",
+    "some rotting studded leather"
+  ],
+  "look": "Gnarled white hair drapes in locks over the krolvin pirate's face, which is fixed in a constant murderous leer. The pirate's puffy grayish-blue skin is slashed and punctured with what must have been mortal wounds, but the foul creature before you pays the ancient injuries no heed as she seeks to continue her plundering ways well beyond the grave.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/rotting_krolvin_pirate"
+}

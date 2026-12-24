@@ -1,0 +1,15 @@
+{
+  "id": 125,
+  "name": "Call Lightning",
+  "circle": "Minor Spiritual",
+  "type": "Attack",
+  "effect": "lightning",
+  "wiki": "https://gswiki.play.net/Call_Lightning_(125)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Electrical",
+  "duration": "Special",
+  "description": "Call Lightning summons a storm cloud which, after some time, causes multiple lightning bolts to strike a target within the room. The storm cloud requires 4 rounds to form before the attack will take place. Each round takes about 10 seconds, which can be quickened with training in Spiritual Lore, Summoning. The storm cloud will strike the target with a random number of lightning bolts, usually 3 or 4. This spell only works outdoors unless the caster meets additional training thresholds in Spiritual Lore, Summoning. The cloud will not follow its target out of the room, nor will it hit any other targets (except when rebounding off locked boxes or other objects: see below), but will continue to build for its full duration and can strike if the original target re-enters the room while the cloud is still active. The cloud will dissipate early if the caster dies and can be dispersed by casting ",
+  "messaging": "In addition to normal messaging, this spell has messaging associated with the beginning of each round.\nCast\n>incant 125\nYou utter a light chant and raise your hands, beckoning the lesser spirits to aid you with the Call Lightning spell...\nYour spell is ready.\nYou gesture at a hill troll.\nRound 1\nYou notice a small cloud form above a hill troll.\nRound 2\nYou notice the storm cloud begin to churn rapidly!\nRound 3\nThe storm cloud begins to build into a thunderhead!\nRound 4\nYou hear the rumbling of thunder as the cloud turns an ominous dark hue!\nStrike v. Creature\nSuddenly a lightning bolt explodes from the small thundercloud and strikes a hill troll with a brilliant flash!\nMassive electrical shock to the right hand destroys flesh. What remains is useless.\nThe troll's war mattock falls to the ground.\nThe hill troll is stunned!\nMassive electrical shock to the left hand destroys flesh. What remains is useless.\nA hill troll lies there, dazed and confused.\nPowerful blast reduces the hill troll to a smoldering pile of ash!\nThe hill troll screams one last time and dies.\nNo Target\n(creature not in room)\nThe cloud rumbles with thunder...\nStrike v. Container\nSuddenly a lightning bolt explodes from the small thundercloud and strikes a badly damaged thanot chest with a brilliant flash! Wow, quite charred!\nThe thanot chest is vaporized!\nExpiration\nA quiet wind disperses the dark cloud.",
+  "art": "Spells/125.png"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "deathsworn_fanatic",
+  "name": "deathsworn fanatic",
+  "noun": "fanatic",
+  "level": 98,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Shadow of the Sanctum"
+  ],
+  "terrain": ["temple", "desert"],
+  "carries": [
+    "a copper serpent necklace",
+    "some stained emerald robes"
+  ],
+  "look": "Clad in emerald robes of lush velvet that are stitched with tiny scales of clacking bronze, the fanatic is nearly fleshless, his reserves of fat and muscle burned away by a long war with madness. He has, judging from the stink of body odor and filth about him, not washed in weeks, and his gaze is as inconstant as the quickfire succession of random emotions that play across his tanned face.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/deathsworn_fanatic"
+}

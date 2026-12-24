@@ -1,0 +1,15 @@
+{
+  "id": 1002,
+  "name": "Vibration Chant",
+  "circle": "Bard Base",
+  "type": "Attack",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Vibration_Chant_(1002)",
+  "target": "Single target",
+  "damage": "Hitpoint (if item explodes)",
+  "critical": "Impact",
+  "duration": "Instant",
+  "description": "Vibration Chant direct a bard's voice at an object that a player character or creature is holding in order to attempt to vibrate the item out of the wielder's hand. A warding check is made to see if the item is dropped. With endrolls of 150 or greater total item destruction will result. When this shattering occurs it will also inflict critical damage to the target. This spellsong can be very useful in disabling creatures by getting rid of their weapons and/or shields for a very small mana cost. If the item that is dropped is 'crumbly' (crumbles or decays immediately if interacted with once the creature that held it dies; many newer creatures have crumbly gear), then instead of falling to the ground on a warding roll between 101 and 150, it'll roll away and disappear, which is rather convenient: That stops the creature (or another one in the area) from picking it up. If that is not possib",
+  "messaging": "Shaking item loose\nYou change your tune slightly, adding the element for Vibration Chant to your song...\nYour spellsong is ready.\nYou weave another verse into your harmony, directing the sound of your voice at a skeleton.\nWarding failed!\nYou focus your voice on the skeleton's dagger, shaking its grip on it until the dagger falls to the ground.\nItem disappears\nYou weave another verse into your harmony, directing the sound of your voice at a rotting Citadel arbalester.\nYou focus your voice on the Citadel arbalester's oak and steel arbalest, shaking her grip on it until the arbalest falls to the ground and into the shadows!\nShattering item w/critical damage\nYou weave another verse into your harmony, directing the sound of your voice at a fanged goblin.\nYou focus your voice on a fanged goblin's handaxe with perfect resonance, causing it to shatter into thousands of tiny pieces!\nStrong blow breaks neck!\nThe fanged goblin falls to the ground, kicks several times and dies.",
+  "art": "Spells/1002.png"
+}

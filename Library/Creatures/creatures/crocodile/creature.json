@@ -1,0 +1,27 @@
+{
+  "id": "crocodile",
+  "name": "crocodile",
+  "noun": "crocodile",
+  "level": 9,
+  "family": "Reptilian",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Citadel",
+    "Plains of Vornavis",
+    "Thurfel's Island"
+  ],
+  "terrain": ["castle", "tunnels", "grassland", "forest"],
+  "carries": [],
+  "look": "A large scaled lizard, with a wide gaping mouth full of sharp teeth, it has short powerful legs barely long enough to lift the beast off the ground. The crocodile also has a long powerful tail that looks rather dangerous.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/crocodile"
+}

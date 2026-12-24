@@ -1,0 +1,39 @@
+{
+  "id": "forest_troll",
+  "name": "forest troll",
+  "noun": "troll",
+  "level": 14,
+  "family": "Troll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 9,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Upper Trollfang",
+    "Vornavian Coast"
+  ],
+  "terrain": ["forest", "coast", "cave", "mountain"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a cudgel",
+    "a dagger",
+    "a flail",
+    "a leather breastplate",
+    "a mace",
+    "a scimitar",
+    "a war hammer",
+    "a war mattock",
+    "a wooden shield",
+    "some full leather"
+  ],
+  "look": "Huge and dangerous, the forest troll towers above even a tall giantman. Grey skin so thick that it serves quite well as armor covers most of the troll, with tufts of thick hair sprouting here and there like weeds between cracked stones. A hideous grin splits its face displaying fangs crusted with dried blood and less guessable matter. No light of intellect glows in its narrow piggish eyes. The lust for slaughter and thirst for blood are what drive this hulkish beast's existence.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/forest_troll"
+}

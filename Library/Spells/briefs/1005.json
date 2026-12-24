@@ -1,0 +1,13 @@
+{
+  "id": 1005,
+  "name": "Lullabye",
+  "circle": "Bard Base",
+  "type": "Attack",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Lullabye_(1005)",
+  "target": "Single individual",
+  "duration": "Instant",
+  "description": "Lullabye uses the powerful persuasion of a bards singing voice in an attempt to lull a single target, usually a creature, to sleep. Depending upon the hidden endroll, the target may experience varying degrees of drowsiness, react more slowly than normal, be calmed, sit, or fall completely asleep, becoming prone. Undead and demon type creatures are significantly more resistant to this spell's effects, being both more likely to resist outright and unable to suffer the more significant effects. Once affected, attacking the target regain consciousness, but the slow effect will remain for a short duration. The duration of the song versus player targets is capped at 30 seconds. Lullabye is not renewable and not stackable upon itself.",
+  "messaging": "Drowsy\nYou change your tune slightly, adding the element for Lullabye to your song...\nYour spellsong is ready.\nYou weave another verse into your harmony, directing the sound of your voice at a thyril.\nThe thyril's eyes flutter slightly, and it appears dazed.\nHalf Sleep\nThe thyril relaxes and sits down, entranced by the soothing melody.\nFull Sleep\nYou weave another verse into your harmony, directing the sound of your voice at a Grimswarm orc raider.\nThe orc raider falls to the ground in a deep slumber.",
+  "art": "Spells/1005.png"
+}

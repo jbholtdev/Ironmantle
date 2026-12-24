@@ -1,0 +1,28 @@
+{
+  "id": "shan_sorceress",
+  "name": "shan sorceress",
+  "noun": "sorceress",
+  "level": 58,
+  "family": "Shan",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Forgotten Vineyard"
+  ],
+  "terrain": ["forest"],
+  "carries": [
+    "an oak runestaff",
+    "some dark grey robes"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/shan_sorceress"
+}

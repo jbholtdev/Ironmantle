@@ -1,0 +1,27 @@
+{
+  "id": "festering_taint",
+  "name": "festering taint",
+  "noun": "taint",
+  "level": 86,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Old Ta'Faendryl"
+  ],
+  "terrain": ["temple", "forest", "tunnels"],
+  "carries": [
+    "a possible mild concussion"
+  ],
+  "look": "The festering taint is a putrescent collection of rotting flesh and disease. The gender of the taint is impossible to make out due to the scabs and boils which cover its skin, oozing out disgustingly. Black and yellow rotting teeth are displayed in a mouth that is unnaturally wide underneath two black eyes that stare out with a frightening spark of intelligence. No nose or ears are visible on the festering taint, but it has a mop of greasy, filthy black hair that sprouts from the top of its head.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/festering_taint"
+}

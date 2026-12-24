@@ -1,0 +1,25 @@
+{
+  "id": "warped_tree_spirit",
+  "name": "warped tree spirit",
+  "noun": "spirit",
+  "level": 68,
+  "family": "Tree",
+  "body": "plant",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 10,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Red Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [],
+  "look": "The undead tree spirit resides among its living brethren, barely distinguishable from them until it is awakened from its slumber. Once awakened, terrible gashes and scars appear across its trunk, many of which would have been entirely fatal in life. Its outline is not quite defined and its appearance shifts noticeably as it moves. The occasional flicker reveals a horrifically malformed visage, before fading back to its normal tree-like state.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/warped_tree_spirit"
+}

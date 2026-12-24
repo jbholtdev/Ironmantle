@@ -1,0 +1,28 @@
+{
+  "id": "troll_wraith",
+  "name": "troll wraith",
+  "noun": "wraith",
+  "level": 35,
+  "family": "Troll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 9,
+  "undead": true,
+  "see_through": true,
+  "boss": "miniboss",
+  "kinds": [
+    "non corporeal undead",
+    "boss"
+  ],
+  "zones": [
+    "Troll Burial Grounds"
+  ],
+  "terrain": ["tunnels"],
+  "carries": [
+    "some blackened steel gauntlets"
+  ],
+  "look": "A sickly, ebony mist encircles the troll wraith, obscuring the entire lower portion of the wraith, if there was one. Brilliant, platinum-hued orbs suspend in the air where the wraith's eyes once resided. The only true evidence of the wraith's former life are remnants of blackened steel gauntlets protecting the hands with only a few boney fingers being exposed.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/troll_wraith"
+}

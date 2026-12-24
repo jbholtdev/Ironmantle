@@ -1,0 +1,25 @@
+{
+  "id": "undertaker_bat",
+  "name": "undertaker bat",
+  "noun": "bat",
+  "level": 36,
+  "family": "Bat",
+  "body": "bird",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Troll Burial Grounds"
+  ],
+  "terrain": ["tunnels"],
+  "carries": [],
+  "look": "A rodent-like creature with a small head and distinct ears, its head covered with a fine textured short fur. The undertaker bat's leathery wings outstretch to three times its body length, with its skeletal features visable through its black skin. Small fangs protrude beyond its closed mouth.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/undertaker_bat"
+}

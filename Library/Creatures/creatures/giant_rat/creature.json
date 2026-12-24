@@ -1,0 +1,28 @@
+{
+  "id": "giant_rat",
+  "name": "giant rat",
+  "noun": "rat",
+  "level": 1,
+  "family": "Rodent",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Catacombs",
+    "Lower Dragonsclaw",
+    "The Citadel",
+    "Subterranean Tunnels"
+  ],
+  "terrain": ["tunnels", "forest", "castle"],
+  "carries": [],
+  "look": "Larger than a domestic cat, the giant rat stands over a foot high. Dark brown in color, shading off to white on the belly, with naked pink ears and narrow glinting eyes, the rat glares with unrestrained bloodlust. Known to exist in great packs, the rat has brought more than one over-eager adventurer to an early grave.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/giant_rat"
+}

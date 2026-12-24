@@ -1,0 +1,27 @@
+{
+  "id": "ashen_patrician_vampire",
+  "name": "ashen patrician vampire",
+  "noun": "vampire",
+  "level": 107,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Moonsedge"
+  ],
+  "terrain": ["castle"],
+  "carries": [
+    "a swept-hilt veil iron rapier adorned with jewels"
+  ],
+  "look": "Sleek and sinuous, the patrician vampire cuts a lithe figure in fine court attire, her coat a tailor's masterwork adorned with glittering samite the color of moonglow. For all her finery, there is something otherworldly about her features: they are too fine and unsullied by blemishes, and there is an ashen pallor to her skin that cannot wholly be concealed by powder and paint. Thin white fangs peek from between her blanched lips, giving her the appearance of being on the edge of a knowing smirk. Appraisal : The patrician vampire is medium in size and about six feet high in her current state.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/ashen_patrician_vampire"
+}

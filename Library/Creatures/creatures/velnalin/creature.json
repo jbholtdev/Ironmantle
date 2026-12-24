@@ -1,0 +1,25 @@
+{
+  "id": "velnalin",
+  "name": "velnalin",
+  "noun": "velnalin",
+  "level": 3,
+  "family": "Deer",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Lower Dragonsclaw"
+  ],
+  "terrain": ["forest", "tunnels"],
+  "carries": [],
+  "look": "Graceful as an antelope, this member of the deer family stands proud and fierce before you. The velnalin is covered with thick mottled brown and white fur, and from his head, long, straight horns the length of a good sword taper to points that glimmer like hard, polished bone. The beast moves like quicksilver as he brings his formidable weapons to bear.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/velnalin"
+}

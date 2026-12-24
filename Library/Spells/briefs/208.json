@@ -1,0 +1,12 @@
+{
+  "id": 208,
+  "name": "Living Spell",
+  "circle": "Major Spiritual",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Living_Spell_(208)",
+  "duration": "Instantaneous",
+  "description": "Living Spell attempts to steal a prepared spell from another character or creature. If the spell is successfully stolen it can then be cast by the stealer. Both a warding check and a spell steal difficulty check are required for success. Failing the spell steal check by more than a few points will result in nerve damage, health point loss, stun of the caster, and possibly even death of the caster. Successfully stealing a spell from a creature will result in damage to the creature and loss of at least one spirit point (which can lead to spirit death of the target), as well as loss of its prepared spell. The most powerful spells, those of level 20 and up, are not able to be stolen. Training in Spiritual Mana Control will decrease the required mana to cast a stolen spell. The spell steal check is a comparison of the casters Rune Strength (RS) against the spell steal difficulty. The casters ",
+  "messaging": "Success\nYou gesture at a death dirge.\nWarding failed!\nAs you concentrate and begin chanting, a luminescent aura lashes out to encircle a death dirge.\nThe death dirge gasps in agony as the aura completely envelops it.\nThe aura grows brighter then disappears in a brilliant flash. You seem to glow with power and the knowledge of Calm.\nFailure (Spell of level 20 or above is unable to be stolen)\nOverwhelmed by the greater magic, the aura falters and fades away.\nFailure (Rune Strength of Caster is less than Steal Spell Difficulty of Spell Being Stolen)\nYou gesture at Aytak.\nAs you concentrate and begin chanting, a luminescent aura lashes out to encircle Aytak.\nAytak looks startled.\nSuddenly, the aura shimmers and explodes in a kaleidoscope of colors! You cringe in pain as the backwash of magic immolates you.\nElectric shot shoots pain along your back and legs.\nYou are stunned for 2 rounds!\nFailure (Catastrophic, Resulting in Death of Caster)\nYou gesture at Farek.\nThe dull golden nimbus surrounding Farek suddenly begins to glow brightly.\nAs you concentrate and begin chanting, a luminescent aura lashes out to encircle Farek.\nFarek looks startled.\nElectric blast goes right to the heart! You'll miss that steady beat.\nIt seems you have died, my friend. Although you cannot do anything, you are keenly aware of what is going on around you...",
+  "art": "Spells/208.png"
+}

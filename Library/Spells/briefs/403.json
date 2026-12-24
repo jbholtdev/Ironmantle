@@ -1,0 +1,11 @@
+{
+  "id": 403,
+  "name": "Lock Pick Enhancement",
+  "circle": "Minor Elemental",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Lock_Pick_Enhancement_(403)",
+  "description": "Lock Pick Enhancement (also called Picking Enhancement and Lock Lore) allows the caster to give the target a bonus on both their magical and non-magical picking attempts. In manual lock picking (picking with a lockpick) there are a number of factors which influence the bonus. This includes the caster's level, the caster's ranks in both Minor Elemental spells and Pick Locks skills, along with the target's Dexterity bonus. At no time will the spell provide a bonus greater than the target's Pick Locks skill. When the target is performing magical lock picking, the bonus is related only to the target's Aura bonus along with the target's Minor Elemental spell ranks. If the caster does not have personal knowledge of the spell (for example, casting it from a scroll), the bonus is reduced by 10% to 50%, depending on the caster's ability to activate the item with the spell. Further, casting the sp",
+  "messaging": "Start\nA scintillating light surrounds your hands.\nEnd\nThe scintillating light fades from your hands.",
+  "art": "Spells/403.png"
+}

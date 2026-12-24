@@ -1,0 +1,27 @@
+{
+  "id": "ash_hag",
+  "name": "ash hag",
+  "noun": "hag",
+  "level": 31,
+  "family": "Witch",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "element based",
+    "boss"
+  ],
+  "zones": [
+    "Volcanic Flats"
+  ],
+  "terrain": ["volcano"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/ash_hag"
+}

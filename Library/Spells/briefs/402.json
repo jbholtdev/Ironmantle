@@ -1,0 +1,11 @@
+{
+  "id": 402,
+  "name": "Presence",
+  "circle": "Minor Elemental",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Presence_(402)",
+  "description": "Presence provides a chance to detect hidden and invisible creatures in the same room as the caster. While the spell does not directly enhance the Perception skill, it does provide a bonus when performing activities such as detecting/disarming a trap, searching, or using a wedge, and many other activities that take Perception into account. Presence also provides about a 20% phantom increase in total perception ranks in defending against ambush attacks. When a hidden or invisible character or creature is found using this spell, they are not revealed from hiding nor is their invisibility dispelled. Additionally, the caster cannot simply point to the hidden character to reveal their location. The caster must search in order to reveal a hidden character; this spell does increase the caster's ability to search. Presence provides no benefit to foraging. This can be used as dispel fodder, in cas",
+  "messaging": "Start\nYou become aware of everyone near you...\nYou do not detect any hidden or invisible people.\nYou continue to feel much more aware of your surroundings.\nEnd\nYour senses are no longer as sharp.",
+  "art": "Spells/402.png"
+}

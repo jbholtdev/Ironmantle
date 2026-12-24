@@ -1,0 +1,11 @@
+{
+  "id": 1119,
+  "name": "Strength of Will",
+  "circle": "Empath Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Strength_of_Will_(1119)",
+  "description": "Strength of Will gifts the Empath with even more improved mental abilities. It provides a bonus of +12 to defensive strength and spiritual target defense. Further training in the Empath's base spell list improves on this by providing another +1 to both TD and DS for every 3 Empath spell ranks known above 1119, up to a maximum of +25. This spell is selfcast only.",
+  "messaging": "Spell Starting and Refreshing:\nYou feel an aura of resolve surround you. The exhilarating sensation sends your heart racing and a warm flush tingling through your body.\nSpell Ending:\nYour aura of resolve dissipates.\nExternal Links:\nEmpath Base Spell Circle: Strength of Will, on Play.net",
+  "art": "Spells/1119.png"
+}

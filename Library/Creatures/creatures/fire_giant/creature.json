@@ -1,0 +1,30 @@
+{
+  "id": "fire_giant",
+  "name": "fire giant",
+  "noun": "giant",
+  "level": 36,
+  "family": "Giant",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 21,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Volcanic Flats"
+  ],
+  "terrain": ["volcano"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a rusted silver steel war mattock"
+  ],
+  "look": "Towering high above you, the fire giant stands taller than four of the tallest giantman. Plumes of steam pour from her smoldering black skin and her flaming hair burns bright red. Eyes ablaze with fiery red hatred under its heavy brow, she looks at you as a human may look at an gnat.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/fire_giant"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 1116,
+  "name": "Rapid Healing",
+  "circle": "Empath Base",
+  "type": "Healing",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Rapid_Healing_(1116)",
+  "duration": "60 sec.",
+  "description": "Rapid Healing lasts for 60 seconds, and has a 30 minute cooldown. While the spell is active: Base RT of all healing spells is halved from 10/20/30/40 to 5/10/15/20 seconds. This is calculated before Empath Base ranks or Mental Lore, Transformation lore are taken into account. There is an +25% chance to also heal a scar when healing a minor wound, whether through casting a healing spell or Troll's Blood (1125). This bonus stacks additively with any bonus from Spiritual Lore, Blessings, but can activate at the base 25% even if the caster does not meet the Blessings lore threshold for a scar. Mental Lore, Transformation provides a chance to heal a rank 2 or 3 wound fully when casting a healing spell. The required lore ranks to activate this effect are shown in the table below. The base chance is 20%, and increases by 0.5% for every lore rank above the threshold. Example: An empath with 54 r",
+  "messaging": "Cast\nYou narrow your focus on your healing energies, stimulating their flow.\nExpiration\nYou release your pinpoint focus on your healing energies and allow their stimulated flow to settle to normal rates.",
+  "art": "Spells/1116.png"
+}

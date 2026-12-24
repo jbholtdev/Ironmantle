@@ -1,0 +1,26 @@
+{
+  "id": "water_moccasin",
+  "name": "water moccasin",
+  "noun": "moccasin",
+  "level": 4,
+  "family": "Reptilian",
+  "body": "snake",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Graveyard",
+    "The Toadwort"
+  ],
+  "terrain": ["graveyard", "swamp", "tunnels"],
+  "carries": [],
+  "look": "The water moccasin appears to be at least three feet long, with dark olive-colored skin. You also note a faint diamond pattern travelling down from head to tail. When the mouth opens you can see a sickly white lining within.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/water_moccasin"
+}

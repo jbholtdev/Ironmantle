@@ -1,0 +1,34 @@
+{
+  "id": "triton_executioner",
+  "name": "triton executioner",
+  "noun": "executioner",
+  "level": 96,
+  "family": "Triton",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Ruined Temple"
+  ],
+  "terrain": ["temple", "coast"],
+  "carries": [
+    "a coral-hilted sharply tapered longsword",
+    "a crested thick leather harness",
+    "a navy-banded slate grey targe",
+    "a rough ashen heavy crossbow",
+    "a sharply curved black handaxe",
+    "a short-prodded heavy arbalest",
+    "a silver-rimmed black steel buckler",
+    "a teardrop-clasped dark leather harness"
+  ],
+  "look": "The triton executioner scans his surroundings with merciless eyes as if seeking his next client. Heavy, leathery lips are pulled into a perpetually disgusted sneer, pinching the creature's nostrils into narrow slits. Animal muscles, powerfully knotted beneath his moist blue-green skin, seem ready to spring in any direction. The executioner wears a dark blue tabard emblazoned with a silver wave upon the chest.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/triton_executioner"
+}

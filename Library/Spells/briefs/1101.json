@@ -1,0 +1,21 @@
+{
+  "id": 1101,
+  "name": "Harm",
+  "circle": "Empath Base",
+  "type": "Attack",
+  "effect": "blood",
+  "wiki": "https://gswiki.play.net/Harm_(1101)",
+  "duration": "Instantaneous",
+  "description": "Through a feat of pure mental concentration, an Empath is able to heal their wounds, ranging from minor scratches to complete limb regeneration. This skill set begins with Heal, which restores lost blood. With the aid of an artifact that was recently uncovered, Empaths have divined how to reverse this process, causing blood loss in their targets. Training in Mental Lore, Manipulation increases the amount of damage. Due to the nature of this attack, Harm only affects targets that are living and have blood. The duality of this spell is represented by its name—Heal/Harm.",
+  "messaging": "Cast/Cure\nYou concentrate.\nYou feel a little better.\nHarm:\nThe healing powers of 1101 can be reversed on a target, causing them Harm. Harm only affects living targets that have blood to be lost and will cause health damage only (no critical damage or wounds).\nPREPARE 1101 | CAST {target} or INCANT 1101 to cast the Harm aspect of this spell",
+  "also": [
+    {
+      "name": "Heal",
+      "type": "Healing",
+      "effect": "heal",
+      "description": "Through a feat of pure mental concentration, an Empath is able to heal their wounds, ranging from minor scratches to complete limb regeneration. This skill set begins with Heal, which restores lost blood. With the aid of an artifact that was recently uncovered, Empaths have divined how to reverse this process, causing blood loss in their targets. Training in Mental Lore, Manipulation increases the amount of damage. Due to the nature of this attack, Harm only affects targets that are living and have blood. The duality of this spell is represented by its name—Heal/Harm.",
+      "messaging": "Cast/Cure\nYou concentrate.\nYou feel a little better.\nHarm:\nThe healing powers of 1101 can be reversed on a target, causing them Harm. Harm only affects living targets that have blood to be lost and will cause health damage only (no critical damage or wounds).\nPREPARE 1101 | CAST {target} or INCANT 1101 to cast the Harm aspect of this spell"
+    }
+  ],
+  "art": "Spells/1101.png"
+}

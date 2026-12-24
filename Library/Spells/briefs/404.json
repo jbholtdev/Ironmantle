@@ -1,0 +1,11 @@
+{
+  "id": 404,
+  "name": "Disarm Enhancement",
+  "circle": "Minor Elemental",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Disarm_Enhancement_(404)",
+  "description": "Disarm Enhancement (also called Trap Lore) gives the target a bonus in both manual and magical disarming. When disarming manually, several factors affect the bonus to disarming including the caster's level, the Minor Elemental spell ranks, the caster's Disarming Traps skill, and the caster's Intuition bonus if the caster has not spotted the trap or Dexterity bonus if the character has already detected a trap but has not yet disarmed it. At no time will the spell provide a bonus greater than the target's Disarm Traps skill. When disarming magically, several different factors affect the bonus to disarming including the caster's minor elemental spell ranks and the caster's Aura bonus. If the spell is being cast from a scroll or magic item and the user does not have personal knowledge of the spell then the bonus is reduced between 10% and 50%. The actual reduction will be based on the user's",
+  "messaging": "Cast\nYou become calm and focused.\nExpiration\nThe focused look leaves you.",
+  "art": "Spells/404.png"
+}

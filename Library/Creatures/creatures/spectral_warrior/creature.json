@@ -1,0 +1,33 @@
+{
+  "id": "spectral_warrior",
+  "name": "spectral warrior",
+  "noun": "warrior",
+  "level": 34,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "The Citadel"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [
+    "a battered steel shield",
+    "a rusted broadsword",
+    "a tarnished flail",
+    "an old pitted halberd",
+    "some dented augmented chain",
+    "some rotting brigandine armor",
+    "some rusted steel half plate"
+  ],
+  "look": "The spectral warrior shimmers for an instant, seemingly half real and half phantom, his semi-ethereal armor faintly gleaming as it moves. A gaunt face stares out from beneath the ghostly helm, his eyes swirling pits of blackness that seek out living foes, hatefully wishing to resign others to his own horrible fate.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/spectral_warrior"
+}

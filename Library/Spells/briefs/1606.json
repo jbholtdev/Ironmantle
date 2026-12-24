@@ -1,0 +1,11 @@
+{
+  "id": 1606,
+  "name": "Dauntless",
+  "circle": "Paladin Base",
+  "type": "Offensive",
+  "effect": "blade",
+  "wiki": "https://gswiki.play.net/Dauntless_(1606)",
+  "description": "Paladins are often revered for their courage and conviction in the face of troubling times. By casting this spell, the Paladin is infused with a sense of confidence and fearlessness to face any challenge she may find. Dauntless fills the Paladin with renewed courage and conviction, providing her +10 Attack Strength (AS) as well as resistance to fear-based attacks. The fearlessness also adds 3 phantom levels to the caster's resistance to sheer fear. Additionally, this spell will allow the caster to defend better against a standard maneuver roll attack if the maneuver is able to be evaded. For maneuver rolls, Dauntless provides as much benefit to paladins as Mobility does to rangers. This spell is self-cast only. It is rumored that this spell also offers some protection against a sorcerer's Evil Eye.",
+  "messaging": "Cast\nYour confidence and fearlessness is bolstered.\nExpiration\nYour boosted confidence and fearlessness fade.",
+  "art": "Spells/1606.png"
+}

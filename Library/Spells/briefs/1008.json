@@ -1,0 +1,15 @@
+{
+  "id": 1008,
+  "name": "Stunning Shout",
+  "circle": "Bard Base",
+  "type": "Attack",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Stunning_Shout_(1008)",
+  "target": "Single individual",
+  "damage": "Hitpoint",
+  "critical": "Impact or Unbalance",
+  "duration": "Instantaneous",
+  "description": "Stunning Shout is a spellsong that, on a successful warding roll, first deals HP damage, followed by impact or unbalance critical damage, then stuns or disorients the target. A creature that is already stunned will not have the previous stun stack with the resulting stun, but a greater stun will replace the previous stun. Disorientation will result in roundtime and possibly other ill effects.",
+  "messaging": "You weave another verse into your harmony, directing the sound of your voice at a dybbuk.\nWarding failed!\nA dybbuk is struck violently by the tightly focused sonic energy of your cacophonous shout!\nA dybbuk is staggered by the sonic force!\nLight blow to back.\nThe intensity of the sonic assault disorients a dybbuk!",
+  "art": "Spells/1008.png"
+}

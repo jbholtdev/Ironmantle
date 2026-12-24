@@ -1,0 +1,38 @@
+{
+  "id": "lesser_orc",
+  "name": "lesser orc",
+  "noun": "orc",
+  "level": 6,
+  "family": "Orc",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Melgorehn's Valley",
+    "Old Mine Road",
+    "Upper Trollfang",
+    "Southern Snowfields"
+  ],
+  "terrain": ["forest", "grassland", "tunnels", "snow"],
+  "carries": [
+    "a cudgel",
+    "a flail",
+    "a leather breastplate",
+    "a leather helm",
+    "a metal aventail",
+    "a reinforced shield",
+    "a short sword",
+    "a wooden shield",
+    "some full leather"
+  ],
+  "look": "The lesser orc stands almost man high but is much thicker so that it appears stunted for its height. Heavy brow ridges and a sloping forehead give the beast a brutish appearance not aided by its rank breath and foul odor. It glares blankly around ignoring anything that it can't eat or pillage.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lesser_orc"
+}

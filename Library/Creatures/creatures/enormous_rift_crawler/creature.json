@@ -1,0 +1,27 @@
+{
+  "id": "enormous_rift_crawler",
+  "name": "enormous rift crawler",
+  "noun": "crawler",
+  "level": 103,
+  "family": "Worm",
+  "body": "worm",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "extraplanar",
+    "living",
+    "magical"
+  ],
+  "zones": [
+    "The Rift"
+  ],
+  "terrain": ["rift"],
+  "carries": [],
+  "look": "This creature's monstrous form has the appearance of liquid, distorted glass overlying a fog-swamped night. Its outer flesh is translucent and glossy, run through with thready veins of black and purple. Beneath, the creature seems to have a secondary skin of darkest grey. Not scaled, but segmented, the body within its vitreous shell undulates in a way only smoke can. It roils and shifts as though it were an insubstantial core within a confining barrier. Its maw is a gaping round of ring upon ring of jagged, obsidian-like teeth.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/enormous_rift_crawler"
+}

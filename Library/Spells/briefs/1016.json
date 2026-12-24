@@ -1,0 +1,13 @@
+{
+  "id": 1016,
+  "name": "Song of Rage",
+  "circle": "Bard Base",
+  "type": "Attack",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Song_of_Rage_(1016)",
+  "target": "Single target",
+  "duration": "Immediate; Manual RENEW",
+  "description": "Song of Rage stimulates memories of anger in the target, causing it to become enraged and attack with full force. As a natural side effect, the caster becomes the focus of the target's anger. A single target will go to a fully offensive stance and try to attack the singer relentlessly for the song's duration. The singer must be visible in the room, and the creature may occasionally give up and walk away if it has no chance to hit the singer.",
+  "messaging": "You weave another verse into your harmony, directing the sound of your voice at a spectral triton defender.\nA dull keening quickly crescendos into a singular shrill note focused directly at a spectral triton defender.\nWarding failed!\nA spectral triton defender grimaces and contorts in obvious pain.\nA spectral triton defender thrusts with a lackluster blue steel harpoon at you!\nA clean miss.\n>renew 1016\nYou sing with renewed vigor!\nYou refocus your song of rage upon a spectral triton defender.\nA spectral triton defender displays visible anger and malice towards you.\nRenewing \"Song of Rage\" for 4 mana.\nTier Results:\nTier\nRT\n(min)\n(max)\nViewpoint\n1st (Caster)\n2nd (Target)\nAdditional\nNotes\nCast\nTarget grimaces and contorts in obvious pain.\nYou feel a sharp pain cascading down your spine as your nerves are riveted by the screeching tone. You feel a singular intense desire to end the source of that excruciating noise!\ngives\nTarget\nNO RT\n1\n3-6\nTarget looks slightly perturbed at you.\nThe shrill noise from Caster is utterly unbearable! Will it ever end?!\n2\n4-7\nTarget displays clear signs of hostility towards you.\nThe shrill noise is maddening! It must be stopped! 'Redrum.. Redrum..'\n3\n4-8\nTarget displays visible anger and malice towards you.\nKill the source! Caster must die! DIE!\n4\n7-12\nTarget claws at his ears and moans in agony.\nYou futilely cover your ears. The pain is excruciating!\n5\n8-15\nTarget collapses to the ground writhing in agony.",
+  "art": "Spells/1016.png"
+}

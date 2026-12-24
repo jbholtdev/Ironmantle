@@ -1,0 +1,11 @@
+{
+  "id": 204,
+  "name": "Unpresence",
+  "circle": "Major Spiritual",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Unpresence_(204)",
+  "description": "The Unpresence spell both helps the target remain in hiding and avoid detection via the Locate Person (116) spell and other spells or abilities that allow detection of characters. Characters with Unpresence active can not be detected with the Presence (402) spell and cannot be transported to with the Transference (225) spell.",
+  "messaging": "Spell Starting\nYou feel more secure.\nSpell Ending\nYou feel less secure.",
+  "art": "Spells/204.png"
+}

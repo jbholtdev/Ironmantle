@@ -1,0 +1,12 @@
+{
+  "id": 311,
+  "name": "Blind",
+  "circle": "Cleric Base",
+  "type": "Attack",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Blind_(311)",
+  "target": "Single",
+  "description": "Blind is a warding spell that causes the image of the cleric's deity to be superimposed over him/herself. This vision will apply the Blinded and Stunned effects on the target for a duration calculated using the standard negative duration formula. On a warding margin of 20 or more (endroll of +120 or higher), there is a chance the target will be forced into a kneeling position, which is increased with training in Spiritual Lore, Religion. Undead and creatures that are immune to stuns will not be stunned, but are still subject to the blind status effect.",
+  "messaging": "Arkati/Spirit\nMessaging\nPantheon of Liabo\nCharl\nCholen\nEonak\nImaera\nJastev\nKai\nKoar\nLorminstra\nLumnis\nOleani\nPhoen\nRonan\nTonis\nPantheon of Lornon\nAndelas\nEorgina\nFash'lo'nae\nIvas\nLuukos\nMarlu\nMularos\nSheru\nV'tull\nPantheon of Neutrality\nGosaena\nZelia\nLesser Spirits\nAeia\nAmasalen\nArachne\nGhezresh\nThe Huntress\nJaston\nKuon\nLaethe\nLeya\nNiima\nOnar\nTilamaire\nVoaris\nVoln\nOther",
+  "art": "Spells/311.png"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "gnarled_being",
+  "name": "gnarled being",
+  "noun": "being",
+  "level": 82,
+  "family": "Chimeric",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Old Ta'Faendryl"
+  ],
+  "terrain": ["temple", "forest", "tunnels"],
+  "carries": [],
+  "look": "The gnarled being is a twisted amalgamation of flesh and other, less mentionable things. Tusks and horns grow from its head in an impressive array of weaponry. The tough, pale yellow skin of the being looks burnt and scorched in places, but this doesn't seem to bother it. The gnarled being's twisted hands and feet end with wicked, razor-sharp claws that refuse to shine in the light.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/gnarled_being"
+}

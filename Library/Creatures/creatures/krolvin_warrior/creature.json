@@ -1,0 +1,35 @@
+{
+  "id": "krolvin_warrior",
+  "name": "krolvin warrior",
+  "noun": "warrior",
+  "level": 19,
+  "family": "Krolvin",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Sea Caves",
+    "Lysierian Hills"
+  ],
+  "terrain": ["coast", "forest", "cave", "tunnels"],
+  "carries": [
+    "a chain hauberk",
+    "a cracked leather belt",
+    "a jeddart-axe",
+    "a morning star",
+    "a reinforced shield",
+    "a war mattock",
+    "some brigandine armor"
+  ],
+  "look": "As tall as the average human, the warrior has the characteristic long-fingered hands and sturdy musculature that denote most of the krolvin race. The warrior also sports the trademark grey-blue skin and thick, coarse, white hair covers his head and spreads across his shoulders and down his back.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/krolvin_warrior"
+}

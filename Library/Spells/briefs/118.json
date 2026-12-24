@@ -1,0 +1,15 @@
+{
+  "id": 118,
+  "name": "Web",
+  "circle": "Minor Spiritual",
+  "type": "Attack",
+  "effect": "bind",
+  "wiki": "https://gswiki.play.net/Web_(118)",
+  "target": "Single or Room",
+  "damage": "HP, Critical (Bolt version)",
+  "critical": "Unbalance (Bolt version)",
+  "duration": "Instantaneous (Targeted)",
+  "description": "The Web spell has three versions: Single Target Maneuver: When CAST at a target, the caster attempts to summon sticky webbing to ensnare a single target. Area: The caster can simply CAST Web and it will generate a large sticky web in the room that lasts 5 minutes or until it runs out of snare charges. The area web triggers a maneuver roll on potential enemies attempting to attack or move through the room. Bolt: This version is accessible with 20 ranks of Spiritual Lore, Summoning. The caster can EVOKE the spell, upon which webbing shoots forcefully at the target causing damage and potential knockdown. Additionally, the target has a chance to be struck with enough webbing to be ensnared by it for a time.",
+  "messaging": "Single target maneuver\nYou gesture at a rolton.\nCloudy wisps swirl about a rolton.\nThe wisps solidify into thick strands of webbing that tighten about his body!\nArea Web with fire\nA monkey scampers in!\nMoving forward, a monkey gets too close to the rippling, sticky web!\nDozens of silk threads spin into action, ensnaring a monkey!\nA monkey is overcome by the heat of the burning web!\nBack bursts into a spectacular display of flames. Bet it hurts too.\nThe monkey is stunned!\nThe webbing around a monkey catches fire!\nBurst of flames char abdomen a crispy black.\nThe flames surrounding a monkey continue to burn.\n{10 seconds later...}\nThe flames surrounding a monkey flare up violently...\nExtreme heat causes a monkey's left arm to expand and snap. That must hurt!\nFlames cook a monkey's back. Looks about medium well.\nThe monkey falls back into a heap and dies.\nThe flames surrounding a monkey quickly die down.\nFlaring Runestaff\nYou gesture at a gaunt spectral servant.\nYou shoot strands of webbing at a gaunt spectral servant!\nPainful attack flays the leg from thigh to calf.\nNew skin lies, snakelike, beneath the old.\nThe spectral servant is stunned!\nA gaunt spectral servant is firmly webbed in place.\n** Your ebonwood staff flares with a burst of flame! **\nYour attack whistles right through the spectral servant's face.\nDimples!\nThe webbing around a gaunt spectral servant catches fire!\nSmash to the chest!\nGood thing there were no ribs there to shatter.\nEVOKEd Sanctify",
+  "art": "Spells/118.png"
+}

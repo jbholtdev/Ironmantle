@@ -1,0 +1,11 @@
+{
+  "id": 1009,
+  "name": "Sonic Shield Song",
+  "circle": "Bard Base",
+  "type": "Utility",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Sonic_Shield_Song_(1009)",
+  "duration": "As long as the Bard",
+  "description": "Sonic Shield Song creates a shield made from pure air, wielded in the left hand. The base enchant of the shield is +10 (2x), and is increased by +1 for every two Bard Base circle ranks, up to a maximum bonus of +35; essentially a 7x shield. Because the spell rank bonus includes the initial 8 ranks prior to learning the spell, and the spell itself, a Sonic Shield will actually be +15 when the spell is learned (the bonus is also rounded up). Additionally, the bonus provided by spell ranks is not capped at level. Training in Shield Use is required for a bard to be successful in using a Sonic Shield, just as it is required to generate defense with a normal shield. The default shield size sung is a medium size, but other sizes (small, medium, large, and tower) may also be sung. If you have previously sung a different type of shield, that shield will be remembered in future casts. Sonic shield",
+  "art": "Spells/1009.png"
+}

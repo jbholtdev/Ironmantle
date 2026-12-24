@@ -1,0 +1,11 @@
+{
+  "id": 107,
+  "name": "Spirit Warding II",
+  "circle": "Minor Spiritual",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Spirit_Warding_II_(107)",
+  "description": "Spirit Warding II provides a bonus of +15 to spiritual target defense and +25 to bolt spell defensive strength. Spirit Warding II is a more powerful version of Spirit Warding I. This spell is commonly known as \"deep blues\".",
+  "messaging": "Cast\nA deep blue glow surrounds you.\nExpiration\nThe deep blue glow leaves you.\nTD Flare w. Lore\nA krolvin warfarer gestures at you!\nStarburst patterns of pale blue light sweep forward from your chest and infuses the deep blue glow with its energy.\nWarded off!\nLore Benefit Expiration\nDeep blue motes swirl away from you and fade.",
+  "art": "Spells/107.png"
+}

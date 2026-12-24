@@ -1,0 +1,25 @@
+{
+  "id": "moor_eagle",
+  "name": "moor eagle",
+  "noun": "eagle",
+  "level": 35,
+  "family": "Bird",
+  "body": "bird",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Shattered Moors"
+  ],
+  "terrain": ["swamp", "castle"],
+  "carries": [],
+  "look": "Wide, snow white wings spread ten feet across as the moor eagle soars in flight. Pale yellow feet extend below the bird's light grey, feathered body, the feet displaying razor-sharp talons that look long and strong enough to powerfully grasp most anything the eagle might encounter. A large, hooked beak protrudes from the moor eagle's head. In contrast to the muted colors on the rest of the moor eagle, the eagle's eyes are a striking sky blue.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/moor_eagle"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "spectacled_bear",
+  "name": "spectacled bear",
+  "noun": "bear",
+  "level": null,
+  "family": "Bear",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Black Weald"
+  ],
+  "terrain": ["darkwood"],
+  "carries": [],
+  "look": "The spectacled bear is a medium sized bear with a body about six feet long. The spectacled bear looks to weigh in around 440 pounds. This bear is blackish in color, with a lighter muzzle and a distinct V-shaped patch of cream colored fur on his chest. The ears of the spectacled bear appear much larger than those of other bears.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/spectacled_bear"
+}

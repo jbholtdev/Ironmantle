@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="using:System"
+             xmlns:vm="using:Ironmantle.ViewModels"
+             x:Class="Ironmantle.Views.HighlightsPage"
+             x:Name="Page"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="12">
+        <TextBlock Text="Highlights" Classes="title" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Margin="0,0,30,0">
+            <ComboBox MinWidth="150" ItemsSource="{Binding HighlightScopes}" SelectedItem="{Binding HighlightScope}" />
+            <TextBox Grid.Column="1" Watermark="Filter" Text="{Binding HighlightFilter}" />
+            <Button Grid.Column="2" Classes="login-secondary" Content="New" Command="{Binding NewHighlightCommand}" />
+        </Grid>
+
+        <Panel Grid.Row="2">
+            <ListBox Classes="rows" ItemsSource="{Binding HighlightRows}" SelectedItem="{Binding SelectedHighlight}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HighlightRowViewModel">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Background="Transparent">
+                            <TextBlock Text="{Binding Text}"
+                                       Foreground="{Binding Foreground}"
+                                       Background="{Binding Background}"
+                                       HorizontalAlignment="Left"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock Grid.Column="1" Text="{Binding Details}" Foreground="#95A0AF" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock IsVisible="{Binding !HighlightRows.Count}" Text="Nothing here yet." Foreground="#95A0AF" Margin="14,12" />
+        </Panel>
+
+        <Border Grid.Row="3" Classes="profile-card">
+            <StackPanel Spacing="10">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <TextBox Watermark="Text to highlight" Text="{Binding HighlightText}" />
+                    <Border Grid.Column="1" Background="#0B0E13" BorderBrush="#54482D" BorderThickness="1" Padding="10,0" MaxWidth="220">
+                        <TextBlock Text="{Binding HighlightSample}"
+                                   Foreground="{Binding HighlightSampleBrush}"
+                                   Background="{Binding HighlightSampleBack}"
+                                   TextTrimming="CharacterEllipsis"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                </Grid>
+
+                <WrapPanel>
+                    <TextBlock x:Name="TextLabel" Text="Text" Classes="metric-label" Classes.picking="{Binding !HighlightPicksBackground}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <TextBox x:Name="TextBoxColor" Width="96" Watermark="#RRGGBB" Text="{Binding HighlightColor}" Margin="0,0,14,0" />
+                    <TextBlock x:Name="BackLabel" Text="Background" Classes="metric-label" Classes.picking="{Binding HighlightPicksBackground}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <TextBox x:Name="BackBoxColor" Width="96" Watermark="none" Text="{Binding HighlightBackground}" Margin="0,0,14,0" />
+                    <ItemsControl ItemsSource="{Binding HighlightSwatches}" VerticalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="3" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="sys:String">
+                                <Button Width="20"
+                                        Focusable="False"
+                                        Height="20"
+                                        MinHeight="0"
+                                        Padding="0"
+                                        Background="{Binding}"
+                                        BorderBrush="#54482D"
+                                        BorderThickness="1"
+                                        ToolTip.Tip="{Binding}"
+                                        Command="{Binding #Page.((vm:MainWindowViewModel)DataContext).PickHighlightColorCommand}"
+                                        CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </WrapPanel>
+
+                <WrapPanel>
+                    <CheckBox Content="Color the whole line" IsChecked="{Binding HighlightWholeLine}" Margin="0,0,16,0" />
+                    <CheckBox Content="Character name" IsChecked="{Binding HighlightIsName}" ToolTip.Tip="Only whole words starting with a capital, so Tre never colours a tree" Margin="0,0,16,0" />
+                    <CheckBox Content="Ignore case" IsEnabled="{Binding !HighlightIsName}" IsChecked="{Binding HighlightIgnoreCase}" Margin="0,0,16,0" />
+                    <CheckBox Content="Whole words only" IsEnabled="{Binding !HighlightIsName}" IsChecked="{Binding HighlightWholeWord}" />
+                </WrapPanel>
+
+                <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+                    <TextBox Watermark="Sound to play (.wav), if any" Text="{Binding HighlightSound}" />
+                    <Button Grid.Column="1" x:Name="BrowseButton" Classes="login-secondary" Content="Browse" />
+                    <Button Grid.Column="2" Classes="login-primary" Content="Save" Command="{Binding SaveHighlightCommand}" />
+                    <Button Grid.Column="3" Classes="login-danger" Content="Remove" Command="{Binding RemoveHighlightCommand}" IsEnabled="{Binding HasSelectedHighlight}" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="4" Text="{Binding HighlightNote}" Foreground="#F6E3B4" TextWrapping="Wrap" MinHeight="19" />
+    </Grid>
+</UserControl>

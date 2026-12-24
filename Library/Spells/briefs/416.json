@@ -1,0 +1,12 @@
+{
+  "id": 416,
+  "name": "Piercing Gaze",
+  "circle": "Minor Elemental",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Piercing_Gaze_(416)",
+  "duration": "Instantaneous",
+  "description": "Piercing Gaze allows the caster to attempt to peer into, behind, or under all sorts of containers. There are several factors that contribute to the spell's success, which includes: Perception skill ranks, Minor Elemental spell ranks, Intuition bonus, Logic bonus, and the spell Disarm Enhancement (404), which also takes Aura into account. Be warned, many containers have a natural resistance to the spell due to the nature of the way the container was created or from the material it was created from, such as mithril or being enruned. The spell of Piercing Gaze can trigger Glyph traps, which warp the caster to an area which can be time intensive to escape. Triggering this trap does not physically harm the caster, or affect any other characters in the room. However, the glyph trap rift will eventually drain health, mana, and spirit, and has the potential to drop you out into a hunting area th",
+  "messaging": "The lore benefit messaging corresponds to the following table for success chances, for both locks and traps. The chance is modified based on if Lock Pick Enhancement (403) or Disarm Enhancement (404) are active, respectively, although the benefits may not always be large enough to push the messaging past the tier threshold.\nMessaging\nProbability\nterrible\n0-9%\nvery poor\n10-24%\npoor\n25-39%\ndecent\n40-59%\ngood\n60-74%\ngreat\n75-89%\nexcellent\n90-99%\nperfect\n100%\nFailure\nYou gesture at a scratched thanot trunk.\nYou gaze at the trunk but your vision is obscured.\nSuccess on a trapped box\nYou gesture at a rotting haon coffer.\nYou gaze at the coffer and see. . .\nA rotting haon coffer which contains:\nSome silver coins (in)\nAn opal inset gold pitcher (in)\nA blue spinel (in)\nPeering through the haon coffer, you notice that the hinges have some springs incorporated into the design in an unusual fashion.\nLore benefit\nA plain gold trunk which contains:\nLooking closely into the keyhole of the lock, you spy a small vial of liquid and a tiny hammer device which seems poised to shatter it if the lock is tampered with.\nYou detect that you have a poor chance of magically disarming the gold trunk, and a very poor chance of magically unlocking the gold trunk.",
+  "art": "Spells/416.png"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ice_skeleton",
+  "name": "ice skeleton",
+  "noun": "",
+  "level": 3,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Glatoph"
+  ],
+  "terrain": ["snow", "cave"],
+  "carries": [],
+  "look": "Blackened, dirt-filled lumps of ice hold together the broken and shattered bones of the ice skeleton, in some places replacing the bone structure entirely. It clatters about, dropping fragments of its former self, shards of ice, or dripping brackish water. Locked in its undead form, the ice skeleton knows nothing but to attack anything living it finds in its path, to kill as much as it can, to destroy or be destroyed.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ice_skeleton"
+}

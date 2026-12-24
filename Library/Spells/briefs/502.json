@@ -1,0 +1,15 @@
+{
+  "id": 502,
+  "name": "Chromatic Circle",
+  "circle": "Major Elemental",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Chromatic_Circle_(502)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Variable Elemental",
+  "duration": "Instantaneous",
+  "description": "Chromatic Circle (502) is a warding spell that surrounds its target with a circle of elemental magic. When successfully cast, the target will sustain both concussion and critical damage with its associated status effects. There are five (5) elemental energy types that function with this spell: Air, Earth, Fire, Water and the combinative element, Lightning. Casters who have permanently attuned to an element have the option of using that element with this spell. For non-attuned casters one of the 5 elements is randomly selected. This spell costs two mana to cast and can result in a DS penalty on follow up attacks by training in Elemental Lore(s).",
+  "messaging": "Fire\n>incant 502\nYou intone a phrase of elemental power while raising your hands, invoking Chromatic Circle...\nYour spell is ready.\nYou gesture at a hill troll.\nA hill troll is suddenly surrounded by a circle of flickering flames.\nWarding failed!\nFlames incinerate right leg to the bone. Not a pleasant sight.\nIt is knocked to the ground!\nThe hill troll is stunned!\nThe hill troll bellows in agony as the fire toasts her body!\nBack burnt to the bone. Smoke curls up from what's left of a hill troll.\nCold\nA hill troll is suddenly surrounded by a circle of crystalline ice shards.\nIcy blast to the head and the hill troll is reeling!\nImpact (Earth)\nA hill troll is suddenly surrounded by a circle of shifting stones.\nHard strike to right leg breaking tendons and bone!\nThe shifting stones leave the troll off balance and exposed to the elements.\nLightning\nA hill troll is suddenly surrounded by a circle of crackling lightning.\nTerrible shock to neck fuses larynx shut. A painful death follows.\nThe hill troll screams one last time and dies.\nThe deep blue glow leaves a hill troll.\nVacuum (Air)\nA hill troll is suddenly surrounded by a small whirlwind.\nBones in left hand shatter violently leaving behind a bloody stump!\nDS vulnerability start (varies slightly depending on damage type)\nThe whirlwind leaves the hill troll off balance and exposed to the elements.\nDS vulnerability wearing off\nA hill troll regains her balance.",
+  "art": "Spells/502.png"
+}

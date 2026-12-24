@@ -1,0 +1,28 @@
+{
+  "id": "centaur_ranger",
+  "name": "centaur ranger",
+  "noun": "",
+  "level": 25,
+  "family": "Centaur",
+  "body": "hybrid",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Rambling Meadows"
+  ],
+  "terrain": ["grassland"],
+  "carries": [
+    "a wooden long bow",
+    "some chain mail"
+  ],
+  "look": "Seeming to be a blend of mannish torso upon the body of a light horse, the ranger has a certain charm and aura of mystery. That is, until you encounter one, for the ranger is a savage and wilder cousin to the great centaurs of legend and will lash out in terrible fury when it deems a threat is at hand. Its hide is valued for its toughness and durability and thus, many will brave the danger of flying hooves and the threat held by these fierce creatures to gain this prize.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/centaur_ranger"
+}

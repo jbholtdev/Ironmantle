@@ -1,0 +1,27 @@
+{
+  "id": "athletic_dark_eyed_incubus",
+  "name": "athletic dark-eyed incubus",
+  "noun": "incubus",
+  "level": 68,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "extraplanar"
+  ],
+  "zones": [
+    "Abbey"
+  ],
+  "terrain": ["temple", "snow"],
+  "carries": [
+    "a pair of tight leather trousers"
+  ],
+  "look": "Almost lewdly handsome, an athletic dark-eyed incubus moves with the grace of a fencer and has the body of a wrestler. He is bare to the waist and clad only in form-fitting trousers of supple, dark leather. The incubus's eyes are inky black pools that lend an otherworldly quality to his intensely masculine beauty.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/athletic_dark-eyed_incubus"
+}

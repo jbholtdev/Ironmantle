@@ -1,0 +1,25 @@
+{
+  "id": "huge_mein_golem",
+  "name": "huge mein golem",
+  "noun": "golem",
+  "level": 37,
+  "family": "Golem",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 10,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "magical"
+  ],
+  "zones": [
+    "Darkstone Castle"
+  ],
+  "terrain": ["castle"],
+  "carries": [],
+  "look": "A towering, animated, glass-like creature, the huge mein golem is comprised entirely of mein. Taller than a giantman by half again and nearly as wide as tall, the mein golem displays a barrel chest, massive legs and arms, and a flattened, cylindrical head with almost no neck apparent. Animated by someone with a unique sense of humor, the huge mein golem contains many surprises for the unwary adventurer.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/huge_mein_golem"
+}

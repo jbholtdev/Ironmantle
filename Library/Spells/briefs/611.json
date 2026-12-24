@@ -1,0 +1,15 @@
+{
+  "id": 611,
+  "name": "Moonbeam",
+  "circle": "Ranger Base",
+  "type": "Attack",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Moonbeam_(611)",
+  "target": "Single",
+  "damage": "Bolt version: Health",
+  "critical": "Cold (Nature)",
+  "duration": "up to 60 seconds via CAST",
+  "description": "When casting Moonbeam, a ranger chooses to stop a target's movement for up to sixty seconds (SMRv2) or injure it with cold nature damage with a beam of light (bolt). As a Maneuver When CAST, the ranger calls down a pale beam of light to encase their target in a lucent beam, binding the target’s movements for up to 60 seconds based on success. Ranger spell ranks are the primary success factor for this version of the spell. As a Bolt When EVOKEd, the ranger may also focus the beam into bolt spell attack, chilling the target with cold Nature damage. Upon a successful hit, the bolt has a chance to flare with an SMRv2 roll (same factors as the standard CAST version) to immobilize the target for up to 6 seconds. If the target is disoriented by Sun Burst, the flare chance is increased by 50%. On a successful flare, another instance of immobilization will automatically be applied 6 seconds later",
+  "messaging": "Regular cast:\nYou gesture at a winged viper.\nTapping the moons above, you draw down a shaft of swirling moonlight and bathe a winged viper in its diffuse glow.\nA winged viper is caught fast, the light of Lornon arresting its movements.\nA winged viper's form is entangled in an unseen force that restricts its movement.\nYou gesture at a massive black boar.\nTapping the moons above, you draw down a shaft of swirling moonlight and bathe a massive black boar in its diffuse glow.\nA massive black boar is caught fast, the light of Lornon arresting his movements.\nA massive black boar's form is entangled in an unseen force that restricts his movement.\nEvoke:\nYou gesture at a kobold.\nYou level a nebulous beam of shadowy luminescence at a kobold!\nBelly is now a block of ice. So much for breakfast!\nThe kobold crumples to a heap on the ground and dies.",
+  "art": "Spells/611.png"
+}

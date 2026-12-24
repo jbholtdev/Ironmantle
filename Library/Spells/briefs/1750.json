@@ -1,0 +1,12 @@
+{
+  "id": 1750,
+  "name": "Fash'lo'nae's Gift",
+  "circle": "Arcane",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Fash%27lo%27nae%27s_Gift_(1750)",
+  "duration": "Special",
+  "description": "Fash'lo'nae's Gift allows the caster to PREPARE and CAST their choice of any one spell, given that the chosen spell is commonly found on scrolls in the treasure system. The number of times that the spell can be cast depends on the level of the spell chosen and the success margin of the cast of Fash'lo'nae's Gift. The maximum spell level that can be prepared is 5 + (success margin/5). Fash'lo'nae's Gift is available through special releases as well as through the treasure system. This spell has the same rarity as level 19 spells that will generate on scrolls. Gold-framed clear glass lenses also contain the spell and are found in the treasure system. The castings of a spell obtained through Fash'lo'nae's Gift will work with Spirit Slayer (240), but not with Rapid Fire (515).",
+  "messaging": "Spell starting\nYour mind's eye drifts to visions of vast, ancient libraries and you sense, with unnatural clarity, that you can clearly discern the arcane texts that once eluded you.\nUsing a stored spell, limited charges (here, 2)\nCountless images of symbols and runes fill your mind as you begin to tap into the untold resources of magical knowledge at your disposal. The workings of the Mobility spell linger in your memory.\nUsing a stored spell, unlimited charges\nCountless images of symbols and runes fill your mind as you begin to tap into the limitless resources of magical knowledge at your disposal. The workings of the Stun Cloud spell are burnt into your memory.\nSpell ending, or last charge used\nA strange shift in your mind causes a momentary episode of vertigo. When your eyes are able to focus, you distinctly feel the loss of your previous knowledge in the arcane arts.",
+  "art": "Spells/1750.png"
+}

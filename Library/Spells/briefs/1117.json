@@ -1,0 +1,13 @@
+{
+  "id": 1117,
+  "name": "Empathic Link",
+  "circle": "Empath Base",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Empathic_Link_(1117)",
+  "target": "Multi-target",
+  "duration": "60 sec.",
+  "description": "Empathic Link is an open cast spell that creates a link between any targets that fail a warding roll, lasting for 60 seconds. While in effect, this link causes all affected targets to have a chance to take the same damage/critical whenever one of the targets is hit by the original caster of the Empathic Link. (Damage from other sources, or from non-critical instant death effects, are not propagated.) The number of targets that can be affected per cast depends on training in Spiritual Mana Control and Mental Mana Control, with a minimum of three possible targets. If the spell is recast before the effect expires, it will prioritize targets that are not yet linked. The base chance of propagating damage to the linked creatures is 50%, increased with training in Mental Lore Telepathy. Propagation is independently rolled for each linked target. In addition, training in Telepathy Lore will prov",
+  "messaging": "Successful Link (with overload)\n>prep 1117\nYou murmur soft words into the air, the liquid syllables summoning the spirits to aid you in preparing Empathic Link.\nYour spell is ready.\n>cast\nYou gesture.\nYou concentrate on establishing a link between yourself and a glistening cerebralite.\nWarding failed!\nA faint thread of energy forms between you and a glistening cerebralite.\nYou concentrate on establishing a link between yourself and a murky soul siphon.\nA faint thread of energy forms between you and a murky soul siphon.\nAn overload of mental energies pulse through your link to a glistening cerebralite!\nA translucent shell appears around the cerebralite, absorbing most of the blow.\nRipples of wavering energy coalesce around a murky soul siphon's right leg.\nLight shock to right leg. That stings!\nDamage Propagation\nYou gesture at a murky soul siphon.\nYou hurl a roaring ball of fire at a murky soul siphon!\nFlames cook a murky soul siphon's chest. Looks about medium well.\nYou hear a sound like a weeping child as a white glow separates itself from the soul siphon's body as it rises, disappearing into the heavens.\nThe soul siphon twitches and writhes spasmodically before collapsing to the ground.\nThe bright luminescence fades from around a murky soul siphon.\nThe brilliant luminescence fades from around a murky soul siphon.\nA murky soul siphon glances around, looking a bit less confident.\nYou twinge slightly as your Empathic Link to a murky soul siphon fades away.",
+  "art": "Spells/1117.png"
+}

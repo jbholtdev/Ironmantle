@@ -1,0 +1,25 @@
+{
+  "id": "mongrel_wolfhound",
+  "name": "mongrel wolfhound",
+  "noun": "wolfhound",
+  "level": 16,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Yegharren Plains"
+  ],
+  "terrain": ["grassland", "forest"],
+  "carries": [],
+  "look": "The large canine is obviously closely related to her domestic cousins, but her vicious growl and the feral gleam in her intelligent eyes speak of her far wilder nature. Ticks and burs speckle her matted, dusty fur, and her wolflike tail sweeps from side to side as she prepares to spring on her intended prey.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/mongrel_wolfhound"
+}

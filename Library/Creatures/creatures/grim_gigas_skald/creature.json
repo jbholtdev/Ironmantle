@@ -1,0 +1,26 @@
+{
+  "id": "grim_gigas_skald",
+  "name": "Grim gigas skald",
+  "noun": "skald",
+  "level": 105,
+  "family": "Gigas",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 28,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [
+    "a ceremonial boarskin garment adorned with semiprecious gems",
+    "an ornate ruic lyre with shimmering silver strings"
+  ],
+  "look": "A grim gigas skald is not especially tall for one of {pronoun} kind, but still stands just under two stories tall. {Pronoun} has a raw-boned face and a grim gaze. The robes he wears are of dusky golden boarskin and appear ceremonial, having been stitched with hundreds of beads made from semiprecious gems. A grim gigas skald wears a tremendous drinking horn at {pronoun} belt.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/Grim_gigas_skald"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "earth_elemental",
+  "name": "earth elemental",
+  "noun": "elemental",
+  "level": 82,
+  "family": "Elemental",
+  "body": "elemental",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 10,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "extraplanar",
+    "magical"
+  ],
+  "zones": [
+    "Bowels of Thanatoph"
+  ],
+  "terrain": ["cave"],
+  "carries": [
+    "a massive iron-banded greatshield",
+    "a massive pitted iron pavis"
+  ],
+  "look": "Massive and thick, with broad shoulders but no apparent head, the earth elemental appears to be a composite of the earth itself. A large, craggy maw in the middle of the elemental's chest appears to be the creature's mouth, and the earth elemental's huge feet and giant-sized fists look like they would pulverize flesh without much effort at all.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/earth_elemental"
+}

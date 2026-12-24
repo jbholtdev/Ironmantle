@@ -1,0 +1,12 @@
+{
+  "id": 1609,
+  "name": "Divine Shield",
+  "circle": "Paladin Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Divine_Shield_(1609)",
+  "duration": "Indefinite (aura)",
+  "description": "Divine Shield provides a protective celestial barrier around the paladin and their group, increasing the chance to outright block incoming blows and also providing a bonus to melee defensive strength. Blocking requires a shield. The base version of the spell adds +10% to normal block chance (which depends on the level difference between attacker and defender, stance, and other factors). The chance to block can be further increased with training in Spiritual Lore, Blessings. Any group member that leaves the paladin's group will lose the effect of the spell. The spell also provides a base bonus of +15 to melee defensive strength (DS) to their group members, +1 for every 5 Paladin spell ranks known above 18 to a maximum of +20 bonus at 43 ranks. The total possible bonus for the paladin's group is +20 DS. The paladin also gains a Swift Justice knowledge effect that permits faster execution o",
+  "messaging": "Cast\nA warm, scintillating glow surrounds you and those nearby.\nExpiration\nYour skin grows slightly numb for a moment as the warm glow fades from around you.",
+  "art": "Spells/1609.png"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "dark_shambler",
+  "name": "dark shambler",
+  "noun": "shambler",
+  "level": 17,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Plains of Bone",
+    "Vornavian Coast",
+    "Upper Trollfang",
+    "Abbey"
+  ],
+  "terrain": ["forest", "graveyard", "coast", "temple"],
+  "carries": [
+    "a blackened twohanded sword",
+    "a broadsword",
+    "a bruised left eye",
+    "a bruised right eye",
+    "a completely severed right arm",
+    "a crude dark visored helm",
+    "a suit of form-fitting night black brigandine",
+    "a twohanded sword",
+    "a visored helm",
+    "a wooden shield",
+    "an immense dark steel bidenhander",
+    "some brigandine armor"
+  ],
+  "look": "Very little of the dark shambler is not thickly muscled. This squat humanoid lumbers through the countryside, surveying the world through glistening black eyes. Were it not for the eyes, the dark shambler could almost be taken for a shadow from a distance, for its skin is also entirely black. The eyes glisten eerily, though, while the rest of the dark shambler is a flat shade of charcoal that appears to absorb the light more than reflect it.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/dark_shambler"
+}

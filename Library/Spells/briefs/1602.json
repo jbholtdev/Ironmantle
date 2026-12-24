@@ -1,0 +1,12 @@
+{
+  "id": 1602,
+  "name": "Pious Trial",
+  "circle": "Paladin Base",
+  "type": "Attack",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Pious_Trial_(1602)",
+  "target": "Single/Multi-target",
+  "description": "Throughout a Paladin's life in the service of his patron Arkati, he will see a great turmoil and strife among the average citizens of the world. When Pious Trial is cast, the Paladin calls upon his patron Arkati to use memories of conflicts in order to instill a great burden on the target, causing arduous tribulation. On a successful warding roll, this burden immediately inflicts 3 seconds of Roundtime (RT), adds a +2 second Slow effect to the target for 60 seconds, and also stops Celerity (506) if it is active on the target. This spell is not stackable or refreshable.",
+  "messaging": "Cast\n(Target) appears to be overwhelmed by some burdening force.\nExpiration\n(Target) appears less distracted and conflicted.",
+  "art": "Spells/1602.png"
+}

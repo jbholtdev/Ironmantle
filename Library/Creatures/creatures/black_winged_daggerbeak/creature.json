@@ -1,0 +1,25 @@
+{
+  "id": "black_winged_daggerbeak",
+  "name": "black-winged daggerbeak",
+  "noun": "daggerbeak",
+  "level": 1,
+  "family": "Bird",
+  "body": "bird",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Holdings of Vornavis"
+  ],
+  "terrain": ["town", "grassland"],
+  "carries": [],
+  "look": "With its naked head resembling that of a vulture and a wingspan of almost three feet, the black-winged daggerbeak gets its name from its wickedly pointed beak and the way it uses it. Created by a mean-spirited enchanter for the bedevilment of some peasants who had offended him, the daggerbeak survives by stabbing domesticated herd animals with its beak and drinking their blood.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/black-winged_daggerbeak"
+}

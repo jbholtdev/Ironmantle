@@ -1,0 +1,500 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ironmantle.App"
+             xmlns:local="using:Ironmantle"
+             RequestedThemeVariant="Dark">
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Resources>
+        <FontFamily x:Key="BodyFont">avares://Ironmantle/Assets/Fonts#IBM Plex Sans Condensed</FontFamily>
+        <FontFamily x:Key="CapsFont">avares://Ironmantle/Assets/Fonts#Alegreya Sans SC</FontFamily>
+
+        <Color x:Key="SystemAccentColor">#C2A05A</Color>
+        <Color x:Key="SystemAccentColorDark1">#A88B4D</Color>
+        <Color x:Key="SystemAccentColorDark2">#8D7440</Color>
+        <Color x:Key="SystemAccentColorDark3">#6B5A30</Color>
+        <Color x:Key="SystemAccentColorLight1">#D3AB58</Color>
+        <Color x:Key="SystemAccentColorLight2">#E0B04C</Color>
+        <Color x:Key="SystemAccentColorLight3">#F6E3B4</Color>
+
+        <LinearGradientBrush x:Key="PlateBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#2A3038" />
+            <GradientStop Offset="1" Color="#191D23" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="PlateHoverBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#3A424D" />
+            <GradientStop Offset="1" Color="#242A32" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="BrassBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#E0BE70" />
+            <GradientStop Offset="1" Color="#9A7932" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="BrassHoverBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#F2D48C" />
+            <GradientStop Offset="1" Color="#B08C3E" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="FrameBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#1A1F25" />
+            <GradientStop Offset="1" Color="#0F1317" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="GoodBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#2F66C4" />
+            <GradientStop Offset="1" Color="#173A7D" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="BadBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#C2323C" />
+            <GradientStop Offset="1" Color="#7D141D" />
+        </LinearGradientBrush>
+
+        <CornerRadius x:Key="ControlCornerRadius">0</CornerRadius>
+        <CornerRadius x:Key="OverlayCornerRadius">0</CornerRadius>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" />
+
+        <Style Selector="Window">
+            <Setter Property="Background" Value="#090C10" />
+            <Setter Property="Foreground" Value="#D9DFE7" />
+            <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style Selector="PopupRoot, OverlayPopupHost">
+            <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="#D9DFE7" />
+        </Style>
+
+        <!-- Text -->
+        <Style Selector="TextBlock.wordmark">
+            <Setter Property="FontFamily" Value="{StaticResource CapsFont}" />
+            <Setter Property="FontWeight" Value="ExtraBold" />
+            <Setter Property="FontSize" Value="58" />
+            <Setter Property="LineHeight" Value="60" />
+            <Setter Property="Foreground" Value="#F6E3B4" />
+        </Style>
+        <Style Selector="TextBlock.title">
+            <Setter Property="FontFamily" Value="{StaticResource CapsFont}" />
+            <Setter Property="FontWeight" Value="ExtraBold" />
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="Foreground" Value="#F6E3B4" />
+        </Style>
+        <Style Selector="TextBlock.caps-title">
+            <Setter Property="FontFamily" Value="{StaticResource CapsFont}" />
+            <Setter Property="FontWeight" Value="ExtraBold" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="Foreground" Value="#F6E3B4" />
+        </Style>
+        <Style Selector="TextBlock.caps-heading">
+            <Setter Property="FontFamily" Value="{StaticResource CapsFont}" />
+            <Setter Property="FontWeight" Value="ExtraBold" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Foreground" Value="#F6E3B4" />
+        </Style>
+        <Style Selector="TextBlock.character-name">
+            <Setter Property="FontFamily" Value="{StaticResource CapsFont}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="21" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+        <Style Selector="TextBlock.field-label, TextBlock.metric-label">
+            <Setter Property="Foreground" Value="#A4A9B0" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.metric-label.picking">
+            <Setter Property="Foreground" Value="#E0B04C" />
+        </Style>
+        <Style Selector="TextBlock.mono">
+            <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Courier New" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+
+        <!-- Fields -->
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#0B0E13" />
+            <Setter Property="BorderBrush" Value="#54482D" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="CaretBrush" Value="#F6E3B4" />
+            <Setter Property="SelectionBrush" Value="#6B5A30" />
+            <Setter Property="Padding" Value="9,6" />
+            <Setter Property="MinHeight" Value="32" />
+        </Style>
+        <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#0B0E13" />
+            <Setter Property="BorderBrush" Value="#8D7440" />
+        </Style>
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#090C10" />
+            <Setter Property="BorderBrush" Value="#D3AB58" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="TextBox.hud-command">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="TextBox.hud-command /template/ Border#PART_BorderElement, TextBox.hud-command:pointerover /template/ Border#PART_BorderElement, TextBox.hud-command:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <!-- Forms the game sends -->
+        <Style Selector="TextBox.form-field, ComboBox.form-field">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="6,2" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="MinWidth" Value="0" />
+        </Style>
+        <Style Selector="TextBox.form-field">
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="ComboBox.form-field">
+            <Setter Property="Background" Value="#0B0E13" />
+            <Setter Property="BorderBrush" Value="#54482D" />
+        </Style>
+        <Style Selector="ComboBox.form-field:pointerover /template/ Border#Background, ComboBox.form-field:focus /template/ Border#Background">
+            <Setter Property="Background" Value="#0B0E13" />
+            <Setter Property="BorderBrush" Value="#D3AB58" />
+        </Style>
+        <Style Selector="CheckBox.form-choice, RadioButton.form-choice">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="MinHeight" Value="24" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="Padding" Value="6,0,0,0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.form-button, RepeatButton.form-step">
+            <Setter Property="Background" Value="{StaticResource PlateBrush}" />
+            <Setter Property="BorderBrush" Value="#6B5A36" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="#F1E6CC" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="10,1" />
+            <Setter Property="MinHeight" Value="26" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="RepeatButton.form-step">
+            <Setter Property="FontSize" Value="7" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+        <Style Selector="Button.form-button:pointerover /template/ ContentPresenter, RepeatButton.form-step:pointerover /template/ ContentPresenter, Button.form-button:focus-visible /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource PlateHoverBrush}" />
+            <Setter Property="BorderBrush" Value="#D3AB58" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+        <Style Selector="TextBox.hud-notes">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="6,3" />
+        </Style>
+        <Style Selector="TextBox.hud-notes /template/ Border#PART_BorderElement, TextBox.hud-notes:pointerover /template/ Border#PART_BorderElement, TextBox.hud-notes:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+
+        <!-- Buttons -->
+        <Style Selector="Button.iron, Button.iron-primary, Button.iron-danger, Button.login-primary, Button.login-secondary, Button.login-danger, Button.modal-close-button, ToggleButton.window-chip">
+            <Setter Property="Background" Value="{StaticResource PlateBrush}" />
+            <Setter Property="BorderBrush" Value="#54482D" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="#D9DFE7" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.iron:pointerover /template/ ContentPresenter, Button.iron-danger:pointerover /template/ ContentPresenter, Button.login-secondary:pointerover /template/ ContentPresenter, Button.login-danger:pointerover /template/ ContentPresenter, Button.modal-close-button:pointerover /template/ ContentPresenter, ToggleButton.window-chip:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource PlateHoverBrush}" />
+            <Setter Property="BorderBrush" Value="#D3AB58" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+        <Style Selector="Button.iron-primary, Button.login-primary">
+            <Setter Property="Background" Value="{StaticResource BrassBrush}" />
+            <Setter Property="BorderBrush" Value="#F6E3B4" />
+            <Setter Property="Foreground" Value="#17120A" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+        <Style Selector="Button.iron-primary:pointerover /template/ ContentPresenter, Button.login-primary:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BrassHoverBrush}" />
+            <Setter Property="BorderBrush" Value="#FFFFFF" />
+            <Setter Property="Foreground" Value="#17120A" />
+        </Style>
+        <Style Selector="Button.iron-danger, Button.login-danger">
+            <Setter Property="BorderBrush" Value="#B5555B" />
+            <Setter Property="Foreground" Value="#FFB4B4" />
+        </Style>
+        <Style Selector="Button.modal-close-button">
+            <Setter Property="Width" Value="30" />
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+        <Style Selector="ToggleButton.window-chip">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="FontSize" Value="15" />
+        </Style>
+        <Style Selector="ToggleButton.window-chip:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="#3D3524" />
+            <Setter Property="BorderBrush" Value="#D3AB58" />
+            <Setter Property="Foreground" Value="#F6E3B4" />
+        </Style>
+        <Style Selector="Button:disabled /template/ ContentPresenter">
+            <Setter Property="Opacity" Value="0.5" />
+        </Style>
+
+        <Style Selector="Button.iron-row, Button.character">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Background" Value="{StaticResource PlateBrush}" />
+            <Setter Property="BorderBrush" Value="#3D3524" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="MinHeight" Value="38" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.iron-row.forget">
+            <Setter Property="Width" Value="34" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="Margin" Value="3,0,0,0" />
+        </Style>
+        <Style Selector="Button.character">
+            <Setter Property="MinHeight" Value="58" />
+            <Setter Property="Margin" Value="0,0,8,8" />
+        </Style>
+        <Style Selector="Button.iron-row:pointerover /template/ ContentPresenter, Button.character:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#3D3524" />
+            <Setter Property="BorderBrush" Value="#D3AB58" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+
+        <Style Selector="Button.hud-flat, Button.hud-fold, Button.hud-plate, Button.hud-choice">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="#D9DFE7" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="Height" Value="22" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.hud-plate, Button.hud-choice">
+            <Setter Property="Background" Value="{StaticResource PlateBrush}" />
+            <Setter Property="BorderBrush" Value="#54482D" />
+        </Style>
+        <Style Selector="Button.hud-choice">
+            <Setter Property="Height" Value="26" />
+            <Setter Property="Padding" Value="11,0" />
+        </Style>
+        <Style Selector="Button.hud-choice.on">
+            <Setter Property="Background" Value="#6B5A30" />
+            <Setter Property="BorderBrush" Value="#D3AB58" />
+        </Style>
+        <Style Selector="Button.hud-fold">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Height" Value="21" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="#A4A9B0" />
+        </Style>
+        <Style Selector="Button.hud-flat:pointerover /template/ ContentPresenter, Button.hud-fold:pointerover /template/ ContentPresenter, Button.hud-plate:pointerover /template/ ContentPresenter, Button.hud-choice:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#3D3524" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+
+        <Style Selector="Button.hud-action">
+            <Setter Property="Background" Value="{StaticResource PlateBrush}" />
+            <Setter Property="BorderBrush" Value="#54482D" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="#D9DFE7" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="4,0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.hud-action.empty">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="#2B2820" />
+            <Setter Property="Foreground" Value="#7A7360" />
+        </Style>
+        <Style Selector="Button.hud-action:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource PlateHoverBrush}" />
+            <Setter Property="BorderBrush" Value="#D3AB58" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+
+        <Style Selector="Button.hud-row">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="4,0" />
+            <Setter Property="Height" Value="26" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.hud-row:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#262C34" />
+        </Style>
+        <Style Selector="Button.hud-row:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+
+        <Style Selector="ToggleButton.hud-count">
+            <Setter Property="Height" Value="21" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Padding" Value="7,0" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="ToggleButton.hud-count.good">
+            <Setter Property="Background" Value="{StaticResource GoodBrush}" />
+        </Style>
+        <Style Selector="ToggleButton.hud-count.good:pointerover /template/ ContentPresenter, ToggleButton.hud-count.good:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource GoodBrush}" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+        <Style Selector="ToggleButton.hud-count.bad">
+            <Setter Property="Background" Value="{StaticResource BadBrush}" />
+        </Style>
+        <Style Selector="ToggleButton.hud-count.bad:pointerover /template/ ContentPresenter, ToggleButton.hud-count.bad:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BadBrush}" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+        <Style Selector="ToggleButton.hud-count:checked /template/ ContentPresenter">
+            <Setter Property="BorderBrush" Value="#F6E3B4" />
+            <Setter Property="BorderThickness" Value="0,0,0,2" />
+        </Style>
+
+        <!-- The game's flags -->
+        <Style Selector="Button.iron-row.flag">
+            <Setter Property="Padding" Value="8,3" />
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="Margin" Value="0,0,8,2" />
+            <Setter Property="Foreground" Value="#95A0AF" />
+        </Style>
+        <Style Selector="Button.iron-row.flag.on">
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+
+        <!-- Script windows -->
+        <Style Selector="Button.toolbar-chip">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="#7DB4FF" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+        <Style Selector="Button.toolbar-chip:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#262C34" />
+            <Setter Property="Foreground" Value="#B3D3FF" />
+        </Style>
+        <Style Selector="ProgressBar">
+            <Setter Property="Background" Value="#0C0F13" />
+            <Setter Property="MinHeight" Value="12" />
+        </Style>
+        <Style Selector="ProgressBar.iron">
+            <Setter Property="MinHeight" Value="3" />
+            <Setter Property="Height" Value="3" />
+            <Setter Property="Foreground" Value="#D3AB58" />
+        </Style>
+
+        <!-- Frames -->
+        <Style Selector="Border.iron-frame, Border.login-surface">
+            <Setter Property="Background" Value="{StaticResource FrameBrush}" />
+            <Setter Property="BorderBrush" Value="#8D7440" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BoxShadow" Value="0 18 60 0 #B0000000" />
+        </Style>
+        <Style Selector="Border.login-rail">
+            <Setter Property="Background" Value="#0D1116" />
+            <Setter Property="BorderBrush" Value="#54482D" />
+            <Setter Property="BorderThickness" Value="0,0,1,0" />
+        </Style>
+        <Style Selector="Border.login-panel">
+            <Setter Property="Padding" Value="24" />
+        </Style>
+        <Style Selector="Border.login-badge">
+            <Setter Property="Background" Value="#262C34" />
+            <Setter Property="BorderBrush" Value="#54482D" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="8,3" />
+        </Style>
+        <Style Selector="Border.profile-card">
+            <Setter Property="Background" Value="#12161B" />
+            <Setter Property="BorderBrush" Value="#3D3524" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="14" />
+        </Style>
+
+        <Style Selector="ListBox">
+            <Setter Property="Background" Value="#0B0E13" />
+            <Setter Property="BorderBrush" Value="#54482D" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="6" />
+        </Style>
+        <Style Selector="ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style Selector="ListBox.rows ListBoxItem">
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Padding" Value="8,3" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+        <Style Selector="Border.import-group.open">
+            <Setter Property="BorderBrush" Value="#8D7440" />
+        </Style>
+        <Style Selector="ListBoxItem:selected Border.profile-card">
+            <Setter Property="BorderBrush" Value="#D3AB58" />
+            <Setter Property="Background" Value="#262C34" />
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="#0B0E13" />
+            <Setter Property="BorderBrush" Value="#54482D" />
+            <Setter Property="MinHeight" Value="34" />
+        </Style>
+
+        <!-- Popups -->
+        <Style Selector="FlyoutPresenter.iron">
+            <Setter Property="Background" Value="#12161B" />
+            <Setter Property="BorderBrush" Value="#8D7440" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="14,10,14,14" />
+        </Style>
+        <Style Selector="MenuFlyoutPresenter">
+            <Setter Property="Background" Value="#12161B" />
+            <Setter Property="BorderBrush" Value="#8D7440" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="MenuItem">
+            <Setter Property="Foreground" Value="#D9DFE7" />
+            <Setter Property="Padding" Value="12,6" />
+        </Style>
+        <Style Selector="ToolTip">
+            <Setter Property="Background" Value="#12161B" />
+            <Setter Property="BorderBrush" Value="#8D7440" />
+            <Setter Property="Foreground" Value="#D9DFE7" />
+            <Setter Property="Padding" Value="8,4" />
+        </Style>
+    </Application.Styles>
+</Application>

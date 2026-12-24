@@ -1,0 +1,29 @@
+{
+  "id": "darkwoode",
+  "name": "darkwoode",
+  "noun": "darkwoode",
+  "level": 13,
+  "family": "Tree",
+  "body": "plant",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 8,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "The Toadwort",
+    "Upper Trollfang",
+    "Vornavian Coast"
+  ],
+  "terrain": ["forest", "swamp", "coast", "cave"],
+  "carries": [
+    "a wooden shield"
+  ],
+  "look": "A skeletal tree-trunk with long straggling branches, the darkwoode holds the unliving force of a once sentient tree-spirit. An unfelt breeze seems to stir the dead and decaying leaves that still cling to it, giving it a travesty of the beauty it once held as a living tree. Given its original form long ago to protect sacred groves, it remains now, warped and twisted, yet still attempting to carry out the duties it failed in long ago.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/darkwoode"
+}

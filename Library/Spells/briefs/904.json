@@ -1,0 +1,15 @@
+{
+  "id": 904,
+  "name": "Minor Acid",
+  "circle": "Wizard Base",
+  "type": "Attack",
+  "effect": "acid",
+  "wiki": "https://gswiki.play.net/Minor_Acid_(904)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Acid",
+  "duration": "Instantaneous",
+  "description": "Minor Acid is a bolt spell used to hurl a hissing stream of acid at a foe. This spell uses the acid critical table. This spell can be boosted with lore training to cause an acid burn effect, increase damage, and unlock the ability to cast Major Acid (1710) using EVOKE.",
+  "messaging": "Acid burn effect\nYou hurl a hissing stream of acid at a dark orc!\nSplash of acid hits shoulder and runs down the back in a painful trail.\nSome of the acid sticks to a dark orc and continues to bubble away!\n>Acid continues to eat away at a dark orc!\nHit on the leg chars the skin and eats into the underlying muscles!\nIt is knocked to the ground!\nThe dark orc is stunned!\nAcid gets in eye. An unscheduled flush!\nThe acid quickly bubbles away and disappears.",
+  "art": "Spells/904.png"
+}

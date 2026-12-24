@@ -1,0 +1,30 @@
+{
+  "id": "rotting_farmhand",
+  "name": "rotting farmhand",
+  "noun": "farmhand",
+  "level": 32,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Abandoned Farm"
+  ],
+  "terrain": ["grassland", "snow"],
+  "carries": [
+    "a ragged straw hat",
+    "a rusted pitchfork",
+    "a torn plaid shirt",
+    "some threadbare coveralls"
+  ],
+  "look": "At one time the rotting farmhand would have chosen to be left alone. Now she seeks the company of the living, if only for the short time it takes for her to kill them. Her clothes hang in tatters, waving gently in the breeze as she stumbles about on decaying legs, her putrid flesh barely adhering to her bones. In life the rotting farmhand raised fields of living things. Now her mission seems to be one of filling fields with dead things.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/rotting_farmhand"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 214,
+  "name": "Bind",
+  "circle": "Major Spiritual",
+  "type": "Attack",
+  "effect": "bind",
+  "wiki": "https://gswiki.play.net/Bind_(214)",
+  "target": "Single",
+  "duration": "13 sec + warding failure in sec",
+  "description": "Bind is a warding spell that calls spirits to hold a victim in place for a long period of time. Bound victims cannot be dragged or moved in any manner and is incapable of doing so herself, thus negating nearly all maneuver defense and defense granted from the parry and evade portions of the Parry/Block/Evade system. Not all creatures will be affected by Bind, and certain skills allow player characters to break free from Bind's effects, such as Berserk.",
+  "messaging": "This section has not been added yet; please add to it now!",
+  "art": "Spells/214.png"
+}

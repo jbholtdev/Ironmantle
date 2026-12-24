@@ -1,0 +1,13 @@
+{
+  "id": 1218,
+  "name": "Mental Dispel",
+  "circle": "Minor Mental",
+  "type": "Utility",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Mental_Dispel_(1218)",
+  "target": "Single target",
+  "damage": "Disruption",
+  "duration": "Instantaneous",
+  "description": "When cast on a character or creature, this spell will have one of the following effects: Cause the target to lose any prepared spell, along with the appropriate number of mana points for that spell. Losing a spell in this manner will sometimes cause the target to suffer nerve damage. Cause a magical effect in force on the target to be canceled. The mana cost for this version of the spell can be reduced by one point for every 75 skill bonus in the Mental Mana Control skill. Cause the target to lose a portion, or all, of their mana. When cast on an item, this spell has a chance to drain charges, dispel any stored spells, or remove some other special quality. There is no warding check for this spell. The effect of casting on a character or creature is in the order given above. When cast on items, the chance of failure and the results depend on the level of the caster and the level and type ",
+  "art": "Spells/1218.png"
+}

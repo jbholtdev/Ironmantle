@@ -1,0 +1,25 @@
+{
+  "id": "young_grass_snake",
+  "name": "young grass snake",
+  "noun": "snake",
+  "level": 1,
+  "family": "Reptilian",
+  "body": "snake",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Rambling Meadows"
+  ],
+  "terrain": ["grassland"],
+  "carries": [],
+  "look": "Pale green and about a foot long, the grass snake relies on camouflage to avoid predators long enough to survive until adulthood. Though young, this creature is more deadly than its darker-in-color adult kin as it has yet to control its venom glands. Many an overconfident adventurer has died from the noxious poisons the grass snake is capable of delivering.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/young_grass_snake"
+}

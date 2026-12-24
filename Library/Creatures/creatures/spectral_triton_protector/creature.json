@@ -1,0 +1,29 @@
+{
+  "id": "spectral_triton_protector",
+  "name": "spectral triton protector",
+  "noun": "protector",
+  "level": 98,
+  "family": "Triton",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": true,
+  "boss": "miniboss",
+  "kinds": [
+    "non corporeal undead",
+    "boss"
+  ],
+  "zones": [
+    "Atoll"
+  ],
+  "terrain": ["coast"],
+  "carries": [
+    "a bronze-bound driftwood greatshield",
+    "a coral-hilted heavy ball and chain"
+  ],
+  "look": "Coral-spiked pauldrons are draped across a spectral triton protector's shoulders, the leather straps taut across her bare chest, the hide cutting into her tattooed blue-green flesh. Thick rings of ivory encircle her forearms and calves, etched in crude runes caked with blackish mud. Uneven streaks of pigment decorate her sunken cheekbones, the remnants splattered across her trident-inked collarbones.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/spectral_triton_protector"
+}

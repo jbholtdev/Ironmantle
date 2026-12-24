@@ -1,0 +1,23 @@
+{
+  "id": "sheruvian_priest",
+  "name": "Sheruvian priest",
+  "noun": "",
+  "level": 44,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "The Broken Lands"
+  ],
+  "terrain": ["desert", "temple", "cave"],
+  "carries": [],
+  "look": "Carrying an air of piety and grace, the Sheruvian priest is a figure of cold dedication to his deity. Undecipherable runes cover his shaved head and every other visible part of his body. His hands are soft, unused to manual labor or the rigors of combat, yet he is a dangerous foe when confronted. It is unusual to find the Sheruvian priest unaccompanied by his minions, as he prefers the halls of worship where he can perform his rituals undisturbed.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/sheruvian_priest"
+}

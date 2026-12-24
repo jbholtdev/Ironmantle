@@ -1,0 +1,23 @@
+{
+  "id": "night_golem",
+  "name": "night golem",
+  "noun": "golem",
+  "level": 5,
+  "family": "Golem",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "The Citadel"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [],
+  "look": "Formed by the alchemists of the Citadel in their service to the Council of Twelve, these 4' tall golems appear to be made of coalesced night sky. Looking closely, you can see stars twinkling within their short, massive bodies.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/night_golem"
+}

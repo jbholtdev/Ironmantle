@@ -1,0 +1,30 @@
+{
+  "id": "krag_yeti",
+  "name": "krag yeti",
+  "noun": "yeti",
+  "level": 70,
+  "family": "Yeti",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 10,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Krag Slopes",
+    "The Hidden Plateau"
+  ],
+  "terrain": ["mountain", "temple"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a possible mild concussion"
+  ],
+  "look": "A towering mound of fur that belies her swift blinding speed, the krag yeti is at home either in the sub-zero wasteland or on rocky mountain tops. The krag yeti's white fur allows an almost perfect blend with the natural surroundings, enabling the creature to move with uncommon stealth. Legendary strength and fury make her a formidable opponent for any who would cross her.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/krag_yeti"
+}

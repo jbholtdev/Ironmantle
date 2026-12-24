@@ -1,0 +1,28 @@
+{
+  "id": "ghost",
+  "name": "ghost",
+  "noun": "ghost",
+  "level": 2,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Coastal Cliffs"
+  ],
+  "terrain": ["coast", "cave"],
+  "carries": [
+    "a short sword",
+    "a wooden shield"
+  ],
+  "look": "Found near graveyards and other resting places of the dead, the ghost presents itself as a pale reflection of what it once was, a living, breathing person. Eyes long rotted away, appendages barely discernable, it knows not why it fights, but attacks the living at every occasion. The ghost fights relentlessly, knowing no fear, until victorious or utterly destroyed. Its agonized, horrific moans often chill those who face it.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ghost"
+}

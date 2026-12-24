@@ -1,0 +1,25 @@
+{
+  "id": "lesser_stone_gargoyle",
+  "name": "lesser stone gargoyle",
+  "noun": "gargoyle",
+  "level": 27,
+  "family": "Gargoyle",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 13,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Darkstone Castle"
+  ],
+  "terrain": ["castle"],
+  "carries": [],
+  "look": "Like its cousin, the stone gargoyle, the lesser stone gargoyle was a grey, granite carving originally placed to overlook the castle's walls. Now animated, it pounds about on powerful hind legs looking for beings it can smash into dust. It has a demon's face, with pointed beard, ruby eyes and long, sweeping goat horns. Bat wings, useless for flying, adorn its scaly back.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lesser_stone_gargoyle"
+}

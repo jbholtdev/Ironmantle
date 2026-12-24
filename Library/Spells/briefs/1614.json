@@ -1,0 +1,13 @@
+{
+  "id": 1614,
+  "name": "Aura of the Arkati",
+  "circle": "Paladin Base",
+  "type": "Attack",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Aura_of_the_Arkati_(1614)",
+  "target": "Single/Multi-target",
+  "duration": "60 sec",
+  "description": "Upon casting Aura of the Arkati, the Paladin is bathed in a radiant aura of divine influence, causing nearby creatures to cringe in fear. Those not involved in a cooperative effort with the Paladin must attempt to ward the presence or rebuke in awe. This spell causes 10% generic Defensive Strength (DS) decrease calculated from the target's current stance. In addition, affected targets will suffer a 5% penalty to their Evade, Block, and Parry chances (E/B/P). Aura of the Arkati may be cast at a single target or open cast against a group for a flat 5 mana.",
+  "messaging": "You gesture at a gnomish marauder.\nCalling upon your patron to aid your cause, a brilliant aura begins to radiate from you!\nWarding failed!\nThe Ithzir scout stoops before you in awe of your radiant aura!\nThe gnomish marauder is rebuked before you, visibly struggling against your radiant aura!\nThe half-krolvin highwayman is rebuked before you, visibly struggling against your radiant aura!\nThe elven thug is rebuked before you, visibly struggling against your radiant aura!",
+  "art": "Spells/1614.png"
+}

@@ -1,0 +1,11 @@
+{
+  "id": 211,
+  "name": "Bravery",
+  "circle": "Major Spiritual",
+  "type": "Offensive",
+  "effect": "blade",
+  "wiki": "https://gswiki.play.net/Bravery_(211)",
+  "description": "Bravery provides a base bonus of +15 to both physical attack strength, and bolt attack strength. The caster also gains 3 phantom levels against sheer fear attacks. This spell is selfcast only.",
+  "messaging": "Initial cast:\nYou feel more confident.\nWearing off:\nYou feel less confident.\nRelated Items:\nPure potion\nSmall glowing vial\nLichbane talisman",
+  "art": "Spells/211.png"
+}

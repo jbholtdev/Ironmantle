@@ -1,0 +1,27 @@
+{
+  "id": "pale_crab",
+  "name": "pale crab",
+  "noun": "crab",
+  "level": 2,
+  "family": "Crab",
+  "body": "crab",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Coastal Cliffs",
+    "Vornavian Coast",
+    "The Citadel"
+  ],
+  "terrain": ["coast", "castle", "cave", "forest"],
+  "carries": [],
+  "look": "The giant pale crab is about a foot across and has large pincers at the end of each of its two arms. Its multiple legs make a skittering noise as it walks. The pale color seems to be the result of living in dark, wet caves for its entire life.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/pale_crab"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "roa_ter_wormling",
+  "name": "roa'ter wormling",
+  "noun": "wormling",
+  "level": 24,
+  "family": "Worm",
+  "body": "worm",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Zaerthu Tunnels"
+  ],
+  "terrain": ["tunnels"],
+  "carries": [],
+  "look": "The roa'ter wormling is large worm that seems not quite fully grown, and yet it is still a massive creature around fifteen feet long. Though young, it possesses great strength and moves quickly about. Light red in color, it seems to have no eyes, but its keen tremor sense quickly finds targets.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/roa'ter_wormling"
+}

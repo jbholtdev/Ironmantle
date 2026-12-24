@@ -1,0 +1,31 @@
+{
+  "id": "thunder_troll",
+  "name": "thunder troll",
+  "noun": "troll",
+  "level": 18,
+  "family": "Troll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 9,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Stormpeak",
+    "Vornavian Coast",
+    "Northern Slopes of Wehntoph"
+  ],
+  "terrain": ["mountain", "coast", "cave", "forest"],
+  "carries": [
+    "a crude steel maul with forking lightning etchings",
+    "a flamberge"
+  ],
+  "look": "Tall but sleek, the size of the thunder troll belies its quickness. The thunder troll moves about surrounded by a raging tempest. An upturned lip, protruding jaw and sunken, orange eyes impart an air of arrogance to this foul, rubbery creature. Given to sudden fits of uncontrollable rage, a thunder troll has been known to spring from the forest and tear a seasoned warrior in half before the warrior can even cry out, then, surprisingly, turn and dart away, distracted, leaving small children unharmed.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/thunder_troll"
+}

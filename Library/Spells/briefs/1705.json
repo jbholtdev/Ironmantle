@@ -1,0 +1,12 @@
+{
+  "id": 1705,
+  "name": "Martial Prowess",
+  "circle": "Arcane",
+  "type": "Defensive",
+  "effect": "blade",
+  "wiki": "https://gswiki.play.net/Martial_Prowess_(1705)",
+  "duration": "300 seconds",
+  "description": "Martial Prowess adds +10 to offense and defense rolls within the Combat Maneuvers List (CML). It gives no benefit to non-CML maneuvers. This spell is commonly found in the treasure system in solid moonstone cubes and heavy moonstone cubes.",
+  "messaging": "Spell beginning:\nYou feel a wave of strength enter your muscles, and with it a newfound sense of confidence.\nSpell ending:\nYou are suddenly overcome by anxiety, but it quickly passes, leaving you feeling only slightly weaker and less assured than you were a moment ago.",
+  "art": "Spells/1705.png"
+}

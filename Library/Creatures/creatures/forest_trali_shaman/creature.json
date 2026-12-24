@@ -1,0 +1,31 @@
+{
+  "id": "forest_trali_shaman",
+  "name": "forest trali shaman",
+  "noun": "shaman",
+  "level": 46,
+  "family": "Trali",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Gyldemar Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [
+    "a battered breastplate",
+    "a battered shield",
+    "a carved wooden talisman",
+    "a metal-banded mace",
+    "a smooth wooden talisman"
+  ],
+  "look": "Standing nearly six feet tall, the man-like trali shaman watches adventurers' every move with piercing grey eyes. A short matted, reddish grey mane covers his head and his skin has a greenish grey hue. There is little doubt that the stealthy trali shaman can be a formidable opponent when need arises, or when he is hard pressed.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/forest_trali_shaman"
+}

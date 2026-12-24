@@ -1,0 +1,23 @@
+{
+  "id": "crackling_lightning_fiend",
+  "name": "crackling lightning fiend",
+  "noun": "fiend",
+  "level": 79,
+  "family": "Elemental",
+  "body": "elemental",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Stormpeak"
+  ],
+  "terrain": ["mountain", "cave"],
+  "carries": [],
+  "look": "Flashes of brilliant azure flicker and fade within the lightning fiend's mesmerizing shape, an amorphous form woven from threads of wildly dancing electricity. At times, the elemental takes the shape of a vaguely humanoid figure, its translucent helm graced by two wildly twisting horns. Arcing arteries of lightning leap from the heart of the fiend to shimmer up nearby surfaces. Assess The lightning fiend is medium in size and about six feet high in its current state.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/crackling_lightning_fiend"
+}

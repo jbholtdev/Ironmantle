@@ -1,0 +1,13 @@
+{
+  "id": 1718,
+  "name": "V'tull's Fury",
+  "circle": "Arcane",
+  "type": "Attack",
+  "effect": "blade",
+  "wiki": "https://gswiki.play.net/V%27tull%27s_Fury_(1718)",
+  "target": "Ungrouped",
+  "damage": "Hitpoint",
+  "duration": "Immediate",
+  "description": "V'tull's Fury sends the caster into a rage, resulting in +30 Attack Strength and forcing them to instantly melee attack all targets in the room. Due to the exhausting effect it can have upon a person, this spell can only be activated every 30 seconds. Only creatures will be attacked when this spell is cast/activated by a player. This spell can commonly be found in bronze squares which are not rechargable.",
+  "art": "Spells/1718.png"
+}

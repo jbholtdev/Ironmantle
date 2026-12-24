@@ -1,0 +1,11 @@
+{
+  "id": 1214,
+  "name": "Brace",
+  "circle": "Minor Mental",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Brace_(1214)",
+  "description": "Brace causes thick plates of bone to grow on the caster's forearms. If not using a shield or weapon, these plates grant the chance to parry melee and ranged attacks. Brace allows two chances to outright parry an attack for double open handed combatants trained in Two Weapon Combat. In addition to increased outright parry chance, melee strikes that hit the caster's arms (or a weaponless parry) have a chance to disarm the attacker. The chance to disarm is 25% and increases with Mental Lore, Transformation ranks. The lore bonus is 2% for each bonus per seed 3 of the Summation chart (see table below). This spell is selfcast only.",
+  "messaging": "Initial Cast\n>pre 1214\nYou fold your hands and deeply intone a sonorous mantra, focusing your mind upon the Brace spell...\nYour spell is ready.\n>cast\nYou gesture.\nThick plates of bone grow from your forearms.\nDisarm\nA hobgoblin swings a mace at you!\nUsing the bone plates surrounding your forearms, you parry the attack!\nA hobgoblin's mace strikes one of the bony protrusions on your forearms and it is wrenched out of his grasp!\nWearing off\nThe thick plates of bone around your forearms begin to crack, then shatter into a fine white dust.\nExternal Links:\nMinor Mental Spell Circle: Brace, on Play.net",
+  "art": "Spells/1214.png"
+}

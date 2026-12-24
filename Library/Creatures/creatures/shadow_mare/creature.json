@@ -1,0 +1,27 @@
+{
+  "id": "shadow_mare",
+  "name": "shadow mare",
+  "noun": "mare",
+  "level": 37,
+  "family": "Equine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Shadow Valley"
+  ],
+  "terrain": ["desert", "tunnels"],
+  "carries": [
+    "a bruised left eye"
+  ],
+  "look": "The features of this horror are difficult to make out due to the shifting of its shadowy hide which instantly assumes the color of its surroundings. Despite the strange effect, its eyes glow red and a wave of ethereal light flashes across its mane.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/shadow_mare"
+}

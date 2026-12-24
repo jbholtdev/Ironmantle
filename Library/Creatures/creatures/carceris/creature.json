@@ -1,0 +1,28 @@
+{
+  "id": "carceris",
+  "name": "carceris",
+  "noun": "carceris",
+  "level": 25,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Castle Anwyn"
+  ],
+  "terrain": ["castle"],
+  "carries": [
+    "some old tattered armor",
+    "a mangled shield"
+  ],
+  "look": "The carceris makes a peculiar rustling sound as she moves, reminiscent of dried up parchment. The carceris's ragged robes lift and swirl about her like animated tendrils, and bare bones protrude from similar tatters of skin hanging from her hands and hollow cheeks. The specter bares yellowed teeth, the roots discolored a deep brown where they are anchored in the visible jawbones. As she circles, constantly whispering a litany of magic, gooey pools of darkness which were once the horror's eyes weep rivulets of stain down the remnants of her face.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/carceris"
+}

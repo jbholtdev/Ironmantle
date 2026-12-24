@@ -1,0 +1,26 @@
+{
+  "id": "giant_albino_scorpion",
+  "name": "giant albino scorpion",
+  "noun": "scorpion",
+  "level": 24,
+  "family": "Arachnid",
+  "body": "spider",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Mraent Caverns"
+  ],
+  "terrain": ["cave"],
+  "carries": [],
+  "look": "The scorpion is like any other scorpion in general body structure. This particular variety, however, is about seven feet in length, with potent venom brewing in its cauda. The huge insectoid creature is entirely white, except for its pincers and stinger, which are a light pink. The eyes of the albino scorpion are crimson -- not to mention entirely blind.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/giant_albino_scorpion"
+}

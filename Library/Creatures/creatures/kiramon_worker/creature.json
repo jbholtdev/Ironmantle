@@ -1,0 +1,30 @@
+{
+  "id": "kiramon_worker",
+  "name": "kiramon worker",
+  "noun": "worker",
+  "level": 40,
+  "family": "Kiramon",
+  "body": "insect",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Darkstone Castle",
+    "Abandoned Mine",
+    "Czeroth Caverns",
+    "Maernstrike Caverns",
+    "The Hive"
+  ],
+  "terrain": ["cave", "castle", "tunnels"],
+  "carries": [],
+  "look": "The kiramon worker has a mobile head with huge, bulging, eyes that sparkle in a faceted clustering around a lidless perimeter. Protruding from its massive head is a vicious-looking snout with insectile mandibles, while the back of the cranium is a distended, two-lobed case. Remarkably powerful rear legs jut backward from an extremely hard, resilient exoskeleton that seems to be in constant motion. Though its middle legs have evolved away long ago, the front legs end in strong opposing claws and knobby-jointed fingers. Stunted wings flap uselessly from its long cylindrical body.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/kiramon_worker"
+}

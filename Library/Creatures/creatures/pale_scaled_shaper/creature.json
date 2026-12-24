@@ -1,0 +1,28 @@
+{
+  "id": "pale_scaled_shaper",
+  "name": "pale scaled shaper",
+  "noun": "shaper",
+  "level": 102,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Shadow of the Sanctum"
+  ],
+  "terrain": ["temple", "desert"],
+  "carries": [
+    "a long acacia runestaff capped with a carved ivory serpent",
+    "some pallid robes"
+  ],
+  "look": "A pale scaled shaper is far taller than a woman ought to be, with a stretched appearance like that of a doll tugged by battling children. That is, if she is even female: the pale robes that she wears, with their faint appliqued patterns of winking copper scales, betray only the most suggestive promise of a feminine form beneath. There is something upsettingly inhuman about the shaper's face, which has the shape and proportions of a human's, but eyes that glow like green embers and a dusting of ridged scales on its cheeks and brow.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/pale_scaled_shaper"
+}

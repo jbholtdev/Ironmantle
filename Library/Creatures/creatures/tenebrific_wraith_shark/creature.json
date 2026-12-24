@@ -1,0 +1,25 @@
+{
+  "id": "tenebrific_wraith_shark",
+  "name": "tenebrific wraith shark",
+  "noun": "shark",
+  "level": 110,
+  "family": "Wraith",
+  "body": "fish",
+  "body_is_a_guess": true,
+  "size": null,
+  "height_ft": null,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Sailor's Grief"
+  ],
+  "terrain": ["coast"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/tenebrific_wraith_shark"
+}

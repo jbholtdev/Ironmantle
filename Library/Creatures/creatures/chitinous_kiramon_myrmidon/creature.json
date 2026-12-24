@@ -1,0 +1,23 @@
+{
+  "id": "chitinous_kiramon_myrmidon",
+  "name": "chitinous kiramon myrmidon",
+  "noun": "myrmidon",
+  "level": 102,
+  "family": "Kiramon",
+  "body": "insect",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "The Hive"
+  ],
+  "terrain": ["cave"],
+  "carries": [],
+  "look": "The myrmidon's chitin is a cold and lustrous black, infused with an oil slick of darkly rainbowed colors that are almost hypnotically beautiful to behold. Clusters of barbed spines protrude from the upper segments of his spindly arms, each of which ends in a sharp scythe-like claw. Above a set of oversized, prehensile mandibles, the kiramon myrmidon's orb-shaped eyes are a sullen red and are faceted like pristine rubies. They are possessed of an intellect that is as vast as it is otherworldly.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/chitinous_kiramon_myrmidon"
+}

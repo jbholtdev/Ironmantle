@@ -1,0 +1,29 @@
+{
+  "id": "ghostly_pooka",
+  "name": "ghostly pooka",
+  "noun": "pooka",
+  "level": 33,
+  "family": "Equine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": true,
+  "boss": "pack",
+  "kinds": [
+    "non corporeal undead",
+    "boss"
+  ],
+  "zones": [
+    "Shadow Valley"
+  ],
+  "terrain": ["desert", "tunnels"],
+  "carries": [
+    "some heavy chains",
+    "some torn"
+  ],
+  "look": "The most stunning thing about the appearance of a ghostly pooka is the odd illusion surrounding this pitiful equine which seems to absorb all the color from everything around it. The ghostly horse appears to be weighed down by some heavy chains which cover its entire body. The sight of its obvious torment tears at the souls of all who lay eyes upon it.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ghostly_pooka"
+}

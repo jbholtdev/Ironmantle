@@ -1,0 +1,31 @@
+{
+  "id": "arctic_titan",
+  "name": "arctic titan",
+  "noun": "titan",
+  "level": 36,
+  "family": "Giant",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 18,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "elemental family"
+  ],
+  "zones": [
+    "Glatoph",
+    "Icemule Trail"
+  ],
+  "terrain": ["snow", "cave"],
+  "carries": [
+    "a handaxe",
+    "a reinforced shield",
+    "some cuirbouilli leather"
+  ],
+  "look": "Commanding the elements of cold and ice, the arctic titan pounds through the snowy countryside, looking to destroy those that would invade its domain. The arctic titan stands tall amidst the howling winds and pounding sleet, its muscular torso and thick legs carrying it effortlessly through the elements to unleash savage attacks against its enemies. Its deep blue skin coloration is not a result of exposure to the icy wind but rather from the blue lichen that supplements its diet of meat.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/arctic_titan"
+}

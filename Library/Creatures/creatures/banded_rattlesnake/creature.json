@@ -1,0 +1,28 @@
+{
+  "id": "banded_rattlesnake",
+  "name": "banded rattlesnake",
+  "noun": "rattlesnake",
+  "level": 16,
+  "family": "Reptilian",
+  "body": "snake",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Emerald Forest"
+  ],
+  "terrain": ["forest", "mountain"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye"
+  ],
+  "look": "The banded rattlesnake is recognizable by the wide black and red bands that encircle its tubular-shaped body. The beaded, reptilian eyes constantly stare about in an unflickering gaze as it searches for intruders. Very territorial, this snake provides warning to potential aggressors that they have intruded on its domain by sending the rattles on its tail into flickering motion, emitting a constant rattling hum. When coiled in preparation to attack, the rattlesnake's tongue darts in and out of its mouth to assist in gauging its attack. As the tongue flicks in and out, the rattlesnake's main weapon can be seen, the venom-filled fangs that are its bringers of death.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/banded_rattlesnake"
+}

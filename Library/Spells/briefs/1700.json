@@ -1,0 +1,15 @@
+{
+  "id": 1700,
+  "name": "Arcane Blast",
+  "circle": "Arcane",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Arcane_Blast_(1700)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Impact",
+  "duration": "Instant",
+  "description": "Arcane Blast is an attack spell designed specifically to ease mana constraints early on in the careers of pure professions: cleric, empath, sorcerer, and wizard. Arcane Blast is unique among spells as it requires no mana to cast and it is known innately (without training Spell Research). It can be cast as both a warding spell and a bolt spell. In trade for these advantages, unlike other spells, it will induce five (5) seconds of hard roundtime (RT) for the caster (which is ordinarily three (3) seconds of cast roundtime for most spells). Furthermore, it cannot be used with or gains no advantage by coupling with a host of other spells where its zero mana cost would be overly powerful.",
+  "messaging": "Bolt Version\n>incant 1700 evoke\nYou gesture sharply and recite the esoteric command for Arcane Blast...\nYour spell is ready.\nYou gesture at a giant rat.\nYou hurl a torrent of arcane energy at a giant rat!\nNice blow to chest!\nThe giant rat collapses to the ground, emits a final squeal, and dies.\nWarding Version\n>incant 1700\nWarding failed!\nNice blow to back!\nThe giant rat is stunned!\nLimitations:\nThis spell is available to pure professions only. Arcane Blast does not work with Holy Receptacle (325), Magic Item Creation (420), Haste (506), Rapid Fire (515), Charge Item (517), nor Scroll Infusion (714).",
+  "art": "Spells/1700.png"
+}

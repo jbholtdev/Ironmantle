@@ -1,0 +1,12 @@
+{
+  "id": 1010,
+  "name": "Song of Valor",
+  "circle": "Bard Base",
+  "type": "Defensive",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Song_of_Valor_(1010)",
+  "duration": "As long as the Bard",
+  "description": "Song of Valor creates an aura of protection around a bard, increasing defensive strength (DS) by a base of +10 against melee, ranged, and bolt attacks and a +15 bonus to elemental target defense (TD). Training in the Bard Base circle provides an additional +1 DS for every 2 ranks above 1010. Song of Valor also helps defend against sheer fear. Mana (MP) cost = 10 + 1 per 2 additional DS bonus",
+  "messaging": "Start\nAs you begin to sing of valiant legends, you feel more protected.\nEnd\nYou no longer feel a sense of protection.",
+  "art": "Spells/1010.png"
+}

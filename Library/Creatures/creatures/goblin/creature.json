@@ -1,0 +1,41 @@
+{
+  "id": "goblin",
+  "name": "goblin",
+  "noun": "goblin",
+  "level": 2,
+  "family": "Goblin",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Old Mine Road",
+    "The Graveyard",
+    "Upper Trollfang",
+    "Sea Caverns"
+  ],
+  "terrain": ["forest", "cave", "tunnels", "graveyard"],
+  "carries": [
+    "a flail",
+    "a handaxe",
+    "a leather breastplate",
+    "a leather helm",
+    "a morning star",
+    "a scimitar",
+    "a spear",
+    "a wooden shield",
+    "some cuirbouilli leather",
+    "some leather boots",
+    "some light leather",
+    "some reinforced leather"
+  ],
+  "look": "Round-headed with a squat nose and a wide mouth, the goblin has greenish skin with a sickly yellow cast over all. Roughly as tall as a dwarf or halfling, the goblin moves with a nervous energy but rarely looks directly at you. A yeasty smell as of molding bread or of something left to rot in a dark damp place completes the goblin's aura of repulsivenss.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/goblin"
+}

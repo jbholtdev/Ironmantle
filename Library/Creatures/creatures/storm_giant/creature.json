@@ -1,0 +1,33 @@
+{
+  "id": "storm_giant",
+  "name": "storm giant",
+  "noun": "giant",
+  "level": 39,
+  "family": "Giant",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 12,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Stormpeak",
+    "Upper Trollfang",
+    "Ice Plains"
+  ],
+  "terrain": ["mountain", "forest", "snow", "cave"],
+  "carries": [
+    "a morning star",
+    "a reinforced shield",
+    "a spear",
+    "a weathered huge zorchar maul"
+  ],
+  "look": "The storm giant's regal bearing and calm demeanor stand in sharp contrast to the raging tempest surrounding it. Standing taller than the tallest giantman, the storm giant stares at others with dull grey eyes that refuse to reflect the sparks of electricity that crackle out from them.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/storm_giant"
+}

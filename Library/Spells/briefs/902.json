@@ -1,0 +1,12 @@
+{
+  "id": 902,
+  "name": "Minor Elemental Edge",
+  "circle": "Wizard Base",
+  "type": "Offensive",
+  "effect": "blade",
+  "wiki": "https://gswiki.play.net/Minor_Elemental_Edge_(902)",
+  "duration": "20 + (3 × wizard spell ranks) attacks",
+  "description": "Minor Elemental Edge is a spell that imparts a temporary bonus equivalent to a +15 (3x) enchant to plain (non-magical, non-blessed, non-flaring, non-weighted) weapons, including runestaves and unarmed combat hand and foot gear. The duration is 20 + (3 × Wizard Base ranks) of the caster, and each swing reduces the remaining number of swings by 1 even when the attack misses the target. An \"edged\" weapon is usable by characters of any level or profession as normal level/enchant bonus restrictions do not apply. The +15 bonus applies to both attack (AS) and defensive strength (DS). War mages of any level gain an additional benefit from the spell when it is EVOKEd with a weapon in hand. Evoking will add an enhancive effect to any weapon (i.e., they can be enhancive, weighted, enchanted, flaring, etc.), adding +10 to skill bonus, as determined by the weapon (e.g. a dagger will grant +10 to Edge",
+  "messaging": "Initial Cast\n>prep 902\nYou trace a series of glowing runes while chanting the phrase for Minor Elemental Edge...\nYour spell is ready.\ncast my rune\nYou gesture at a crystal-set rosewood runestaff.\nA bright glow forms around the rosewood runestaff for a moment, then seems to seep into the weapon, giving it an inner glow.\nCast Failure\ncast my sword\nYou gesture at a short sword.\nThe short sword glows brightly for a moment, but the glow becomes dull and fades.\nAppearance of Weapon\nlook at my sword\nThe sword gleams faintly with inner light.\nDuring Combat\n>pun\nYou attempt to punch a giant rat!\nYou have decent positioning against a giant rat.\nBackfist slams into the right eye, immediately blurring the giant rat's vision!\nThe giant rat collapses to the ground, emits a final squeal, and dies.\nYour leather gauntlets fades some.\nWearing Off\nYour rosewood runestaff stops glowing.",
+  "art": "Spells/902.png"
+}

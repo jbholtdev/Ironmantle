@@ -1,0 +1,11 @@
+{
+  "id": 604,
+  "name": "Nature's Bounty",
+  "circle": "Ranger Base",
+  "type": "Utility",
+  "effect": "vines",
+  "wiki": "https://gswiki.play.net/Nature%27s_Bounty_(604)",
+  "description": "Nature's Bounty enhances the ranger's abilities relating to foraging and skinning. Skinning The spell provides a base +25 bonus to the caster's ability to SKIN dead creatures. Further training in the Ranger Base spell circle increases the bonus, capped at level. Non-rangers receive a flat bonus of 25. Each point of this bonus is equal to 1 rank of First Aid or Survival. Foraging When active on a ranger, the spell grants a bonus of 10 + [(Ranger Base ranks - 3) ÷ 4], up to a maximum of 30. Non-rangers receive of a bonus of level ÷ 4, up to a maximum of 15. Each point of this bonus is worth 3x the bonus received from 1 rank of training in Survival. This spell is selfcast only.",
+  "messaging": "Cast\nYou feel more in tune with the natural surroundings.\nExpiration\nYou feel less in tune with your natural surroundings.",
+  "art": "Spells/604.png"
+}

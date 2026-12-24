@@ -1,0 +1,13 @@
+{
+  "id": 1219,
+  "name": "Vertigo",
+  "circle": "Minor Mental",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Vertigo_(1219)",
+  "target": "Mass",
+  "duration": "Variable, max 150 sec",
+  "description": "AOE/Multi-target spells underwent a revamp in December 2020. Until this article is updated, be sure to read the saved posts The Vertigo spell allows the caster to attempt to put all non-grouped characters and creatures in the caster's room into vertigo. This will give the target up to 60 seconds of roundtime spread out over a maximum of 150 seconds, with the possibility of two knockdowns. The base warding thresholds for increased effects are as follows: 120 - 6 rounds of dizziness 70 - 5 rounds 20 - 4 rounds < 20 - 3 rounds Each tier also increases the potency. With the 6 round effect immediately causing 20 seconds of roundtime which scales down on subsequent rounds. There are 25 seconds between rounds. Training in Mental Lore, Transference decreases the warding margins required for higher tiered effects at a seed 6 summation, with a 2x multiplier. 50 ranks would decrease the warding nee",
+  "messaging": "Oscuro appears to focus inward as he raises a hand and murmurs quietly...\nOscuro gestures.\nA black ball full of pinpoints of light quickly forms before Oscuro. When the ball grows so large that he can barely control it, he unleashes the dark cloud before him and it instantaneously spreads throughout the entire room!\nThe starry void envelops you!\nWarding failed!\nYou are pulled against your will into the void! The world around you instantly disappears! An open expanse of black broken by tiny pinpoints of light surrounds you as you tumble about in empty space. Amorphous nebulae of pink, blue, purple and green swirl passed as you writhe around with nothing to hold onto. Finally, after what seems like an eternity, you are yanked back to the familiar world of Elanthia. Apparently, no time has elapsed since your departure as you find yourself staring at the scene you left earlier. The only souvenirs from your journey are a sick feeling in your stomach and a powerful sense of vertigo.\nThe floor suddenly shifts underneath you!\nYou fall flat on the floor.\nPR>sta\nYou stand back up\nR>\nThe world spins around you at an odd downward angle.\nEverything you look at is slightly out of focus.\nEverything around you seems to be spinning very slowly.\nThe world returns to its normal, seemingly motionless state.",
+  "art": "Spells/1219.png"
+}

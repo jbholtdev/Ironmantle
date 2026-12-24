@@ -1,0 +1,29 @@
+{
+  "id": "coyote",
+  "name": "coyote",
+  "noun": "coyote",
+  "level": 5,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Upper Trollfang",
+    "Vornavian Coast",
+    "Lower Dragonsclaw",
+    "Plains of Vornavis",
+    "Liath Bheinn and Aillidh Brae"
+  ],
+  "terrain": ["forest", "mountain", "coast", "grassland"],
+  "carries": [],
+  "look": "The coyote, a quick, buff-colored creature, is a smaller cousin of the wolf. However, the coyote lacks the wolf's braver tendencies, preferring to slash and run rather than risk a frontal assault in an attempt to go for the throat. The coyote must be approached with care, as the coyote has been known to take an adventurer's hand off with one quick snap of the jaws.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/coyote"
+}

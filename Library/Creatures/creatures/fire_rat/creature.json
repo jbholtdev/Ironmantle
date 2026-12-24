@@ -1,0 +1,26 @@
+{
+  "id": "fire_rat",
+  "name": "fire rat",
+  "noun": "rat",
+  "level": 16,
+  "family": "Rodent",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Lysierian Hills"
+  ],
+  "terrain": ["forest", "tunnels"],
+  "carries": [],
+  "look": "The fire rat is a large animal, roughly the size of a small dog. Its fur is shaggy, and rusty red in color. It has a long hairless tail, and glinting red eyes. Most dangerous are its claws which spark flame when attacking its prey.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/fire_rat"
+}

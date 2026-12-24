@@ -1,0 +1,25 @@
+{
+  "id": "monstrous_direwolf",
+  "name": "monstrous direwolf",
+  "noun": "direwolf",
+  "level": 68,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Red Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [],
+  "look": "The monstrous direwolf is a huge powerful beast with baleful red eyes that seem to bore through to the very soul. Impressively large bone deposits protrude across the breadth of the beast's back and neck. Large teeth that seem too big even for the massive maw can easily be seen even when the powerful jaws are closed. Mist, or perhaps tendrils of smoke, occasionally drift up from the flaring nostrils. Sharp eyes, and a sense of smell to match, and a cunning said to rival demons make a direwolf something to avoid.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/monstrous_direwolf"
+}

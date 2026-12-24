@@ -1,0 +1,25 @@
+{
+  "id": "giant_veaba",
+  "name": "giant veaba",
+  "noun": "veaba",
+  "level": 17,
+  "family": "Veaba",
+  "body": "crab",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Czeroth Caverns"
+  ],
+  "terrain": ["cave"],
+  "carries": [],
+  "look": "The flattened body of the giant veaba is divided into a head and trunk comprised of several segments. Pairs of legs, too numerous to count, flank each segment of the body. Just below a gaping maw, two appendages of the first segment have large claws that are equipped with poison glands. Long antennae extend from the eyeless head.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/giant_veaba"
+}

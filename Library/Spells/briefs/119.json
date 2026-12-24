@@ -1,0 +1,14 @@
+{
+  "id": 119,
+  "name": "Spirit Dispel",
+  "circle": "Minor Spiritual",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Spirit_Dispel_(119)",
+  "target": "Single",
+  "damage": "Plasma",
+  "duration": "Instantaneous",
+  "description": "Spirit Dispel will have one of the following three effects when cast on a character or creature, in the order presented: Cause the target to lose any PREPAREd spell, if any, along with the appropriate number of mana points for that spell. Losing a spell in this manner will sometimes cause the target to suffer nerve damage. If the target has no spell prepared, then cause a magical effect in force on the target to be canceled, such as any defensive spell. The mana cost for removing a spell can be reduced by one point for every 75 skill bonus in the Spiritual Mana Control skill. If there are no active spells on the target, then cause the target to lose a portion, or all, of their mana. A sphere interference cascade effect triggers when single dispel spells of different spheres are used on the same target in combination. The second spell cast on a target determines the damage type of the eff",
+  "messaging": "Dispel\nLaakshmi gestures at you.\nThe deep blue glow leaves you.\nYou are coated in a hazy film.\nThe hazy film fades from around you.\nChannel dispel\nYou channel.\nYou momentarily drop your defenses as you focus your dispel to purge any negative effects.\nThe feeling of intense rage leaves you.\nCascade effect (with Elemental Dispel)\nYou trace a simple rune while intoning the mystical phrase for Elemental Dispel...\nYour spell is ready.\nYou gesture at an Illoke mystic.\nThe brilliant luminescence fades from around an Illoke mystic.\nThe elemental aura around an Illoke mystic wavers.\nYou utter a light chant and raise your hands, beckoning the lesser spirits to aid you with the Spirit Dispel spell...\nAn Illoke mystic returns to normal color.\nThe hazy film around an Illoke mystic fluxes chaotically!\nThe Illoke mystic's leg is consumed in an intense field of plasma reducing it to ash!\nThe Illoke mystic is stunned!\nRemoving bless\n>l cudgel\nA faint aura of holy light radiates from the cudgel.\n>cast cudgel\nYou gesture at a cudgel.\nThe searing white light that was once imbedded in the cudgel dissipates.\nYou see nothing unusual.",
+  "art": "Spells/119.png"
+}

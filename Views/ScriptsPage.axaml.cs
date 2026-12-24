@@ -1,0 +1,30 @@
+using Avalonia.Controls;
+using Avalonia.Threading;
+using Ironmantle.ViewModels;
+
+namespace Ironmantle.Views;
+
+public partial class ScriptsPage : UserControl
+{
+    public ScriptsPage()
+    {
+        InitializeComponent();
+        LichList.DoubleTapped += (_, _) => (DataContext as MainWindowViewModel)?.EditScriptCommand.Execute(null);
+        FromFile.Click += async (_, _) =>
+        {
+            if (DataContext is MainWindowViewModel viewModel &&
+                await FilePick.OpenAsync(this, "Choose a script", "Scripts", viewModel.ShowTypedScripts ? "*.txt;*.cmd;*.wiz" : "*.lic") is { } path)
+            {
+                viewModel.AddScriptFile(path);
+            }
+        };
+        AddRow.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == IsVisibleProperty && AddRow.IsVisible)
+            {
+                Dispatcher.UIThread.Post(() => NewName.Focus(), DispatcherPriority.Input);
+            }
+        };
+        TypedList.DoubleTapped += (_, _) => (DataContext as MainWindowViewModel)?.EditScriptCommand.Execute(null);
+    }
+}

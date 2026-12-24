@@ -1,0 +1,15 @@
+{
+  "id": 309,
+  "name": "Condemn",
+  "circle": "Cleric Base",
+  "type": "Attack",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Condemn_(309)",
+  "target": "Single",
+  "damage": "Health",
+  "critical": "Deity-specific",
+  "duration": "15-23 seconds",
+  "description": "Condemn makes a standard maneuver roll that uses the caster's Cleric Base spell ranks and Spell Aiming ranks. If successful, the target takes immediate health damage plus a critical type dependent on the caster's chosen deity. An additional round of health and critical damage over time (DoT) is inflicted every 2 seconds after the initial hit until a total of 5 rounds. Each round the target also receives a stacking debuff of -5 DS and -3 TD, stacking up to a maximum of -25 DS /-15 TD. The debuff persists for 15 seconds after the last round. If a target is killed while under the effects of Condemn, the cleric builds up the ability to EVOKE an empowered version of the spell that causes all five rounds of damage to immediately trigger. To earn an empowerment charge, it takes 10 kills of targets under the effect (can be reduced with Spiritual Lore, Religion). A cleric may only store 1 charge ",
+  "messaging": "Arkati/Spirit\nMessaging\nPantheon of Liabo\nCharl\nCholen\nEonak\nImaera\nJastev\nKai\nKoar\nLorminstra\nLumnis\nOleani\nPhoen\nRonan\nTonis\nPantheon of Lornon\nAndelas\nEorgina\nFash'lo'nae\nIvas\nLuukos\nMarlu\nMularos\nSheru\nV'tull\nPantheon of Neutrality\nGosaena\nZelia\nLesser Spirits\nAeia\nAmasalen\nArachne\nGhezresh\nThe Huntress\nJaston\nKuon\nLaethe\nLeya\nNiima\nOnar\nTilamaire\nVoaris\nVoln\nOther\nUpon earning a charge of holy magic\nYour devotion to your patron energizes you and intensifies your resolve.",
+  "art": "Spells/309.png"
+}

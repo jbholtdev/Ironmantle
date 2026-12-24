@@ -1,0 +1,23 @@
+{
+  "id": "steel_golem",
+  "name": "steel golem",
+  "noun": "golem",
+  "level": 20,
+  "family": "Golem",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 9,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Glatoph"
+  ],
+  "terrain": ["snow", "cave"],
+  "carries": [],
+  "look": "The squeal of rusty gears and the shriek of cracked pipes expelling steam is nearly deafening, but the sharp sound of a steel golem's claws rhythmically sharpening themselves against each other still grate distinctly throughout the area. Thick plates of armor cover the golem, but nothing could hide the mass of mechanized motion underneath. In a horrifying mimicry of life, a lining of sharp steel teeth are embedded within its large jaw, just underneath eye sockets that slowly expel a stream of black smoke.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/steel_golem"
+}

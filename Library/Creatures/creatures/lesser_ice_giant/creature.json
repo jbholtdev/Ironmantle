@@ -1,0 +1,29 @@
+{
+  "id": "lesser_ice_giant",
+  "name": "lesser ice giant",
+  "noun": "giant",
+  "level": 41,
+  "family": "Giant",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 15,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Sleeping Lady Mountains"
+  ],
+  "terrain": ["snow"],
+  "carries": [
+    "a fur-lined horned helm",
+    "a massive icicle"
+  ],
+  "look": "Standing twice as tall as the tallest giantman, the ice giant trails frost and snow in her wake. Seemingly carved from living ice and snow, icy blue eyes set beneath a heavily furrowed brow and a tangled mop of icy blue hair provide a splash of color against the ice giant's dull white frost-covered skin.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lesser_ice_giant"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "waern",
+  "name": "waern",
+  "noun": "waern",
+  "level": 49,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": true,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "corporeal undead",
+    "boss"
+  ],
+  "zones": [
+    "Bonespear Tower"
+  ],
+  "terrain": ["castle", "swamp"],
+  "carries": [],
+  "look": "The waern is a vicious-looking embodiment of canine malice and tenacity. The waern's fiendish green eyes glow with insane appetite and her mangy pelt is so ragged, the rotting bones show through in spots. Long, malicious teeth curve out of the waern's rotting muzzle, and the tail that curves over the waern's back is hardly more than segments of bone interspersed with a few pieces of fuzzy, matted hair. Floating over the ground, her paws scarcely leaving a track, the waern dodges almost quicker than the eye can follow.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/waern"
+}

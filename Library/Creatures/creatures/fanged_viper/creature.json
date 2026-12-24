@@ -1,0 +1,25 @@
+{
+  "id": "fanged_viper",
+  "name": "fanged viper",
+  "noun": "viper",
+  "level": 4,
+  "family": "Reptilian",
+  "body": "snake",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Toadwort"
+  ],
+  "terrain": ["swamp"],
+  "carries": [],
+  "look": "The fanged viper slithers quickly through the landscape, searching for small prey upon which to feed. Its massive venomous fangs hidden by small flaps of skin, this docile snake until disturbed, appears non-threatening. Once it is disturbed and its ire is aroused, the small flaps pull back revealing the true monster it is. Death rapidly awaits any who doubt its abilities.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/fanged_viper"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "mist_wraith",
+  "name": "mist wraith",
+  "noun": "wraith",
+  "level": 5,
+  "family": "Wraith",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Glaise Cnoc Cemetery",
+    "The Citadel",
+    "Cairnfang"
+  ],
+  "terrain": ["graveyard", "tunnels", "castle", "forest"],
+  "carries": [],
+  "look": "The smaller cousin to the normal lifeleeching wraith, the mist wraith is the spirit of a soldier vanquished in a great battle. The spirits trap the mist of the local area and use it to give them a semi-physical form with which to exact vengeance. This results in their powerful claws and arms with which to rip the living apart.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/mist_wraith"
+}

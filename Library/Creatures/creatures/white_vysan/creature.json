@@ -1,0 +1,25 @@
+{
+  "id": "white_vysan",
+  "name": "white vysan",
+  "noun": "vysan",
+  "level": 3,
+  "family": "Vysan",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Southern Snowfields"
+  ],
+  "terrain": ["snow"],
+  "carries": [],
+  "look": "The white vysan is a peculiar beast, ivory white and extremely bloated with gas to the point that it can float from place to place. Its appendages extend straight out from its rotund body, and its head resembles an overturned kettle. Blending in well with snowy backgrounds, it prefers cold, icy areas, moving slowly from location to location in search of food.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/white_vysan"
+}

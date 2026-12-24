@@ -1,0 +1,15 @@
+{
+  "id": 320,
+  "name": "Ethereal Censer",
+  "circle": "Cleric Base",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Ethereal_Censer_(320)",
+  "target": "Single",
+  "damage": "Health",
+  "critical": "Disintegration",
+  "duration": "30 seconds",
+  "description": "Ethereal Censer shapes mana into a smoky haze that invigorates the caster and may optionally be targeted to ensnare a single enemy in a maneuver-based attack. The strength of the attack is determined by Cleric Base spell ranks, Spell Aiming, and Spiritual Lore, Religion. The lingering effect of the smoke provides a replenishment effect to the caster for 30 seconds which reduces the mana cost of subsequent spells. This effect occurs even if the initial maneuver misses. The base mana reduction benefit for subsequent spells is 20% and increases once a cleric has more than 200 skill bonus (i.e. 100 skill ranks) in Spirit Mana Control (up to 30% at 3x SMC). In addition, there is a spell rotation bonus for casting different spells. Every time the cleric casts a different spell than the previous few spells, the bonus is +5%, up to +25% after 5 spells. If at any time the cleric recasts any spell",
+  "messaging": "Self-Cast\n>prep 320\nYou chant a reverent litany, clasping your hands while focusing upon the Ethereal Censer spell...\nYour spell is ready.\n>cast\nYou gesture.\nThis section on cast changes based on CONVERT-status. See below deity messaging.\nAs the fragrant haze settles over you, you feel revitalized.\nCooldown\nYour ethereal censer fades away, leaving only a faint lingering scent of incense.\nYou sense the flows of mana around you are once again strong enough to support the manifestation of an ethereal censer.\nSNIFF Messaging\nYou have the powerful scent of cedar and aromatic cypress wafting from your skin. Notes of crisp vetiver linger above a sharp incense base, like the flame of a flickering taper.\nThe subtle scent which had been clinging to you dissipates.\nCombat Resolution\nSuccessful cast\n>cast rolt\nYou gesture at a rolton.\nA rolton becomes enveloped in the incense smoke!\nVicious attack begins at base of neck and moves upwards, leaving only a fine mist above the rolton's shoulders!\nThe rolton collapses to the ground, emits a final bleat, and dies.\nArkati/Spirit\nMessaging\nPantheon of Liabo\nCharl\nMana swirls into the visible spectrum and manifests as an ethereal, sea blue censer swinging pendulously through the air beside you. A emerald haze of incense smoke trails in its wake, quickly spreading in sinuous tendrils through the area.\nCholen\nThis section has not been added yet; please add to it now!\nEonak",
+  "art": "Spells/320.png"
+}

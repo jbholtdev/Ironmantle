@@ -1,0 +1,31 @@
+{
+  "id": "lesser_red_orc",
+  "name": "lesser red orc",
+  "noun": "orc",
+  "level": 7,
+  "family": "Orc",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Coastal Cliffs",
+    "Yander's Farm"
+  ],
+  "terrain": ["coast", "grassland", "cave"],
+  "carries": [
+    "a leather breastplate",
+    "a leather helm",
+    "a reinforced shield",
+    "a scimitar"
+  ],
+  "look": "Erect, the red orc would stand approximately six feet high. However, her hunched shoulders and curved spine bring her head nearly two feet closer to the ground. Thick, matted, deep burgundy fur covers most of the orc's body, probably accounting for the red name applied to her. Her muzzle protrudes from the bony cranium, and her lips seem to be constantly pulled back to reveal pointed, discolored fangs. The evil smile goes well with the malevolent yellow eyes behind it.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lesser_red_orc"
+}

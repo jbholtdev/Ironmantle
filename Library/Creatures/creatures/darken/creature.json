@@ -1,0 +1,25 @@
+{
+  "id": "darken",
+  "name": "darken",
+  "noun": "darken",
+  "level": 28,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Wraithenmist"
+  ],
+  "terrain": ["darkwood"],
+  "carries": [],
+  "look": "As if the shadows themselves had come alive, two swirling red eyes stare at you from a vaguely humanoid shape. The body of the darken seems to shift and meld into the shadows. Small writhing tendrils of shadow seem to snake from the darken's shape, searching along the ground for something.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/darken"
+}

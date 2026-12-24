@@ -1,0 +1,14 @@
+{
+  "id": 1030,
+  "name": "Song of Sonic Disruption",
+  "circle": "Bard Base",
+  "type": "Attack",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Song_of_Sonic_Disruption_(1030)",
+  "target": "Ungrouped, Single-target",
+  "damage": "Hitpoint",
+  "critical": "Disruption",
+  "duration": "Instant",
+  "description": "Song of Sonic Disruption allows the Bard to modify his or her voice to sing with such power that those not joined to the singer must pass a warding check or suffer bodily harm from the intense sonic disruptions. The base cost of this SpellSong is 30 mana points with a 20 mana point manual renewal cost. Single target casting costs 15 mana and 10 mana points on manual renewal (with applicable training). During each renewal, targets must ward the reverberating power of the song or suffer disruption injuries. This spellsong does not automatically renew. Song of Disruption has a starting maximum targets of 3, increased by 1 additional target for every 50 Mana Control Skill Bonus associated with the spell circle. Note: This songspell is made more powerful through lore training or when used in conjunction with playing an instrument. The bard's playing skill contributes to the bonus. Additionall",
+  "art": "Spells/1030.png"
+}

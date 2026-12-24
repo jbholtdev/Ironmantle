@@ -1,0 +1,26 @@
+{
+  "id": "snow_leopard",
+  "name": "snow leopard",
+  "noun": "leopard",
+  "level": 27,
+  "family": "Feline",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Sleeping Lady Mountains",
+    "Emerald Forest"
+  ],
+  "terrain": ["snow", "forest", "mountain"],
+  "carries": [],
+  "look": "With her distinctive markings, the reclusive snow leopard is endowed with an almost uncanny ability to blend into the rocky vastness she inhabits. Adapted to living in the rugged mountains, she has large forepaws, short forelimbs, well-developed chest muscles and a long, elegant tail. The leopard's fur is a beautiful combination of dark spots set against a field of tan that fades from a dorsal stripe to luminous white on the leopard's belly. Small ears crown the animal's head.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/snow_leopard"
+}

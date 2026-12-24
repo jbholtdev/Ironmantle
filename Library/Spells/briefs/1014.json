@@ -1,0 +1,11 @@
+{
+  "id": 1014,
+  "name": "Sonic Armor",
+  "circle": "Bard Base",
+  "type": "Utility",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Sonic_Armor_(1014)",
+  "duration": "as long as bard",
+  "description": "Sonic Armor weaves vibrating air and magic around the caster, creating a sonic barrier that effectively acts as magical armor. The base enchant is +15. A bonus of +1 is added to the armor's enchant, rounded up, for every two Bard Base ranks, up to a maximum of +35. Similar to Sonic Shield Song (1009) and Sonic Weapon Song (1012), Bard Base ranks known prior to learning the spell count towards the enchant bonus of the armor. Thus, upon learning the spell, a Sonic Armor with an enchant of +22. In addition, Sonic Armor provides resistance to heat, cold, and electrical attacks, and is slightly susceptible to impact attacks. The susceptibility to impact attacks will not change as the Bard gains levels, but the heat, cold, and electrical resistance will improve with further training in the Bard Base circle and Elemental Lore, Air. There will always be at least one level of crit resistance, min",
+  "art": "Spells/1014.png"
+}

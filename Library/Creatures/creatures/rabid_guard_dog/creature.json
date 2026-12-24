@@ -1,0 +1,25 @@
+{
+  "id": "rabid_guard_dog",
+  "name": "rabid guard dog",
+  "noun": "dog",
+  "level": 10,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Thurfel's Island"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [],
+  "look": "Smaller than most dogs, the short hair of this beast is mangy and unkempt. Its beady eyes gaze alertly in all directions, while his stubby tail flicks back and forth with rhythmic precision.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/rabid_guard_dog"
+}

@@ -1,0 +1,11 @@
+{
+  "id": 730,
+  "name": "Animate Dead",
+  "circle": "Sorcerer Base",
+  "type": "Utility",
+  "effect": "void",
+  "wiki": "https://gswiki.play.net/Animate_Dead_(730)",
+  "duration": "Special",
+  "description": "Animate Dead allows a sorcerer to animate the corpses of creatures or fellow characters, then maintain an amount of control over the reanimated body. Creature animates can attack, cast defensive magic, and hold items for their master. Player animates can only move.",
+  "art": "Spells/730.png"
+}

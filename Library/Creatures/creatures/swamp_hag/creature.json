@@ -1,0 +1,28 @@
+{
+  "id": "swamp_hag",
+  "name": "swamp hag",
+  "noun": "hag",
+  "level": 42,
+  "family": "Witch",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Miasmal Forest"
+  ],
+  "terrain": ["swamp"],
+  "carries": [
+    "some torn"
+  ],
+  "look": "Small and rather unimposing, the swamp hag is a dangerous, magical foe. Her stringy, oiled-flat hair glistens as her eerie, coal-black eyes dart about her surroundings always searching for victims. Bright red sparks scatter from her fingertips whenever she clenches her clawed hands. Dark grey skin and thin emaciated arms and legs provide stark contrast to the hag's distended, bulbous stomach.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/swamp_hag"
+}

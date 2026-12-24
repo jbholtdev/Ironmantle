@@ -1,0 +1,11 @@
+{
+  "id": 140,
+  "name": "Wall of Force",
+  "circle": "Minor Spiritual",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Wall_of_Force_(140)",
+  "description": "Wall of Force creates a temporary wall of force that strongly resists attacks. The wall will follow the subject and position itself to fend off attacks while letting outgoing attacks pass without penalty. This spell bestows a +100 to the target's Defensive Strength (DS). Wall of Force has a 270 second cooldown per target, beginning when the spell is cast. It is exempt from spell-removing mechanics. One of the best protection spells against physical attacks! This spell is a must when going up against the BIG monsters.",
+  "messaging": "Cast\nA wall of force surrounds you.\nExpiration\nThe wall of force disappears from around you.",
+  "art": "Spells/140.png"
+}

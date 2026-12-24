@@ -1,0 +1,25 @@
+{
+  "id": "giant_ant",
+  "name": "giant ant",
+  "noun": "ant",
+  "level": 1,
+  "family": "Ant",
+  "body": "insect",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Dark Caverns"
+  ],
+  "terrain": ["cave"],
+  "carries": [],
+  "look": "The giant ant looks like a giant armored version of a common ordinary ant. Its faceted eyes stare out into air with constant disinterest.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/giant_ant"
+}

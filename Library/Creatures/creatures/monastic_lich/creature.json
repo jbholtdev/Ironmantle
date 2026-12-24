@@ -1,0 +1,32 @@
+{
+  "id": "monastic_lich",
+  "name": "monastic lich",
+  "noun": "lich",
+  "level": 27,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Lysierian Hills"
+  ],
+  "terrain": ["forest", "tunnels"],
+  "carries": [
+    "a blackened shield",
+    "a blackened visor",
+    "a ceremonial kris",
+    "a wickedly barbed leather whip",
+    "some black ora bracers",
+    "some tattered flowing black robes"
+  ],
+  "look": "Garbed in the tattered finery of his lost faith, this monastic lich is a decomposing humanoid of indiscernable heritage. Standing as high as a human, his distinguishing features have skin wrapped about a thin skeletal frame. Held together by nothing more than smouldering malice and some long forgotten curse, the monastic lich's flesh falls off in stinking bits as he shudders in agonizing ecstasy. In the center of his chest is a ragged hole, as if his heart had been ripped from its body.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/monastic_lich"
+}

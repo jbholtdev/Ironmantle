@@ -1,0 +1,30 @@
+{
+  "id": "arachne_servant",
+  "name": "arachne servant",
+  "noun": "servant",
+  "level": 21,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Lower Trollfang"
+  ],
+  "terrain": ["forest", "grassland"],
+  "carries": [
+    "a morning star",
+    "a reinforced shield",
+    "a visored helm",
+    "some light leather"
+  ],
+  "look": "Dressed in a cassock and veil, the Arachne servant looks thin and malnourished. Staring from behind the veil are a pair of eyes that reflect both terror and determination. Bound to the service of Arachne, the Arachne servants are totally dedicated to their master, performing whatever duty is required.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/arachne_servant"
+}

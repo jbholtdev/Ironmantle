@@ -1,0 +1,25 @@
+{
+  "id": "ice_hound",
+  "name": "ice hound",
+  "noun": "hound",
+  "level": 24,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Icemule Trail"
+  ],
+  "terrain": ["snow"],
+  "carries": [],
+  "look": "The ice hound, protected by a long fur coat, is at home in the most frozen areas of the lands. One of the largest breeds of dog, its blue and silver fur blends well with the frozen lakes and rivers. A nasty bite and frosty breath make this canine a very formidable foe. A strange feature of this hound is that its eyes are completely white, giving its gaze a vacant, unfocused look.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ice_hound"
+}

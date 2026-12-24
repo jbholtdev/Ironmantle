@@ -1,0 +1,11 @@
+{
+  "id": 1640,
+  "name": "Divine Word",
+  "circle": "Paladin Base",
+  "type": "Utility",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Divine_Word_(1640)",
+  "duration": "Instantaneous",
+  "description": "Divine Word grants a paladin the ability to raise the dead at a base of once per day. Although ineffective with chrisms, this spell makes for a very effective battle resurrection. The paladin and target must be in the same group or the spell will have no effect. Uses per day reset at midnight game time (ET). The corpse is resurrected in a defensive stance, prone, with 5 seconds of stun and roundtime; the caster will incur 15 seconds of stun and roundtime. The target will initially be returned with full health, spirit, stamina, and mana; the caster will not initially lose any spirit. Although all injuries will remain, actions are not hindered by rank 1 or 2 wounds and neither will they bleed, but rank 3 injuries are not bypassed by this spell. Upon being revived, the target receives one 'spellup' - one cast of all known stackable buff spells, along with up to 20 non-native spells that wer",
+  "art": "Spells/1640.png"
+}

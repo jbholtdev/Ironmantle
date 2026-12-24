@@ -1,0 +1,15 @@
+{
+  "id": 435,
+  "name": "Major Elemental Wave",
+  "circle": "Minor Elemental",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Major_Elemental_Wave_(435)",
+  "target": "Multi-target",
+  "damage": "Critical",
+  "critical": "Elemental",
+  "duration": "Instantaneous",
+  "description": "Major Elemental Wave causes the mana in the area to \"pulse\" in a physical wave that may result in knocking down all characters and creatures in the area. With the increased power imparted into this wave from the additional mana expended it is possible that the wave will discharge some of the imbued energy into any object it encounters with potentially damaging consequences. The wave moves outward from the caster and the caster has some limited control over the direction that the wave moves in, allowing it to avoid other characters if using CAST or affecting anyone if using EVOKE. Potential targets are subject to an SMR attack which knocks Prone, causes Staggered, and can deliver a damaging elemental critical. A successful major elemental wave may cause the affected creatures or characters to be pinned to the ground for up to 20 seconds with the possibility of death or damage. The spell c",
+  "messaging": "Fire Attuned\nYou trace a simple rune while intoning the mystical phrase for Major Elemental Wave...\nYour spell is ready.\nYou gesture at an elven outlaw.\nA wave of crimson ethereal ripples moves outward from you.\nAn elven outlaw is buffeted by the crimson ethereal waves and is knocked to the ground.\nFlames burn hole in chest exposing ribs!\nThe elven outlaw is stunned!\nA half-elven brigand is buffeted by the crimson ethereal waves and is knocked to the ground.\nMinor burns to chest. That hurts a bit.\nA half-krolvin outlaw is buffeted by the crimson ethereal waves and is knocked to the ground.\nSuper-heated flame causes a half-krolvin outlaw's right eye to explode inward.\nThe half-krolvin outlaw rolls over and dies.\nMagical Items and Scrolls:\nMajor Elemental Wave (435) has increased effect with Minor Elemental spell ranks.\nIf cast from a magic item or a scroll, the effective spell rank is determined by the larger of either the user's natively trained Minor Elemental spell ranks, or a phantom spell rank calculated based on Magic Item Use or Arcane Symbols, respectively. This calculated rank is identical for all activation verbs.\nEffective Spell Rank (MIU/AS)\n0.5 per MIU/AS rank up to caster level\n0.33 per MIU/AS rank up to 2x caster level\n0.1 per MIU/AS rank above 2x caster level\nSuch items and scrolls are very rare.",
+  "art": "Spells/435.png"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "lesser_minotaur",
+  "name": "lesser minotaur",
+  "noun": "minotaur",
+  "level": 74,
+  "family": "Minotaur",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Hidden Plateau"
+  ],
+  "terrain": ["mountain", "temple"],
+  "carries": [
+    "a broad leather-wrapped waraxe",
+    "a bruised left eye",
+    "a bruised right eye",
+    "a curved silvery white greataxe",
+    "a reinforced slatted wooden shield",
+    "some rough dark grey brigandine armor"
+  ],
+  "look": "The lesser minotaur is an ugly, brutish looking beast. Taller than most average men, the minotaur has a bull-like appearance while his muscular body is humanoid with thick arms and broad shoulders. The lesser minotaur feet end in hooves that rattle the ground with every step. Despite his barbaric features, a great intelligence is reflected in the depths of his eyes and mannerisms.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lesser_minotaur"
+}

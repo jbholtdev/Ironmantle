@@ -1,0 +1,12 @@
+{
+  "id": 106,
+  "name": "Spirit Fog",
+  "circle": "Minor Spiritual",
+  "type": "Defensive",
+  "effect": "wind",
+  "wiki": "https://gswiki.play.net/Spirit_Fog_(106)",
+  "duration": "1200 + 60 seconds per MnS rank",
+  "description": "Spirit Fog causes the room to be flooded with fog, regardless of if the caster is indoors or outdoors. This imparts a +30 bonus to Defensive Strength (DS) for every character and creature in the room and increases the ease with which one can HIDE. The presence of fog may also hinder attempts at Picking Locks and Disarming Traps. If the caster leaves the local area for a while, the spell will dissipate early.",
+  "messaging": "Cast\nA dense fog gathers around you, but soon fills the area.\nExpiration\nA gentle breeze causes the last of the fog to dissipate.\nCast w. Lore\nA dense fog gathers around you and soon fills the area. Wispy grey tendrils writhe as they climb around your form until you are completely enshrouded in the mist. You feel confident that no one can see you behind your mask of fog.\nA dense fog gathers around (caster) and soon fills the room. Wispy grey tendrils writhe as they climb around (caster)'s form until she is completely enshrouded and disappears within the mist.\nExpiration w. Lore\nThe fog enshrouding you drifts off your form and gathers with the rest in the area. Your location is revealed.\n(Caster) appears as some of the fog in the room parts.",
+  "art": "Spells/106.png"
+}

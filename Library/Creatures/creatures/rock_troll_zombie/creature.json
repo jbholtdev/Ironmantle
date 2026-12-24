@@ -1,0 +1,30 @@
+{
+  "id": "rock_troll_zombie",
+  "name": "rock troll zombie",
+  "noun": "zombie",
+  "level": 34,
+  "family": "Troll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 11,
+  "undead": true,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "corporeal undead",
+    "boss"
+  ],
+  "zones": [
+    "Troll Burial Grounds"
+  ],
+  "terrain": ["tunnels"],
+  "carries": [
+    "a granite greathelm",
+    "some granite bracers",
+    "some granite leg guards"
+  ],
+  "look": "A rock troll zombie is a towering sight to behold. Standing well over the height of two giantkin combined, the troll zombie is clad in rock armor, composed entirely of granite. Golden embers burn with a hatred of life out from under the zombie's massive granite helm.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/rock_troll_zombie"
+}

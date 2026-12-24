@@ -1,0 +1,25 @@
+{
+  "id": "storm_hound",
+  "name": "storm hound",
+  "noun": "hound",
+  "level": 24,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Stormpeak"
+  ],
+  "terrain": ["mountain", "cave"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/storm_hound"
+}

@@ -1,0 +1,10 @@
+{
+  "id": 1220,
+  "name": "Premonition",
+  "circle": "Minor Mental",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Premonition_(1220)",
+  "description": "Premonition allows the caster to see a series of possible future events, giving him the chance to better defend himself. The caster receives +20 Defensive Strength (DS) +1 DS for every 2 Minor Mental spell ranks beyond 20. Overtraining in Minor Mental spell ranks does not yield additional bonus past the caster's level. This spell is selfcast only.",
+  "art": "Spells/1220.png"
+}

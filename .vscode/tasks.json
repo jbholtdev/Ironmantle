@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build Ironmantle",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/Ironmantle.csproj",
+        "-c",
+        "Debug",
+        "-v",
+        "minimal"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "AVALONIA_TELEMETRY_OPTOUT": "1"
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "run Ironmantle (Debug)",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/Ironmantle.csproj",
+        "-c",
+        "Debug"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "AVALONIA_TELEMETRY_OPTOUT": "1",
+          "DOTNET_ENVIRONMENT": "Development"
+        }
+      },
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+using System;
+using System.Diagnostics;
+using System.ComponentModel;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Avalonia.Controls;
+using Avalonia.Threading;
+using Ironmantle.Models;
+using Ironmantle.Services;
+
+namespace Ironmantle.ViewModels;
+
+/// <summary>The in-game HUD: live state, text streams, script windows and per-character settings.</summary>
+public sealed partial class MainWindowViewModel
+{
+    /// <summary>Server stream name to panel id. Streams not listed here go to the story.</summary>
+    private static readonly Dictionary<string, string> StreamPanels = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["thoughts"] = "thoughts",
+        ["speech"] = "speech",
+        ["whispers"] = "speech",
+        ["talk"] = "speech",
+        ["logons"] = "arrivals",
+        ["death"] = "deaths",
+        ["announcements"] = "announce",
+        ["familiar"] = "familiar",
+        ["society"] = "society",
+        ["bounty"] = "bounty",
+        ["ambients"] = "ambient",
+        ["loot"] = "loot",
+        ["Spells"] = "spellbook",
+        ["inv"] = "inventory"
+    };
+
+    // These repeat text the story already has, or lists that only make sense in their own panel.
+    private static readonly HashSet<string> PanelOnly = ["speech", "society", "bounty", "ambient", "loot", "spellbook", "inventory"];
+
+    // Panels whose lines say when they came.
+    private static readonly HashSet<string> Timed = ["arrivals", "deaths"];
+
+    private readonly Dictionary<string, ObservableCollection<FeedLineViewModel>> _streams = new(StringComparer.OrdinalIgnoreCase);
+    private GameStreamReader _reader = null!;
+    private string? _hudCharacter;
+    private bool _isLoginBusy;
+    private bool _rememberAccount;
+    private bool _savePending;
+
+    public GameState Game { get; } = new();
+
+    public HudSettings Hud { get; private set; } = null!;
+
+    /// <summary>Who hits whom, for the Battlefield panel.</summary>
+    public BattleReader Battle { get; private set; } = null!;
+
+    public bool IsLoginBusy
+    {
+        get => _isLoginBusy;
+        private set => SetProperty(ref _isLoginBusy, value);
+    }
+
+    /// <summary>Save the typed account once the server has accepted it.</summary>
+    public bool RememberAccount
+    {
+        get => _rememberAccount;
+        set => SetProperty(ref _rememberAccount, value);
+    }
+
+    /// <summary>Set by the view: whether a panel is on screen or tabbed somewhere.</summary>
+    public Func<string, bool> IsPanelOpen { get; set; } = _ => true;
+
+    /// <summary>A different character's layout and buttons were loaded.</summary>
+    public event Action? HudLoaded;
+
+    /// <summary>A Lich script opened or updated a window: id, title, contents, and whether to bring it up.</summary>
+    public event Action<string, string, Control, bool>? ScriptWindowChanged;
+
+    public event Action<string>? ScriptWindowClosed;
+
+    public ObservableCollection<FeedLineViewModel> StreamLines(string panel)
+    {
+        if (!_streams.TryGetValue(panel, out var lines))
+        {
+            _streams[panel] = lines = [];
+        }
+
+        return lines;
+    }
+
+    /// <summary>Feeds raw server text to the HUD. UI thread only.</summary>
+    public void ReceiveText(string chunk) => _reader.Feed(chunk);
+
+    /// <summary>Sends what a button, compass point or creature row stands for.</summary>
+    public Task SendFromHudAsync(string command) => SubmitAsync(command);
+
+    /// <summary>Opens the default browser. Tests put something else here.</summary>
+    internal Action<string> OpenBrowser { get; set; } = address => Process.Start(new ProcessStartInfo(address) { UseShellExecute = true })?.Dispose();
+
+    private void OpenPage(string address)
+    {
+        try
+        {
+            OpenBrowser(address);
+        }
+        catch (Exception ex) when (ex is Win32Exception or InvalidOperationException)
+        {
+            AppendLines(FeedLines, WarningBrush, $"Could not open your browser: {ex.Message}");
+        }
+    }
+
+    /// <summary>The game answers with the address of the page for skill goals.</summary>
+    public void OpenGoals() => _ = SendRawCommandAsync("goals", appendLocalEcho: false);
+
+    public void FollowLink(FeedLinkSegmentViewModel link)
+    {
+        if (link.Url is { Length: > 0 } url)
+        {
+            if (LinkCommands.IsWebPage(url))
+            {
+                OpenPage(url);
+            }
+
+            return;
+        }
+
+        var command = !string.IsNullOrWhiteSpace(link.Command) ? link.Command
+            : !string.IsNullOrWhiteSpace(link.ObjectId) ? $"look #{link.ObjectId}"
+            : null;
+        if (command is not null)
+        {
+            _ = SendRawCommandAsync(command, appendLocalEcho: false);
+        }
+    }
+
+    /// <summary>Saves soon, so dragging a splitter doesn't write the file on every move.</summary>
+    public void QueueHudSave()
+    {
+        if (_savePending)
+        {
+            return;
+        }
+
+        _savePending = true;
+        DispatcherTimer.RunOnce(SaveHud, TimeSpan.FromMilliseconds(600));
+    }
+
+    private void SaveHud()
+    {
+        if (!_savePending)
+        {
+            return;
+        }
+
+        _savePending = false;
+        try
+        {
+            Hud.Save(_hudCharacter);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppendLines(StatusLines, WarningBrush, $"Could not save the layout: {ex.Message}");
+        }
+    }
+
+    public void ActivateCharacter(string character)
+    {
+        SaveHud();
+        _hudCharacter = character;
+        _requestedCharacterName = character;
+        CharacterName = character;
+        Hud = HudSettings.Load(character);
+        StopTypedScript();
+        LoadPersistedHotkeyBindings();
+        RefreshVisibleKeyBindings();
+        ReloadHighlights();
+        _listPending = false;
+        _lichRunning = [];
+        _scriptFeed = null;
+        _menuAsked = null;
+        ShowRunning();
+
+        _reader.Reset();
+        Battle.Reset();
+        ForgetForms();
+        ForgetFlags();
+        ForgetInfo();
+        FeedLines.Clear();
+        foreach (var lines in _streams.Values)
+        {
+            lines.Clear();
+        }
+
+        Game.Reset();
+        Game.Publish();
+        HudLoaded?.Invoke();
+    }
+
+    private void InitializeHud()
+    {
+        _hudCharacter = _startupOptions.CharacterName;
+        Hud = HudSettings.Load(_hudCharacter);
+        _reader = new GameStreamReader(Game);
+        _reader.LineReady += OnLine;
+        _reader.PromptSeen += OnPrompt;
+        _reader.PageRequested += OpenPage;
+        _reader.ScriptListRead += OnScriptList;
+        Battle = new BattleReader(Game) { FindMember = name => GroupMembers.FirstOrDefault(member => member.Name.Equals(name, StringComparison.OrdinalIgnoreCase))?.Id };
+        _reader.CreatureRead += Battle.OnHealth;
+        _reader.SpellReleased += Battle.OnSpellReleased;
+        _reader.CastTimeStarted += Battle.OnCastTime;
+        Battle.Acted += ShareCast;
+        InitializeLinks();
+        InitializeForms();
+        InitializeFlags();
+        InitializeSex();
+        _reader.RoomChanged += () => _typedScript?.OnRoomChanged();
+        _reader.Intercept = TakeLichLine;
+        _reader.Quiet = text => TakeFlagLine(text) || TakeInfoLine(text);
+        _reader.StreamCleared += stream =>
+        {
+            if (StreamPanels.TryGetValue(stream, out var panel))
+            {
+                StreamLines(panel).Clear();
+            }
+        };
+    }
+
+    private void OnChunkReceived(string chunk)
+    {
+        WriteGameChunkLog(chunk);
+        Dispatcher.UIThread.Post(() => ReceiveText(chunk));
+    }
+
+    private void OnLine(string stream, FeedLineViewModel line)
+    {
+        if (stream != "container")
+        {
+            _typedScript?.OnGameLine(string.Concat(line.Segments.Select(segment => segment.Text)));
+        }
+
+        if (stream.Length == 0 && _groupQuestion is not null)
+        {
+            _groupAnswer.Append(string.Concat(line.Segments.Select(segment => segment.Text))).Append('\n');
+        }
+
+        if (_updating is not null)
+        {
+            WatchUpdate(string.Concat(line.Segments.Select(segment => segment.Text)));
+        }
+
+        _updateWatch?.Invoke(string.Concat(line.Segments.Select(segment => segment.Text)));
+
+        if (stream.Length == 0)
+        {
+            Battle.OnLine(line);
+        }
+
+        if (stream.Length == 0 || StreamPanels.GetValueOrDefault(stream) == "speech")
+        {
+            WatchWhispers(line);
+        }
+
+        line = _highlighter.Apply(line);
+        if (stream.Length == 0)
+        {
+            AddLine(FeedLines, line);
+            return;
+        }
+
+        if (stream == "container")
+        {
+            AddLine(Game.ContainerLines, line);
+            return;
+        }
+
+        // The room panel is built from the room's parts instead.
+        if (stream.Equals("room", StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        if (!StreamPanels.TryGetValue(stream, out var panel))
+        {
+            AddLine(FeedLines, line);
+            return;
+        }
+
+        AddLine(StreamLines(panel), Timed.Contains(panel) ? WithTime(line) : line);
+        if (!PanelOnly.Contains(panel) && !IsPanelOpen(panel))
+        {
+            AddLine(FeedLines, line);
+        }
+    }
+
+    /// <summary>The line with the time it arrived in front, in the style Windows is set to.</summary>
+    private static FeedLineViewModel WithTime(FeedLineViewModel line) =>
+        line.Segments.All(segment => string.IsNullOrWhiteSpace(segment.Text))
+            ? line
+            : new FeedLineViewModel(line.Prefix, [new FeedTextSegmentViewModel($"{DateTime.Now:t}  ", DimTextBrush), .. line.Segments], line.Foreground) { Mono = line.Mono };
+
+    private void OnPrompt()
+    {
+        _typedScript?.OnPrompt();
+        Battle.OnPrompt();
+        FinishGroupQuestion();
+        if (_initialLookSent || _client?.IsConnected != true)
+        {
+            return;
+        }
+
+        _initialLookSent = true;
+        _ = SendRawCommandAsync("look", appendLocalEcho: false);
+        AskForSex();
+    }
+
+    private static void AddLine(ObservableCollection<FeedLineViewModel> target, FeedLineViewModel line)
+    {
+        target.Add(line);
+        while (target.Count > MaxFeedLines)
+        {
+            target.RemoveAt(0);
+        }
+    }
+
+    private async Task OpenAccountAsync(SavedAccountInfo? account)
+    {
+        if (account is null || IsLoginBusy)
+        {
+            return;
+        }
+
+        // Leave the password box empty: the saved password is read only when signing in.
+        SelectedSavedAccount = account;
+        AccountName = account.AccountName;
+        ClearPassword();
+        LoginCharacters.Clear();
+        await FetchCharactersAsync();
+    }
+}

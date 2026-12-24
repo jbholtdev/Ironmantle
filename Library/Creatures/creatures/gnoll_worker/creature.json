@@ -1,0 +1,31 @@
+{
+  "id": "gnoll_worker",
+  "name": "gnoll worker",
+  "noun": "worker",
+  "level": 10,
+  "family": "Gnoll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Foothills of Zeltoph"
+  ],
+  "terrain": ["mountain", "cave"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a hatchet",
+    "a wooden shield",
+    "some working leathers"
+  ],
+  "look": "The gnoll worker is about three feet tall and vaguely man-like. Gnolls in general have a dwarven or gnomish appearance, but are markedly different in a way that can't quite be pin-pointed. This particular gnoll is part of the working class with well-muscled arms and callused hands. There is little doubt that the gnoll would be a formidable opponent if the need should arise, or if backed into a corner.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/gnoll_worker"
+}

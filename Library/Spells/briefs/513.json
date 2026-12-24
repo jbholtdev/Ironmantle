@@ -1,0 +1,11 @@
+{
+  "id": 513,
+  "name": "Elemental Focus",
+  "circle": "Major Elemental",
+  "type": "Offensive",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Elemental_Focus_(513)",
+  "description": "Elemental Focus provides a base bonus of +20 to bolt spell attack strength. For each rank of Major Elemental spells known: the duration of the spell is extended by 60 seconds from its base 2 hour duration the bolt spell AS bonus increases by +1 for every 2 major elemental spells known over 513 This spell is selfcast only. The AS bonus is capped at spell ranks equal to the caster's level. Total bolt AS bonus = +20 + ((Major Elemental Spell Ranks - 13) ÷ 2 ) The AS bonus at level 100 is 63.",
+  "messaging": "Initial cast\nYou bristle with energy.\nWearing off\nYou no longer bristle with energy.\nBolt AS accumulation with 92 ranks of Fire Lore (10 bonus)\nYou gesture at an ogre warrior.\nYou hurl a small surge of electricity at an ogre warrior!\nMassive electrical shock to the right arm destroys flesh. What remains is useless.\nThe ogre warrior's studded mace falls to the ground.\nThe ogre warrior is stunned!\n>incant 901\nYour hands glow with power as you invoke the phrase for Minor Shock...\nYour spell is ready.\nNasty jolt to chest causes heart to skip a beat!\nHeavy shock to left arm numbs elbow.\nMassive electrical shock to back. Won't be bending over for awhile.\nThe ogre warrior falls to the ground and dies.",
+  "art": "Spells/513.png"
+}

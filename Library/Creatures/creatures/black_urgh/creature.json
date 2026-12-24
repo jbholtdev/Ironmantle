@@ -1,0 +1,25 @@
+{
+  "id": "black_urgh",
+  "name": "black urgh",
+  "noun": "",
+  "level": 4,
+  "family": "Suine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Yander's Farm"
+  ],
+  "terrain": ["grassland"],
+  "carries": [],
+  "look": "The herbivorous black urgh resembles, if anything, an overgrown, hairy pig. He stands on four feet and has a dusty black coat and curled, hairless tail. Instead of the usual upper and lower jaw in the front of his head, though, the black urgh has an extremely long upper lip, which he can extend a good two feet to drag vegetation back into his mouth. Under the mouth reside two long, sharp tusks, used for digging up peat and other grasses upon which the urgh feeds, and for defense.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/black_urgh"
+}

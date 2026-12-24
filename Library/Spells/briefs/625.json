@@ -1,0 +1,11 @@
+{
+  "id": 625,
+  "name": "Nature's Touch",
+  "circle": "Ranger Base",
+  "type": "Defensive",
+  "effect": "vines",
+  "wiki": "https://gswiki.play.net/Nature%27s_Touch_(625)",
+  "description": "Nature's Touch allows a ranger to cast other Ranger Base spells just as capably indoors as outside by increasing their touch with nature in indoor environments. In addition, Nature's Touch provides a +1 bonus to spiritual target defense (TD), which increases by one for every two Ranger Base ranks, up to a maximum of a +12 bonus to TD at 49 ranks. When under the effects of Nature's Touch, the Ranger's physical and magical attacks have a standard flare chance to apply a maximized Wild Entropy debuff. If the flare originates from a physical attack, the next offensive Ranger spell cast after the flare within 30 seconds will incur only 1 second of cast roundtime. If the flare originates from a magical attack, the next physical attack made after the flare within 30 seconds will be made with +10 attack strength (AS), increasing with training in Spiritual Lore, Blessings. This spell is selfcast ",
+  "messaging": "Initial Cast\nYou suddenly feel the power of nature surround you.\nWearing Off\nYou feel the gathering of nature's power leave you.\nWild Entropy flare\nVital energy infuses you, hastening your arcane reflexes!",
+  "art": "Spells/625.png"
+}

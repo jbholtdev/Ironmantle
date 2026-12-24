@@ -1,0 +1,35 @@
+{
+  "id": "ice_wraith",
+  "name": "ice wraith",
+  "noun": "wraith",
+  "level": 45,
+  "family": "Wraith",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead",
+    "element based"
+  ],
+  "zones": [
+    "Great Mountain Aenatumgana",
+    "Pinefar Forests"
+  ],
+  "terrain": ["snow"],
+  "carries": [
+    "a bruised left eye",
+    "a kaskara",
+    "a rusting horned helm",
+    "a splintered shield",
+    "a steel-tipped whip",
+    "a tattered robe",
+    "some decaying leathers"
+  ],
+  "look": "Glistening from head to toe with brilliant clear ice, the ice wraith is a picture of deadly beauty. Long, razor-sharp shards of ice form his claws, and two thin ice stalactites serve as fangs. When illuminated by the sun, the crystalline ice wraith reflects all colors of the rainbow, often mesmerizing his prey, then striking with potent magic.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ice_wraith"
+}

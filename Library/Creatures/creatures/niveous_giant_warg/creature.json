@@ -1,0 +1,25 @@
+{
+  "id": "niveous_giant_warg",
+  "name": "niveous giant warg",
+  "noun": "warg",
+  "level": 104,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 15,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [
+    "a firewheel arrow fletched with plain white feathers"
+  ],
+  "look": "Larger than a draft horse, the warg is the apotheosis of predatory instinct and lupine form. With a heavy coat the color of freshly driven snow and a thick mane agleam with frost crystals in glittering blues and glacial greens, the warg is as beautiful as it is murderous. The beast's eyes are cold aquamarine and faintly lambent, shining with ferocious intellect.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/Niveous_giant_warg"
+}

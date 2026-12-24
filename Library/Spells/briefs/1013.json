@@ -1,0 +1,14 @@
+{
+  "id": 1013,
+  "name": "Song of Unravelling",
+  "circle": "Bard Base",
+  "type": "Attack",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Song_of_Unravelling_(1013)",
+  "target": "Single player, creature,",
+  "damage": "Mana",
+  "duration": "Immediate; manual RENEW",
+  "description": "Song of Unravelling will dispel a targeted spell or random spell on a target, if available. A penalty to the target's warding attempt is based on the singer's Bard Base ranks. Targeted attempts do not receive the full benefit of this bonus, are more difficult to achieve versus spiritual spells, and are progressively harder against higher level spells. Arcane Decoy (1701) makes targeted attempts even more difficult, and will be targeted first if Song of Unravelling is untargeted. Only Bards may use the targeted version of this spell. The spell does not always take 13 mana upon casting at a target wearing Out-of-Sphere spells. It appears that the Out-of-Sphere penalty is applied as though the spell were being renewed--to include the 'base cost' being only the 4 mana cost of a renew--even when starting the Song against a new target. (i.e. If you 'prep Unravel/cast stone troll', a creature t",
+  "messaging": "Against an adventurer\nA siren begins singing a sweet song.\nA siren focuses a soothing melody towards you!\nWarding failed!\nYou hear a strange resonating hum, and you sense one of your spells slipping away!\nThe white light leaves you.\nThe very powerful look leaves you.\nWith great skill, the siren removes one of the chords from her harmony while maintaining the symmetry of those that remain.\nDraining a wand\nYou sing a melody, directing the sound of your voice at a twisted wand.\nFaintly visible threads of mana begin to unravel themselves from the twisted wand and wind towards you.\nMana washes over you like a soaked sponge! You struggle to maintain control over the surge in power!\nYou gain 1 mana!\nThe wand begins to shake violently and disintegrates into a thousand tiny particles of dust!\nThe faint tendrils quickly dissipate.\nItem that cannot be Unraveled:\nYou sing a melody, directing the sound of your voice at a golden scroll.\nThe scroll buzzes and vibrates for a moment then stops.",
+  "art": "Spells/1013.png"
+}

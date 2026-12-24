@@ -1,0 +1,26 @@
+{
+  "id": "stunted_halfling_bloodspeaker",
+  "name": "stunted halfling bloodspeaker",
+  "noun": "bloodspeaker",
+  "level": 103,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [
+    "a gnarled dark wooden crook adorned with sinuous patterns",
+    "some dark homespun robes patterned with serpentine symbols"
+  ],
+  "look": "Small even for a halfling, the bloodspeaker is twisted of limb and stunted of form. Bulging eyes the color of dried blood peer out from a face like molten wax. The ritualistic burn scars marring {pronoun} flesh look painful beyond the most grotesque of imaginings. The bloodspeaker wears heavy robes of red velvet that do little to conceal the broken-puppet jangle of {pronoun} misshapen body beneath them. {pronoun} tongue is bisected and lolls forth from a mouth that looks like a wet gash in {pronoun} obscene face.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/Stunted_halfling_bloodspeaker"
+}

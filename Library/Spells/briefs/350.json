@@ -1,0 +1,12 @@
+{
+  "id": 350,
+  "name": "Miracle",
+  "circle": "Cleric Base",
+  "type": "Utility",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Miracle_(350)",
+  "duration": "Instantaneous",
+  "description": "Miracle allows a cleric to BESEECH their patron deity for a miraculous raising of themself, including a powerful chrism effect to the cleric, costing 50 mana, and also creating a temporary Minor Sanctuary in the room. Once the creation of the Minor Sanctuary is successful, the cleric is immediately brought back to life with full health and spirit, yet all wounds remain. Another optional use of this spell is BESEECH TELEPORT. This will teleport the cleric's body and then raise them at the realm's location where corpses end up after decaying. Training in Spiritual Lore, Summoning helps to reduce the Minor Sanctuary failure rate. The same rules for creating a Minor Sanctuary apply as when casting that spell, except that Miracle provides a significant bonus to success BESEECH TELEPORT does not require the room to be a Minor Sanctuary to use (i.e. no failure due to the cleric vs. creature lev",
+  "messaging": "Arkati/Spirit\nMessaging\nPantheon of Liabo\nCharl\nCholen\nEonak\nImaera\nJastev\nKai\nKoar\nLorminstra\nLumnis\nOleani\nPhoen\nRonan\nTonis\nPantheon of Lornon\nAndelas\nEorgina\nFash'lo'nae\nIvas\nLuukos\nMarlu\nMularos\nSheru\nV'tull\nPantheon of Neutrality\nGosaena\nWings that you did not notice before unfurl to cocoon you for several moments before you feel the chill air depart and all at once the feathery figure is gone. A rain of feathers falls around you, each dissipating seconds before it touches the ground.\nLowering its feathery forehead to CLERIC, the being unfurls a pair of pale wings and creates a cocoon around him. Suddenly, sound returns, dispelling the ethereal being and creating a rain of feathers, each dissipating seconds before it touches the ground.\nZelia\nLesser Spirits\nAeia\nAmasalen\nArachne\nGhezresh\nThe Huntress\nJaston\nKuon\nLaethe\nLeya\nNiima\nOnar\nTilamaire\nVoaris\nVoln\nOther\nChrism benefit\nYou get an increased feeling of well being.\nNo more casts of Miracle available for the day\nYou realize you've already requested a miracle from your deity recently and you're left with nothing but a hollow hope of being saved.",
+  "art": "Spells/350.png"
+}

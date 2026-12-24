@@ -1,0 +1,26 @@
+{
+  "id": "blood_eagle",
+  "name": "blood eagle",
+  "noun": "eagle",
+  "level": 7,
+  "family": "Bird",
+  "body": "bird",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Citadel",
+    "South River Road"
+  ],
+  "terrain": ["castle", "grassland", "tunnels", "forest"],
+  "carries": [],
+  "look": "With a body length of nearly 3 feet and a wingspan of 8 feet, the blood eagle is without a doubt the largest eagle you've ever seen. The body is covered with brown and black feathers and its powerful wings raise dust whenever the eagle nears ground. Large black eyes gleam with intelligence and claws sharp enough to rip apart a bear give this creature a distinctively threatening appearance.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/blood_eagle"
+}

@@ -1,0 +1,11 @@
+{
+  "id": 1619,
+  "name": "Faith Shield",
+  "circle": "Paladin Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Faith_Shield_(1619)",
+  "description": "Upon casting Faith Shield, a stalwart faith in her patron grants the paladin a powerful spiritual defense, aiding in warding off spells by providing a base benefit of +50 to Spiritual Target Defense (TD) for 30 seconds. The duration is extended +1 second for every two Paladin Base spell ranks known above rank 19. The maximum duration is 70 seconds at 99 Paladin Base spell ranks. Faith Shield has a 210 second cooldown.",
+  "messaging": "Cast\nA muted pale blue sphere surrounds you.\nExpiration\nThe muted pale blue sphere surrounding you flickers once and shudders before fading completely.",
+  "art": "Spells/1619.png"
+}

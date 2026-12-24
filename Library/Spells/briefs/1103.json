@@ -1,0 +1,11 @@
+{
+  "id": 1103,
+  "name": "System Repair",
+  "circle": "Empath Base",
+  "type": "Healing",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/System_Repair_(1103)",
+  "duration": "Instantaneous",
+  "description": "The System Repair spell only heals the caster's own wounds. To heal other people, use the TRANSFER verb. System Repair reduces the severity of the caster's nervous system injuries. The healing leaves a scar in place of the healed wound, with severity equal to that of the original wound. Initially, this spell can only cure minor injuries. Once an Empath has at least eight Empath spell ranks, this spell can cure medium and major injuries at the cost of eight mana points. This spell can also be cast using the CURE verb. Each cast of System Repair reduces a wound's severity by one level, so a major wound will take three casts to fully heal.",
+  "art": "Spells/1103.png"
+}

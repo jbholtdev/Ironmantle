@@ -1,0 +1,25 @@
+{
+  "id": "major_spider",
+  "name": "major spider",
+  "noun": "spider",
+  "level": 20,
+  "family": "Arachnid",
+  "body": "spider",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Lower Trollfang"
+  ],
+  "terrain": ["forest", "grassland"],
+  "carries": [],
+  "look": "Large enough to encompass a horse in her grasp, the major spider needs no web to feed from though she uses her sticky traps well when it suits her. Agile and aggressive, this demon among spiders crouches before you, her unwinking eyes showing no emotion as she waits to attack or defend. The palps around her mouth work continuously and a thin line of digestive slime drools down her mandibles.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/major_spider"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 1714,
+  "name": "Quake",
+  "circle": "Arcane",
+  "type": "Attack",
+  "effect": "earth",
+  "wiki": "https://gswiki.play.net/Quake_(1714)",
+  "target": "Room & Adjacent Rooms",
+  "duration": "Instantaneous",
+  "description": "This spell was originally a Sorcerer Base spell. A minor quake is caused in the caster's location, and all adjacent rooms. Everyone in the area of effect must make a moderate saving roll to remain standing. Note that the effect is actually an illusion, the disruption is not in the ground but in the minds of everyone in the area of effect. As such, no structural damage will result, leaving the caster and their group completely immune to the effect. Quake is useful because a prone opponent has their Attack Strength (AS) and Defense Strength (DS) lowered by -50. This is an easy way to get a big advantage over an opponent. This spell is more likely to cause victims to fall down than the Wizard spell, Tremors. The Quake spell creates an earthquake in the location of the caster, in addition to every adjacent room. The earthquake can cause anyone in these rooms to potentially fall prone and suf",
+  "messaging": "You concentrate on projecting the illusion of a violent quake.\nA greater spider loses its balance and falls to the ground.",
+  "art": "Spells/1714.png"
+}

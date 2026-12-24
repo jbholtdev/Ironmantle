@@ -1,0 +1,23 @@
+{
+  "id": "cloud_sprite_bully",
+  "name": "cloud sprite bully",
+  "noun": "bully",
+  "level": 32,
+  "family": "Fey",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Cloud Forest"
+  ],
+  "terrain": ["jungle"],
+  "carries": [],
+  "look": "Long, muscular legs support the small body of the bully. Her skin is nut brown and she has mustard yellow hair that falls to the small of her back in tangled, unwashed locks. She has big almond-shaped eyes that are oddly wide-set and a pointed nose that looks like a thorn sticking out of her round, plump face.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/cloud_sprite_bully"
+}

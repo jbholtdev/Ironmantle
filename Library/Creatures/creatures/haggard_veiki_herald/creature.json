@@ -1,0 +1,29 @@
+{
+  "id": "haggard_veiki_herald",
+  "name": "haggard veiki herald",
+  "noun": "herald",
+  "level": 85,
+  "family": "Giant",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 13,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Stormpeak"
+  ],
+  "terrain": ["mountain", "cave"],
+  "carries": [
+    "a crude zorchar khopesh",
+    "a round metal aegis emblazoned with a jagged lightning bolt",
+    "some hardened hide armor"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/haggard_veiki_herald"
+}

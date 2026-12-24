@@ -1,0 +1,23 @@
+{
+  "id": "algae_draped_merrow_oracle",
+  "name": "algae-draped merrow oracle",
+  "noun": "oracle",
+  "level": 115,
+  "family": "Merrow",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Sailor's Grief"
+  ],
+  "terrain": ["coast"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/algae-draped_merrow_oracle"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 418,
+  "name": "Mana Focus",
+  "circle": "Minor Elemental",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Mana_Focus_(418)",
+  "duration": "MnE ranks/2 pulses",
+  "description": "Mana Focus creates a temporary mana focus at the caster's current location. There is a chance of catastrophic failure which can harm or kill the caster if the caster is not properly trained to use the spell. Factors for success include Minor Elemental circle spell ranks, Elemental Mana Control ranks, and Aura bonus. Training in Elemental Lore, Water will provide a caster-only +10 mana regeneration bonus. Success Formula (minimum 3% failure cannot be trained off) 25 + (MnE spell ranks/4) + (Elemental Mana Control ranks/2) + Aura stat bonus > 100 Note: While sometimes referred to colloquially as a mana node or a node, the mana focus does not act like an earth node. It has no effect on experience absorption or spirit regeneration. It only affects mana. When in effect, there will be a normal pulse and then an \"enhanced\" pulse shortly thereafter. The mana focus lasts for Minor Elemental spell",
+  "messaging": "Success\n>wave rod\nYou raise your pointed rod towards the sky!\n1d100: 97 + Modifiers: 70 == 167\nYou struggle to gather the flows of essence in this area.\nA strong whirlwind whips through the area, stirring up dust and other small pieces of debris, which form a small cloud overhead.\nYou feel that you have successfully been able to temporarily anchor the flows of essence in this area.\nThe whirlwind subsides, allowing the dust cloud to settle.\nFailure\nYou gesture.\nAs you struggle to gain control over the flows of essence, you feel a sudden surge of power!\nA bolt of pure energy suddenly leaps out from the center of the dust cloud, striking you squarely and knocking you to the ground!\nNasty shock to left hand stiffens fingers. Nice and painful.\nYou are stunned for 2 rounds!\nNote the failure also drained about 100 mana.\nFailure (418 already in effect)\nYou struggle with the flows of essence in this area but find that they are firmly anchored.\nSong of Power renewal on a Mana Focus\nA sudden torrent of uncontrolled mana surrounds you!\nMassive electrical bolt burns a hole through the back and kidneys.\nAffected body part can vary.\nEnding\nA strange whirlwind sweeps through the area, raising dust and blowing it in all directions.",
+  "art": "Spells/418.png"
+}

@@ -1,0 +1,15 @@
+{
+  "id": 306,
+  "name": "Holy Bolt",
+  "circle": "Cleric Base",
+  "type": "Attack",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Holy_Bolt_(306)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Impact, Acid, or Plasma",
+  "duration": "Instantaneous",
+  "description": "Holy Bolt hurls a stream of holy water at a target, causing acid damage against corporeal undead and impact damage against the living. Training in Spiritual Lore, Religion will unlock an acid degeneration effect versus undead creatures as well as an EVOKE version that uses plasma damage meant for living targets. Like all bolt spells, the attack strength (AS) for this spell is primarily a function of the caster's Dexterity and Spell Aiming. Other spells, such as: Bravery (211), Heroism (215), Benediction (307), and Spirit Strike (117), as well as society abilities, can significantly increase the spell's effectiveness. Holy Bolt is significantly more powerful against undead targets with increased damage factors and AvD values, as well as the potential acid degeneration effect. Against living targets the spell acts the same as the wizard spell, Minor Water (903). This spell is found in nacr",
+  "messaging": "Casting at yourself in a guarded stance:\n> cast\nYou gesture.\nHoly water sprays forth and cleanses you! You feel penitent.\nA splash of water hits you squarely, drenching you from head to toe!\n... (a few moments later) ...\nDamp trickles of water drip from the ends of your hair.\nA drop of water slides down your face and beads at the end of your nose before plopping with a \"Plonk!\" to the ground.\nWater dripping down the back of your legs causes you to shiver.\nExcept for a bit of slight dampness here and there, you are nearly dry.\nCasting at an undead target, with fewer than 30 ranks in Spiritual Lore, Religion:\nYou gesture at a rotting chimera.\nYou hurl a stream of holy water at a rotting chimera!\nAcid dissolves the elbow ligaments. Arm swings in a very odd manner!\nCasting at a living target:\nYou gesture at a rolton.\nYou hurl a stream of water at a rolton!\nBlow to leg severs the Achilles tendon along with the rest of the leg!\nThe rolton bleats loudly as she collapses to the ground in obvious pain and favors her mangled right hind leg.\nThe rolton lets out a final agonized bleat and dies.\nEvoking at a living target:\nYou gesture at a crocodile.\nYou focus a lambent beam of divine energy at a crocodile!\nIntense arc of energy flays the crocodile's arm to the bone!\nThe crocodile is stunned!\nCasting at an undead target with at least 30 ranks of Spiritual Lore, Religion:\nYou gesture at a necrotic snake.\nYou hurl a stream of holy water at a necrotic snake!\n(... about 6 seconds later ...)",
+  "art": "Spells/306.png"
+}

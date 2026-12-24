@@ -1,0 +1,15 @@
+{
+  "id": 1615,
+  "name": "Repentance",
+  "circle": "Paladin Base",
+  "type": "Attack",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Repentance_(1615)",
+  "target": "Single",
+  "damage": "Health",
+  "critical": "Holy",
+  "duration": "Instantaneous",
+  "description": "The Paladin calls upon the divine power of their patron to decimate their foe. When successfully cast, the target is surrounded by a damaging sacred force and will be forced to kneel. The spell also forces the target to be Staggered. The spell can be EVOKEd to significantly boost damage, but this version will not make the target kneel or apply roundtime. If evoked while Fervor (1618) aura is active, some of the damage is converted to an additional plasma critical cycle. Training in Spiritual Mana Control will increase lethality by raising the lower bound of potential damage when the spell is EVOKEd. This benefit is capped at 1x training in Spiritual Mana Control. Infusing to a bound Holy Weapon (1625) will use whichever version is specified in INCANT SET.",
+  "messaging": "First person messaging uses the following format. See the chart below for more information on deity-based messaging for this spell.\nCAST\nA pillar of verdant radiance manifests around a war troll.\nWarding failed!\nWaves of sacred energy tear through the war troll's body!\nWell aimed shot almost removes an eye!\nThe war troll is driven to its knees!\nEVOKE with Fervor aura\nGlaring burst to the war troll's chest dances across skin leaving smoking holes!\nStrike to abdomen punctures stomach!\nArkati/Spirit\nMessaging\nPantheon of Liabo\nCharl\nCholen\nEonak\nImaera\nJastev\nKai\nKoar\nLorminstra\nLumnis\nOleani\nPhoen\nRonan\nTonis\nPantheon of Lornon\nAndelas\nEorgina\nFash'lo'nae\nIvas\nLuukos\nMarlu\nMularos\nSheru\nV'tull\nPantheon of Neutrality\nGosaena\nZelia\nLesser Spirits\nAeia\nAmasalen\nArachne\nGhezresh\nThe Huntress\nJaston\nKuon\nLaethe\nLeya\nNiima\nOnar\nTilamaire\nVoaris\nVoln\nOther",
+  "art": "Spells/1615.png"
+}

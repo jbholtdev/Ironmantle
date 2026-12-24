@@ -1,0 +1,15 @@
+{
+  "id": 906,
+  "name": "Minor Fire",
+  "circle": "Wizard Base",
+  "type": "Attack",
+  "effect": "fire",
+  "wiki": "https://gswiki.play.net/Minor_Fire_(906)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Fire",
+  "duration": "Instantaneous",
+  "description": "Minor Fire is a powerful elemental bolt spell that empowers the caster with the ability to hurl a stream of fire at a foe. It is one of the primary attack spells in a wizard's arsenal and can be especially effective when cast at creatures that are susceptible to fire damage, notably members of the troll family. Although not the most powerful elemental attack spell available to wizards, it is effective in most situations and often provides the best results for the mana required to cast it. Successful attacks will cause the target to sustain hitpoint damage and fire-based critical injuries.",
+  "messaging": "The spell messaging in this log includes the ignite damage effect, Some of the flames..., and the double criticals inflicted due to the troll's susceptibility to fire damage.\nYour hands glow with power as you invoke the phrase for Minor Fire...\nYour spell is ready.\nYou gesture at a hill troll.\nYou hurl a stream of fire at a hill troll!\nLeft hand fried to a crisp. Think barbecue sauce.\nThe hill troll is stunned!\nThe hill troll howls in agony as the flames dance over her body!\nFlames burn hole in chest exposing ribs!\nSome of the flames from the stream of fire linger around a hill troll.\nThe flames around a hill troll continue to burn!\nNasty burns to abdomen, a hill troll shrieks in pain!\nA large patch of flesh is seared off a hill troll's back.\na hill troll takes a breath of super-heated air and expires gasping.\nThe hill troll falls to the ground and dies.\nThe deep blue glow leaves a hill troll.",
+  "art": "Spells/906.png"
+}

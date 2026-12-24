@@ -1,0 +1,29 @@
+{
+  "id": "shan_shaman",
+  "name": "shan shaman",
+  "noun": "shaman",
+  "level": 64,
+  "family": "Shan",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Forgotten Vineyard"
+  ],
+  "terrain": ["forest"],
+  "carries": [
+    "an enruned parma",
+    "an ivory-hilted khopesh",
+    "some bone-adorned leathers"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/shan_shaman"
+}

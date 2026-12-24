@@ -1,0 +1,27 @@
+{
+  "id": "magna_vereri",
+  "name": "magna vereri",
+  "noun": "vereri",
+  "level": 72,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Abbey"
+  ],
+  "terrain": ["temple", "snow"],
+  "carries": [
+    "a clinging raw silk shift"
+  ],
+  "look": "A horrific magna vereri is the animated corpse of a woman, twisted into a perverse parody of beauty. Glowing white eyes glare out of a face whose cheeks are rouged with streaks of blood, and the lips are bloated and red around needle-like teeth. The obscene curvature of her body is at odds with her skeletal limbs, which are little more than bones clad in pale blue-grey corpseflesh. The vereri's movements are jerky and uneven as she totters around, driven by feral rage.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/magna_vereri"
+}

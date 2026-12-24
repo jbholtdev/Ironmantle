@@ -1,0 +1,12 @@
+{
+  "id": 619,
+  "name": "Mass Calm",
+  "circle": "Ranger Base",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Mass_Calm_(619)",
+  "target": "Room",
+  "duration": "Variable",
+  "description": "Mass Calm is an open cast spell that attempts to calm every creature within the room with a warding that is very difficult to resist. It will skip targets that are already calmed.",
+  "art": "Spells/619.png"
+}

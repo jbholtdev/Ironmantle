@@ -1,0 +1,23 @@
+{
+  "id": "silver_scaled_cold_wyrm",
+  "name": "silver-scaled cold wyrm",
+  "noun": "",
+  "level": 120,
+  "family": "Reptilian",
+  "body": "bird",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [],
+  "look": "Resplendent scales of royal blue brighter than cut gemstones form nigh-impregnable armor over the cold wyrm's sinuous form, sheened with iridescent silver that leavens the intensity of their hue. For all her preternatural beauty, there is a cruel cast to the wyrm's visage. Her snout is tapered and full of serrated teeth, and her predatory amber eyes have slitted pupils. A frill of spines frames the wyrm's head, bright with bands of silver that glint threateningly in the ambient light. Two vast wings branch from the wyrm's shoulders, membranous and paler than the rest of her body, immensely sized to hold the wyrm aloft when riding on currents of air.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/silver-scaled_cold_wyrm"
+}

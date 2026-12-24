@@ -1,0 +1,25 @@
+{
+  "id": "disfigured_hive_thrall",
+  "name": "disfigured hive thrall",
+  "noun": "thrall",
+  "level": 104,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "The Hive"
+  ],
+  "terrain": ["cave"],
+  "carries": [
+    "some tattered clothing scraps"
+  ],
+  "look": "The thrall looks to have once been humanoid, but her form has been mutilated into a tortured, stooped shape with a mismatch of clashing parts. One eye is huge and insectoid, but the other remains painfully close to mammalian, its pupil bleeding into the bright green iris. Her jaw hangs slack, forced open at all times by a set of bristled mandibles that seem to have a mind of their own as they twitch and clench. Tumorous growths stud the thrall's spine, unsavory green where they are not blotchy violet-red with pustules. One has burst to reveal a single rudimentary wing that resembles a fly's.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/disfigured_hive_thrall"
+}

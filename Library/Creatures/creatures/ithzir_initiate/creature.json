@@ -1,0 +1,29 @@
+{
+  "id": "ithzir_initiate",
+  "name": "Ithzir initiate",
+  "noun": "initiate",
+  "level": 91,
+  "family": "Ithzir",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "extraplanar"
+  ],
+  "zones": [
+    "Old Ta'Faendryl"
+  ],
+  "terrain": ["temple", "forest", "tunnels"],
+  "carries": [
+    "a suit of trimmed leather",
+    "a twisted crystal-tipped staff"
+  ],
+  "look": "The Ithzir initiate carries herself with a humble bearing, her arresting, pupil-less green eyes taking in her surroundings with confidence and surety. Even when battle rages around her, each movement of the initiate seems eerily effortless and calm. The Ithzir initiate is slightly taller than a human, and while her humanoid form is similar to scores of other races, the hairless, blue-skinned body is nonetheless alien in its appearance. The initiate wears a crisply-cut, blue tunic with a green palm-print emblazoned on the right breast.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ithzir_initiate"
+}

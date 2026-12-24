@@ -1,0 +1,28 @@
+{
+  "id": "rotting_citadel_arbalester",
+  "name": "rotting citadel arbalester",
+  "noun": "arbalester",
+  "level": 58,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "The Citadel"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [
+    "a dusty black oak and steel arbalest",
+    "some rotting buff and blue brigandine"
+  ],
+  "look": "A rusted conical helmet, wrapped in a band of buff and blue, sits above the empty eye sockets of a skull draped in the rotting remains of a rotting Citadel arbalester's face. Residual juices drip from the head of the arbalester and down a ragged surcoat of buff and blue cinched with a tattered leather belt buckled with a rusted shield stamped with a large letter \"E.\" A quiver hangs from the belt, flush with feathered bolts and within easy reach of the arbalester's gloved hands.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/rotting_citadel_arbalester"
+}

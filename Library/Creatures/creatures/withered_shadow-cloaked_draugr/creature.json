@@ -1,0 +1,28 @@
+{
+  "id": "withered_shadow-cloaked_draugr",
+  "name": "Withered shadow-cloaked draugr",
+  "noun": "draugr",
+  "level": 108,
+  "family": "Gigas",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 30,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [
+    "a huge black alloy greatsword",
+    "some dark decaying leathers"
+  ],
+  "look": "Utterly immense, the draugr's humanoid shape is comprised wholly of inky shadows that drip and pool at its intangible feet. Cruel eyes of frigid light glare from a face of sharp lines and malevolent angles. The shade's arms are lightless and devoid of all but the most rudimentary features, but are massively thick and traced with intricate lines of blazing blue radiance.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/Withered_shadow-cloaked_draugr"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 614,
+  "name": "Imbue",
+  "circle": "Ranger Base",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Imbue_(614)",
+  "duration": "Immediate",
+  "description": "Imbue will allow the caster to imbue foraged sticks, wiregrass, or other natural, organic material to create an imbeddable rod, wand, bracelet/anklet, or amulet. These items may then be imbedded with a spell using Magic Item Creation (420) or Holy Receptacle (325). The amount of mana the new magical item will hold is determined by training in Ranger Base spell circle, Spiritual Mana Control, as well as Discipline and Intuition stat bonuses. Training in Spiritual Mana Control and the Ranger Base circle increases success rates and chance of creating a rod instead of a wand. Training in Spiritual Lore, Summoning increases the maximum amount of mana that can be imbedded in items. Wearable magic items created by Imbue can be infused with elemental resistances via Resist Nature (620).",
+  "messaging": "In progress messaging - multiple casts are required:\nYour body suddenly fills with a tingling sensation as you feel power from your surroundings channeling through your body and into the bark. After a few moments, the tree bark begins to heat in your hand! Just before it becomes almost unbearable, you feel the surge of power end, leaving you drained. You feel the process has not been finished.\nSuccess messaging:\nYour body suddenly fills with a tingling sensation as you feel great power from your surroundings channeling through you and into the bark. Suddenly, there is a blinding flash of light! As the surge of power ends, you feel the bark has changed somehow.\nFailure messaging:\nYour body suddenly fills with a tingling sensation as great power from your surroundings channels through your body! Suddenly, you feel the bark reject the change, and the power flows back through you! You quickly end the spell and let it dissipate harmlessly.\nMajor Failure:\nYou gesture at a dark stick.\nYour body suddenly fills with a tingling sensation as you feel great power from your surroundings channeling through your body! Suddenly, you feel the a dark stick reject the change, and the power flows back through you! You are unable to stop the spell in time!\nArcing bolt of electricity snaps through neck as if it wasn't there and now it really isn't. Instant Death.\nYou return to normal color.\nWild Entropy (603) - 2 casts required:",
+  "art": "Spells/614.png"
+}

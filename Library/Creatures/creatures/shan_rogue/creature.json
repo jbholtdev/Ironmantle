@@ -1,0 +1,31 @@
+{
+  "id": "shan_rogue",
+  "name": "shan rogue",
+  "noun": "rogue",
+  "level": 66,
+  "family": "Shan",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Forgotten Vineyard"
+  ],
+  "terrain": ["forest"],
+  "carries": [
+    "a bronze-edged targe",
+    "a bruised left eye",
+    "a bruised right eye",
+    "a slender kris",
+    "some faded brigandine armor"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/shan_rogue"
+}

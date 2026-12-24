@@ -1,0 +1,25 @@
+{
+  "id": "phosphorescent_worm",
+  "name": "phosphorescent worm",
+  "noun": "worm",
+  "level": 16,
+  "family": "Worm",
+  "body": "worm",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Thurfel's Island"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [],
+  "look": "The beast before you bears similarities to an earthworm, except it is considerably larger. The beast has a gaping maw filled with tiny sharp teeth. The phosphorescent slime coating the worm serves to both protect the beast and perhaps distract its foes.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/phosphorescent_worm"
+}

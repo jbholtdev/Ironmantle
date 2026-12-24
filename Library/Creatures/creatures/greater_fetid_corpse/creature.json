@@ -1,0 +1,23 @@
+{
+  "id": "greater_fetid_corpse",
+  "name": "greater fetid corpse",
+  "noun": "corpse",
+  "level": null,
+  "family": "Zombie",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [],
+  "terrain": [],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/greater_fetid_corpse"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 315,
+  "name": "Remove Curse",
+  "circle": "Cleric Base",
+  "type": "Utility",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Remove_Curse_(315)",
+  "duration": "Instantaneous",
+  "description": "This spell allows the caster to remove a curse placed on an item. All coefficients are equal between clerics and sorcerers. There is no random roll. Whichever caster has the higher strength wins. The strength formula for a Curse and/or Remove Curse on an item is based on the following factors: Discipline and Aura bonuses Appropriate spell ranks for each caster (Sorcerer or Cleric Base circles). Spell ranks count significantly more than lore ranks. Ranks in the appropriate lore (Summoning for Curse, Blessings for Remove Curse) Level (the coefficient for this is reduced if the spell is not native to the caster) The caster can access the previous version of Neutralize Curse (formerly 309) by using evoke.",
+  "messaging": "The ITEM suddenly glows with an intensely bright light!",
+  "art": "Spells/315.png"
+}

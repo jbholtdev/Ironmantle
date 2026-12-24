@@ -1,0 +1,11 @@
+{
+  "id": 1114,
+  "name": "Organ Scar Repair",
+  "circle": "Empath Base",
+  "type": "Healing",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Organ_Scar_Repair_(1114)",
+  "duration": "Instantaneous",
+  "description": "The purpose of Organ Scar Repair is for healing chest, abdomen, back and eye scars, and, like all other healing spells, is selfcast only. Fourteen (14) ranks in the Empath Base circle and an appropriate level (14) will allow the caster to heal minor organ scars for 14 mana each. Eighteen (18) ranks in the Empath Base circle will allow the caster to heal major organ scars for 18 mana. Healing scars incurs significant Healing roundtime, often up to thirty or forty seconds. Healing major organ scars will incur a higher Healing roundtime than minor ones, approximately ten seconds more. Training in the Mental Lore, Transformation skill, as well as gaining levels, will reduce the roundtime incurred by use of this spell.",
+  "art": "Spells/1114.png"
+}

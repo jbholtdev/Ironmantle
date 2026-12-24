@@ -1,0 +1,11 @@
+{
+  "id": 608,
+  "name": "Camouflage",
+  "circle": "Ranger Base",
+  "type": "Offensive",
+  "effect": "vines",
+  "wiki": "https://gswiki.play.net/Camouflage_(608)",
+  "duration": "Immediate",
+  "description": "Camouflage blends the caster into the surroundings, placing them into hiding and adding +30 to attack strength (AS) on the next attack or bolt spell, or +18 Spiritual casting strength (CS) to the next warding spell. It also provides a bonus to remaining unseen while hidden, and a level-based bonus to UNHIDing unseen. If the ranger is discovered from hiding, or if the ranger moves or sneaks, the +30 AS bonus no longer applies. Archers may use this spell for a bonus to remain hidden while sniping. Every 60 ranks of Stalking and Hiding will reduce the cast time of Camouflage down to a minimum of 1 second. In addition, the attack strength bonus can be maintained while sneaking depending on your stalking and hiding skill. Every sneak between rooms you will preserve (S&H ranks/ 2)%, capped at 50% of the remaining AS bonus.[1] TRACK works with Camouflage in the following way: You lose the Camou",
+  "art": "Spells/608.png"
+}

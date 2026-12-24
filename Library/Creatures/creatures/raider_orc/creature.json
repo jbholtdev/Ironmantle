@@ -1,0 +1,29 @@
+{
+  "id": "raider_orc",
+  "name": "raider orc",
+  "noun": "orc",
+  "level": 10,
+  "family": "Orc",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Yander's Farm"
+  ],
+  "terrain": ["grassland"],
+  "carries": [
+    "a metal breastplate",
+    "a ragged sack",
+    "a twohanded sword"
+  ],
+  "look": "A glimmer of intelligence actually resides behind the crimson eyes of the raider orc, unusual for a member of the orc species. He shares the same bony cranium and noxious odor of his brethren, but he strides much more upright, and his sharp teeth are only revealed when necessary for rending something. Interestingly, the raider orc's clawed fingers show webbing in between, indicating that this orc may be as much at home on bodies of water as he is on land.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/raider_orc"
+}

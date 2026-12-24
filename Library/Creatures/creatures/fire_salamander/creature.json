@@ -1,0 +1,27 @@
+{
+  "id": "fire_salamander",
+  "name": "fire salamander",
+  "noun": "salamander",
+  "level": 3,
+  "family": "Amphibian",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Vornavian Coast",
+    "Catacombs"
+  ],
+  "terrain": ["coast", "tunnels", "forest", "cave"],
+  "carries": [],
+  "look": "The fire salamander is pale white, with bright red eyes, sharp claws, feathery gill slits and a flickering tongue.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/fire_salamander"
+}

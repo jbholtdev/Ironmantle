@@ -1,0 +1,11 @@
+{
+  "id": 202,
+  "name": "Spirit Shield",
+  "circle": "Major Spiritual",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Spirit_Shield_(202)",
+  "description": "Spirit Shield is a defensive enhancement spell wherein the caster uses his or her spiritual powers to influence the surrounding spirits to provide additional physical protection. It provides a base bonus of +10 to physical defensive strength. For each rank of Major Spiritual spells known: the duration of the spell is extended by 60 seconds from its base. the DS bonus is increased by +1 for every 3 ranks known over 202. When Spirit Shield is cast on others, the DS bonus is a flat +10 and the duration is not cumulative; it is refreshable. The DS bonus is capped at the caster's level. DS increase = [10 + ((Major Spiritual Spell Ranks - 2) ÷ 3)] The DS bonus at 100 spell ranks is 66. Spirit Shield is commonly known as \"dims\" for its visual effect.",
+  "messaging": "Cast\nA dim aura surrounds you.\nExpiration\nThe dim aura fades from around you.",
+  "art": "Spells/202.png"
+}

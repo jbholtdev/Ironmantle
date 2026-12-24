@@ -1,0 +1,32 @@
+{
+  "id": "ghostly_warrior",
+  "name": "ghostly warrior",
+  "noun": "warrior",
+  "level": 18,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Wolves' Den"
+  ],
+  "terrain": ["cave"],
+  "carries": [
+    "a broadsword",
+    "a flail",
+    "a morning star",
+    "a reinforced shield",
+    "some chain mail",
+    "some cuirbouilli leather"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/ghostly_warrior"
+}

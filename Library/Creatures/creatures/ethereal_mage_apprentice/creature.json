@@ -1,0 +1,29 @@
+{
+  "id": "ethereal_mage_apprentice",
+  "name": "ethereal mage apprentice",
+  "noun": "apprentice",
+  "level": 54,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "The Citadel"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [
+    "a polished black oak runestaff",
+    "a polished red steel Hammer of Kai",
+    "some simple buff tattered leathers"
+  ],
+  "look": "Twisted and warped in the service of the Council of Twelve, the apprentice floats several inches over the floor, hunched over, gazing at his surroundings with abnormally large yellow-hued eyes framed by translucent, rotting and pestilent skin. Draped over his broken form are the remnants of a once simple, but finely crafted robe. Cinching the robe at the waist is a thick black belt, adorned with numerous leather pouches once used to hold the supplies desired by his arcane master.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ethereal_mage_apprentice"
+}

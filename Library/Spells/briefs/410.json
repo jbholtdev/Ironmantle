@@ -1,0 +1,13 @@
+{
+  "id": 410,
+  "name": "Elemental Wave",
+  "circle": "Minor Elemental",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Elemental_Wave_(410)",
+  "target": "Multi-target",
+  "duration": "Instantaneous",
+  "description": "Elemental Wave causes the mana in the area to \"pulse\" in a physical wave that may result in knocking down characters and creatures in the immediate area who fail a standard maneuver roll. In addition to being knocked prone, targets which fail to out-maneuver this pulse are \"buffeted\" by the waves and can suffer staggered (RT) up to 20 sec, depending upon the severity of their failure. The combination of these two states effectively \"pins\" its targets down for a period of time, making them vulnerable to follow-up attacks (especially subsequent maneuver attacks). Creatures in flight, non-corporeal, and certain others may be immune to the effects of this magic. When subjected to the effects of the spell, the elemental wave blocks subsequent waves by others.",
+  "messaging": "Cast\nA hooded figure gestures at you!\nA wave of dark ethereal ripples moves outward from a hooded figure.\nYou are buffeted by the dark ethereal waves, and knocked to the ground.\nYou are pinned in place, unable to move.\nImmediate 2nd cast\n(no additional RT)\nYou are buffeted by the dark ethereal waves, but are somewhat shielded by the previous waves.",
+  "art": "Spells/410.png"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "huge_air_elemental",
+  "name": "huge air elemental",
+  "noun": "elemental",
+  "level": 95,
+  "family": "Elemental",
+  "body": "elemental",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "extraplanar",
+    "magical"
+  ],
+  "zones": [
+    "Elemental Confluence"
+  ],
+  "terrain": ["rift"],
+  "carries": [],
+  "look": "The air elemental is a vaguely humanoid whirlwind of unusually dense air. Its constant spin is almost hypnotic, though it radiates a palpable disdain for all solid life.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/huge_air_elemental"
+}

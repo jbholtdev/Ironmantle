@@ -1,0 +1,14 @@
+{
+  "id": 705,
+  "name": "Disintegrate",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "void",
+  "wiki": "https://gswiki.play.net/Disintegrate_(705)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Disintegration",
+  "description": "Disintegrate is a core warding attack spell which causes portions of a target's body to melt away. Under normal circumstances, the spell inflicts two damage cycles upon the target. If the target is stunned, or if the target is non-corporeal undead, two additional damage cycles will take place. Additionally, casting this spell upon an item will cause it to be destroyed.",
+  "messaging": "Shield effect\nYou gesture at a spectral triton defender.\nWarding failed!\nA dull grey beam snakes out toward the triton defender!\nA fine blow splits the back of the hand.\nTendrils of vapor intertwine as the wound seals before your eyes.\nVarious bits of the triton defender melt away!\nThe dull grey beam arcs toward the triton defender's large driftwood shield and engulfs it, causing cracks to appear along the surface!",
+  "art": "Spells/705.png"
+}

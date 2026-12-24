@@ -1,0 +1,29 @@
+{
+  "id": "greater_burrow_orc",
+  "name": "greater burrow orc",
+  "noun": "orc",
+  "level": 8,
+  "family": "Orc",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Melgorehn's Valley"
+  ],
+  "terrain": ["grassland", "tunnels"],
+  "carries": [
+    "a short sword",
+    "a wooden shield",
+    "some double leather"
+  ],
+  "look": "The burrow orc would stand roughly six feet high, were he not stooped over. He is thinner and more gaunt than the land-roaming orcs, with sickly white skin and no hair on his smelly frame. He seems more interested in stuffing himself and protecting his burrow than anything else.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/greater_burrow_orc"
+}

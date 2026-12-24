@@ -1,0 +1,28 @@
+{
+  "id": "jungle_troll_chieftain",
+  "name": "jungle troll chieftain",
+  "noun": "chieftain",
+  "level": 30,
+  "family": "Troll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 10,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Karazja Jungle",
+    "Greymist Woods"
+  ],
+  "terrain": ["jungle"],
+  "carries": [
+    "a vine-wrapped rusting bastard sword"
+  ],
+  "look": "A thin, tall creature, the troll chieftain scampers over the terrain in quick bursts. The a jungle troll chieftain's dark green, mottled skin displays an oily sheen, and hair is nowhere to be found on its body. An elongated face, perhaps two feet from the end of the exaggerated chin to the tips of the pointed ears, sits atop a thin, rubbery neck. Deep orange, slitted pupils nest horizontally in the steel grey eyes, and clusters of sharp orange horns poke up from the troll chieftain's head to surround the extended ears.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/jungle_troll_chieftain"
+}

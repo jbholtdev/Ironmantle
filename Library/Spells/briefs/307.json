@@ -1,0 +1,11 @@
+{
+  "id": 307,
+  "name": "Benediction",
+  "circle": "Cleric Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Benediction_(307)",
+  "description": "Benediction provides a base bonus of +5 to physical attack strength, bolt attack strength and defensive strength. Group members also gain the AS/DS benefits. For each rank of Cleric base spells known: the duration of the spell is extended by 60 seconds from its base 2 hour duration. the base attack strength and defensive strength bonus is increased by +1 for every 2 Cleric Base ranks above 7 to a maximum bonus of +15 at rank 27. This bonus applies to both the caster and group members. the base bolt attack strength bonus is increased by +1 for every 2 Cleric Base ranks (up to level) above 27 to a maximum bonus of +51 at rank 99 at level 99. Overtraining in Cleric Base spell ranks past the caster's level will provide no additional benefit. Bless Maintenance: While under the effect of 307 (either direct or through being part of a group), weapons will not consume charges of Bless (304). This",
+  "messaging": "Start\nCleric gestures.\nA pearlescent emanation extends outward to encompass Cleric and those nearby.\nYour spirit is bolstered by a great sense of faith and conviction.\nEnd\nYour sense of faith and conviction wanes. You are less sure of yourself.\nCleric seems hesitant, looking unsure of herself.\nLore benefit\nPearly light flares up suddenly from within you, lending strength and focus to your attack!",
+  "art": "Spells/307.png"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "shan_cleric",
+  "name": "shan cleric",
+  "noun": "cleric",
+  "level": 42,
+  "family": "Shan",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Vornavian Coast"
+  ],
+  "terrain": ["coast", "forest", "cave"],
+  "carries": [
+    "a small silver roundshield",
+    "a spiked holy-water sprinkler",
+    "some dark braided leathers"
+  ],
+  "look": "The shan cleric stands in a half-crouch, her long, knotty legs giving her that lanky, dangerous look of a wolf. Walking upright, the body covered with mottled grey fur and her long arms conclude in large, clawed hands with semi-opposable thumbs. The shan cleric's dog-like visage is fierce, with slavering jaws and eyes that glow like something out of a bad dream.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/shan_cleric"
+}

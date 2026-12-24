@@ -1,0 +1,24 @@
+{
+  "id": "wasp_nest",
+  "name": "wasp nest",
+  "noun": "nest",
+  "level": 43,
+  "family": "Wasp",
+  "body": "insect",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 8,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Fhorian Village",
+    "Volcano"
+  ],
+  "terrain": ["town", "volcano", "jungle"],
+  "carries": [],
+  "look": "Smooth black basalt forms a squat cone, taller than many giantmen. The rock looks almost to have been molded or poured into shape, lacking any sign of having been worked. The top is apparently open, allowing the wasps access to the interior. A deep hum radiates from the nest, implying a feverish level of activity inside.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/wasp_nest"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "crazed_canine",
+  "name": "crazed canine",
+  "noun": "canine",
+  "level": 10,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Cliffwalk"
+  ],
+  "terrain": ["coast", "mountain"],
+  "carries": [],
+  "look": "Smaller than most dogs, the short hair of this beast is mangy and unkempt. Its beady eyes gaze alertly in all directions, while his stubby tail flicks back and forth with rhythmic precision. Assess The crazed canine is medium in size and about three feet high in her current state.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/crazed_canine"
+}

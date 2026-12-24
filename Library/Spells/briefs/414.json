@@ -1,0 +1,11 @@
+{
+  "id": 414,
+  "name": "Elemental Defense III",
+  "circle": "Minor Elemental",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Elemental_Defense_III_(414)",
+  "description": "Elemental Defense III is a defensive enhancement spell. It is often referred to as brills. It provides a bonus of +20 to defensive strength and +15 to elemental target defense.",
+  "messaging": "Start\nA brilliant luminescence surrounds you.\nEnd\nThe brilliant luminescence fades from around you.\nLore benefit\nA heavy barrier of stone momentarily forms around you and blocks the attack!",
+  "art": "Spells/414.png"
+}

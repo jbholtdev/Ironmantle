@@ -1,0 +1,23 @@
+{
+  "id": "translucent_kiramon_strandweaver",
+  "name": "translucent kiramon strandweaver",
+  "noun": "strandweaver",
+  "level": 110,
+  "family": "Kiramon",
+  "body": "insect",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "The Hive"
+  ],
+  "terrain": ["cave"],
+  "carries": [],
+  "look": "Glistening as if moist, the carapace of the kiramon strandweaver is ghost-pale and translucent in places, revealing pulsating organs and fluid-filled sacs quivering beneath. The strandweaver is around the size of a halfling, her undersized body supported by six segmented legs. Her abdomen tapers toward a pair of spinnerets aglisten with prismatic threads of spent webbing.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/translucent_kiramon_strandweaver"
+}

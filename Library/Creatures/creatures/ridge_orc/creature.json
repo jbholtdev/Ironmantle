@@ -1,0 +1,28 @@
+{
+  "id": "ridge_orc",
+  "name": "ridge orc",
+  "noun": "orc",
+  "level": 4,
+  "family": "Orc",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Locksmehr Trail"
+  ],
+  "terrain": ["forest", "grassland"],
+  "carries": [
+    "a handaxe",
+    "some light leather"
+  ],
+  "look": "Massive and sullen looking, the ridge orc glares and grimaces at all who dare to approach. Unknown power resides in this horrific-appearing monster.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ridge_orc"
+}

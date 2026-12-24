@@ -1,0 +1,30 @@
+{
+  "id": "illoke_mystic",
+  "name": "Illoke mystic",
+  "noun": "mystic",
+  "level": 62,
+  "family": "Giant",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 22,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Stone Valley"
+  ],
+  "terrain": ["mountain", "cave"],
+  "carries": [
+    "a giant stone hammer",
+    "a grey stone crescent symbol",
+    "a heavy stone hammer",
+    "a massive iron shield"
+  ],
+  "look": "Massive and imposing, the Illoke mystic towers over adventurers. It is more than three times the size of the largest giantman, with smooth grey skin and deep black eyes that glare out from under a heavy brow. The eyes regard potential victims with disdain, as if they were nothing more than an offering to be sacrificed. Chiseled deep into the forehead of the shaman, the symbol of Illoke glows red with power.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/illoke_mystic"
+}

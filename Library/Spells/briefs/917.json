@@ -1,0 +1,15 @@
+{
+  "id": 917,
+  "name": "Earthen Fury",
+  "circle": "Wizard Base",
+  "type": "Attack",
+  "effect": "earth",
+  "wiki": "https://gswiki.play.net/Earthen_Fury_(917)",
+  "target": "Single",
+  "damage": "none",
+  "critical": "Impact/Fire or Puncture/Cold",
+  "duration": "10 seconds",
+  "description": "Earthen Fury is an attack spell that uses SMRv2 to determine its chance to hit, with Wizard Base spell ranks determining the wizard's attack prowess. The spell is designed around being at least 1× per level trained in the Wizard circle; thus, less training than that will result in reduced effectiveness (though it is still very usable depending on circumstances). Over training in the Wizard circle does increase the effectiveness of the spell. When the spell is cast, a critical cycle occurs, with more critical cycles occurring every 2 seconds for the next 10 seconds (a total of 6 cycles). When a cycle successfully hits, it will target the legs of the target IF the target can be knocked down and is not currently prone. If the target cannot be knocked down, or is already lying down, it will instead choose any body part. Each successive cycle does less base damage than the previous cycle, but",
+  "messaging": "Cast\nThe ground beneath a small cheese-filled rat begins to boil violently! (Fire)\nThe ground beneath a small cheese-filled rat suddenly frosts and rumbles violently! (Cold)\nThe ground beneath a small cheese-filled rat boils with renewed vigor! (Fire Refresh)\nThe ground beneath a small cheese-filled rat rumbles with renewed vigor! (Cold Refresh)\nTermination\nThe ground beneath a small cheese-filled rat suddenly calms.\nFire critical\nFiery debris explodes from the ground beneath a small cheese-filled rat!\nThe lower half of a small cheese-filled rat's right leg is almost completely burned away.\nThe cheese-filled rat squeals loudly and falls to the ground while frantically gnawing at its wounded right hind leg.\nImpact critical\nCraggy debris explodes from the ground beneath a small cheese-filled rat!\nNice blow to chest!\nThe cheese-filled rat is stunned!\nCold critical\nThe earth cracks beneath a small cheese-filled rat, releasing a column of frigid air!\nBlast to neck causes the cheese-filled rat to jerk with pain. Unfortunately that snaps the now frozen neck like an icicle!\nPuncture critical\nIcy stalagmites burst from the ground beneath a small cheese-filled rat!\nGreat shot penetrates thigh and shatters bone!\nIt is knocked to the ground!\nTarget not in\nsame room as caster\nHeat rises from the ground near a small cheese-filled rat, causing a brief swelter. (Fire)\nAn icy mist rises from the ground near a small cheese-filled rat as the ground rumbles. (Cold)",
+  "art": "Spells/917.png"
+}

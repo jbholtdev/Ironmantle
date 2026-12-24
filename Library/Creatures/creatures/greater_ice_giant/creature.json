@@ -1,0 +1,28 @@
+{
+  "id": "greater_ice_giant",
+  "name": "greater ice giant",
+  "noun": "giant",
+  "level": 46,
+  "family": "Giant",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 20,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Sleeping Lady Mountains"
+  ],
+  "terrain": ["snow"],
+  "carries": [
+    "a frost-covered battle-axe"
+  ],
+  "look": "Standing nearly three times as tall as a giantman, the ice giant trails frost and snow in his wake. Seemingly carved from living ice and snow, icy blue eyes set beneath a heavily furrowed brow and a tangled mop of icy blue hair provide a splash of color against the ice giant's dull white frost-covered skin.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/greater_ice_giant"
+}

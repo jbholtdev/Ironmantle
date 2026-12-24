@@ -1,0 +1,23 @@
+{
+  "id": "sleek_black_kiramon_stalker",
+  "name": "sleek black kiramon stalker",
+  "noun": "stalker",
+  "level": 108,
+  "family": "Kiramon",
+  "body": "insect",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "The Hive"
+  ],
+  "terrain": ["cave"],
+  "carries": [],
+  "look": "Glittering, spherical eyes stand out from the matte black of the kiramon stalker's carapace, which is so dark that it seems to drink the surrounding light. The stalker is a creature seemingly tailored for speed and stealth. Roughly shaped like a mantis, it balances on stick-like legs with powerful hindquarters, and it looks ever ready to spring. Wings like gossamer shadows enfold the stalker's thorax like a dusky cloak.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/sleek_black_kiramon_stalker"
+}

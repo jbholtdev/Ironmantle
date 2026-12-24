@@ -1,0 +1,27 @@
+{
+  "id": "spotted_lynx",
+  "name": "spotted lynx",
+  "noun": "lynx",
+  "level": 6,
+  "family": "Feline",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Yander's Farm",
+    "Ocoma Vale",
+    "Central Caravansary"
+  ],
+  "terrain": ["grassland", "desert", "forest"],
+  "carries": [],
+  "look": "The medium-sized lynx possesses a lush coat, greyish-white marked with a pattern of black spots and a dark dorsal stripe. Black tufts top both of the lynx's large ears and her jaws sport long whiskery fur, giving the animals a mischievous look. Her black-tipped tail is only a few inches long and it whips back and forth nervously as the lynx moves.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/spotted_lynx"
+}

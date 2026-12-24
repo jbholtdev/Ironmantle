@@ -1,0 +1,29 @@
+{
+  "id": "forest_ogre",
+  "name": "forest ogre",
+  "noun": "ogre",
+  "level": 17,
+  "family": "Ogre",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 9,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Vornavian Coast"
+  ],
+  "terrain": ["coast", "forest", "cave"],
+  "carries": [
+    "a falchion",
+    "a metal breastplate",
+    "a wooden shield"
+  ],
+  "look": "The forest ogre is similar to its troll cousins, being very large, very strong, and very stupid. However, two differences are immediately noticeable. The forest ogre moves nearly silently, not in the heavy, lumbering gait of its cousins, and it does not smell nearly as bad, perhaps due to its constant contact with the pine sap and needles of the forest conifers. It is still just as dangerous.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/forest_ogre"
+}

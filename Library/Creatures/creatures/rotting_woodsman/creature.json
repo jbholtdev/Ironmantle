@@ -1,0 +1,29 @@
+{
+  "id": "rotting_woodsman",
+  "name": "rotting woodsman",
+  "noun": "woodsman",
+  "level": 23,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "corporeal undead",
+    "boss"
+  ],
+  "zones": [
+    "Plains of Vornavis"
+  ],
+  "terrain": ["grassland", "forest"],
+  "carries": [
+    "a huge logging axe",
+    "some tattered rags"
+  ],
+  "look": "The rotting woodsman staggers about through the forests she once knew in life, now unable to obtain rest. Putrid flesh drips from her exposed bones, and only ragged patches of hair remain on her thick skull. Despite the lack of solid muscle, the rotting woodsman swings her axe with enormous power, felling the living as she once felled the immense trees of the forest.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/rotting_woodsman"
+}

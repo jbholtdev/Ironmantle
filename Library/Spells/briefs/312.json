@@ -1,0 +1,14 @@
+{
+  "id": 312,
+  "name": "Fervent Reproach",
+  "circle": "Cleric Base",
+  "type": "Attack",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Fervent_Reproach_(312)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "duration": "Instantaneous",
+  "description": "Fervent Reproach is a warding spell that does pure hitpoint damage, with no criticals of any type. Although it cannot stun or injure its targets, Fervent Reproach can deal great amounts of damage for a relatively low mana cost. A side benefit to this is that the value of skins gathered from the corpses of creatures killed by this spell is not effected by any injuries. Training in Spiritual Lore, Religion will increase the number of damage cycles, which can also be increased with a greater warding margin. There is a small chance of receiving a temporary 30 second enhancive effect to the Wisdom stat and +5 each to the caster's current health and mana pools when casting this spell successfully. Once under the influence of this bonus, the cleric cannot receive it again until it has subsided. Training in Spiritual Lore, Blessings will increase the duration of the enhancive effect, Blessings L",
+  "messaging": "The caster's eye color determines the color of the orbs.\nYou chant a reverent litany, clasping your hands while focusing upon the Fervent Reproach spell...\nA burning heat builds behind your eyes.\nYour spell is ready.\nYou channel at a grizzled plains lion.\nTwo radiant, violet globes spring to life in your open hands. With a quick flick of your wrists, the orbs dance through the air toward a grizzled plains lion!\nWarding failed!\nThe plains lion crumples to the ground and dies.\nEnhancive benefit\nTiny scintillas of crystal blue light spiral up from the krag yeti to form a pulsing sphere of erratic energy.\nThe crystal blue sphere blinks out of existence for a fraction of a heartbeat, reappearing directly above you. The crystal blue sphere begins to move in an ever-increasingly fast circle above your head until it shatters into a shower of brilliant energy, which then seeps into your skin!\nThe sparkling film coating your exposed skin fades away.",
+  "art": "Spells/312.png"
+}

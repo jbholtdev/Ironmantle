@@ -1,0 +1,28 @@
+{
+  "id": "wolfshade",
+  "name": "wolfshade",
+  "noun": "wolfshade",
+  "level": 15,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Plains of Bone",
+    "Temple of Love"
+  ],
+  "terrain": ["graveyard", "temple", "desert", "mountain"],
+  "carries": [
+    "a bruised left eye"
+  ],
+  "look": "The wolfshade is the animated spirit of a powerful northern grey wolf, one of the larger members of the wolf species. Even in death, the wolfshade still possesses the instincts and abilities of its living form, including keen hearing, smell, sight, and extremely quick reflexes. Dark grey with bloodshot eyes, the wolfshade is driven onward by a hunger for living flesh that it can never hope to satisfy.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/wolfshade"
+}

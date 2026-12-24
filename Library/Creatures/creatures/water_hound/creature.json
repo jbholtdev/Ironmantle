@@ -1,0 +1,27 @@
+{
+  "id": "water_hound",
+  "name": "water hound",
+  "noun": "hound",
+  "level": 24,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Stormpeak"
+  ],
+  "terrain": ["mountain", "cave"],
+  "carries": [
+    "a case of sporadic convulsions"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/water_hound"
+}

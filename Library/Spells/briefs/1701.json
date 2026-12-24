@@ -1,0 +1,11 @@
+{
+  "id": 1701,
+  "name": "Arcane Decoy",
+  "circle": "Arcane",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Arcane_Decoy_(1701)",
+  "description": "Arcane Decoy is a spell that will always be the first spell dispelled versus magical dispels. This includes, but is not limited to, the effects of the Spirit Dispel (119), Elemental Dispel (417), Spiritual Abolition (230), and Elemental Disjunction (530) spells. As a side effect, Elemental Detection (405) will always detect and list this spell before any others. Arcane Decoy will make it more difficult for a Bard to target a specific spell when using Song of Unravelling (1013). Using the untargeted version of the spellsong will result in Arcane Decoy being targeted first. Certain area effects, such as those in Darkstone Castle, are not subject to this spell.[1] This spell can commonly be found in dull gold coins available through the treasure system.",
+  "messaging": "Begin\nA brilliant, rapidly shifting aura swirls around you.\nEnd\nThe brilliant, rapidly shifting aura around you shimmers and flickers briefly before fading.",
+  "art": "Spells/1701.png"
+}

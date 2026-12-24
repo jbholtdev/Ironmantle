@@ -1,0 +1,11 @@
+{
+  "id": 617,
+  "name": "Sneaking",
+  "circle": "Ranger Base",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Sneaking_(617)",
+  "description": "Sneaking increases the caster's ability to hide by controlling the sound emanated from their body while sneaking through outdoor areas. The bonus to Stalking and Hiding in natural terrains is increased with more ranks in the Ranger Base spell circle. Combining Natural Colors with Sneaking makes the caster nearly imperceptible when moving from room to room, even when not actively trying to keep themselves hidden. Only the most perceptive individuals will notice the caster's passage, although anyone who actively looks around when the caster is not keeping himself hidden will notice his presence. Note: In order to receive the benefit of imperceptible movement, the ranger will need to have Natural Colors (601) on him before casting Sneaking (617). Alternatively, the caster can use the movement verb to activate the sneak option. This spell is selfcast only.",
+  "messaging": "Start\nYou begin to move with cat-like grace.\nEnd\nYou are no longer moving silently.",
+  "art": "Spells/617.png"
+}

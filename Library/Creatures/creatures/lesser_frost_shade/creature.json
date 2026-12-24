@@ -1,0 +1,29 @@
+{
+  "id": "lesser_frost_shade",
+  "name": "lesser frost shade",
+  "noun": "shade",
+  "level": 2,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead",
+    "element based"
+  ],
+  "zones": [
+    "Glacier"
+  ],
+  "terrain": ["snow", "cave"],
+  "carries": [
+    "a handaxe",
+    "some light leather"
+  ],
+  "look": "The frost shade bears the outline of a man and looks solid, but you can see faint images of the background through it.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lesser_frost_shade"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "seeker",
+  "name": "seeker",
+  "noun": "seeker",
+  "level": 52,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Great Mountain Aenatumgana"
+  ],
+  "terrain": ["snow"],
+  "carries": [
+    "a rotting tattered robe",
+    "an ancient walking stick"
+  ],
+  "look": "Approaching from afar, the seeker looks for all the world like a hunched over traveller, barely getting by with the aid of her walking stick, shuffling along and muttering to herself. Upon close examination, though, the seeker projects a grisly visage of skeletal madness. Some strange magic has caused her eyelids to grow completely over her eyes, rendering her blind, yet the rest of her face is totally fleshless. Grinning fiendishly, the seeker unerringly pursues her goal - the Eye of the Drake and the path through to the Rift.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/seeker"
+}

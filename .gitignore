@@ -1,0 +1,34 @@
+# Build output. The app also keeps its game logs and login data in here.
+bin/
+obj/
+
+# Your own character sprites stay on your computer. Only the instructions and the example are shared.
+/Library/custom/*
+!/Library/custom/HOW-TO.md
+!/Library/custom/sprite.ps1
+!/Library/custom/Example/
+/Library/Characters/custom/
+
+# Tools for making, previewing and checking the art. Ironmantle does not use them.
+/Library/WORKSHOP.md
+/Library/check.ps1
+/Library/catalog.js
+/Library/gallery.*
+/Library/Creatures/check.ps1
+/Library/Creatures/gallery*
+/Library/Creatures/preview-*.png
+/Library/Spells/render*.cjs
+/Library/Spells/recipes.json
+
+# Logs, keys and leftovers
+*.log
+*.pem
+*.old
+*.tmp
+.env
+
+# Editors
+.vs/
+.idea/
+*.user
+*.suo

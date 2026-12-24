@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<SyntaxDefinition name="TypedScript" extensions=".txt" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="#7F9A7A" />
+  <Color name="Label" foreground="#7FE3CD" fontWeight="bold" />
+  <Color name="Keyword" foreground="#D3AB58" fontWeight="bold" />
+  <Color name="Variable" foreground="#BFAAFF" />
+  <RuleSet ignoreCase="true">
+    <Span color="Comment" begin="^\s*\#" />
+    <Rule color="Label">^\s*[^\s:\#]+:\s*$</Rule>
+    <Rule color="Keyword">^\s*(if_\d\s+)?(put|echo|pause|waitforre|waitfor|wait|move|nextroom|matchwait|matchre|match|goto|exit|counter|save|shift|setvariable|deletevariable|(addto|deletefrom)highlight(strings|names))\b</Rule>
+    <Rule color="Variable">%\w+%?</Rule>
+  </RuleSet>
+</SyntaxDefinition>

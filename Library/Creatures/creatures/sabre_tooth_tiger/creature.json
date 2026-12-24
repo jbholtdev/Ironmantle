@@ -1,0 +1,26 @@
+{
+  "id": "sabre_tooth_tiger",
+  "name": "sabre-tooth tiger",
+  "noun": "tiger",
+  "level": 53,
+  "family": "Feline",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Great Mountain Aenatumgana"
+  ],
+  "terrain": ["snow"],
+  "carries": [],
+  "look": "The huge sabre-tooth tiger is obviously a formidable predator, measuring more than 15 feet from the nose to the tip of her tail. Flexing massive shoulders above powerful forelegs, the tiger growls and snarls, exposing the elongated canines that give her her name. The tiger's magnificent striped pelt gradates from a soft tan undertone along the spine to a powder white on belly and legs.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/sabre-tooth_tiger"
+}

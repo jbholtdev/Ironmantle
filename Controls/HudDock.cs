@@ -1,0 +1,1140 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Shapes;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.VisualTree;
+using Ironmantle.Models;
+
+namespace Ironmantle.Controls;
+
+public enum PanelShape
+{
+    /// <summary>A one-line bar with no frame at all.</summary>
+    Slim,
+
+    /// <summary>As tall as its contents.</summary>
+    Fit,
+
+    /// <summary>As tall as its content, which cannot scroll, so in a crowded dock it is squeezed last.</summary>
+    Whole,
+
+    /// <summary>Takes whatever height is left.</summary>
+    Grow
+}
+
+public sealed class HudPanel(string id, string title, string shelf, string about, PanelShape shape, Func<Control> build)
+{
+    private Control? _content;
+
+    public string Id { get; } = id;
+
+    public string Title { get; set; } = title;
+
+    public string Shelf { get; } = shelf;
+
+    public string About { get; } = about;
+
+    public PanelShape Shape { get; } = shape;
+
+    /// <summary>Built once and moved around the docks from then on.</summary>
+    public Control Content => _content ??= build();
+
+    /// <summary>Extra controls at the right of the tab strip. A panel with these always shows its strip.</summary>
+    public Func<Control>? HeaderTools { get; init; }
+
+    /// <summary>First opens across the top of the middle at this height, instead of in a side dock.</summary>
+    public double? TopHeight { get; init; }
+
+    /// <summary>Lines that arrived while the panel was behind another tab.</summary>
+    public int Unread { get; set; }
+}
+
+/// <summary>
+/// Left dock, centre and right dock. Each holds a stack of panel groups; drag a tab or a brass grip to
+/// move a panel, drop it on another group to tab them together, or outside the window to float it. In
+/// the centre a panel dropped on another's left or right edge sits beside it.
+/// </summary>
+public sealed class HudDock : Grid
+{
+    private const double Splitter = 5;
+    private const double LeastWidth = 110;
+
+    private readonly Dictionary<string, HudPanel> _panels;
+    private readonly Control _footer;
+    private readonly Action _changed;
+    private readonly Canvas _overlay = new() { IsHitTestVisible = false, ZIndex = 50 };
+    private readonly Rectangle _dropMark = new()
+    {
+        Fill = HudTheme.Solid("#2EFFD24A"),
+        Stroke = HudTheme.Solid("#FFD24A"),
+        StrokeThickness = 2,
+        IsVisible = false
+    };
+
+    private readonly Dictionary<string, TextBlock> _tabLabels = [];
+    private readonly Dictionary<string, Window> _windows = [];
+    private readonly List<(string Zone, Control View, List<List<(DockGroup Group, Control View)>> Rows)> _zones = [];
+    private DockLayout _layout;
+
+    private string? _dragging;
+    private Point _dragStart;
+    private bool _dragMoved;
+    private Drop? _drop;
+
+    public HudDock(Dictionary<string, HudPanel> panels, DockLayout layout, Control footer, Action changed)
+    {
+        _panels = panels;
+        _layout = layout;
+        _footer = footer;
+        _changed = changed;
+        _overlay.Children.Add(_dropMark);
+        Background = HudTheme.Ground;
+        AttachedToVisualTree += (_, _) => RestoreWindows();
+        Rebuild();
+    }
+
+    /// <summary>Where a dragged panel would land. Side is -1 or 1 for left or right of the group at At.</summary>
+    private sealed record Drop(string Zone, int At, bool Join, Rect Mark, int Side = 0);
+
+    public DockLayout Layout => _layout;
+
+    public void SetLayout(DockLayout layout)
+    {
+        CloseWindows();
+        _layout = layout;
+        Rebuild();
+        RestoreWindows();
+    }
+
+    public bool IsOpen(string id) => _layout.Contains(id) && _panels.ContainsKey(id);
+
+    /// <summary>True if the panel's contents are actually on screen, not behind another tab.</summary>
+    public bool IsShowing(string id) =>
+        _layout.Floating.ContainsKey(id) ||
+        (!_layout.HideLeft && Fronts(_layout.Left, id)) || Fronts(_layout.Center, id) || (!_layout.HideRight && Fronts(_layout.Right, id));
+
+    private bool Fronts(List<DockGroup> zone, string id) =>
+        zone.Any(group => !group.Shut && Visible(group).Any() && Same(Front(group), id));
+
+    private static bool Same(string a, string b) => string.Equals(a, b, StringComparison.Ordinal);
+
+    public void Toggle(string id)
+    {
+        if (_layout.Contains(id))
+        {
+            Close(id);
+        }
+        else
+        {
+            Open(id);
+        }
+    }
+
+    public void Close(string id)
+    {
+        // The story is the one panel you can't play without.
+        if (Same(id, "story"))
+        {
+            return;
+        }
+
+        _layout.Remove(id);
+        if (_windows.Remove(id, out var window))
+        {
+            window.Close();
+        }
+
+        Commit();
+    }
+
+    /// <summary>Shows a panel, bringing it to the front if it is already docked somewhere.</summary>
+    public void Open(string id)
+    {
+        if (_layout.Contains(id))
+        {
+            foreach (var group in _layout.Zones.SelectMany(zone => zone).Where(group => group.Tabs.Contains(id)))
+            {
+                group.Active = id;
+                group.Shut = false;
+            }
+
+            Commit();
+            return;
+        }
+
+        if (_panels.TryGetValue(id, out var wide) && wide.TopHeight is { } height)
+        {
+            _layout.Center.Insert(0, DockGroup.Sized(height, id));
+            Commit();
+            return;
+        }
+
+        var toRight = _layout.Right.Count > 0 || _layout.Left.Count == 0;
+        var target = toRight ? _layout.Right : _layout.Left;
+        if (toRight)
+        {
+            _layout.HideRight = false;
+        }
+        else
+        {
+            _layout.HideLeft = false;
+        }
+
+        if (_panels.TryGetValue(id, out var panel) && panel.Shape == PanelShape.Slim)
+        {
+            target.Insert(0, DockGroup.Of(id));
+        }
+        else if (target.LastOrDefault(group => Visible(group).Any()) is { } last && !IsSlim(last))
+        {
+            last.Tabs.Add(id);
+            last.Active = id;
+            last.Shut = false;
+        }
+        else
+        {
+            target.Add(DockGroup.Of(id));
+        }
+
+        Commit();
+    }
+
+    public void ToggleSide(bool left)
+    {
+        if (left)
+        {
+            _layout.HideLeft = !_layout.HideLeft;
+        }
+        else
+        {
+            _layout.HideRight = !_layout.HideRight;
+        }
+
+        Commit();
+    }
+
+    public void AddUnread(string id)
+    {
+        if (!_panels.TryGetValue(id, out var panel) || IsShowing(id))
+        {
+            return;
+        }
+
+        panel.Unread++;
+        if (_tabLabels.TryGetValue(id, out var label))
+        {
+            label.Text = TabText(panel);
+        }
+    }
+
+    public void CloseWindows()
+    {
+        foreach (var (id, window) in _windows.ToList())
+        {
+            RememberBounds(id, window);
+            _windows.Remove(id);
+            window.Close();
+        }
+    }
+
+    private void Commit()
+    {
+        Rebuild();
+        _changed();
+    }
+
+    
+
+    private IEnumerable<string> Visible(DockGroup group) => group.Tabs.Where(_panels.ContainsKey);
+
+    /// <summary>A saved layout can name a script window that isn't open; skip to one that exists.</summary>
+    private string Front(DockGroup group) => _panels.ContainsKey(group.Active) ? group.Active : Visible(group).First();
+
+    private bool IsSlim(DockGroup group) => Visible(group).Count() == 1 && _panels[Front(group)].Shape == PanelShape.Slim;
+
+    private static string TabText(HudPanel panel) => panel.Unread > 0 ? $"{panel.Title} {Math.Min(panel.Unread, 999)}" : panel.Title;
+
+    // ---- building -------------------------------------------------------------------------
+
+    public void Rebuild()
+    {
+        foreach (var panel in _panels.Values)
+        {
+            if (!_windows.ContainsKey(panel.Id))
+            {
+                Detach(panel);
+            }
+        }
+
+        if (_footer.Parent is Panel old)
+        {
+            old.Children.Remove(_footer);
+        }
+
+        Children.Clear();
+        ColumnDefinitions.Clear();
+        _zones.Clear();
+        _tabLabels.Clear();
+
+        var left = !_layout.HideLeft && _layout.Left.Any(group => Visible(group).Any());
+        var right = !_layout.HideRight && _layout.Right.Any(group => Visible(group).Any());
+        if (left)
+        {
+            AddColumn(BuildZone("left", _layout.Left), new GridLength(_layout.LeftWidth));
+            AddColumn(SideSplitter(left: true), new GridLength(Splitter));
+        }
+
+        var center = new Grid { RowDefinitions = new RowDefinitions("*,Auto") };
+        center.Children.Add(BuildZone("center", _layout.Center));
+        Grid.SetRow(_footer, 1);
+        center.Children.Add(_footer);
+        AddColumn(center, GridLength.Star);
+        if (right)
+        {
+            AddColumn(SideSplitter(left: false), new GridLength(Splitter));
+            AddColumn(BuildZone("right", _layout.Right), new GridLength(_layout.RightWidth));
+        }
+
+        Grid.SetColumnSpan(_overlay, ColumnDefinitions.Count);
+        Children.Add(_overlay);
+    }
+
+    private void AddColumn(Control view, GridLength width)
+    {
+        ColumnDefinitions.Add(new ColumnDefinition(width));
+        Grid.SetColumn(view, ColumnDefinitions.Count - 1);
+        Children.Add(view);
+    }
+
+    private static void Detach(HudPanel panel)
+    {
+        switch (panel.Content.Parent)
+        {
+            case Decorator decorator:
+                decorator.Child = null;
+                break;
+            case ContentControl host:
+                host.Content = null;
+                break;
+        }
+    }
+
+    private Control BuildZone(string name, List<DockGroup> groups)
+    {
+        var stack = new ZoneStack { Background = Same(name, "center") ? HudTheme.Ground : HudTheme.Dock };
+        var built = new List<List<(DockGroup, Control)>>();
+        var shown = Rows(groups).Select(row => row.Where(group => Visible(group).Any()).ToList()).Where(row => row.Count > 0).ToList();
+        for (var i = 0; i < shown.Count; i++)
+        {
+            // The first group of a row holds the row's height.
+            var row = shown[i];
+            if (i > 0)
+            {
+                var thin = row.All(IsThin) || shown[i - 1].All(IsThin);
+                stack.Add(thin ? Rule() : RowSplitter(stack, shown[i - 1][0], row[0]), ZoneRole.Divider, null, thin ? 3 : Splitter);
+            }
+
+            var views = row.Select(group => (group, BuildGroup(group))).ToList();
+            var role = row.All(group => group.Shut) ? ZoneRole.Shut
+                : row.All(IsSlim) ? ZoneRole.Slim
+                : row.Any(group => !group.Shut && _panels[Front(group)].Shape == PanelShape.Grow) ? ZoneRole.Grow
+                : ZoneRole.Fit;
+            stack.Add(views.Count == 1 ? views[0].Item2 : BuildRow(views), role, row[0], 22, row.Any(group => !group.Shut && _panels[Front(group)].Shape == PanelShape.Whole));
+            built.Add(views);
+        }
+
+        _zones.Add((name, stack, built));
+        return stack;
+    }
+
+    /// <summary>Splits a dock's list into rows: a group marked as beside joins the row of the one before it.</summary>
+    private static List<List<DockGroup>> Rows(List<DockGroup> groups)
+    {
+        var rows = new List<List<DockGroup>>();
+        foreach (var group in groups)
+        {
+            if (group.Beside && rows.Count > 0)
+            {
+                rows[^1].Add(group);
+            }
+            else
+            {
+                rows.Add([group]);
+            }
+        }
+
+        return rows;
+    }
+
+    private Grid BuildRow(List<(DockGroup Group, Control View)> views)
+    {
+        var grid = new Grid();
+        for (var i = 0; i < views.Count; i++)
+        {
+            if (i > 0)
+            {
+                Put(ColumnSplitter(grid, views[i - 1].Group, views[i].Group), new GridLength(Splitter));
+            }
+
+            var (group, view) = views[i];
+            if (group.Shut || IsSlim(group))
+            {
+                view.VerticalAlignment = VerticalAlignment.Top;
+            }
+
+            Put(view, new GridLength(group.Share, GridUnitType.Star));
+        }
+
+        return grid;
+
+        void Put(Control part, GridLength width)
+        {
+            grid.ColumnDefinitions.Add(new ColumnDefinition(width));
+            Grid.SetColumn(part, grid.ColumnDefinitions.Count - 1);
+            grid.Children.Add(part);
+        }
+    }
+
+    private bool IsThin(DockGroup group) => IsSlim(group) || (Visible(group).Count() == 1 && Same(Front(group), "chips"));
+
+    private static Control Rule() => new Border { Background = HudTheme.Down("#0A0C0F", "#6B5A36") };
+
+    private Control BuildGroup(DockGroup group)
+    {
+        var tabs = Visible(group).ToList();
+        var front = _panels[Front(group)];
+        front.Unread = 0;
+        if (IsSlim(group))
+        {
+            // The whole bar is the handle.
+            var bar = new Border { Child = front.Content, Background = HudTheme.Clear, Cursor = new Cursor(StandardCursorType.SizeAll) };
+            MakeHandle(bar, front.Id);
+            return bar;
+        }
+
+        var body = new Border { Child = front.Content, ClipToBounds = true };
+        if (tabs.Count == 1 && front.HeaderTools is null && !group.Shut)
+        {
+            var grip = new Border { Width = 5, Background = HudTheme.Grip, Cursor = new Cursor(StandardCursorType.SizeAll) };
+            ToolTip.SetTip(grip, $"{front.Title}: drag to move, double-click to float");
+            MakeHandle(grip, front.Id);
+            var bare = new DockPanel();
+            DockPanel.SetDock(grip, Avalonia.Controls.Dock.Left);
+            bare.Children.AddRange([grip, body]);
+            return bare;
+        }
+
+        var strip = new StackPanel { Orientation = Orientation.Horizontal };
+        foreach (var id in tabs)
+        {
+            strip.Children.Add(BuildTab(group, _panels[id], Same(id, front.Id)));
+        }
+
+        var header = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), Height = 21 };
+        header.Children.Add(new ScrollViewer
+        {
+            Content = strip,
+            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Hidden,
+            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
+        });
+        if (front.HeaderTools is not null && !group.Shut)
+        {
+            var tools = front.HeaderTools();
+            Grid.SetColumn(tools, 1);
+            header.Children.Add(tools);
+        }
+
+        var fold = HudTheme.FlatButton(group.Shut ? "+" : "–", () =>
+        {
+            group.Shut = !group.Shut;
+            Commit();
+        }, "hud-fold");
+        ToolTip.SetTip(fold, group.Shut ? "Expand" : "Collapse");
+        Grid.SetColumn(fold, 2);
+        header.Children.Add(fold);
+
+        var frame = new DockPanel();
+        var headerBox = new Border { Child = header, Background = HudTheme.Header, BorderBrush = HudTheme.BrassDark, BorderThickness = new Thickness(0, 0, 0, 1), Height = 22 };
+        DockPanel.SetDock(headerBox, Avalonia.Controls.Dock.Top);
+        frame.Children.Add(headerBox);
+        if (!group.Shut)
+        {
+            frame.Children.Add(body);
+        }
+
+        return frame;
+    }
+
+    private Control BuildTab(DockGroup group, HudPanel panel, bool active)
+    {
+        var label = new TextBlock
+        {
+            Text = TabText(panel),
+            FontFamily = HudTheme.Caps,
+            FontWeight = FontWeight.Bold,
+            FontSize = 15,
+            Foreground = active ? HudTheme.Gold : HudTheme.Muted,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        _tabLabels[panel.Id] = label;
+        var tab = new Border
+        {
+            Child = label,
+            Padding = new Thickness(5, 0),
+            Background = active ? HudTheme.ActiveTab : HudTheme.Clear,
+            BorderBrush = active ? HudTheme.Brass : HudTheme.Clear,
+            BorderThickness = new Thickness(0, 0, 0, 2)
+        };
+        if (active)
+        {
+            // With more tabs than fit, keep the open one in sight.
+            tab.Loaded += (_, _) => tab.BringIntoView();
+        }
+
+        MakeHandle(tab, panel.Id, () =>
+        {
+            group.Active = panel.Id;
+            group.Shut = false;
+            Commit();
+        });
+        return tab;
+    }
+
+    // ---- resizing -------------------------------------------------------------------------
+
+    private Control SideSplitter(bool left)
+    {
+        var bar = MakeSplitter(StandardCursorType.SizeWestEast, HudTheme.Across("#0A0C0F", "#4A4029"));
+        double from = 0, width = 0;
+        bar.PointerPressed += (_, e) =>
+        {
+            from = e.GetPosition(this).X;
+            width = left ? _layout.LeftWidth : _layout.RightWidth;
+            e.Pointer.Capture(bar);
+        };
+        bar.PointerMoved += (_, e) =>
+        {
+            if (!ReferenceEquals(e.Pointer.Captured, bar))
+            {
+                return;
+            }
+
+            var change = (e.GetPosition(this).X - from) * (left ? 1 : -1);
+            var next = Math.Round(Math.Clamp(width + change, 150, Math.Max(150, Bounds.Width * 0.45)));
+            if (left)
+            {
+                _layout.LeftWidth = next;
+                ColumnDefinitions[0].Width = new GridLength(next);
+            }
+            else
+            {
+                _layout.RightWidth = next;
+                ColumnDefinitions[^1].Width = new GridLength(next);
+            }
+        };
+        bar.PointerReleased += (_, e) => Release(e);
+        return bar;
+    }
+
+    private Control RowSplitter(ZoneStack stack, DockGroup above, DockGroup below)
+    {
+        var bar = MakeSplitter(StandardCursorType.SizeNorthSouth, HudTheme.Down("#0A0C0F", "#4A4029"));
+        double from = 0, height = 0;
+        DockGroup sized = above;
+        var direction = 1;
+        bar.PointerPressed += (_, e) =>
+        {
+            // Resize the neighbour that isn't filling the leftover space.
+            (sized, direction) = stack.IsFilling(above) && !stack.IsFilling(below) ? (below, -1) : (above, 1);
+            from = e.GetPosition(this).Y;
+            height = stack.HeightOf(sized);
+            e.Pointer.Capture(bar);
+        };
+        bar.PointerMoved += (_, e) =>
+        {
+            if (!ReferenceEquals(e.Pointer.Captured, bar))
+            {
+                return;
+            }
+
+            sized.Height = Math.Round(Math.Clamp(height + ((e.GetPosition(this).Y - from) * direction), 40, Math.Max(40, stack.Bounds.Height * 0.8)));
+            stack.InvalidateMeasure();
+        };
+        bar.PointerReleased += (_, e) => Release(e);
+        bar.DoubleTapped += (_, _) =>
+        {
+            sized.Height = null;
+            stack.InvalidateMeasure();
+            _changed();
+        };
+        ToolTip.SetTip(bar, "Drag to resize, double-click to fit");
+        return bar;
+    }
+
+    private Control ColumnSplitter(Grid row, DockGroup left, DockGroup right)
+    {
+        var bar = MakeSplitter(StandardCursorType.SizeWestEast, HudTheme.Across("#0A0C0F", "#4A4029"));
+        double from = 0, width = 0, both = 0;
+        bar.PointerPressed += (_, e) =>
+        {
+            var at = Grid.GetColumn(bar);
+            from = e.GetPosition(this).X;
+            width = row.ColumnDefinitions[at - 1].ActualWidth;
+            both = width + row.ColumnDefinitions[at + 1].ActualWidth;
+            e.Pointer.Capture(bar);
+        };
+        bar.PointerMoved += (_, e) =>
+        {
+            if (!ReferenceEquals(e.Pointer.Captured, bar) || both < 1)
+            {
+                return;
+            }
+
+            var least = Math.Min(LeastWidth, both / 2);
+            var next = Math.Clamp(width + e.GetPosition(this).X - from, least, both - least);
+            Share((left.Share + right.Share) * next / both);
+        };
+        bar.PointerReleased += (_, e) => Release(e);
+        bar.DoubleTapped += (_, _) =>
+        {
+            Share((left.Share + right.Share) / 2);
+            _changed();
+        };
+        ToolTip.SetTip(bar, "Drag to resize, double-click for equal widths");
+        return bar;
+
+        void Share(double first)
+        {
+            var at = Grid.GetColumn(bar);
+            (left.Share, right.Share) = (first, left.Share + right.Share - first);
+            row.ColumnDefinitions[at - 1].Width = new GridLength(left.Share, GridUnitType.Star);
+            row.ColumnDefinitions[at + 1].Width = new GridLength(right.Share, GridUnitType.Star);
+        }
+    }
+
+    private void Release(PointerReleasedEventArgs e)
+    {
+        e.Pointer.Capture(null);
+        _changed();
+    }
+
+    private static Border MakeSplitter(StandardCursorType cursor, IBrush brush) => new()
+    {
+        Background = brush,
+        Cursor = new Cursor(cursor),
+        Child = new Rectangle
+        {
+            Width = 5,
+            Height = 5,
+            Fill = HudTheme.Brass,
+            RenderTransform = new RotateTransform(45),
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            IsHitTestVisible = false
+        }
+    };
+
+    // ---- moving ---------------------------------------------------------------------------
+
+    private void MakeHandle(Control handle, string id, Action? click = null)
+    {
+        handle.PointerPressed += (_, e) =>
+        {
+            if (!e.GetCurrentPoint(handle).Properties.IsLeftButtonPressed)
+            {
+                return;
+            }
+
+            if (e.ClickCount == 2 && !Same(id, "story"))
+            {
+                Float(id, null);
+                e.Handled = true;
+                return;
+            }
+
+            _dragging = id;
+            _dragStart = e.GetPosition(this);
+            _dragMoved = false;
+            _drop = null;
+            e.Pointer.Capture(handle);
+            e.Handled = true;
+        };
+        handle.PointerMoved += (_, e) =>
+        {
+            if (_dragging != id || !ReferenceEquals(e.Pointer.Captured, handle))
+            {
+                return;
+            }
+
+            var at = e.GetPosition(this);
+            if (!_dragMoved && Math.Abs(at.X - _dragStart.X) + Math.Abs(at.Y - _dragStart.Y) < 7)
+            {
+                return;
+            }
+
+            _dragMoved = true;
+            _drop = FindDrop(at);
+            ShowMark(_drop?.Mark);
+        };
+        handle.PointerReleased += (_, e) =>
+        {
+            if (_dragging != id)
+            {
+                return;
+            }
+
+            _dragging = null;
+            ShowMark(null);
+            var at = e.GetPosition(this);
+            e.Pointer.Capture(null);
+            if (!_dragMoved)
+            {
+                click?.Invoke();
+            }
+            else if (_drop is not null)
+            {
+                Place(id, _drop);
+            }
+            else if (!new Rect(Bounds.Size).Contains(at) && !Same(id, "story"))
+            {
+                Float(id, this.PointToScreen(at));
+            }
+        };
+        handle.PointerCaptureLost += (_, _) =>
+        {
+            if (_dragging == id)
+            {
+                _dragging = null;
+                ShowMark(null);
+            }
+        };
+    }
+
+    private void ShowMark(Rect? mark)
+    {
+        _dropMark.IsVisible = mark is not null;
+        if (mark is { } box)
+        {
+            Canvas.SetLeft(_dropMark, box.X);
+            Canvas.SetTop(_dropMark, box.Y);
+            _dropMark.Width = Math.Max(4, box.Width);
+            _dropMark.Height = Math.Max(4, box.Height);
+        }
+    }
+
+    private Rect Box(Control view) =>
+        view.TranslatePoint(default, this) is { } corner ? new Rect(corner, view.Bounds.Size) : default;
+
+    private Drop? FindDrop(Point at)
+    {
+        if (!new Rect(Bounds.Size).Contains(at))
+        {
+            return null;
+        }
+
+        // An empty or hidden dock opens when you drag to that edge.
+        if (at.X < 48 && _zones.All(zone => zone.Zone != "left"))
+        {
+            return new Drop("left", _layout.Left.Count, false, new Rect(0, 0, _layout.LeftWidth, Bounds.Height));
+        }
+
+        if (at.X > Bounds.Width - 48 && _zones.All(zone => zone.Zone != "right"))
+        {
+            return new Drop("right", _layout.Right.Count, false, new Rect(Bounds.Width - _layout.RightWidth, 0, _layout.RightWidth, Bounds.Height));
+        }
+
+        foreach (var (name, view, rows) in _zones)
+        {
+            var zone = Box(view);
+            if (at.X < zone.X || at.X > zone.Right || rows.Count == 0)
+            {
+                continue;
+            }
+
+            var list = ListFor(name);
+            for (var i = 0; i < rows.Count; i++)
+            {
+                var line = rows[i].Aggregate(Box(rows[i][0].View), (all, cell) => all.Union(Box(cell.View)));
+                if (at.Y > line.Bottom + Splitter && i < rows.Count - 1)
+                {
+                    continue;
+                }
+
+                var (group, groupView) = rows[i].LastOrDefault(cell => at.X >= Box(cell.View).X, rows[i][0]);
+                var box = Box(groupView);
+                if (rows[i].Count > 1)
+                {
+                    // A folded or one-line panel is shorter than the row it is in.
+                    box = new Rect(box.X, line.Y, box.Width, line.Height);
+                }
+
+                // Above and below count for the whole row, beside for one panel in it.
+                var index = list.IndexOf(group);
+                var first = list.IndexOf(rows[i][0].Group);
+                while (list[first].Beside && first > 0)
+                {
+                    first--;
+                }
+
+                var after = list.IndexOf(rows[i][^1].Group) + 1;
+                while (after < list.Count && list[after].Beside)
+                {
+                    after++;
+                }
+
+                var y = at.Y - box.Y;
+                if (rows[i].Count == 1 && IsSlim(group))
+                {
+                    var below = y > box.Height / 2;
+                    return new Drop(name, below ? after : first, false, new Rect(box.X, (below ? box.Bottom : box.Y) - 3, box.Width, 6));
+                }
+
+                if (y > 22 && Same(name, "center"))
+                {
+                    var across = (at.X - box.X) / Math.Max(1, box.Width);
+                    var down = y / Math.Max(1, box.Height);
+                    var edge = Math.Min(across, 1 - across);
+                    if (edge < 0.22 && edge < Math.Min(down, 1 - down))
+                    {
+                        var leftward = across < 0.5;
+                        return new Drop(name, index, false, new Rect(leftward ? box.X : box.X + (box.Width / 2), box.Y, box.Width / 2, box.Height), leftward ? -1 : 1);
+                    }
+                }
+
+                if (y > 22 && y > box.Height * 0.7)
+                {
+                    return new Drop(name, after, false, new Rect(line.X, line.Y + (line.Height * 0.7), line.Width, line.Height * 0.3));
+                }
+
+                if (y > 22 && y < box.Height * 0.3)
+                {
+                    return new Drop(name, first, false, line.WithHeight(line.Height * 0.3));
+                }
+
+                return new Drop(name, index, true, box);
+            }
+        }
+
+        return null;
+    }
+
+    private List<DockGroup> ListFor(string zone) => zone switch { "left" => _layout.Left, "right" => _layout.Right, _ => _layout.Center };
+
+    private void Place(string id, Drop drop)
+    {
+        var list = ListFor(drop.Zone);
+        var target = drop.At < list.Count ? list[drop.At] : null;
+        if (drop.Join && target is not null && target.Tabs.Contains(id))
+        {
+            return;
+        }
+
+        if (drop.Side != 0 && (target is null || (target.Tabs.Count == 1 && target.Tabs[0] == id)))
+        {
+            return;
+        }
+
+        // The centre always keeps at least one panel for the story to sit with.
+        if (_layout.Center.Count == 1 && _layout.Center[0].Tabs.Count == 1 && _layout.Center[0].Tabs[0] == id && drop.Zone != "center")
+        {
+            return;
+        }
+
+        if (drop.Join && target is not null)
+        {
+            _layout.Remove(id);
+            target.Tabs.Add(id);
+            target.Active = id;
+            target.Shut = false;
+        }
+        else
+        {
+            // Hold the place with a marker, since removing the panel can shift the list.
+            var marker = DockGroup.Of(id + "\n");
+            if (drop.Side != 0)
+            {
+                target!.Share = marker.Share = target.Share / 2;
+                if (drop.Side > 0)
+                {
+                    marker.Beside = true;
+                }
+                else
+                {
+                    if (!target.Beside)
+                    {
+                        (marker.Height, target.Height) = (target.Height, null);
+                    }
+
+                    (marker.Beside, target.Beside) = (target.Beside, true);
+                }
+            }
+
+            list.Insert(Math.Min(drop.Side > 0 ? drop.At + 1 : drop.At, list.Count), marker);
+            _layout.Remove(id);
+            marker.Tabs[0] = marker.Active = id;
+        }
+
+        if (drop.Zone == "left")
+        {
+            _layout.HideLeft = false;
+        }
+        else if (drop.Zone == "right")
+        {
+            _layout.HideRight = false;
+        }
+
+        Commit();
+    }
+
+    // ---- floating -------------------------------------------------------------------------
+
+    private void Float(string id, PixelPoint? at)
+    {
+        if (!_panels.TryGetValue(id, out var panel) || _windows.ContainsKey(id))
+        {
+            return;
+        }
+
+        var size = panel.Content.Bounds.Size;
+        var corner = at ?? this.PointToScreen(new Point(Bounds.Width / 3, Bounds.Height / 4));
+        _layout.Remove(id);
+        _layout.Floating[id] = new FloatBounds
+        {
+            X = corner.X,
+            Y = corner.Y,
+            Width = Math.Clamp(size.Width, 220, 800),
+            Height = Math.Clamp(size.Height, panel.Shape == PanelShape.Slim ? 24 : 80, 700)
+        };
+        Rebuild();
+        ShowWindow(panel, _layout.Floating[id]);
+        _changed();
+    }
+
+    private void RestoreWindows()
+    {
+        if (TopLevel.GetTopLevel(this) is not Window { IsVisible: true } owner)
+        {
+            if (TopLevel.GetTopLevel(this) is Window pending)
+            {
+                pending.Opened -= OnOwnerOpened;
+                pending.Opened += OnOwnerOpened;
+            }
+
+            return;
+        }
+
+        foreach (var (id, bounds) in _layout.Floating.ToList())
+        {
+            if (_panels.TryGetValue(id, out var panel) && !_windows.ContainsKey(id))
+            {
+                // A monitor that is gone would leave the window out of reach.
+                var point = new PixelPoint(bounds.X + 20, bounds.Y + 20);
+                if (owner.Screens.All.Count > 0 && !owner.Screens.All.Any(screen => screen.WorkingArea.Contains(point)))
+                {
+                    (bounds.X, bounds.Y) = (owner.Position.X + 60, owner.Position.Y + 60);
+                }
+
+                ShowWindow(panel, bounds);
+            }
+        }
+    }
+
+    private void OnOwnerOpened(object? sender, EventArgs e) => RestoreWindows();
+
+    private void ShowWindow(HudPanel panel, FloatBounds bounds)
+    {
+        if (TopLevel.GetTopLevel(this) is not Window owner)
+        {
+            return;
+        }
+
+        Detach(panel);
+        panel.Unread = 0;
+        var window = new Window
+        {
+            Title = panel.Title,
+            Content = new Border { Child = panel.Content, Background = HudTheme.Dock },
+            Width = bounds.Width,
+            Height = bounds.Height,
+            MinWidth = 120,
+            MinHeight = 24,
+            Position = new PixelPoint(bounds.X, bounds.Y),
+            WindowStartupLocation = WindowStartupLocation.Manual,
+            ShowInTaskbar = false,
+            Icon = owner.Icon
+        };
+        window.Closing += (_, e) =>
+        {
+            RememberBounds(panel.Id, window);
+            ((Border)window.Content!).Child = null;
+
+            // Closing the panel's own window docks it again; closing the game keeps it floating for next time.
+            if (e.CloseReason == WindowCloseReason.WindowClosing && _windows.Remove(panel.Id))
+            {
+                _layout.Floating.Remove(panel.Id);
+                Open(panel.Id);
+            }
+        };
+        _windows[panel.Id] = window;
+        window.Show(owner);
+    }
+
+    private void RememberBounds(string id, Window window)
+    {
+        if (_layout.Floating.TryGetValue(id, out var bounds))
+        {
+            (bounds.X, bounds.Y, bounds.Width, bounds.Height) = (window.Position.X, window.Position.Y, window.ClientSize.Width, window.ClientSize.Height);
+        }
+    }
+}
+
+internal enum ZoneRole
+{
+    Divider,
+    Slim,
+    Shut,
+    Fit,
+    Grow
+}
+
+/// <summary>Stacks a dock's groups, giving spare height to the panels that grow and never overflowing.</summary>
+internal sealed class ZoneStack : Panel
+{
+    private const double Least = 40;
+
+    private readonly List<Item> _items = [];
+
+    private sealed class Item(Control view, ZoneRole role, DockGroup? group, double size, bool whole)
+    {
+        public Control View { get; } = view;
+
+        public ZoneRole Role { get; } = role;
+
+        public DockGroup? Group { get; } = group;
+
+        public double Size { get; } = size;
+
+        public bool Whole { get; } = whole;
+
+        public double Height { get; set; }
+
+        public bool Fills { get; set; }
+    }
+
+    public void Add(Control view, ZoneRole role, DockGroup? group, double size, bool whole = false)
+    {
+        _items.Add(new Item(view, role, group, size, whole));
+        Children.Add(view);
+    }
+
+    public bool IsFilling(DockGroup group) => _items.Any(item => item.Group == group && item.Fills);
+
+    public double HeightOf(DockGroup group) => _items.First(item => item.Group == group).Height;
+
+    protected override Size MeasureOverride(Size available)
+    {
+        var width = double.IsFinite(available.Width) ? available.Width : 250;
+        var total = double.IsFinite(available.Height) ? available.Height : 800;
+        var free = new Size(width, double.PositiveInfinity);
+
+        foreach (var item in _items)
+        {
+            item.Fills = item.Role == ZoneRole.Grow && item.Group!.Height is null;
+        }
+
+        // Something has to take the slack, or a gap opens at the bottom.
+        if (_items.Count > 0 && !_items.Any(item => item.Fills))
+        {
+            var last = _items.LastOrDefault(item => item.Role is ZoneRole.Grow or ZoneRole.Fit);
+            if (last is not null)
+            {
+                last.Fills = true;
+            }
+        }
+
+        foreach (var item in _items)
+        {
+            switch (item.Role)
+            {
+                case ZoneRole.Divider or ZoneRole.Shut:
+                    item.Height = item.Size;
+                    break;
+                case ZoneRole.Slim:
+                    item.View.Measure(free);
+                    item.Height = item.View.DesiredSize.Height;
+                    break;
+                default:
+                    if (item.Fills)
+                    {
+                        item.Height = 0;
+                    }
+                    else if (item.Group!.Height is { } chosen)
+                    {
+                        item.Height = chosen;
+                    }
+                    else
+                    {
+                        item.View.Measure(free);
+                        item.Height = item.View.DesiredSize.Height;
+                    }
+
+                    break;
+            }
+        }
+
+        var fillers = _items.Where(item => item.Fills).ToList();
+        var spare = total - _items.Sum(item => item.Height);
+        var wanted = fillers.Count * Least * 2;
+        foreach (var whole in new[] { false, true })
+        {
+            if (spare >= wanted)
+            {
+                break;
+            }
+
+            // Too short for everything: take from the tallest panels first, and from those that can scroll before the rest.
+            var shrinkable = _items.Where(item => item.Whole == whole && !item.Fills && item.Role is ZoneRole.Fit or ZoneRole.Grow && item.Height > Least).ToList();
+            var room = shrinkable.Sum(item => item.Height - Least);
+            var need = Math.Min(wanted - spare, room);
+            if (room > 0)
+            {
+                foreach (var item in shrinkable)
+                {
+                    item.Height -= need * (item.Height - Least) / room;
+                }
+
+                spare += need;
+            }
+        }
+
+        foreach (var item in fillers)
+        {
+            item.Height = Math.Max(0, spare / fillers.Count);
+        }
+
+        foreach (var item in _items)
+        {
+            item.Height = Math.Round(item.Height);
+            item.View.Measure(new Size(width, item.Height));
+        }
+
+        return new Size(width, total);
+    }
+
+    protected override Size ArrangeOverride(Size final)
+    {
+        var y = 0d;
+        foreach (var item in _items)
+        {
+            item.View.Arrange(new Rect(0, y, final.Width, item.Height));
+            y += item.Height;
+        }
+
+        return final;
+    }
+}

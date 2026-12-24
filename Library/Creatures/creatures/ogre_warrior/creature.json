@@ -1,0 +1,34 @@
+{
+  "id": "ogre_warrior",
+  "name": "ogre warrior",
+  "noun": "warrior",
+  "level": 20,
+  "family": "Ogre",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 10,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Neartofar Forest",
+    "Northern Slopes of Wehntoph"
+  ],
+  "terrain": ["forest", "mountain"],
+  "carries": [
+    "a broad-bladed steel hatchet",
+    "a slatted reinforced wooden shield",
+    "a black steel shield",
+    "a red-trimmed black wool cape",
+    "an iron studded mace",
+    "some oiled red cuirboulli leather",
+    "some steel-toed black leather boots"
+  ],
+  "look": "The ogre warrior's bulging muscles and long arms give it an advantage in any encounter it might have. The heavy, rock hard skin serves equally well as armor or to just keep itself dry from the elements. Dark, smoking eyes glare out as it challenges any to oppose it.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ogre_warrior"
+}

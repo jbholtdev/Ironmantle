@@ -1,0 +1,33 @@
+{
+  "id": "cave_gnome",
+  "name": "cave gnome",
+  "noun": "gnome",
+  "level": 2,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Catacombs",
+    "Upper Dragonsclaw",
+    "Subterranean Tunnels"
+  ],
+  "terrain": ["tunnels", "mountain"],
+  "carries": [
+    "a handaxe",
+    "a leather breastplate",
+    "a reinforced shield",
+    "a short sword",
+    "a wooden shield"
+  ],
+  "look": "This very short creature resembles, if anything, a misshapen dwarf. Whereas dwarves carry themselves upright, the cave gnome scampers about in a hunched over fashion, peering malignantly up at intruders through bulging purple eyes set on a head seemingly a few sizes too big for the associated body. Do not mistake their size as a limitation, though. The cave gnome regularly bounces high enough in combat to strike giantmen square in the head.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/cave_gnome"
+}

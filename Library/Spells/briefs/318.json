@@ -1,0 +1,12 @@
+{
+  "id": 318,
+  "name": "Raise Dead",
+  "circle": "Cleric Base",
+  "type": "Utility",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Raise_Dead_(318)",
+  "duration": "Instantaneous",
+  "description": "The Raise Dead spell allows a Cleric to resurrect a dead adventurer. When used successfully it can result in significant experience gain for the Cleric, from a minimum of 500 up to approximately 1400 points. Exact amount gained depends on the level difference: A level 18 cleric raising a level 100 adventurer will gain ~1400 points, if the situation is reversed, the cleric would gain the minimum of 500. It will also grant the target some amount of the experience the cleric received as long-term experience, up to a cap of 1000 LTE per day for the receiver (LTE cap is shared with LTE for being healed). In addition, if the target has fewer than 5 recent deaths, the target will gain a Resurrection Experience Multiplier (a bit like an exp multiplier bonus but tracked separately): Their next 1000 experience is doubled. Dying repeatedly merely restores this counter back to 1000 experience. Dying",
+  "messaging": "Arkati/Spirit\nMessaging\nPantheon of Liabo\nCharl\nCholen\nEonak\nImaera\nJastev\nKai\nKoar\nLorminstra\nLumnis\nOleani\nPhoen\nRonan\nTonis\nPantheon of Lornon\nAndelas\nEorgina\nFash'lo'nae\nIvas\nLuukos\nMarlu\nMularos\nSheru\nV'tull\nPantheon of Neutrality\nGosaena\nZelia\nLesser Spirits\nAeia\nAmasalen\nArachne\nGhezresh\nThe Huntress\nJaston\nKuon\nLaethe\nLeya\nNiima\nOnar\nTilamaire\nVoaris\nVoln\nOther",
+  "art": "Spells/318.png"
+}

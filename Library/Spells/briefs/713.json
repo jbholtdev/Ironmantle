@@ -1,0 +1,15 @@
+{
+  "id": 713,
+  "name": "Balefire",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "fire",
+  "wiki": "https://gswiki.play.net/Balefire_(713)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Plasma + special",
+  "duration": "Instantaneous",
+  "description": "Balefire is a powerful attack strength (AS)-based ball spell that hurls a flaming plasma ball at a target when cast. A characteristic of all ball spells is their potential to strike multiple targets. The minimum number of targets affected by this spell is increased with training in the Multi-Opponent Combat (MOC) skill. However, due to MOCs high training point cost, sorcerers, particularly lower level ones, may find it impractical to train more than a few ranks in this skill. The maximum number of targets may also be increased by training in Sorcerous Lore, Demonology. Minor demons may also assist the caster by contributing damage to the initial target. This requires that the demon have at least two mana points stored. There is no guarantee that the demon will attack but the chances can be improved by increasing the caster's skill in Elemental (EMC) and Spiritual Mana Controls (SMC). If ",
+  "messaging": ">incant 713\nYou trace an intricate sign that contorts in the air while forcefully invoking Balefire...\nYour spell is ready.\nYou gesture at a hill troll.\nYou hurl a ball of greenish-black flame at a hill troll!\nIntense blast causes the hill troll's carotid arteries to explode!\nThe hill troll falls to the ground and dies.\nThe deep blue glow leaves a hill troll.\nThe guiding force leaves you.\nThe ball of greenish-black flame strikes a hill troll, blossoming into a much\nlarger sphere of flame upon impact.\nA burst of flame from your ball of greenish-black flame flies off and hits a hill troll.\nWhiplike blast of plasma creates a gaping hole in the hill troll's lower back!\nThe hill troll is stunned!\nDemon Attack\nThis is typical demon messaging which will be seen just below the initial attack result in the combat display. The damage from this particular attack was from a vacuum critical hit.\nA <demon name> shudders slightly as chaotic energy is drawn from its form and fused with the attack.\n(Your <demon name> loses 2 mana.)\nLeft arm explodes at the shoulder!",
+  "art": "Spells/713.png"
+}

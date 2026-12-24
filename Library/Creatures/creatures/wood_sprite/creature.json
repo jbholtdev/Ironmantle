@@ -1,0 +1,34 @@
+{
+  "id": "wood_sprite",
+  "name": "wood sprite",
+  "noun": "sprite",
+  "level": 38,
+  "family": "Fey",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "tiny",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "magical"
+  ],
+  "zones": [
+    "Gyldemar Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [
+    "a battered helm",
+    "a frayed leather helm",
+    "a jeddart-axe",
+    "a quarter staff",
+    "a spear",
+    "a torn leather bracers",
+    "some tattered bracers"
+  ],
+  "look": "Appearing more like an animated stick figure than a fleshy humanoid, the slender brown form of the wood sprite stands just under three feet. Her eyes, two sparkling almond-shapes in her wood-like visage, belie a fervent sort of insanity as a frantic, incomprehensible whispering issues from her small mouth.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/wood_sprite"
+}

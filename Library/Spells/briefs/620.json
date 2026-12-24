@@ -1,0 +1,10 @@
+{
+  "id": 620,
+  "name": "Resist Nature",
+  "circle": "Ranger Base",
+  "type": "Utility",
+  "effect": "vines",
+  "wiki": "https://gswiki.play.net/Resist_Nature_(620)",
+  "description": "Resist Nature allows the Ranger to cast a magical shield that provides resistance to a chosen element (heat, cold, steam, nature, or lightning) equal to 20% + 1% per 4 Blessings ranks (50% maximum at 120 ranks via enhancives/Ascension). The duration of this benefit is 1200 + 60s per Ranger spell rank, but the effect will quickly fade for any member who leaves the Ranger's group. The amount of resistance that can be absorbed by the shield before it fades from the group is equal to 100 + (Spiritual Mana Control skill / 2) DSW. Re-casting the spell will replenish this resistance pool.",
+  "art": "Spells/620.png"
+}

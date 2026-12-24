@@ -1,0 +1,23 @@
+{
+  "id": "blubbery_humpbacked_merrow",
+  "name": "blubbery humpbacked merrow",
+  "noun": "merrow",
+  "level": 111,
+  "family": "Merrow",
+  "body": "biped",
+  "body_is_a_guess": true,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Sailor's Grief"
+  ],
+  "terrain": ["coast"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/blubbery_humpbacked_merrow"
+}

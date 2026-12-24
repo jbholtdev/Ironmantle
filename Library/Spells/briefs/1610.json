@@ -1,0 +1,11 @@
+{
+  "id": 1610,
+  "name": "Higher Vision",
+  "circle": "Paladin Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Higher_Vision_(1610)",
+  "description": "The paladin's patron gives her a glimpse of future battles, providing her an increase to her defense against both physical attacks and spells. This Higher Vision provides a base of +10 to generic Defensive Strength (DS), +1 for every Paladin spell known above 10, up to a maximum of +100 bonus at 100 spell ranks. This spell is self-cast only, and costs 10 mana regardless of how much DS it provides.",
+  "messaging": "Cast\nVisions of future battles fill your eyes, providing you with knowledge of conflicts yet unfought.\nExpiration\nYou lose a bit of focus as the knowledge of future battles drifts from your mind.",
+  "art": "Spells/1610.png"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "phantasma",
+  "name": "phantasma",
+  "noun": "phantasma",
+  "level": 42,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Castle Varunar"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [
+    "a barbed whip",
+    "a wickedly curved scimitar",
+    "some rotted leather"
+  ],
+  "look": "A barely visible spirit, the phantasma floats silently across the room. Its bald head, thick neck, muscular forearms and fixed sneer reflect its former positions of jailer and torturer. Rotting leather armor drapes the phantasma, providing it with its only solid link to the living past.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/phantasma"
+}

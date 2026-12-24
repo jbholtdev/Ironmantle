@@ -1,0 +1,32 @@
+{
+  "id": "mud_wasp",
+  "name": "mud wasp",
+  "noun": "wasp",
+  "level": 38,
+  "family": "Wasp",
+  "body": "insect",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Fhorian Village"
+  ],
+  "terrain": ["town", "jungle"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a completely severed left foreleg",
+    "a completely severed left hind leg",
+    "a completely severed left leg",
+    "a completely severed right leg"
+  ],
+  "look": "With a body about the size of a human hand, and a wingspan approaching a foot, the mud wasp is a rather intimidating sight. It is a superb example of camouflage, with a brown body covered in splatters of mud, and eyes the color of muddy water. The wings are the only exception to the brown color scheme, being transparent with a faint touch of blue.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/mud_wasp"
+}

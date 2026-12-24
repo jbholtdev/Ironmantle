@@ -1,0 +1,25 @@
+{
+  "id": "soldier_ant",
+  "name": "soldier ant",
+  "noun": "ant",
+  "level": 5,
+  "family": "Ant",
+  "body": "insect",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Dark Caverns"
+  ],
+  "terrain": ["cave"],
+  "carries": [],
+  "look": "The soldier ant looks like a giant armored version of a common ordinary ant. Its faceted eyes stare back at you with apparent disinterest.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/giant_ant"
+}

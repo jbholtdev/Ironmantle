@@ -1,0 +1,12 @@
+{
+  "id": 1625,
+  "name": "Holy Weapon",
+  "circle": "Paladin Base",
+  "type": "Offensive",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Holy_Weapon_(1625)",
+  "duration": "Permanent",
+  "description": "Holy Weapon is a Paladin Base spell that allows a paladin to bond with a melee weapon, making it a holy armament and giving it a few additional abilities depending on the properties of the weapon bonded and removing the damage reduction from fighting undead without a bless. Note: There was a wording change where 'sanctified' referenced items that were 'holy'. The term sanctified now references the Cleric service Sanctify which sanctifies an item decreasing the damage penalty against undead while lacking a bless. Holy Weapon provides the abilities below for paladins, but does not provide the sanctify S6 flare, or anchor ability from Sanctify against Non-corporeal undead creatures.",
+  "messaging": "Paladin:\nBonding with a weapon:\nYou gesture at WEAPON.\nAs you call upon the power of DEITY, a [deity-dependent] shaft of light suddenly envelops your WEAPON. Tendrils of energy begin to flow out of it and wrap themselves around you, as if surrounding you in an ethereal embrace. Your awareness of your surroundings fade as you begin to experience visions of the WEAPON from its moment of creation to the present. After a brief moment, your vision returns to normal. The shaft of light and tendrils of energy are gone, but somehow you still feel a lingering bond between you and the WEAPON.\nSilvery tendrils rise up from your WEAPON and quickly dissipate.\nIf you forget to Consecrate (1604) the weapon prior to bonding with it:\nA dim shaft of light surrounds the WEAPON, but seems to have no effect on it. Perhaps the weapon should be first cleansed of impurities.\nEach time the bonding level increases, the following is reported along with the creature's death message:\nYou feel your spiritual bond with your WEAPON strengthen.\nFirst unbonding cast:\nYou channel at WEAPON\nYou focus your concentration on undoing the spiritual bond between you and the WEAPON. As your magic begins to penetrate the star, you encounter a strange resistance from within it. You attempt to overcome it, but the power of your spell fades away too soon. You think that you might be able to overcome it with another attempt.\nUnbonding:\nYou channel at WEAPON.",
+  "art": "Spells/1625.png"
+}

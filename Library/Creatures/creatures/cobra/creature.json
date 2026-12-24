@@ -1,0 +1,26 @@
+{
+  "id": "cobra",
+  "name": "cobra",
+  "noun": "cobra",
+  "level": 4,
+  "family": "Reptilian",
+  "body": "snake",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Graveyard",
+    "Vornavian Coast"
+  ],
+  "terrain": ["graveyard", "coast", "tunnels", "forest"],
+  "carries": [],
+  "look": "The long, thin, varicolored cobra slithers quickly through the landscape, searching for small prey upon which to feed. It is a docile snake until disturbed, at which time it raises its head high off the ground and expands the loose skin around its neck, forming an intimidating dark hood. An angered cobra is not to be trifled with, as its fangs contain a potent poison known to cause death in many instances.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/cobra"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "heavily_armored_battle_mastodon",
+  "name": "heavily armored battle mastodon",
+  "noun": "mastodon",
+  "level": 102,
+  "family": "Elephantid",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 30,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [
+    "some studded leather barding"
+  ],
+  "look": "Heavy plates of copper barding shield the flanks of the immense mastodon, a woolly beast covered in dark, matted hair. The mastodon's eyes are dark, round, and surprisingly expressive. To either side of its long, prehensile trunk are curved tusks that taper to deadly points. The yellowed bones have been delicately etched with carved runes.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/Heavily_armored_battle_mastodon"
+}

@@ -1,0 +1,11 @@
+{
+  "id": 1235,
+  "name": "Provoke",
+  "circle": "Minor Mental",
+  "type": "Utility",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Provoke_(1235)",
+  "description": "Provoke sends thoughts of rage throughout an area that incites the local creatures. This effect potentially increases the generation rate for sentient creatures in the area. Baseline Provoke is usually about the same as adding 1 person to a hunting area. The exact numbers vary based on the individual area's spawn rates and the type of creatures being provoked. The rate can be further increased by training in Mental Lore, Telepathy with thresholds at 45, 90, 135, and 180. The simplest explanation is that every 45 ranks of lore is equal to adding 1 more person to a hunting area. The extra creatures benefit is also restricted by the number of characters in the area (progressively more so the higher the bonus). At lower thresholds, if a Monk is solo or in a small group in a hunting area without others, they are not likely to notice a reduction in the effectiveness of this spell. In more popu",
+  "messaging": "First person\nYou focus inward, drawing on all of your unrest and unsettled indignation. Before you, a ball of blanched fire winks into existence. You feed it your anger, your pettiness and your hate, watching it swell and grow. Tendrils of white flame extend from the miniature sun, snaking out to lash the air. Pouring the last, deepest remnants of your vitriol, you unleash the full power of your rage. It spreads like an inferno, overtaking all in its path, battering them with the entirety of your darkest thoughts.\nThird person\nWhat ire, what vitriol unleashed! Monk's provocation hangs palpably in the air, a ball of cold, blanched fire, before spreading like an inferno, overtaking all in its path.\nThird person (not in the room)\nStreaks of blanched fire lance the air, their white tendrils arcing. Carried on the flames is a wave of anger and withering hostility, which touches everything, even what the blaze does not.\nExpiration\nThe sense of anger in the air, previously hanging like a vitriolic cloud, laced with blanched fire, fades and then disappears.",
+  "art": "Spells/1235.png"
+}

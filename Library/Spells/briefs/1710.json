@@ -1,0 +1,15 @@
+{
+  "id": 1710,
+  "name": "Major Acid",
+  "circle": "Arcane",
+  "type": "Attack",
+  "effect": "acid",
+  "wiki": "https://gswiki.play.net/Major_Acid_(1710)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Acid",
+  "duration": "Immediate",
+  "description": "Major Acid will send a bubbling ball of acid shooting from the palm of the caster or the tip of a wand. The ball of acid will explode on impact. If the cast successfully hits the target, the target will experience damage from the initial hit as well as elemental critical damage as a result of the explosion. The explosion may splash on up to 8 additional targets. The Attack Strength for this spell is primarily a function of the caster's Spell Aiming skill and Dexterity bonus, although other spells, such as Elemental Focus (513) and Elemental Targeting (425), can add significantly to its effectiveness. Successful attacks will cause the target to sustain hitpoint damage and possibly acid based critical injuries. Multi Opponent Combat can increase the ability of the acid ball to hit multiple targets in the room but is not required. This spell is native to the Wizard circle, and may be cast b",
+  "messaging": "Standard messaging with splash effect\nYou hurl a bubbling ball of acid at a hill troll!\nAcid dissolves connecting cartilage, freeing the hill troll's ribs to move independently.\nThe hill troll is stunned!\nThe bubbling ball of acid strikes a hill troll, blossoming into a much larger sphere of acid upon impact.\nBlast of acid washes the hill troll's head off clean... and clean off!\nThe hill troll falls to the ground and dies.\nThe deep blue glow leaves a hill troll.\nA burst of acid from your bubbling ball of acid flies off and hits a hill troll.\nAcid opens midsection. Loose organs cause the hill troll to watch her step!",
+  "art": "Spells/1710.png"
+}

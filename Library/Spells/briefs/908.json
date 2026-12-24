@@ -1,0 +1,14 @@
+{
+  "id": 908,
+  "name": "Major Fire",
+  "circle": "Wizard Base",
+  "type": "Attack",
+  "effect": "fire",
+  "wiki": "https://gswiki.play.net/Major_Fire_(908)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Fire",
+  "duration": "Instantaneous",
+  "description": "Major Fire is a ball of roaring fire which is flung at one's foe. Occasionally, the fire will splash, causing additional damage to the original target or striking other opponents within the area. Damage capability and number of targets hit by the splash can be increased by training in Elemental Lore, Fire.",
+  "art": "Spells/908.png"
+}

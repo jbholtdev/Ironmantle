@@ -1,0 +1,11 @@
+{
+  "id": 1111,
+  "name": "Limb Scar Repair",
+  "circle": "Empath Base",
+  "type": "Healing",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Limb_Scar_Repair_(1111)",
+  "duration": "Instantaneous",
+  "description": "The purpose of Limb Scar Repair is for healing scars on the arms, legs, and hands, and, like all other healing spells, is selfcast only. Eleven (11) ranks in the Empath Base circle and an appropriate level (11) will allow the caster to heal minor limb scars for 11 mana each. Fifteen (15) ranks in the Empath Base circle will allow the caster to heal major limb scars for 15 mana each. Healing scars incurs significant Healing roundtime, often up to thirty or forty seconds. Healing major limb scars will incur a higher Healing roundtime than minor ones, approximately ten seconds more. Training in the Mental Lore, Transformation skill, as well as gaining levels, will reduce the roundtime incurred by use of this spell.",
+  "art": "Spells/1111.png"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "shan_warrior",
+  "name": "shan warrior",
+  "noun": "warrior",
+  "level": 42,
+  "family": "Shan",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Vornavian Coast"
+  ],
+  "terrain": ["coast", "forest", "cave"],
+  "carries": [
+    "a dented chain hauberk",
+    "a gleaming silver flamberge",
+    "a gleaming silver longsword",
+    "a plumed helm",
+    "a spiked tower shield",
+    "a visored helm",
+    "a winged helm",
+    "an over-sized jeddart-axe",
+    "some nicked double chainmail",
+    "some polished full platemail"
+  ],
+  "look": "The shan warrior stands in a half-crouch, her long, knotty legs giving her that lanky, dangerous look of a wolf. Walking upright, the body covered with mottled grey fur and her long arms conclude in large, clawed hands with semi-opposable thumbs. The shan warrior's dog-like visage is fierce, with slavering jaws and eyes that glow like something out of a bad dream.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/shan_warrior"
+}

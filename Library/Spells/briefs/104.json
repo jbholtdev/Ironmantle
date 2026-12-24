@@ -1,0 +1,11 @@
+{
+  "id": 104,
+  "name": "Disease Resistance",
+  "circle": "Minor Spiritual",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Disease_Resistance_(104)",
+  "description": "Disease Resistance provides an additional spirit warding against any disease if the first one fails. This spell protects against natural diseases as well as the spell Pestilence (716).",
+  "messaging": "Cast\nThere is a dim flash around you.\nYou feel a strengthening of your internal fortitude.\nExpiration\nYou lose your extra internal fortitude.",
+  "art": "Spells/104.png"
+}

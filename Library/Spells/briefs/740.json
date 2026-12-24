@@ -1,0 +1,12 @@
+{
+  "id": 740,
+  "name": "Planar Shift",
+  "circle": "Sorcerer Base",
+  "type": "Utility",
+  "effect": "void",
+  "wiki": "https://gswiki.play.net/Planar_Shift_(740)",
+  "duration": "Instantaneous",
+  "description": "Through sensing and then re-drawing unique patterns, sorcerers are able to Planar Shift themselves and possibly others, travelling instantaneously to almost any point in Elanthia. The focus of this magic is a basic valential summoning circle, which is then detailed with the particular runes corresponding to a unique flow pattern identifying a location within Elanith. The sorcerer then casts their magic upon the circle, causing a rift to open, which can then be traversed as a normal portal. With sufficient skill, a sorcerer trained in Demonology can travel locally, or, if highly skilled, then within the same teleportation zone, without creating a summoning circle, though the dangers of such transport are doubled. Planar Shift has a base success rate of 90% and is dependent on Discipline, Aura, and Wisdom stats. Training in Sorcerous Lore, Demonology, the Sorcerer Base spell circle, and Sp",
+  "messaging": "Success\n>prep 740\nYou begin drawing a faint, twisting symbol while softly intoning the words for Planar Shift...\nYour spell is ready.\n>cast circle\nYou gesture at a summoning circle.\nYour spell activates the dormant summoning circle. Pure white flames of essence blaze around each rune and link them together in a complex circular web. As the web completes itself, the runes transform from their translucent color to brilliant twilight grey. Lines of twilight grey energy snake from the runes to activate the sigil at the center of the circle. The central sigil vanishes, and, with a blinding flash of light, a shifting twilight grey rift opens.\n>look rift",
+  "art": "Spells/740.png"
+}

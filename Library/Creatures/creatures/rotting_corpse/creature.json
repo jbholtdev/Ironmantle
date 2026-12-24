@@ -1,0 +1,28 @@
+{
+  "id": "rotting_corpse",
+  "name": "rotting corpse",
+  "noun": "corpse",
+  "level": 32,
+  "family": "Zombie",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Castle Varunar"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [
+    "a rusted wheat scythe",
+    "some tattered rags"
+  ],
+  "look": "Stumbling, staggering, cartwheeling wildly, the rotting corpse moves like a large marionette controlled by a drunken hand. Bits of flesh, sinew and disintegrating rags hang from its bony humanoid skeleton. The corpse hunts the living relentlessly, driven by an envy of the living world apparent in her hate-filled eyes.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/rotting_corpse"
+}

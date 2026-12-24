@@ -1,0 +1,11 @@
+{
+  "id": 640,
+  "name": "Wall of Thorns",
+  "circle": "Ranger Base",
+  "type": "Defensive",
+  "effect": "vines",
+  "wiki": "https://gswiki.play.net/Wall_of_Thorns_(640)",
+  "description": "Wall of Thorns creates a wall of living thorns around the caster, providing a +20 DS bonus, and granting a 20% chance of the thorns blocking an incoming attack completely, as well as a 25% chance of poisoning the attacker on a successful block. The chances to block incoming attacks and poison the attacker are modifiable only in combination with donning the porcupine aspect of Assume Aspect (650), which may be further increased with training in Spiritual Lore, Summoning. This spell is selfcast only.",
+  "messaging": "Start\nYou are surrounded by a writhing barrier of sharp thorns.\nEnd\nYou seem to lose the thorny barrier that surrounds you.\nBlocking an incoming attack\nThe thorny barrier surrounding you blocks the attack from the triton radical!\nThe thorny barrier surrounding the giant ranger blocks your attack!\nBlocking an incoming attack and poisoning the attacker\nOne of the vines surrounding you lashes out at the triton radical, scraping a thorn across her body! The triton radical flinches slightly.\nThe thorny barrier surrounding the orc ranger blocks your attack!\nOne of the vines surrouding lashes out at you, driving a thorn into your skin! You feel poison coursing through your veins.\nPoison Messaging Progression:\nAffect\nMessaging\nMinus 20 to AS\nYou begin to feel a strange fatigue, spreading throughout your body.\nMinus 40 to AS\nThe strange lassitude is growing worse, making it difficult to keep up with any strenuous activities.\nSlow effect\nYou find yourself gradually slowing down, your muscles trembling with fatigue.\nIncreased slow effect\nIt's getting increasingly difficult to move. It feels almost as if the air itself is growing thick as molasses.\nUnconscious/Immobile\nNo longer able to fight this odd paralysis, you collapse to the ground, as limp as an old washrag.\nPoison Wearing Off:\nWith a shaky gasp and trembling muscles, you regain at least some small ability to move, however slowly.",
+  "art": "Spells/640.png"
+}

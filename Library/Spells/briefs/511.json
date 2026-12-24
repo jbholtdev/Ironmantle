@@ -1,0 +1,12 @@
+{
+  "id": 511,
+  "name": "Floating Disk",
+  "circle": "Major Elemental",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Floating_Disk_(511)",
+  "duration": "Special",
+  "description": "Floating Disk can hold objects for a character and will follow the character as he travels. It has a base item limit of 8 items (this includes items inside other items). Players can increase the item limit by training in Elemental Lore, Air. Disks also have a hard weight limit of 500 pounds that cannot be increased. Disk descriptions can be changed by holding a gem or through attunement, as described below. Disk can be cast at others, but this will always produce a base item disk (a limit of 8 items). Air lore only applies if the disk is self-cast. If casting disk at yourself (a wizard casting it, or via a black crystal, or any other way), the usual rules apply: If using a magic item or scroll, because this is a spell from a major list, half of the activator's lore ranks are applied. Locked treasure chests count as 1/3 (rounded up) for item count storage capacity. Character locked treasu",
+  "messaging": "Initial cast\nA small circular container suddenly appears and floats rather serenely over to you.\nWearing off\nThe <color> <person>'s disk disintegrates, dropping everything on the ground.",
+  "art": "Spells/511.png"
+}

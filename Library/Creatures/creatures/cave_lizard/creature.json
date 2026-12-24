@@ -1,0 +1,25 @@
+{
+  "id": "cave_lizard",
+  "name": "cave lizard",
+  "noun": "lizard",
+  "level": 18,
+  "family": "Reptilian",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Czeroth Caverns"
+  ],
+  "terrain": ["cave"],
+  "carries": [],
+  "look": "When safe in the confines of its underground home, the cave lizard is easily mistaken for just another rock on the floor, albeit a rather long, thick rock. Its low-slung body and stubby legs allow it to squeeze through cracks that would defy attempts by the smaller humanoid races. A mottled, scaly hide of charcoal grey intermixed with deep crimson helps it hide in low light conditions. Bright light reveals not only the more scintillating aspects of its crimson coloration but rows of razor-sharp teeth set in a protruding snout. One should not fixate on the snout, though, lest the powerful tail of the cave lizard land a devastating blow.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/cave_lizard"
+}

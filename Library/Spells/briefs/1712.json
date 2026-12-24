@@ -1,0 +1,11 @@
+{
+  "id": 1712,
+  "name": "Spirit Guard",
+  "circle": "Arcane",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Spirit_Guard_(1712)",
+  "description": "Spirit Guard will create a faint silvery glow around the caster, increasing their melee, ranged and bolt DS +25. This spell is native to the Minor Spiritual circle. This spell can commonly be found in small statues.",
+  "messaging": "Initial cast:\n>rub stat\nYou rub the small statue in your hand.\nA faint silvery glow surrounds your body.\nWearing off:\nA faint silvery glow fades from around you.",
+  "art": "Spells/1712.png"
+}

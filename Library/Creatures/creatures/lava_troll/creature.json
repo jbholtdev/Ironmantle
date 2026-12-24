@@ -1,0 +1,29 @@
+{
+  "id": "lava_troll",
+  "name": "lava troll",
+  "noun": "troll",
+  "level": 34,
+  "family": "Troll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 11,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "element based",
+    "boss"
+  ],
+  "zones": [
+    "Volcanic Flats"
+  ],
+  "terrain": ["volcano"],
+  "carries": [
+    "a leather-wound ruddy steel sledgehammer"
+  ],
+  "look": "Easily twice as large as the largest giantman, this brutish creature glares with coal black eyes. The lava troll has reddened, blistered skin and soot-black hair. Steam pours from her ears when she bares her blackened fangs.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lava_troll"
+}

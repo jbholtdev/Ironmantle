@@ -1,0 +1,24 @@
+{
+  "id": "cold_guardian",
+  "name": "cold guardian",
+  "noun": "guardian",
+  "level": 34,
+  "family": "Elemental",
+  "body": "elemental",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Icemule Trail",
+    "Ice Plains"
+  ],
+  "terrain": ["snow"],
+  "carries": [],
+  "look": "A swirling column of ice that is somehow animate faces you. A biting cold mist flows around it to chill you and to sink a numbing dampness deep into your bones. Moisture condenses from the very air onto the guardian and pale frost collects on its surface only to grow heavy and break free with a cold, brittle sound that echoes like faint mocking laughter.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/cold_guardian"
+}

@@ -1,0 +1,11 @@
+{
+  "id": 1112,
+  "name": "System Scar Repair",
+  "circle": "Empath Base",
+  "type": "Healing",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/System_Scar_Repair_(1112)",
+  "duration": "Instantaneous",
+  "description": "The purpose of System Scar Repair is for healing scarring of the nervous system, and, like all other healing spells, is selfcast only. Twelve (12) ranks in the Empath Base circle and an appropriate level (12) will allow the caster to heal minor nerve scarring for 12 mana. Sixteen (16) ranks in the Empath Base circle will allow the caster to heal major nerve scarring for 16 mana. Healing scars incurs significant Healing roundtime, often up to thirty or forty seconds. Healing major nerve scars will incur a higher Healing roundtime than minor ones, approximately ten seconds more. Training in the Mental Lore, Transformation skill, as well as gaining levels, will reduce the roundtime incurred by use of this spell.",
+  "art": "Spells/1112.png"
+}

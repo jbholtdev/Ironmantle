@@ -1,0 +1,35 @@
+{
+  "id": "krolvin_mercenary",
+  "name": "krolvin mercenary",
+  "noun": "mercenary",
+  "level": 17,
+  "family": "Krolvin",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Sea Caves",
+    "Lysierian Hills",
+    "Liath Bheinn and Aillidh Brae"
+  ],
+  "terrain": ["coast", "forest", "mountain", "cave"],
+  "carries": [
+    "a broadsword",
+    "a handaxe",
+    "a reinforced shield",
+    "some brigandine armor",
+    "some burnished arm greaves",
+    "some double leather",
+    "some studded leather"
+  ],
+  "look": "As tall as the average human, the mercenary has the characteristic long-fingered hands and sturdy musculature that denote most of the krolvin race. The mercenary also sports the trademark grey-blue skin and thick, coarse, white hair covers his head and spreads across his shoulders and down his back.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/krolvin_mercenary"
+}

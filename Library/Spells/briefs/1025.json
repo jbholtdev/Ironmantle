@@ -1,0 +1,8 @@
+{
+  "id": 1025,
+  "name": "Singing Sword Song",
+  "circle": "Bard Base",
+  "type": "Utility",
+  "effect": "song",
+  "art": "Spells/1025.png"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "gaunt_spectral_servant",
+  "name": "gaunt spectral servant",
+  "noun": "servant",
+  "level": 44,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Marsh Keep"
+  ],
+  "terrain": ["castle", "swamp"],
+  "carries": [
+    "a crooked willow runestaff",
+    "some threadbare patched cotton robes"
+  ],
+  "look": "The spectral servant silently floats several inches above the ground. His eyes gaze downward submissively as his gaunt form, dressed in the ragged remains of livery, waivers in and out of visibility. Scabs and open sores cover his features, while patches of transparent hair fall from his skull, vanishing into the air at his feet.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/gaunt_spectral_servant"
+}

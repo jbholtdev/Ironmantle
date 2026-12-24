@@ -1,0 +1,27 @@
+{
+  "id": "shadow_steed",
+  "name": "shadow steed",
+  "noun": "steed",
+  "level": 38,
+  "family": "Equine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Shadow Valley"
+  ],
+  "terrain": ["desert", "tunnels"],
+  "carries": [
+    "a bruised left eye"
+  ],
+  "look": "As magnificent as any living horse, this shadow steed stares beyond you with glowing red eyes. Its matte black coat provides a sharp contrast to its shining silvery tail and mane. The shadow steed paws the ground restlessly with its front hooves as it swishes its tail, flickering into and out of the shadows.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/shadow_steed"
+}

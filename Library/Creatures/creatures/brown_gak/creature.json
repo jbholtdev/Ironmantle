@@ -1,0 +1,25 @@
+{
+  "id": "brown_gak",
+  "name": "brown gak",
+  "noun": "gak",
+  "level": 2,
+  "family": "Bovine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Yander's Farm"
+  ],
+  "terrain": ["grassland"],
+  "carries": [],
+  "look": "The brown gak is a big, ugly beast with a dirt-encrusted brown pelt. A marked odor of dung and musty wool surround him in a noxious cloud. The gak chomps vicious-looking teeth, a mix of distrust and hatred in his large doe-like eyes. A pair of sharp horns curves up above his short, broad head in a shape that resembles a lyre. The animal looks ungainly with his tall shoulders and shorter hindquarters, which give his a jerky, uneven gait. Suddenly, he bares his bovine ivories and brays loudly!",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/brown_gak"
+}

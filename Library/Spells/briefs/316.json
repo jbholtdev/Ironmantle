@@ -1,0 +1,13 @@
+{
+  "id": 316,
+  "name": "Censure",
+  "circle": "Cleric Base",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Censure_(316)",
+  "target": "Mass",
+  "duration": "8-25 sec.",
+  "description": "Censure is an area of effect warding spell. By speaking a divine incantation, the caster causes affected enemies to become either Stunned or Immobilized, depending upon the magnitude of the endroll. For endrolls < 150, the effect will stun the creature/player, while those > 150 will cause an immobilization effect. By default, Censure targets only enemy creatures. EVOKE will cause it to target ungrouped players as well. This version still prioritizes creatures unless directly targeting another player. Censure has a base maximum of three targets affected, increased by Spiritual Mana Control. Duration of the spell is calculated using the standard negative duration formula. Certain enemies, most notably priests or those favored by arkati, are naturally immune to Censure and will always be unaffected.",
+  "messaging": "Arkati/Spirit\nMessaging\nPantheon of Liabo\nCharl\nFor your transgressions, a thousand storms shall be raised against you, and lightning shall rain across your path and all you love!\nCholen\nFor your transgressions, you will be forever be marked as the punchline of the world's jokes, prone to the pranks of all, and endure the endless humiliation that will ensue....\nEonak\nXXX speaks a harsh, angry invocation in an unknown language.\nFor your transgressions, no tool will be true in your hand. Wood will buckle and splinter, metal will twist and shatter, and even the greatest of enchantments will fade without warning....\nImaera\nFor your transgressions, all nature shall rise against you! The rivers shall rise to drown you, the trees shall yield poison fruit to your hand, and every animal will show you its fangs....\nJastev\nFor your transgressions, I will tell you your future. These are the words of the stars: all that you seek will be lost, and all that you fear will prosper until it destroys you. In the end, you will be forgotten, and nothing you have done or been will ever matter.\nKai\nThis section has not been added yet; please add to it now!\nKoar\nFor your transgressions, you shall be judged, and the verdict shall fall against you. In all the world, from sky to earth, there is no sanctuary against that high judgement....\nLorminstra",
+  "art": "Spells/316.png"
+}

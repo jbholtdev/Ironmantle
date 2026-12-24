@@ -1,0 +1,15 @@
+{
+  "id": 901,
+  "name": "Minor Shock",
+  "circle": "Wizard Base",
+  "type": "Attack",
+  "effect": "lightning",
+  "wiki": "https://gswiki.play.net/Minor_Shock_(901)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Lightning",
+  "duration": "Instant",
+  "description": "Minor Shock is an elemental bolt spell that enables the caster to send an electrical charge from the palm of the hand toward a designated target. Successful attacks will cause the target to sustain hitpoint damage and possibly lightning based critical injuries. Although not very powerful, this spell is used extensively by young wizards, because it is an easy spell to learn and cast, and the mana requirements are low. This spell can also commonly be found in silver and iron wands dropped as treasure items from creatures or available for purchase from certain shops within each town. It can be imbedded into appropriate items by skilled wizards who have knowledge of the Magic Item Creation (420) spell. Iron wands containing minor shock can also be created by properly trained alchemists.",
+  "messaging": "Successful cast\n>prep 901\nYour hands glow with power as you invoke the phrase for Minor Shock...\nYour spell is ready.\n>cast nymph\nYou gesture at a sea nymph.\nYou hurl a small surge of electricity at a sea nymph!\nHeavy jolt to abdomen causes skin to break open exposing liver.\nYuck!\nThe sea nymph falls to the ground and dies.\nSuccessful cast (Stun Shock effect)\n>Incant 901Your hands glow with power as you invoke the phrase for Minor Shock...\nYou gesture at a hill troll.\nYou hurl a small surge of electricity at a hill troll!\nHeavy spark to right arm. Gonna hurt tomorrow.\nTiny arcs of lightning briefly dance across a hill troll's skin!\n>Tiny arcs of lightning dance across a hill troll's skin!\nLight shock to right eye. Bet that stung\nHeavy spark to chest. Bet that hurts.\nNote: Additional line spacing added for readability.",
+  "art": "Spells/901.png"
+}

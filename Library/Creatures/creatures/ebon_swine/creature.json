@@ -1,0 +1,23 @@
+{
+  "id": "ebon_swine",
+  "name": "ebon swine",
+  "noun": "swine",
+  "level": null,
+  "family": "Suine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Black Weald"
+  ],
+  "terrain": ["darkwood"],
+  "carries": [],
+  "look": "The ebon swine snorts and snuffles at the ground, peering around with her close-set, bloodshot eyes in hopes of finding a target for her anger and aggression. Any who get in her way will most likely rapidly regret having done so. Her body is covered with coarse, black hair, and yellowed tusks protrude from each side of her gaping mouth. Larger than most men, she is a good six feet long from dripping snout to curly tail and weighs more than a quarter ton. When in motion, the ebon swine moves with a surprising speed and dexterity for a beast her size. It is not unusual to find oneself snacked by this beast if not properly prepared.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/ebon_swine"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "plains_orc_shaman",
+  "name": "plains orc shaman",
+  "noun": "shaman",
+  "level": 18,
+  "family": "Orc",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Yegharren Plains"
+  ],
+  "terrain": ["grassland", "forest"],
+  "carries": [
+    "a bone-hafted spiked mace",
+    "a bone-handled kris",
+    "a string of carved bone beads",
+    "a tattered leather tunic"
+  ],
+  "look": "The plains orc shaman watches his surroundings diligently through shifting yellow eyes that hint at a cunning and dangerous intelligence. His heavily-muscled limbs bear an almost runelike pattern of ritually inflicted scars, and his tangled red beard is adorned with crude bone and wood beads. The shaman mutters to himself in a series of guttural incantations.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/plains_orc_shaman"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "greater_ice_spider",
+  "name": "greater ice spider",
+  "noun": "spider",
+  "level": 3,
+  "family": "Arachnid",
+  "body": "spider",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Southern Snowfields"
+  ],
+  "terrain": ["snow"],
+  "carries": [],
+  "look": "Often first noticed as just a large clump of moving snow, the greater ice spider resolves into a wide, low-slung spider three feet across and half again as long. Covered with thick, white hair to ward against the cold wind, the greater ice spider roams the snowfields looking for anything living it can web and consume.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/greater_ice_spider"
+}

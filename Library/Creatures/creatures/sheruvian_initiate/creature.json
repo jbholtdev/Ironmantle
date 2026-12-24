@@ -1,0 +1,28 @@
+{
+  "id": "sheruvian_initiate",
+  "name": "Sheruvian initiate",
+  "noun": "initiate",
+  "level": 37,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Broken Lands"
+  ],
+  "terrain": ["desert", "temple", "cave"],
+  "carries": [
+    "a black steel jeddart-axe",
+    "some black velvet robes"
+  ],
+  "look": "The Sheruvian initiate is much as a monk of the same order, a foul spawn of inhuman parents with a head shaved smooth and covered in dark, mystic runes though fewer and less elaborate. What they appear to lack in intelligence, they make up for in belligerence.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/sheruvian_initiate"
+}

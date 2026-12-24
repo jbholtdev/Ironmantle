@@ -1,0 +1,26 @@
+{
+  "id": "supple_ivasian_inciter",
+  "name": "supple ivasian inciter",
+  "noun": "inciter",
+  "level": 66,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Abbey"
+  ],
+  "terrain": ["temple", "snow"],
+  "carries": [
+    "a green leather whip",
+    "a pair of tight leather armbands"
+  ],
+  "look": "A supple Ivasian inciter is a surpassingly attractive figure clad in a loose silken shirt of shimmering green cloth of a vivid bile green hue and a darker loincloth. More than just a hint of zealotry glimmers in her kohl-rimmed eyes. She wears a glinting steel symbol, painted red and bordered in a wreath of tentacles, that depicts a stylized wisp of green smoke.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/supple_ivasian_inciter"
+}

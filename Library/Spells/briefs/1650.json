@@ -1,0 +1,12 @@
+{
+  "id": 1650,
+  "name": "Divine Incarnation",
+  "circle": "Paladin Base",
+  "type": "Utility",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Divine_Incarnation_(1650)",
+  "duration": "5 minutes or divine energy is expired",
+  "description": "The paladin becomes the divine incarnation of their deity. While incarnated the paladin is granted 30 Divine Energy that may be used to call upon the powers of their deity using the INCARNATE verb. Divine Incarnation has a 10 minute cooldown that begins when the spell is cast. Divine Incarnation has been updated to provide a cooldown reduction based upon the amount of unused Divine Energy. The rate of the cooldown reduction will be 10 seconds for each unused Divine Energy point remaining from the base 30 pool. Additional Divine Energy earned through training in Spiritual Mana Control is NOT counted for cooldown reduction. The INCARNATE verb gives the paladin access to four unique abilities that drain Divine Energy from their available pool. Those abilities are ZEAL, ARMOR, SMITE and ONSLAUGHT. Each offensive INCARNATE ability incurs 3 seconds of hard roundtime and each buff ability incur",
+  "messaging": "Arkati/Spirit\nMessaging\nPantheon of Liabo\nCharl\nCholen\nEonak\nImaera\nJastev\nKai\nKoar\nLorminstra\nLumnis\nOleani\nPhoen\nRonan\nTonis\nPantheon of Lornon\nAndelas\nEorgina\nFash'lo'nae\nIvas\nLuukos\nMarlu\nMularos\nSheru\nV'tull\nPantheon of Neutrality\nGosaena\nZelia\nLesser Spirits\nAeia\nAmasalen\nArachne\nGhezresh\nThe Huntress\nJaston\nKuon\nLaethe\nLeya\nThe scent of sweet trillium wafts about you.\nNiima\nOnar\nTilamaire\nVoaris\nVoln\nOther",
+  "art": "Spells/1650.png"
+}

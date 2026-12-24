@@ -1,0 +1,15 @@
+{
+  "id": 719,
+  "name": "Dark Catalyst",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "curse",
+  "wiki": "https://gswiki.play.net/Dark_Catalyst_(719)",
+  "target": "Single",
+  "damage": "Health & Mana",
+  "critical": "Lightning, Impact, Fire, Cold",
+  "duration": "Instantaneous",
+  "description": "Dark Catalyst converts the mana of the target into elemental energy, causing mana loss and massive critical damage. A successful cast can yield mana return between 1 and 14 to the caster (heavily weighted towards lower amounts). The spell's offensive impact is determined by the target's current amount of magical power, the amount by which their spiritual warding fails, as well as one's training in the Elemental Lores. On a successful cast, five individual strikes are unleashed upon the target. In order: essence (health only, no critical), fire, ice, lightning, and impact. Magical and semi-magical creatures have a high chance of being killed with a single cast. If the target dies before receiving all of the strikes, the spell will end immediately. This may also cut off any mana return. Because Dark Catalyst turns mana into elemental energy, it is most effective against spell-casting creat",
+  "messaging": "This section has not been added yet; please add to it now!",
+  "art": "Spells/719.png"
+}

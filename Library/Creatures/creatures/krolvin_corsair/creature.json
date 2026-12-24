@@ -1,0 +1,30 @@
+{
+  "id": "krolvin_corsair",
+  "name": "krolvin corsair",
+  "noun": "corsair",
+  "level": 38,
+  "family": "Krolvin",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Shattered Moors"
+  ],
+  "terrain": ["swamp", "castle"],
+  "carries": [
+    "a plain steel cutlass",
+    "a salt-encrusted knapsack",
+    "a suit of chain hauberk"
+  ],
+  "look": "More muscular and agile than the average krolvin, the corsair's distinctive rolling gait is evidence of a life spent seafaring. His sturdy musculature is apparent beneath the grey-blue skin. Thick, coarse, white hair covers his head and spreads across his shoulders and down his back.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/krolvin_corsair"
+}

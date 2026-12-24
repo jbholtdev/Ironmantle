@@ -1,0 +1,11 @@
+{
+  "id": 207,
+  "name": "Purify Air",
+  "circle": "Major Spiritual",
+  "type": "Defensive",
+  "effect": "wind",
+  "wiki": "https://gswiki.play.net/Purify_Air_(207)",
+  "description": "Purify Air protects generally against any gaseous effect or maneuver, and specifically against:",
+  "messaging": "Start\nYou begin to breathe more deeply.\nEnd\nYour breathing becomes more shallow.",
+  "art": "Spells/207.png"
+}

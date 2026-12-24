@@ -1,0 +1,25 @@
+{
+  "id": "eyeless_black_valravn",
+  "name": "Eyeless black valravn",
+  "noun": "valravn",
+  "level": 112,
+  "family": "Bird",
+  "body": "bird",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [],
+  "look": "Wings of stygian darkness enshroud the huge black bird. When not in motion, there is an ominous and unnatural stillness to the valravn that marks it as otherworldly. Where eyes should be, there are strange hollows that occasionally flicker with scintillating golden light.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/Eyeless_black_valravn"
+}

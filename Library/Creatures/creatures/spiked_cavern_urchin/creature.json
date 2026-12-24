@@ -1,0 +1,26 @@
+{
+  "id": "spiked_cavern_urchin",
+  "name": "spiked cavern urchin",
+  "noun": "urchin",
+  "level": 17,
+  "family": "Urchin",
+  "body": "blob",
+  "body_is_a_guess": false,
+  "size": "tiny",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Thurfel's Island"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [],
+  "look": "Long barbed spines erupt outward from the cavern urchin, almost completely covering its body. The spear-like growths form a formidable defense, and also pose a lethal threat to anything that might find itself close enough to become impaled upon the spiked ends.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/spiked_cavern_urchin"
+}

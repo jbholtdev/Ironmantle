@@ -1,0 +1,28 @@
+{
+  "id": "stone_sentinel",
+  "name": "stone sentinel",
+  "noun": "sentinel",
+  "level": 53,
+  "family": "Golem",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 8,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "magical"
+  ],
+  "zones": [
+    "Darkstone Castle"
+  ],
+  "terrain": ["castle"],
+  "carries": [
+    "a blinded left eye",
+    "a bruised right eye"
+  ],
+  "look": "Comprised of solid blocks of granite, the immense stone sentinel stands and moves very stiffly. Each portion of its anatomy is chiseled in rectangular pieces with sharp right angles. It is not apparent how this animated construct moves, or how it even stays together, but somehow it does both effectively. The attacks of a stone sentinel carry the weight of tons of rock behind them. Being in the path of one is not an experience to be recommended.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/stone_sentinel"
+}

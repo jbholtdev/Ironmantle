@@ -1,0 +1,26 @@
+{
+  "id": "treekin_druid",
+  "name": "treekin druid",
+  "noun": "druid",
+  "level": 83,
+  "family": "Tree",
+  "body": "plant",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 8,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "magical"
+  ],
+  "zones": [
+    "Red Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [],
+  "look": "Standing approximately eight feet tall, the treekin druid glares at you with malevolent intent. Lambent yellow eyes and thick leg-shaped roots make it clear that this is no ordinary tree. Leaves cover the druid from head to trunk, with two arm-shaped branches protruding from the canopy. A long mossy beard dangles below a crooked knothole under the eyes, giving gnarled look to an already imposing foe.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/treekin_druid"
+}

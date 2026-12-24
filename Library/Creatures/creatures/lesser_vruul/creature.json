@@ -1,0 +1,29 @@
+{
+  "id": "lesser_vruul",
+  "name": "lesser vruul",
+  "noun": "vruul",
+  "level": 45,
+  "family": "Vruul",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "The Broken Lands"
+  ],
+  "terrain": ["desert", "temple", "cave"],
+  "carries": [
+    "a battle axe",
+    "a short sword",
+    "a wooden shield"
+  ],
+  "look": "The lesser vruul has tough, leathery hide, as black as midnight. Bat-like wings sprout from its back, but they do not look large or strong enough to support its weight in flight. The vruul's claws are long, sharp and appear to be stained with the blood of many victims. Its eyes are eerie, solid green orbs that seem to glow with an inner power.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lesser_vruul"
+}

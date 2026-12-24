@@ -1,0 +1,10 @@
+{
+  "id": 920,
+  "name": "Call Familiar",
+  "circle": "Wizard Base",
+  "type": "Utility",
+  "effect": "gate",
+  "wiki": "https://gswiki.play.net/Call_Familiar_(920)",
+  "description": "Call Familiar enables a wizard to summon an animal to their side as a companion. Cast unaided, the spell calls out to the nearest appropriate animal in the region, resulting in an arbitrary familiar. The duration of the effect may be refreshed in order to retain a particular familiar over an extended period of time. Call Familiar is used in conjunction with Familiar Gate (930) for easy transport to wherever the familiar is located. At 40 or more ranks in the Wizard Base Spell Circle, a wizard can use SUMMON to specify the type, adjective, article, and gender of the familiar they wish to summon. This method will always summon a familiar of the specified type while the other options have a chance to be different than specified. Additional ranks in the Wizard Base Spell Circle increase the chance to summon a familiar with the specified detail by 1% per rank. The chance for the adjective to ",
+  "art": "Spells/920.png"
+}

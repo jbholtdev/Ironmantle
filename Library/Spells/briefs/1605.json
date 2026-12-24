@@ -1,0 +1,11 @@
+{
+  "id": 1605,
+  "name": "Arm of the Arkati",
+  "circle": "Paladin Base",
+  "type": "Offensive",
+  "effect": "blade",
+  "wiki": "https://gswiki.play.net/Arm_of_the_Arkati_(1605)",
+  "description": "Arm of the Arkati summons the spirits of past champions of his patron deity to guide and intensify the strikes of the Paladin's group in battle. It provides the Paladin and everyone in his group gains an increase of +10% to their weapon's Damage Factor (DF) for physical attacks (melee and thrown only). Note that this does not increase the DF of UCS attacks, regardless if a UCS compatible weapon is held. Training in Spiritual Lore, Summoning increases the DF bonus by +1% per seed 5 summation, starting from 1% at 5 lore ranks to a maximum bonus of +16% at 200 lore ranks.",
+  "messaging": "Cast\nRippling cylinders of spiritual force encompass your arms and the arms of those near you.\nYou feel a subdued warmth through your arms and torso, accompanied by a preponderant sense of engagement.\nExpiration\nThe subdued warmth embracing you fades along with the spiritual force surrounding your arms.",
+  "art": "Spells/1605.png"
+}

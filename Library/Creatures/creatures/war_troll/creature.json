@@ -1,0 +1,33 @@
+{
+  "id": "war_troll",
+  "name": "war troll",
+  "noun": "troll",
+  "level": 18,
+  "family": "Troll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 10,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Upper Trollfang",
+    "Slope"
+  ],
+  "terrain": ["forest", "mountain", "cave"],
+  "carries": [
+    "a chain hauberk",
+    "a leather helm",
+    "a twohanded sword",
+    "a war hammer",
+    "a wooden shield",
+    "some studded leather"
+  ],
+  "look": "Huge and dangerous, the war troll towers above even a tall giantman. Grey skin so thick that it serves quite well as armor covers most of the troll, with tufts of thick hair sprouting here and there like weeds between cracked stones. A hideous grin splits its face displaying fangs crusted with dried blood and less guessable matter. No light of intellect glows in its narrow piggish eyes. The lust for slaughter and thirst for blood are what drive this hulkish beast's existence. Appraisal: The war troll is large in size, about ten feet high in his current state, appears to be of hardy constitution, is in an offensive stance, and is in relatively good shape.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/war_troll"
+}

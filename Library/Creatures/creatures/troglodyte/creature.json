@@ -1,0 +1,30 @@
+{
+  "id": "troglodyte",
+  "name": "troglodyte",
+  "noun": "troglodyte",
+  "level": 3,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Upper Dragonsclaw",
+    "Rocky Shoals"
+  ],
+  "terrain": ["mountain", "coast"],
+  "carries": [
+    "a cudgel",
+    "a wooden shield",
+    "some light leather"
+  ],
+  "look": "Short and massively squat, the troglodyte resembles a clay figure of a human left in the hot sun until it settled into an untidy lump, misshapen and unlovely. Dressed in the crudest of untanned hides, the creature glares out at you with brutish cunning and hate from narrow eyes set deep beneath a heavily boned forehead. Massive arms and ragged claws caked with dirt twitch reflexively, ready to dig in the earth or to tear the throat out of anything it can catch and eat.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/troglodyte"
+}

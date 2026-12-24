@@ -1,0 +1,25 @@
+{
+  "id": "crystal_crab",
+  "name": "crystal crab",
+  "noun": "crab",
+  "level": 8,
+  "family": "Crab",
+  "body": "crab",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Thurfel's Island"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [],
+  "look": "The multi-faceted shell of this oversized crab resembles a massive oval gem. Underneath the protective covering are its formidable claws and pincers, the front pair easily the largest. The creature's eyestalks peer about nervously at even the slightest sound.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/crystal_crab"
+}

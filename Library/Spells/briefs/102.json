@@ -1,0 +1,11 @@
+{
+  "id": 102,
+  "name": "Spirit Barrier",
+  "circle": "Minor Spiritual",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Spirit_Barrier_(102)",
+  "description": "Spirit Barrier It provides a base bonus of +20 to physical, ranged and bolt defensive strength and unarmed defense factor at the cost of -20 to physical attack strength. Physical attacks moving through the air wall (in or out) suffer -20 to Attack Strength and -20 to Unarmed Attack Factor. For each rank of Minor Spiritual Base spells known: the duration of the spell is extended by 60 seconds from its base 2 hours duration the DS bonus is increased by +1 DS/UDF (reducing AS/UAF by -1) for every 2 ranks known over 102. This spell is NOT selfcast only, but must pass a warding check when cast upon others, for a duration determined by the warding margin. The DS bonus is capped at the caster's level.",
+  "messaging": "Cast\nThe air thickens and begins to swirl around you.\nExpiration\nThe air calms down around you.",
+  "art": "Spells/102.png"
+}

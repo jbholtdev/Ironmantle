@@ -1,0 +1,12 @@
+{
+  "id": 605,
+  "name": "Barkskin",
+  "circle": "Ranger Base",
+  "type": "Defensive",
+  "effect": "vines",
+  "wiki": "https://gswiki.play.net/Barkskin_(605)",
+  "duration": "60 sec",
+  "description": "Barkskin allows the Ranger to surround themselves with a thick layer of bark, which will absorb the next instance of a physical attack, SMRv2 maneuver, bolt spell, or warding spell that would have otherwise successfully struck them. On attacks that would have only moderately been successful, the bark has a 50 + (Spiritual Lore, Blessings ranks / 2) % chance of enduring. Moderate success is defined as a successful endroll threshold of no more than 20 + (Survival skill / 10). Barkskin has a five minute character-specific cooldown after successfully absorbing an effect during which that character may not gain Barkskin again.",
+  "messaging": "Cast\nYou gesture.\nA knobby layer of bark swiftly forms on you.\nCast, on cooldown\nA knobby layer of bark begins to form on you, but rapidly crumbles away.\nAbsorb\nTARGET tries to bite you!\nThe layer of bark on you hardens and absorbs the attack! The bark crackles as it crumbles to dust.",
+  "art": "Spells/605.png"
+}

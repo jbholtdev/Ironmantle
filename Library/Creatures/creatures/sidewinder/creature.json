@@ -1,0 +1,25 @@
+{
+  "id": "sidewinder",
+  "name": "sidewinder",
+  "noun": "sidewinder",
+  "level": 98,
+  "family": "Reptilian",
+  "body": "snake",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Shadow of the Sanctum"
+  ],
+  "terrain": ["temple", "desert"],
+  "carries": [],
+  "look": "The swiftly writhing coils and flared, triangular head tells one all they need to know about the sidewinder: it is fast, and it is deadly. Scales as white as ivory flakes proceed in a sinuous pattern down the sidewinder's back, the muscles beneath undulating from side to side to propel it forward.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/sidewinder"
+}

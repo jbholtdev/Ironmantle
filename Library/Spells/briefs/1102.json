@@ -1,0 +1,12 @@
+{
+  "id": 1102,
+  "name": "Limb Repair",
+  "circle": "Empath Base",
+  "type": "Healing",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Limb_Repair_(1102)",
+  "duration": "Instantaneous",
+  "description": "The Limb Repair spell only heals the caster's own wounds. To heal other people, use the TRANSFER verb. Limb Repair reduces the severity of one of the caster's limb wounds. Limb wounds are considered to be the right and left hand, the right and left arm, and the right and left leg. Limb Repair leaves a scar in place of the healed wound, with severity equal to that of the original wound. Initially, this spell can only cure minor wounds. Once an Empath has at least seven Empath Base spell ranks, this spell can cure medium and major wounds at the cost of seven mana points. This spell can also be cast using the CURE verb to target a specific limb wound. Each cast of Limb Repair reduces a wound's severity by one level, so a major wound will take three casts to fully heal.",
+  "messaging": "Cast/Cure\n>CURE RIGHT HAND\nYou concentrate.\nYour right hand feels better.\nThe scar on your right hand glows faintly white before fading altogether.",
+  "art": "Spells/1102.png"
+}

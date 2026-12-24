@@ -1,0 +1,28 @@
+{
+  "id": "bog_wight",
+  "name": "bog wight",
+  "noun": "wight",
+  "level": 44,
+  "family": "Wight",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": true,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "corporeal undead",
+    "boss"
+  ],
+  "zones": [
+    "Fethayl Bog"
+  ],
+  "terrain": ["swamp"],
+  "carries": [
+    "a ragged blackened breastplate"
+  ],
+  "look": "Cloaked in a thick shroud of mist that perpetually follows it, the bog wight moves with a quick grace. Two burning red orbs stare out from its gaunt, emaciated face, devoid of any compassion or mercy. A fanged, lipless mouth accompanies its haunting eyes, the maggot-white skin of its face pulled so taught over its skull that it gives the impression of a bestial grin. Wisps of the miasma that enshrouds its nearly skeletal form whipback and forth as it glides about, writhing against its tattered robes.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/bog_wight"
+}

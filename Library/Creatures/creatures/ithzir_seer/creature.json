@@ -1,0 +1,29 @@
+{
+  "id": "ithzir_seer",
+  "name": "Ithzir seer",
+  "noun": "seer",
+  "level": 97,
+  "family": "Ithzir",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "extraplanar"
+  ],
+  "zones": [
+    "Old Ta'Faendryl"
+  ],
+  "terrain": ["temple", "forest", "tunnels"],
+  "carries": [
+    "a suit of trimmed leather",
+    "a twisted crystal-tipped staff"
+  ],
+  "look": "The Ithzir seer carries an authoritative bearing, her arresting, pupil-less green eyes taking in her surroundings with both confidence and cunning. Even when battle rages around her, each movement of the seer seems eerily effortless and calm. The Ithzir seer is slightly taller than a human, and while her humanoid form is similar to scores of other races, the hairless, blue-skinned body is nonetheless alien in its appearance. The seer wears a crisply-cut, silvery-blue tunic with high shoulders and a deep vee-neck. Emblazoned on the right breast of the tunic is a twelve-pointed golden star.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ithzir_seer"
+}

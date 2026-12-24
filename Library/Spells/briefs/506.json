@@ -1,0 +1,11 @@
+{
+  "id": 506,
+  "name": "Celerity",
+  "circle": "Major Elemental",
+  "type": "Utility",
+  "effect": "wind",
+  "wiki": "https://gswiki.play.net/Celerity_(506)",
+  "description": "Since mid-2015 there has been a considerable amount of development with Hot Summer Nights 2015, the Elemental Lore Review, and the Teleportation review. Pages with this banner have been affected by development and are in various stages of update progress, but not yet complete. Celerity reduces the stamina cost, possibly to zero, for all Quickstrike actions that reduce combat roundtimes (see QUICKSTRIKE for a full listing). It has a non-stackable 60 second duration. If not natively self-cast, there is a four minute period starting at the time of first application during which Celerity may not be re-applied to the same target. There is no such delay when the spell is natively self-cast. All offensive combat actions automatically apply the lowest RT possible whether or not the Quickstrike ability is explicitly invoked. Users of Celerity need not use Quickstrike to gain the maximum zero-stam",
+  "messaging": "Cast\nYou suddenly start moving light-footedly.\nExpiration (self-cast with knowledge of Celerity):\nYou suddenly feel less light-footed.\nExpiration (character with no knowledge of Celerity):\nYou suddenly feel less light-footed and your feet take on a leaden quality.\nRecovery (when cast at you by someone else):\nThe leaden quality leaves your feet.\nThis message appears only to the character receiving it; it has no third-person messaging. If you are hunting with a wizard and would like this to be shared, the Lich script CeleryMe will whisper (OOC) to a character's group when their cooldown has ended.",
+  "art": "Spells/506.png"
+}

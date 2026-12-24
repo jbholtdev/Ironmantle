@@ -1,0 +1,15 @@
+{
+  "id": 409,
+  "name": "Elemental Blast",
+  "circle": "Minor Elemental",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Elemental_Blast_(409)",
+  "target": "Single target",
+  "damage": "Hitpoint",
+  "critical": "Impact",
+  "duration": "Instantaneous",
+  "description": "Elemental Blast is a warding-based spell against the target using pure elemental power. The target character or creature that fails a warding check is subjected to an impact injury. The severity of the injury is based on the degree of the warding failure.",
+  "messaging": "The damage values, messaging, and status effects are found in the impact critical table.\nIn the following cast the injury is a rank 4 right leg critical and a 3 round stun:\n>incant 409\nYou trace a simple rune while intoning the mystical phrase for Elemental Blast...\nYour spell is ready.\nYou gesture at a war griffin.\nWarding failed!\nGood blow to right arm!\nThe war griffin screeches loudly as it cradles its mangled right front leg!\nIn the following cast the injury is a fatal rank 5 head critical:\nYou gesture at an Ithzir janissary.\nStrong shot to head messes up brain fatally.\nThe Ithzir janissary falls to the ground in a crumpled heap.\nIn the following cast the injury is a rank 7 chest critical with an 8 round stun:\nMassive blow to chest collapses sternum!",
+  "art": "Spells/409.png"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ki_lin",
+  "name": "ki-lin",
+  "noun": "",
+  "level": null,
+  "family": null,
+  "body": "quadruped",
+  "body_is_a_guess": true,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [],
+  "terrain": [],
+  "carries": [],
+  "look": "Imagine a creature with the head of a dragon, the mane of a lion, the body of a stag and the tail of an ox. Add a solitary horn upon its forehead and the form of the ki-lin is complete. Sightings of this magical and dangerous beast are very rare and thus trophy hunters are said to pay a high price for the horn of the legendary beast.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ki-lin"
+}

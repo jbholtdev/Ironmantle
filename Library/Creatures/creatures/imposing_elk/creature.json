@@ -1,0 +1,23 @@
+{
+  "id": "imposing_elk",
+  "name": "imposing elk",
+  "noun": "elk",
+  "level": null,
+  "family": "Deer",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Black Weald"
+  ],
+  "terrain": ["darkwood"],
+  "carries": [],
+  "look": "Standing almost a foot taller than an average human, the imposing elk is the preeminant example of majesty in the wilds. Her soft brown coat and strong muscled legs offer the duality of nature incarnate, calm and peaceful but powerful. The antlers atop the elk's head reach toward the sky in regal beauty.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/imposing_elk"
+}

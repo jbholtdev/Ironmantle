@@ -1,0 +1,23 @@
+{
+  "id": "bristly_black_tapir",
+  "name": "bristly black tapir",
+  "noun": "tapir",
+  "level": 29,
+  "family": "Suine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Cloud Forest"
+  ],
+  "terrain": ["jungle"],
+  "carries": [],
+  "look": "Tall and broad of shoulder, the tapir is an enormous beast similar to a boar. A short, thick coat of ebon fur spreads across her tightly muscled body, though the pelt fades to pale brown under the tapir's neck and stomach. Tubular nasal cavities stand out from her snout, while a healthy row of chisel-shaped teeth line her narrow mouth. Twin oval ears, each tipped with white, crown the tapir's head. They are spaced a full hand's span apart over her dark brown eyes. A short, stubby tail lays against her protruding rump, and the beast is supported by thick legs that end in splayed hooves.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/bristly_black_tapir"
+}

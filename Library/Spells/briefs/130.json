@@ -1,0 +1,12 @@
+{
+  "id": 130,
+  "name": "Spirit Guide",
+  "circle": "Minor Spiritual",
+  "type": "Utility",
+  "effect": "gate",
+  "wiki": "https://gswiki.play.net/Spirit_Guide_(130)",
+  "duration": "Instantaneous",
+  "description": "Spirit Guide causes the caster and his or her group to return to one of several different locales within each realm. In some areas, one or more of the locations this spell can move you to are potentially dangerous. This is a powerful teleport spell and is useful for getting a party out of danger quickly.",
+  "messaging": "You feel somewhat disoriented. The ground seems unsteady.\nYou feel light-headed and break out in a cold sweat.\nYou feel weak-kneed and that last meal doesn't sit well.\nYour stomach aches and you have a pounding migraine. Your eyes water causing your vision to blur. You can barely maintain your balance as you force your eyes shut to concentrate on maintaining composure.\nYou feel dizzy. The ground and sky seem to move together in a nauseating blur. When things seem steadier you realize you're flat on your back!\nYou are overwhelmed by an intense wave of disorientation. An acidic bile taste hangs in the back of your throat, making it difficult to swallow. As you try to recover some semblance of balance, an intense series of spasms from deep in your bowels forces its entire contents to work its way up your throat. It takes every ounce of personal effort to keep yourself from the irresistible urge to vomit!\nYou recover somewhat from your nausea.",
+  "art": "Spells/130.png"
+}

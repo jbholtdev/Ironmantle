@@ -1,0 +1,11 @@
+{
+  "id": 313,
+  "name": "Prayer",
+  "circle": "Cleric Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Prayer_(313)",
+  "description": "Prayer is a defensive enhancement spell. It provides a base bonus of +10 to spiritual target defense and increases protection against maneuver attacks. For each rank of Cleric Base spells known: the duration of the spell is extended by 60 seconds from its base 2 hour duration. a +10 DS bonus is provided at 35 Cleric Base ranks the DS bonus is increased by +1 for every Cleric Base rank known over 335, capped at level (overtraining cleric ranks does not add more DS). The spell will protect the user from a maneuver if the maneuver is able to be evaded. In addition, it provides an unknown defensive benefit against SMRv2 spells and maneuvers. This spell is selfcast only.",
+  "messaging": "Arkati/Spirit\nMessaging\nPantheon of Liabo\nCharl\nCholen\nEonak\nImaera\nJastev\nKai\nKoar\nLorminstra\nLumnis\nOleani\nPhoen\nRonan\nTonis\nPantheon of Lornon\nAndelas\nEorgina\nFash'lo'nae\nIvas\nLuukos\nMarlu\nMularos\nSheru\nV'tull\nPantheon of Neutrality\nGosaena\nZelia\nLesser Spirits\nAeia\nAmasalen\nArachne\nGhezresh\nThe Huntress\nJaston\nKuon\nLaethe\nLeya\nNiima\nOnar\nTilamaire\nVoaris\nVoln\nOther",
+  "art": "Spells/313.png"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 213,
+  "name": "Minor Sanctuary",
+  "circle": "Major Spiritual",
+  "type": "Utility",
+  "effect": "gate",
+  "wiki": "https://gswiki.play.net/Minor_Sanctuary_(213)",
+  "duration": "600 sec, Refreshable",
+  "description": "The Minor Sanctuary spell draws upon the spiritual forces of Elanthia to produce a \"sense of peace and calm\" in the area, which prevents any aggressive activity and, as a Sanctuary, negates any spell hindrance. It affects a single room, and it will last for the 600 seconds or 60 seconds after the caster has left, whichever occurs first. The caster, and only the caster, can refresh the spell. A warning is given before the sanctuary fails. A cleric or an empath may SENSE an area to see if it is already under the effects of Minor Sanctuary. While this spell is in effect, most creatures will avoid entering the area of the spell. Persons or creatures that are in the area will not be able to attack or steal from others. While the sanctuary is active the area will be considered \"on-node\" for the purposes of experience absorption. Some areas, such as The Rift, are highly resistant to sanctuaries",
+  "messaging": "Failure\nYou trace a sign while petitioning the spirits to bestow their aid with the Minor Sanctuary spell...\nYour spell is ready.\nYou gesture.\nYou attempt to call peaceful spirits to the area but are overwhelmed with a spirit of aggression!\nFailure Due To Minor Demon Interference, First Cast\nYou attempt to create a sanctuary but the chaotic nature of a coiling dingy beige abyran'sa interferes with your call to the minor spirits in this area.\nFailure Due To Minor Demon Interference, Subsequent Casts\nYou strain to call peaceful spirits to this place, but something seems to have frightened them away.",
+  "art": "Spells/213.png"
+}

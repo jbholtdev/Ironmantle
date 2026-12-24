@@ -1,0 +1,25 @@
+{
+  "id": "garish_revenant_buccaneer",
+  "name": "garish revenant buccaneer",
+  "noun": "buccaneer",
+  "level": 108,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": true,
+  "size": null,
+  "height_ft": null,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "undead"
+  ],
+  "zones": [
+    "Sailor's Grief"
+  ],
+  "terrain": ["coast"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/garish_revenant_buccaneer"
+}

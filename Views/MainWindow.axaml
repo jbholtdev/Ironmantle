@@ -1,0 +1,20 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Ironmantle.ViewModels"
+        xmlns:views="using:Ironmantle.Views"
+        x:Class="Ironmantle.Views.MainWindow"
+        x:Name="RootWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="1200"
+        Height="1000"
+        MinWidth="760"
+        MinHeight="560"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="{Binding WindowTitle}">
+    <Panel>
+        <ContentControl x:Name="HudHost" />
+        <views:ProfileView IsVisible="{Binding IsProfileOverlayVisible}" />
+        <views:ImportView IsVisible="{Binding IsImportOverlayVisible}" />
+        <views:LoginView IsVisible="{Binding IsLoginOverlayVisible}" />
+    </Panel>
+</Window>

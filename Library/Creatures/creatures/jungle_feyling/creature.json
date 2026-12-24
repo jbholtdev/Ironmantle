@@ -1,0 +1,28 @@
+{
+  "id": "jungle_feyling",
+  "name": "jungle feyling",
+  "noun": "feyling",
+  "level": 24,
+  "family": "Fey",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Monsoon Jungle"
+  ],
+  "terrain": ["jungle"],
+  "carries": [
+    "a boiled leather vest",
+    "a fist-scythe",
+    "a small buckler",
+    "an enormous ginko nut shell hat"
+  ],
+  "look": "Petite in body, the jungle feyling has spindled limbs that are gaunt and wiry. Enormous brown eyes are set within a head that seems almost too large for the neck that supports it, while knotted tufts of coarse dark brown hair falls in erratic coils about her leathery face. Garbed simply in hides and skins, the jungle feyling wears strange armor-like components across her arms, back, chest, and legs, while her head is covered in what looks like the shell of an enormous tropical nut.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/jungle_feyling"
+}

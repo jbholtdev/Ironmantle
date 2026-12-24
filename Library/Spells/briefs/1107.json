@@ -1,0 +1,12 @@
+{
+  "id": 1107,
+  "name": "Adrenal Surge",
+  "circle": "Empath Base",
+  "type": "Utility",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Adrenal_Surge_(1107)",
+  "duration": "Instantaneous",
+  "description": "Adrenal Surge causes the target to experience a short surge of adrenaline, increasing the target's strength for a moment, causing them leap to their feet (i.e. stand up from prone). This spell also cures overexertion caused by using too much stamina, and has a chance to release a webbed target from webs. There is a 10 second cooldown between successful casts. Training in Spiritual Lore, Blessings unlocks an ability to restore lost stamina upon casting. Note: While characters with Kroderine Soul cannot have this spell cast on them, Empaths now have the ability to TRANSFER (person) exertion to remove the popped muscles effect from them.",
+  "messaging": "While prone:\nYou feel a surge of energy that carries you to your feet in a heartbeat, with no sense of effort whatsoever!\nZuzana springs upright with amazing agility!\nTo restore stamina:\nEmpath looks slightly revitalized.\nEmpath looks more energetic.\nAttempting to use the spell within the 10-second cooldown:\nNothing happens.",
+  "art": "Spells/1107.png"
+}

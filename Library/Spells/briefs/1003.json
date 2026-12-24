@@ -1,0 +1,12 @@
+{
+  "id": 1003,
+  "name": "Fortitude Song",
+  "circle": "Bard Base",
+  "type": "Defensive",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Fortitude_Song_(1003)",
+  "duration": "As long as the Bard",
+  "description": "Singing Fortitude Song provides the bard with a bonus of +10 to defensive strength (DS) against melee, ranged, and bolts.",
+  "messaging": "Start\nYou begin to sing of heroic deeds and bolster your confidence.\nEnd\nYou no longer feel a sense of confidence.",
+  "art": "Spells/1003.png"
+}

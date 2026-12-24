@@ -1,0 +1,30 @@
+{
+  "id": "stone_troll",
+  "name": "stone troll",
+  "noun": "troll",
+  "level": 55,
+  "family": "Troll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 11,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Stone Valley"
+  ],
+  "terrain": ["mountain", "cave"],
+  "carries": [
+    "a flail",
+    "a reinforced shield",
+    "a war hammer"
+  ],
+  "look": "Towering above you, the stone troll is an ugly, brutish looking creature. Its marbled grey skin is covered with pocks and divots. This lumpy grotesque troll grins maniacally at you, sending cracks and fissures across its face.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/stone_troll"
+}

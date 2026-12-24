@@ -1,0 +1,13 @@
+{
+  "id": 1001,
+  "name": "Holding Song",
+  "circle": "Bard Base",
+  "type": "Attack",
+  "effect": "bind",
+  "wiki": "https://gswiki.play.net/Holding_Song_(1001)",
+  "target": "Single or All creatures",
+  "duration": "As long as the Bard",
+  "description": "AOE/Multi-target spells underwent a revamp in December 2020. Until this article is updated, be sure to read the saved posts Holding Song allows a Bard to lower a single target's defense by 10%. At the base, Holding Song only affects one creature, but is able to affect more for every 7 spellsong ranks over 1 (i.e. 2 at 8 ranks, 3 at 15, etc.). This spellsong is able to be sung at a single target, such as SING FIFTH ORC, or unfocused using just SING. When using the unfocused version it first targets the first creature in the room, then the second, until the max number of targets the Bard can achieve is reached. While using the focused version, it will start at the first creature initially targeted, and then adds more creatures one by one until the limit of the bard's ability is reached or there are no more targetable creatures in the room. Holding Song can also affect characters not in the",
+  "messaging": "You change your tune slightly, adding the element for Holding Song to your song...\nYour spellsong is ready.\nYou weave another verse into your harmony, directing the sound of your voice at a thyril.\nWarding failed!\nA thyril appears to be distracted.",
+  "art": "Spells/1001.png"
+}

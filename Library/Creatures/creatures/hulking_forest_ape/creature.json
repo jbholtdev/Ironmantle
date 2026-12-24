@@ -1,0 +1,23 @@
+{
+  "id": "hulking_forest_ape",
+  "name": "hulking forest ape",
+  "noun": "ape",
+  "level": 31,
+  "family": "Primate",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Cloud Forest"
+  ],
+  "terrain": ["jungle"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/hulking_forest_ape"
+}

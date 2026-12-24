@@ -1,0 +1,27 @@
+{
+  "id": "stone_giant",
+  "name": "stone giant",
+  "noun": "giant",
+  "level": 58,
+  "family": "Giant",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 22,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Stone Valley"
+  ],
+  "terrain": ["mountain", "cave"],
+  "carries": [
+    "a war mattock"
+  ],
+  "look": "Looming high above you, taller than three of the tallest giantmen, this stone giant dominates the surrounding area. The stone giant's skin is a smooth dull grey with mottled brown splotches and its eyes, concealed under a heavy brow, gleam black with hatred.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/stone_giant"
+}

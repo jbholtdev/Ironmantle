@@ -1,0 +1,30 @@
+{
+  "id": "nasty_little_gremlin",
+  "name": "nasty little gremlin",
+  "noun": "",
+  "level": 5,
+  "family": "Gremlin",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Wehntoph"
+  ],
+  "terrain": ["mountain"],
+  "carries": [
+    "a dagger",
+    "a large blue sack",
+    "a large orange sack",
+    "a large yellow sack"
+  ],
+  "look": "The little gremlin is a small furless creature with beady little eyes and sharp teeth that have been filed into triangular fangs. It has long, metal capped, nails protruding several inches from the tip of each finger. Though humanoid in form, it has a natural facial expression that is as wicked as any other known to nature.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/nasty_little_gremlin"
+}

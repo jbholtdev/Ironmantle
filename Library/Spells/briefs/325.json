@@ -1,0 +1,11 @@
+{
+  "id": 325,
+  "name": "Holy Receptacle",
+  "circle": "Cleric Base",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Holy_Receptacle_(325)",
+  "duration": "Immediate",
+  "description": "Holy Receptacle allows a cleric to create a variety of magical items from orb gems. At its base, the spell functions similarly to the Minor Elemental spell Magic Item Creation (420), but uses gems instead of blank magical objects, and does not require the use of a grot t'kel potion. Items created with the ranger spell Imbue (614) may also be used for spell imbedding. With training in the various Spiritual Lores, a cleric casting this spell can bring about up to five additional effects, based on tiered increases in lore training. BLESS DEITY COMMON tiers have a static 1% chance of failure, except for Silver to Gold.",
+  "art": "Spells/325.png"
+}

@@ -1,0 +1,11 @@
+{
+  "id": 919,
+  "name": "Wizard's Shield",
+  "circle": "Wizard Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Wizard%27s_Shield_(919)",
+  "description": "Wizard's Shield creates a translucent sphere around the target, granting a bonus of +50 to defensive strength (DS) for one minute. Wizard's Shield has a 180 second cooldown applied to the target. This spell is typically considered an emergency spell because of its very short duration and long cooldown.",
+  "messaging": "Start\nA translucent sphere forms around you.\nEnd\nThe translucent sphere fades from around you.",
+  "art": "Spells/919.png"
+}

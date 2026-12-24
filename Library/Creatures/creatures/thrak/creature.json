@@ -1,0 +1,27 @@
+{
+  "id": "thrak",
+  "name": "thrak",
+  "noun": "thrak",
+  "level": 8,
+  "family": "Reptilian",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Old Mine Road",
+    "Vornavian Coast",
+    "Liath Bheinn and Aillidh Brae"
+  ],
+  "terrain": ["forest", "coast", "mountain", "tunnels"],
+  "carries": [],
+  "look": "This odd creature looks unnatural, as though some wizard had been meddling with its shape. It looks like a large, 4-foot-long lizard, with an uncomfortably large variety of teeth in its long snout.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/thrak"
+}

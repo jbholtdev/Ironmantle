@@ -1,0 +1,23 @@
+{
+  "id": "scaly_needle_toothed_trenchling",
+  "name": "scaly needle-toothed trenchling",
+  "noun": "trenchling",
+  "level": 107,
+  "family": "Trenchling",
+  "body": "fish",
+  "body_is_a_guess": true,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Sailor's Grief"
+  ],
+  "terrain": ["coast"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/scaly_needle-toothed_trenchling"
+}

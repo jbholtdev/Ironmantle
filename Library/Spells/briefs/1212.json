@@ -1,0 +1,11 @@
+{
+  "id": 1212,
+  "name": "Shroud of Deception",
+  "circle": "Minor Mental",
+  "type": "Utility",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Shroud_of_Deception_(1212)",
+  "description": "Shroud of Deception allows the caster to disguise their appearance in an illusion. This gives them the ability to visually change their race, profession, or gender, as well as their physical features to match. The SHROUD verb may be used to customize to your appearance and you can set up to 3 different profiles to use. In addition, the spell can also mimic the functionality of Shimmer Trinkets to also allow the caster to customize their inventory listing. The SHROUD verb is only accessible if you know the spell or while the spell is active. Outside of using a hostile action to cast a dispel, there are no planned methods to \"defeat\" an illusion. Casting Elemental Detection will only allow sensing of Shroud of Deception, not what attributes have been disguised. This spell has a mechanical benefit of modifying trade modifiers based on the perceived race of the player. This spell is selfcast",
+  "messaging": "Start\nYour appearance shimmers briefly.\nEnd\nYour appearance briefly shimmers.\nExternal Links:\nMinor Mental Spell Circle: Shroud of Deception, on Play.net",
+  "art": "Spells/1212.png"
+}

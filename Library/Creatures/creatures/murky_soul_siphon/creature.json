@@ -1,0 +1,26 @@
+{
+  "id": "murky_soul_siphon",
+  "name": "murky soul siphon",
+  "noun": "siphon",
+  "level": 106,
+  "family": "Siphon",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead",
+    "extraplanar"
+  ],
+  "zones": [
+    "The Rift"
+  ],
+  "terrain": ["rift"],
+  "carries": [],
+  "look": "A murky soul siphon can be found in the Scatter in the Rift. This is an undead entity subsisting upon the souls of the living. Classified as a semi, it uses various debuff spells to set up its foes for easier consumption. Its attacks have a chance to drain spirit and they also make use of a maneuver-based grasp to suck spirit from characters. Though it has a vaguely humanoid shape, the soul siphon is unlike anything that inhabits the walking world -- rather, it resembles something that escaped from the fevered nightmares of the deranged. Completely hairless, its skin is a dirty pink hue, blemished with ruddy patches. Where its face should be, there is nothing more than a sunken cavern, as if a stone giant's fist made an impression in the creature's head, crushing all of its features and leaving nothing but a gaping black void. Its arms are elongated, and instead of hands, it has scythe-shaped blades of bone and flesh. Its legs seem to be twisted, causing it to walk with an awkward gait.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/murky_soul_siphon"
+}

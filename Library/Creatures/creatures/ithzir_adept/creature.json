@@ -1,0 +1,30 @@
+{
+  "id": "ithzir_adept",
+  "name": "Ithzir adept",
+  "noun": "adept",
+  "level": 96,
+  "family": "Ithzir",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "extraplanar"
+  ],
+  "zones": [
+    "Old Ta'Faendryl"
+  ],
+  "terrain": ["temple", "forest", "tunnels"],
+  "carries": [
+    "a curved crystal-edged blade",
+    "a suit of trimmed leather",
+    "a twisted crystal-tipped staff"
+  ],
+  "look": "The Ithzir adept carries a bearing of absolute confidence, his piercing, pupil-less green eyes shrewdly taking in his surroundings. The Ithzir adept is slightly taller than a human, and while his humanoid form is similar to scores of other races, the hairless, blue-skinned body is nonetheless alien in its appearance. The adept wears a crisply-cut, silvery-blue tunic with high shoulders and a deep vee-neck. Emblazoned on the right breast of the tunic is a single green eye.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ithzir_adept"
+}

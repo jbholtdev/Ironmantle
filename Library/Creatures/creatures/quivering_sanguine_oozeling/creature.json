@@ -1,0 +1,23 @@
+{
+  "id": "quivering_sanguine_oozeling",
+  "name": "Quivering sanguine oozeling",
+  "noun": "oozeling",
+  "level": null,
+  "family": "Ooze",
+  "body": "blob",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": null
+}

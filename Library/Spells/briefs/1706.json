@@ -1,0 +1,15 @@
+{
+  "id": 1706,
+  "name": "Flaming Aura",
+  "circle": "Arcane",
+  "type": "Attack",
+  "effect": "fire",
+  "wiki": "https://gswiki.play.net/Flaming_Aura_(1706)",
+  "target": "Ungrouped",
+  "damage": "Hitpoint",
+  "critical": "Fire",
+  "duration": "180 seconds",
+  "description": "Flaming Aura will generate an aura of flames which surrounds the caster and periodically lashes out at random creature targets. When used by creatures it will only attack player character targets. The spell fires every 10 seconds for 3 minutes. The random target has an SMR roll to determine whether or not they are damaged. On a failed roll, they will take a standard flare of heat damage. This spell has been reclassified as a buff rather than as a war spell, so it can be dispelled. The spell can also be cast in sanctuaries, but it will only deal damage if you are in a non-sanctuary room where magic is allowed. This spell will show up under SPELL ACTIVE and become dormant while in town if the justice system is active. This spell can commonly be found in granite triangles available through the treasure system. It is also available via scrolls found in the treasure system. This spell can hit",
+  "messaging": "Activation\nThin wisps of blue flame suddenly surround your body!\nEnding\nThe licks of blue flame surrounding you flare up one last time before vanishing with a staticky crackle.\nAttack\nThe flaming aura surrounding a smouldering skeletal dreadsteed lashes out at you!\nFlames incinerate left leg to the bone. Not a pleasant sight.\nYou are knocked to the ground!\nYou are stunned for 5 rounds!\nYour flaming aura missed a hidden enemy in the room (WARNING!)\nThe flaming aura surrounding you lashes out wildly, but strikes nothing!\nStaying hidden after dodging a flare\nThe flaming aura surrounding a smouldering skeletal dreadsteed lashes out wildly, but you manage to dodge it while remaining hidden!\nA smouldering skeletal dreadsteed tosses its head and lifts its bony snout as if to sniff the air.\nA smouldering skeletal dreadsteed rears back and kicks wildly as it reveals you in your hiding place!",
+  "art": "Spells/1706.png"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "luminous_arachnid",
+  "name": "luminous arachnid",
+  "noun": "arachnid",
+  "level": 15,
+  "family": "Arachnid",
+  "body": "spider",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Thurfel's Island"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [],
+  "look": "Dotting the pale-skinned arachnid are numerous tiny luminescent diamond-shaped markings. The markings glow with a bluish-green tint.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/luminous_arachnid"
+}

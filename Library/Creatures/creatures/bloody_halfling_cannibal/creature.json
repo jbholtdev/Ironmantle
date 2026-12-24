@@ -1,0 +1,26 @@
+{
+  "id": "bloody_halfling_cannibal",
+  "name": "bloody halfling cannibal",
+  "noun": "cannibal",
+  "level": 101,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [
+    "a twisted obsidian dagger",
+    "some frayed armor scraps adorned with glinting blue-white scales"
+  ],
+  "look": "A skim of dark, congealing blood slicks the features of the raw-boned halfling. {pronoun} eyes are black as burnt coals and feverish with single-minded hunger, a hunger that has burnt away every last shred of fat from {pronoun} body and left behind only knotted sinew. The cannibal's teeth are sharpened to jagged points, and from between them darts a tiny pink tongue that is constantly tasting the air. {pronoun} wears tattered, weather-eaten remains of furs and homespun fabric. They, too, are soaked red with blood.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/Bloody_halfling_cannibal"
+}

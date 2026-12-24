@@ -1,0 +1,23 @@
+{
+  "id": "kelp_tangled_coral_golem",
+  "name": "kelp-tangled coral golem",
+  "noun": "golem",
+  "level": 109,
+  "family": "Golem",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Sailor's Grief"
+  ],
+  "terrain": ["coast"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/kelp-tangled_coral_golem"
+}

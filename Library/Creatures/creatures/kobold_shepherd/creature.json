@@ -1,0 +1,29 @@
+{
+  "id": "kobold_shepherd",
+  "name": "kobold shepherd",
+  "noun": "shepherd",
+  "level": 3,
+  "family": "Kobold",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Graendlor Pasture"
+  ],
+  "terrain": ["grassland"],
+  "carries": [
+    "a shepherd's crook",
+    "some dirty brown robes",
+    "some leather sandals"
+  ],
+  "look": "The kobold shepherd is very similar to its kobold brethren. Smaller than a dwarf and even many halflings, it has ruddy skin and a hairless pate topped with small horns. The kobold shepherd does, however, have better habits of cleanliness and a better sense of responsibility. It spends long hours herding the roltons that provide sustenance for it and its family. When its herds are threatened, the kobold shepherd fights valiantly in their defense.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/kobold_shepherd"
+}

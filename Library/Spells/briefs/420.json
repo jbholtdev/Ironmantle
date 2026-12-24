@@ -1,0 +1,12 @@
+{
+  "id": 420,
+  "name": "Magic Item Creation",
+  "circle": "Minor Elemental",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Magic_Item_Creation_(420)",
+  "duration": "Charges",
+  "description": "Magic Item Creation allows a caster to imbed a spell they have learned into an appropriate imbeddable magical item. Imbeddable items can be purchased from shops or sometimes found as treasure items on creatures. Rangers can create blank imbeddable rods, wands, wire grass anklets/bracelets and tree bark amulets from foraged items with the Imbue (614) spell. These items can also be imbedded using Holy Receptacle (325).",
+  "messaging": "Success\n>pre 420\nYou gesture and invoke the powers of the elements for the Magic Item Creation spell...\nYour spell is ready.\n>cast my wand\nYou gesture at a small wand.\nA vibrant violet thread grows between you and the wand. It glows brilliantly for a moment\nand then fades into invisibility but you still feel attuned to the wand.\n>imbed 401 in wand using raise for 40 charges\nYou concentrate on funneling your power into the wand.\nYou manage to successfully place 24 charges of the Elemental Defense I when it begins to overheat, so you stop.\nFailure\nA minor failure will cause the item to lose its attunement along with the mana attempted to be imbedded. But, it may be re-prepared immediately with spell 420 for another imbedding attempt. A major failure will cause both item and mana loss along with an injured hand.\nMinor failure:\nSomething goes wrong with the process and you feel your power rush away from you.\nMajor failure:\nSomething goes very wrong with the process! The power that you are attempting to control goes wild!\nThe rod you are holding explodes with a bright flash! Your hand is injured!\nFailure when the spell you are attempting to imbed is not an imbeddable spell:\nThat spell cannot be imbedded in an item.\nFailure when item already had a spell imbedded in it:\nYour spell misfires.\nFailure when item is not imbeddable:\nImbeddable Spells:",
+  "art": "Spells/420.png"
+}

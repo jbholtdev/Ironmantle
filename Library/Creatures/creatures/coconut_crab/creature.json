@@ -1,0 +1,23 @@
+{
+  "id": "coconut_crab",
+  "name": "coconut crab",
+  "noun": "crab",
+  "level": 2,
+  "family": "Crab",
+  "body": "crab",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Rocky Shoals"
+  ],
+  "terrain": ["coast"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/coconut_crab"
+}

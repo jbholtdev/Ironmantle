@@ -1,0 +1,27 @@
+{
+  "id": "bog_spectre",
+  "name": "bog spectre",
+  "noun": "spectre",
+  "level": 47,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Fethayl Bog"
+  ],
+  "terrain": ["swamp"],
+  "carries": [
+    "some rotting black leathers"
+  ],
+  "look": "The bog spectre's misty form fades to a faint silhouette at times, the outlines of its form barely visible against its surroundings. Two malevolent eyes stare out from under its deeply hooded robe, each illuminated by an unholy crimson glow. Its thin, lanky arms end in unnaturally long taloned fingers, the semi-translucent claws still holding a twinge of glistening red on their surface. The creature is completely silent, its flickering form stalking with surprising speed and grace as it traverses the bog.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/bog_spectre"
+}

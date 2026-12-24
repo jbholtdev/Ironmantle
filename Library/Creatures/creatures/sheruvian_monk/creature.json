@@ -1,0 +1,28 @@
+{
+  "id": "sheruvian_monk",
+  "name": "Sheruvian monk",
+  "noun": "monk",
+  "level": 41,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Broken Lands"
+  ],
+  "terrain": ["desert", "temple", "cave"],
+  "carries": [
+    "a black steel jeddart-axe",
+    "some black velvet robes"
+  ],
+  "look": "It is hard to tell if the Sheruvian monk is human, or some foul spawn of inhuman parents. The head of the warrior-monk has been shaved smooth and is covered in dark, mystic runes tattooed on its scalp. A heavy brow hangs low over its cold, calculating eyes.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/sheruvian_monk"
+}

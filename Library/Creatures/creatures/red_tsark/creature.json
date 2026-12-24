@@ -1,0 +1,27 @@
+{
+  "id": "red_tsark",
+  "name": "red tsark",
+  "noun": "tsark",
+  "level": 66,
+  "family": "Reptilian",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "living",
+    "element based",
+    "boss"
+  ],
+  "zones": [
+    "Eye of V'Tull"
+  ],
+  "terrain": ["volcano", "cave"],
+  "carries": [],
+  "look": "Circling and pacing, the red tsark creeps closer, her eyes glowing red with fury. The scaled creature moves constantly, crouched on her powerful back legs like a tightly wound spring, ready to launch an attack at any opportunity. Small front legs are held poised in front of the reptile's chest, armed with formidable claws that could easily disembowel an unwary adversary. Smoke trails from the red tsark's nostrils, punctuated by flames each time she snorts a challenge.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/red_tsark"
+}

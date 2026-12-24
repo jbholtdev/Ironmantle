@@ -1,0 +1,14 @@
+{
+  "id": 1704,
+  "name": "Stun Cloud",
+  "circle": "Arcane",
+  "type": "Attack",
+  "effect": "wind",
+  "wiki": "https://gswiki.play.net/Stun_Cloud_(1704)",
+  "target": "Ungrouped",
+  "damage": "Hitpoint",
+  "critical": "Lightning",
+  "duration": "140 seconds",
+  "description": "Stun Cloud will create a small cloud of charged gas particles, which discharge bolts of electricity. It drifts in the wind and affects all targets not grouped with the caster on a random basis. The cloud takes one round to form. When the cloud nears a combatant, an automatic roll is made to determine if he/she/it avoids the lightning bolt. Cloud spells will dissipate if their caster is not in the same room. Spells such as Spirit Dispel (119), Elemental Dispel (417), Mental Dispel (1218), Breeze (612), Hand of Tonis (505) and Call Wind (912) will cause it to instantly disperse. Killing the caster is also an effective means to rid a room of a cloud. This spell can commonly be found in a pinch of powdered iron filings available through the treasure system. This spell is native to the Wizard Base spell circle.",
+  "art": "Spells/1704.png"
+}

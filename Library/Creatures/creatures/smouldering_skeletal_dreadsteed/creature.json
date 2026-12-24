@@ -1,0 +1,27 @@
+{
+  "id": "smouldering_skeletal_dreadsteed",
+  "name": "smouldering skeletal dreadsteed",
+  "noun": "dreadsteed",
+  "level": 103,
+  "family": "Equine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Moonsedge"
+  ],
+  "terrain": ["castle"],
+  "carries": [
+    "some black steel chain barding"
+  ],
+  "look": "Clad in fatigued barding, the skeletal dreadsteed is an ossified vestige of a powerful steed. Bits of dried flesh cling to the bones, but its ribcage is an open ruin that holds a twisting, nebulous orb of phantasmal blue flame. More cerulean fire sprouts from its skull, neck, and hinquarters as an unearthly mane and tail. Its bony hooves are shod in old steel. Appraisal: The skeletal dreadsteed is large in size and about five feet high in its current state.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/smouldering_skeletal_dreadsteed"
+}

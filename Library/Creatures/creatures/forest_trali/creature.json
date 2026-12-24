@@ -1,0 +1,29 @@
+{
+  "id": "forest_trali",
+  "name": "forest trali",
+  "noun": "trali",
+  "level": 44,
+  "family": "Trali",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Gyldemar Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [
+    "a battered breastplate",
+    "a battered shield",
+    "a stain-darkened broadsword"
+  ],
+  "look": "Standing nearly six feet tall, the man-like forest trali watches adventurers' every move with piercing grey eyes. A short matted, reddish grey mane covers her head and her skin has a greenish grey hue. There is little doubt that the stealthy forest trali can be a formidable opponent when need arises, or when she is hard pressed.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/forest_trali"
+}

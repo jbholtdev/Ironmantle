@@ -1,0 +1,13 @@
+{
+  "id": 1211,
+  "name": "Confusion",
+  "circle": "Minor Mental",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Confusion_(1211)",
+  "target": "Single",
+  "duration": "Variable",
+  "description": "When under the affects of Confusion, the target stumbles about in a daze and may attack either his allies or foes. The caster is able to manipulate the target into attacking the target's allies more often by training in Mental Lore, Telepathy. The target will also be unable to perform special actions (e.g., maneuver attacks). This is a mental warding spell. The base effects and lore benefit are broken down as such upon successful warding: Confused status applied: 33% chance to not attack 33% chance to attack allies 34% chance to attack normally (players, etc.) Every 20 skill in Mental Lore, Telepathy: increases the chance to not attack by 1% increases the chance to attack other creatures by 1% decreases the chance to attack normally by 2% Example: at 100 skill the chance to not attack would be 38%, chance to attack other creatures would be 38%, and chance to attack normally would be 24% ",
+  "messaging": "Successful Cast\n>incant 1211\nYou take a deep breath and focus inward, raising a hand and quietly murmuring the words of the Confusion spell...\nYour spell is ready.\nYou gesture at a wraith.\nWarding failed!\nA wraith becomes confused.\nAttacking Ally\nA wraith claws at a wraith!\nGlancing blow to the left arm leaves a trail of vapor in its wake.\nWearing Off\nA wraith no longer appears confused.\nFailed Cast\nWarded off!",
+  "art": "Spells/1211.png"
+}

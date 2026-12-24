@@ -1,0 +1,13 @@
+{
+  "id": 607,
+  "name": "Sounds",
+  "circle": "Ranger Base",
+  "type": "Attack",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Sounds_(607)",
+  "target": "Single target",
+  "duration": "120 sec, stackable (creature targets)",
+  "description": "Sounds creates a variety of distracting sounds around a target making it less able to defend itself and imparting a -20 penalty to its defensive strength (DS). This spell works without fail against targets up to 15 levels above the caster. Each additional level of the target beyond the caster a 20% penalty is applied to the failure rate, capping at 20 levels above the caster, when the spell becomes useless. Further training in the Ranger Base circle imparts an additional DS penalty on the target, maximizing at the 70 ranks and a -50 DS penalty. The level of the target can affect this bonus, but the penalty will always be at least -20 to the target's DS with a successful cast. DS penalty = trunc[((Ranger Ranks - 25) × (2/3)) + 20], with a minimum penalty of 20 The spell also inflicts a SMRv2 defense penalty equal to half the DS penalty inflicted. Furthermore, the target receives a base 10",
+  "messaging": "1P of Targeted\nYou hear strange noises come from behind and to either side of you.\nResulting spell hindrance\nYou gesture.\nThe droning noises scattered about you cause a lapse in your concentration, causing your spell to fail.\nEnd\nYou no longer hear the strange noises around you.",
+  "art": "Spells/607.png"
+}

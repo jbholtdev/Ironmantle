@@ -1,0 +1,15 @@
+{
+  "id": 914,
+  "name": "Sandstorm",
+  "circle": "Wizard Base",
+  "type": "Attack",
+  "effect": "earth",
+  "wiki": "https://gswiki.play.net/Sandstorm_(914)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Impact and Unbalance",
+  "duration": "Special",
+  "description": "Sandstorm calls up a shrieking cyclone of sand that engulfs the area and strikes 1d3 targets, plus one more target for each Multi Opponent Combat breakpoint reached. Each target must pass a standard maneuver roll or take impact damage from blowing sand or unbalance damage from the swirling winds. A target that fails also has a 50% chance to be Blinded. The room's weather and climate affect the spell's SMR power.",
+  "messaging": "Sand bursts from the ground at your feet, spiraling up on a rising wind as it builds into a shrieking cyclone that engulfs the area!\nThe sandstorm scours a hill troll with a blast of sand!\nThe sandstorm buffets a hill troll with violent, swirling winds!\nThe sandstorm whips around a hill troll, but finds no purchase.\nThe windblown sand blinds a hill troll!\nA sudden gust of howling wind knocks a hill troll to the ground!\nThe sandstorm surges, flinging another wall of stinging sand across the area!\nThe sandstorm blows itself out, and the last of the windblown sand settles to the ground.\nThe messaging above shows each line once, not a real log. The full roll and critical output is not shown.\nOn 11/25/2026, Sandstorm changed from a slow-building, single-target storm that dealt damage over time to an instant multi-target SMR attack.",
+  "art": "Spells/914.png"
+}

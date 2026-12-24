@@ -1,0 +1,36 @@
+{
+  "id": "centaur",
+  "name": "centaur",
+  "noun": "centaur",
+  "level": 23,
+  "family": "Centaur",
+  "body": "hybrid",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Rambling Meadows",
+    "Vornavian Coast",
+    "Locksmehr Trail"
+  ],
+  "terrain": ["grassland", "forest", "coast", "cave"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a greatsword",
+    "a leather breastplate",
+    "a polished longsword",
+    "a steel-bossed buckler",
+    "some hardened cuirbouilli leather"
+  ],
+  "look": "Seeming to be a blend of mannish torso upon the body of a light horse, the centaur has a certain charm and aura of mystery. That is, until you encounter one, for the centaur is a savage and wilder cousin to the great centaurs of legend and will lash out in terrible fury when it deems a threat is at hand. Their hide which varies in color from tan, black, white or roan is valued for its toughness and durability and thus, many will brave the danger of flying hooves and the threat held by these fierce creatures to gain this prize.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/centaur"
+}

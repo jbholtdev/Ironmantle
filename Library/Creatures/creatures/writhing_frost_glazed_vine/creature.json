@@ -1,0 +1,25 @@
+{
+  "id": "writhing_frost_glazed_vine",
+  "name": "writhing frost-glazed vine",
+  "noun": "vine",
+  "level": 40,
+  "family": "Plant",
+  "body": "plant",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Abandoned Farm"
+  ],
+  "terrain": ["grassland", "snow"],
+  "carries": [],
+  "look": "This \"little\" vine seems to be a bit on the feeling poorly side but if it catches you, likely you'll feel pretty bad too.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/writhing_frost-glazed_vine"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "krynch",
+  "name": "krynch",
+  "noun": "krynch",
+  "level": 31,
+  "family": "Krynch",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "magical"
+  ],
+  "zones": [
+    "Mraent Caverns"
+  ],
+  "terrain": ["cave"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a completely severed right arm"
+  ],
+  "look": "Flecked with bits of mica and quartz crystal, the krynch shimmers in even the dimmest light. Moving with a fluid grace that belies the granite composition of its body, the creature has a barrel chest and thick, powerful limbs. The krynch has no visible ears or nose on its perfectly spherical head. Its mouth is fixed in a perpetual scowl and its glossy black eyes glare at you with malevolent intensity.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/krynch"
+}

@@ -1,0 +1,11 @@
+{
+  "id": 108,
+  "name": "Stun Relief",
+  "circle": "Minor Spiritual",
+  "type": "Utility",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Stun_Relief_(108)",
+  "duration": "Instantaneous",
+  "description": "Stun Relief removes the stunned status ailment from the target. There is no skill check, the spell is always successful. In life or death situations, this can be vital!",
+  "art": "Spells/108.png"
+}

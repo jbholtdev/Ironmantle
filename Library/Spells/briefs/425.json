@@ -1,0 +1,11 @@
+{
+  "id": 425,
+  "name": "Elemental Targeting",
+  "circle": "Minor Elemental",
+  "type": "Offensive",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Elemental_Targeting_(425)",
+  "description": "Elemental Targeting provides a base bonus of +25 to both physical and bolt AS, and a +25 CS base bonus to elemental base spells which include (Minor Elemental, Major Elemental, Wizard and Bard Base). There is an additional bonus of +1 for every two ranks above 25. The total bonus is capped at +50 with 75 MnE ranks. Overtraining past a character's level in the MnE circle will not increase the bonus. Note: Although the Bard Base circle is considered a mental/elemental hybrid, bard spells currently receive the full bonus. This spell is selfcast only.",
+  "messaging": "Cast\nYou are filled with a sense of great confidence.\nExpiration\nYou feel less confident than before.\nLore benefit triggering\n{Attuned element} elemental energy energizes you.\nLore benefit expiration\nThe elemental energy surrounding you amplifies the attack!",
+  "art": "Spells/425.png"
+}

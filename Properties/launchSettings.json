@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Ironmantle": {
+      "commandName": "Project",
+      "workingDirectory": "$(ProjectDir)",
+      "environmentVariables": {
+        "AVALONIA_TELEMETRY_OPTOUT": "1",
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

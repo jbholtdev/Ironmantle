@@ -1,0 +1,12 @@
+{
+  "id": 1604,
+  "name": "Consecrate",
+  "circle": "Paladin Base",
+  "type": "Utility",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Consecrate_(1604)",
+  "duration": "50% additional swings",
+  "description": "Blessing underwent a revamp in December 2021. Until this article is updated, be sure to read the Bless System Proposal 2.0 Calling on the favor of their patron, the Paladin can CAST this spell on any armament to extend the duration of a Blessing. When EVOKEd upon a weapon, shield, or piece of armor, the Paladin may channel their spiritual energy into the item, causing it to randomly flare with plasma criticals against a foe when in the hands of a Paladin or Cleric. The spell will also allow the Paladin to reduce or eliminate the amount of spoil in certain food and drink items. Consecrated shields can also trigger a flare when blocking while in a more aggressive stance (forward/advanced/offensive). Consecrate will also open the Graveyard gate near Wehnimer's Landing!",
+  "messaging": "Preparing an ordinary weapon for Bless or Sanctify\nCast\nSilvery tendrils rise up and wreathe their way around the (weapon) before sinking into its surface.\nApplying Guiding Light flares to a sanctified weapon\nA violet tongue of flame enfolds the (weapon) for a moment and then appears to become incorporated into it.\nLook at weapon\nHeatless violet flames burn across the (weapon).\nFailure or attempt to recast before effect expires\nA sullen violet flame burns briefly around the (weapon), but it quickly returns to normal.\nDouble flare\nYou swing a maple-hafted eonake flail at a cave troll!\nTorn muscle in the cave troll's right leg!\n** Your eonake flail pulses with a burst of plasma energy! **\nStinging burn to the cave troll's hand.\n** Your eonake flail sprays with a burst of plasma energy! **\nExpiration\nYour (weapon) returns to normal.\nPurifying food/drink or manna bread\nSilvery tendrils rise up and wreathe their way around your crusty ale bread. As they continue to swirl, you notice some of the bread's blemishes completely disappear.",
+  "art": "Spells/1604.png"
+}

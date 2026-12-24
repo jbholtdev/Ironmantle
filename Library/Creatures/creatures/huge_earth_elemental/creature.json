@@ -1,0 +1,26 @@
+{
+  "id": "huge_earth_elemental",
+  "name": "huge earth elemental",
+  "noun": "elemental",
+  "level": 95,
+  "family": "Elemental",
+  "body": "elemental",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "extraplanar",
+    "magical"
+  ],
+  "zones": [
+    "Elemental Confluence"
+  ],
+  "terrain": ["rift"],
+  "carries": [],
+  "look": "Massive and thick, with broad shoulders but no apparent head, the earth elemental appears to be a composite of the earth itself. A large, craggy maw in the middle of the elemental's chest appears to be the creature's mouth, and the earth elemental's huge feet and giant-sized fists look like they would pulverize flesh without much effort at all.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/huge_earth_elemental"
+}

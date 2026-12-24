@@ -1,0 +1,26 @@
+{
+  "id": "treekin_warrior",
+  "name": "treekin warrior",
+  "noun": "warrior",
+  "level": 80,
+  "family": "Tree",
+  "body": "plant",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 16,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "magical"
+  ],
+  "zones": [
+    "Red Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [],
+  "look": "Standing approximately twelve feet tall, the treekin warrior towers menacingly before you. Lambent yellow eyes and thick leg-shaped roots make it clear that this is no ordinary tree. Leaves cover the warrior from head to trunk, with two arm-shaped branches protruding from the canopy. Numerous gashes and chips indicate that this particular specimen has seen much combat in the past.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/treekin_warrior"
+}

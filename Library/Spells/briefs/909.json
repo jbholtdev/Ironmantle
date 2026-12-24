@@ -1,0 +1,13 @@
+{
+  "id": 909,
+  "name": "Tremors",
+  "circle": "Wizard Base",
+  "type": "Attack",
+  "effect": "earth",
+  "wiki": "https://gswiki.play.net/Tremors_(909)",
+  "target": "Ungrouped",
+  "duration": "Instantaneous",
+  "description": "AOE/Multi-target spells underwent a revamp in December 2020. Until this article is updated, be sure to read the saved posts Tremors causes a disruption in the magical aura of an area, causing the area to begin shaking in what seems like a very minor earthquake, complete with aftershocks (except that it is an illusion). The strength of the initial tremor is randomly strong or weak, and the series of aftershocks progressively weaken in strength from the initial tremor. As an area of effect spell, everyone outside of the caster's group is subject to a warding roll to remain standing. Any targets knocked down by Tremors will become Feeble, suffering a penalty to their evade block parry (EBP)% by a base of 5% for 10 seconds. The targets' EBP% penalty can be increased with training in Elemental Lore, Earth, as described in detail below. Prone targets that would have failed the knock-down roll ",
+  "messaging": "Initial channel:\nFaint ripples in the floor form beneath you for a moment.\nProne creature affected by EBP effect:\nCreature bounces along the {floor/ground} as the tremors shake.\nUsing the channeled self-cast version:\nSTOMP:\nAs you stomp your foot sharply, the dirt shakes wildly!The ground begins to shake violently, making it hard to stand.\nTAP:\nYou tap your quarter staff on the dirt, unleashing a roiling wave of elemental power!The ground begins to shake violently, making it hard to stand.\nPOUND:\nWith a dramatic swing, you pound your vultite maul into the floor!The ground begins to shake violently, making it hard to stand.\nEvade/block/Parry penalty applying to a prone target:\nThe ground begins to shake violently, making it hard to stand.A black bear bounces along the dirt as the tremors shake.The ground stops shaking as quickly as it started.\nChanneled self-cast wearing off:\nFaint ripples in the floor beneath you become apparent before quickly dissipating.\nThe channeled self-cast messaging varies slightly based on indoor and outdoor usage.",
+  "art": "Spells/909.png"
+}

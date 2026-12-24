@@ -1,0 +1,29 @@
+{
+  "id": "ilvari_pixie",
+  "name": "Ilvari pixie",
+  "noun": "pixie",
+  "level": 74,
+  "family": "Fey",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "magical"
+  ],
+  "zones": [
+    "Red Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [
+    "a giant bee stinger",
+    "a leafy green tunic"
+  ],
+  "look": "This smallish humanoid sports a pair of expressive sparkling eyes, lightly tanned skin, and a wide grin from ear to ear. Cute is too kind of a word for this caricature of elven descent. A faintly shimmering golden aura surrounds him.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ilvari_pixie"
+}

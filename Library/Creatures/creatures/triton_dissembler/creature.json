@@ -1,0 +1,27 @@
+{
+  "id": "triton_dissembler",
+  "name": "triton dissembler",
+  "noun": "dissembler",
+  "level": 94,
+  "family": "Triton",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Ruined Temple"
+  ],
+  "terrain": ["temple", "coast"],
+  "carries": [
+    "a fine-grained deep cerulean runestaff"
+  ],
+  "look": "Weight carefully balanced upon her massive tail, the triton dissembler walks rigidly upright, moving with self-absorbed elegance. Luminous dark blue eyes are set deeply in the sockets of her fine-boned head where delicate, fleshy lips curve into an unpleasant smile. The dissembler's long, translucently webbed hands bear curved claws, carefully filed to tapered points and painted with gold lacquer. This pretense to arrogant refinement belies the feverishly clammy sweat covering the creature's slick, sea green hide.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/triton_dissembler"
+}

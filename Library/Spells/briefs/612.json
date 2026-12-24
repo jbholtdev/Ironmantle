@@ -1,0 +1,11 @@
+{
+  "id": 612,
+  "name": "Breeze",
+  "circle": "Ranger Base",
+  "type": "Utility",
+  "effect": "wind",
+  "wiki": "https://gswiki.play.net/Breeze_(612)",
+  "description": "Breeze has different effects depending on the way it is used: When self-cast (INCANTed or CAST without a target), the spell bestows the Ranger’s physical attacks with a standard flare chance to inflict roundtime on the target (random 2-4 seconds). When the flare triggers for a ranged weapon attack, it additionally reduces the roundtime of ranged weapon combat (including both attacks and maneuvers) by 1 second, for a base duration of 10 seconds with increased duration based on Spiritual Lore, Blessings ranks. The latter effect may not occur more than once per minute. When CAST at a target or EVOKEd, the spell is a maneuver that summons a strong breeze which can inflict cycles of 3-6 seconds of roundtime on enemies in the room, with success modified by Spiritual Lore, Summoning. The summoned breeze can also blow away many forms of clouds, including gas clouds, poison clouds, and many fog c",
+  "messaging": "Tailwind Flare\nA favorable tailwind springs up behind you.\nThe wind turns in your favor.\nYou shift position, taking advantage of a favorable tailwind.\nOffensive Flare\nX is buffeted by a burst of wind and pushed back!\nA gust of wind shoves X back!\nX is buffeted by a sudden gust of wind!",
+  "art": "Spells/612.png"
+}

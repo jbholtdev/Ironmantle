@@ -1,0 +1,29 @@
+{
+  "id": "shan_empath",
+  "name": "shan empath",
+  "noun": "empath",
+  "level": 60,
+  "family": "Shan",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Forgotten Vineyard"
+  ],
+  "terrain": ["forest"],
+  "carries": [
+    "a modwir-hafted mace",
+    "an engraved parma",
+    "some torn leathers"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/shan_empath"
+}

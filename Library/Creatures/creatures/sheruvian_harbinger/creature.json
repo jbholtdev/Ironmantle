@@ -1,0 +1,29 @@
+{
+  "id": "sheruvian_harbinger",
+  "name": "Sheruvian harbinger",
+  "noun": "harbinger",
+  "level": 63,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Darkstone Castle",
+    "The Broken Lands"
+  ],
+  "terrain": ["castle", "desert", "temple", "cave"],
+  "carries": [
+    "a black metal breastplate",
+    "a black steel broadsword",
+    "a reinforced shield",
+    "a wooden shield"
+  ],
+  "look": "The Sheruvian harbinger is a handsome woman with hypnotic eyes and fair skin. Her demeanor appears emotionless, but you can see some sort of evil fire burning within those dark pupils. A sleek, black breastplate covers most of her torso, and you can see it is made of fine quality. The mere look of the harbinger reminds most people of the tales of the Harbinger of Chaos, spawned forth to do great evil.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/sheruvian_harbinger"
+}

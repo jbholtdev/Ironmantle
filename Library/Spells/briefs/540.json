@@ -1,0 +1,11 @@
+{
+  "id": 540,
+  "name": "Temporal Reversion",
+  "circle": "Major Elemental",
+  "type": "Defensive",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Temporal_Reversion_(540)",
+  "description": "Temporal Reversion has a chance to activate upon a failed defense against a physical attack (melee, bolt, and maneuver). A successful activation will 'snap' the wizard back in time to immediately before the attack occurred and, having knowledge of the oncoming blow, grants the wizard an increase of +200 to their generic defensive strength (DS) as well as a comparable increase in maneuver defense. The base chance for this to occur is 10%, and can be increased by training in Elemental Mana Control. This spell is selfcast only.",
+  "messaging": "Start\nFor a moment, everything you hear and see echoes weirdly around you, but then everything seems normal again. Your personal temporal reality has been slightly offset from the true flow of time.\nEnd\nThis section has not been added yet; please add to it now!\nActivation\nA greater construct raises its massive foot and attempts to smash you!\nA hit!\nYour surroundings melt away as the air around you shivers with a large flux of mana. Abruptly, time wrenches violently to give you a second chance. This time, you're better prepared.\nA greater construct swings a massive arm at you!\nA clean miss.",
+  "art": "Spells/540.png"
+}

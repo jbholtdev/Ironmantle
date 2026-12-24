@@ -1,0 +1,12 @@
+{
+  "id": 1150,
+  "name": "Regeneration",
+  "circle": "Empath Base",
+  "type": "Healing",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Regeneration_(1150)",
+  "duration": "30 seconds",
+  "description": "The Regeneration spell surrounds the empath with a cocoon of energy that amplifies the body's healing process. When activated, the spell will heal the caster of all wounds, scars, and blood loss and continue to pulse the healing every 6 seconds. While active, the spell also provides a small amount of protection. The caster will take reduced damage from critical attacks, giving the empath a possible chance to survive. Without lore, the default protection is equivalent to \"heavily\" padded armor. With approximately 50 ranks of Mental Lore, Manipulation, it's up to \"masterfully\". Unlike armor, this is not randomized. The crit reduction from the spell stacks with armor padding. This spell can be activated while stunned, immobilized, or webbed by using the REGENERATE verb, but not if silenced or in Roundtime (RT). If the caster is on fire, such as when under the effects of Immolation (519), th",
+  "messaging": "Cast\nPoints of silvery light begin to flicker around Empath. They grow in number, swirling into a bright flash as his injuries heal to scars, then gradually fade completely. Dimming slowly, the light settles into a shimmering silver cocoon that surrounds him.\nUsing REGENERATE\n!PR>regenerate\nYou feel a gentle breath of fresh air brush across your face.\n!SP>\nPoints of silvery light begin to flicker around you. They grow in number, swirling into a bright flash as your injuries heal to scars, then gradually fade completely. Dimming slowly, the light settles into a shimmering silver cocoon that surrounds you.\nCritical padding\nThe silvery cocoon of light around you swells momentarily, softening the attack!\nPulse\nYour wounds begin to mend as the argent cocoon pulses with light.\nExpiration\nThe silvery cocoon of light around Empath flashes brightly, then dissolves into thousands of tiny lights before fading away.",
+  "art": "Spells/1150.png"
+}

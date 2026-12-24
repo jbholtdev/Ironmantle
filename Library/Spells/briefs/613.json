@@ -1,0 +1,11 @@
+{
+  "id": 613,
+  "name": "Self Control",
+  "circle": "Ranger Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Self_Control_(613)",
+  "description": "Self Control allows the caster to focus better. It provides a bonus of +20 to defensive strength and spiritual target defense. It also increases trap spotting and disarming, resistance to sheer fear-based attacks and aiming with a ranged weapon. the DS bonus increases by +1 for every two ranks in Ranger Base ranks above 13. the aiming bonus granted to archers and hurlers also increases with ranks. Target defense increases with training in Spiritual Lore, Blessings. Total DS bonus = 20 + trunc(600s ranks - 13)/2 The bonus for this spell is capped at the caster's level, or a maximum of 63. This spell is selfcast only.",
+  "messaging": "Start\nYou feel an aura of natural confidence surrounding you.\nEnd\nYou feel the aura of confidence leave you.",
+  "art": "Spells/613.png"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "vaespilon",
+  "name": "vaespilon",
+  "noun": "vaespilon",
+  "level": 93,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead",
+    "extraplanar"
+  ],
+  "zones": [
+    "The Rift"
+  ],
+  "terrain": ["rift"],
+  "carries": [
+    "a blackened wooden staff",
+    "a scorched black pendant",
+    "a twisted black ring",
+    "some decaying black robes",
+    "some rotting black robes"
+  ],
+  "look": "The vaespilon's features are so terribly deformed by death's ravages, her expression is one of almost comical surprise, until her smile widens into a grin that is a study in terror. The skin covering the walking corpse is mottled and stretched unevenly over the bones, and the surface ripples and bulges as if putrescence is bubbling underneath. The vaespilon hisses in glee as she moves, a wave of stench preceding her like an invisible assailant.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/vaespilon"
+}

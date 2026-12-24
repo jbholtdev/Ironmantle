@@ -1,0 +1,15 @@
+{
+  "id": 519,
+  "name": "Immolation",
+  "circle": "Major Elemental",
+  "type": "Attack",
+  "effect": "fire",
+  "wiki": "https://gswiki.play.net/Immolation_(519)",
+  "target": "Single individual",
+  "damage": "Hitpoint",
+  "critical": "Fire",
+  "duration": "Instantaneous",
+  "description": "Since mid-2015 there has been a considerable amount of development with Hot Summer Nights 2015, the Elemental Lore Review, and the Teleportation review. Pages with this banner have been affected by development and are in various stages of update progress, but not yet complete. This spell releases incredible destruction by fire when the target fails a warding roll. Affected targets are set on fire and take recurring damage. CHANNELing the spell increases effective warding margin when the caster has one or two open hands, but subjects the caster to 3 seconds of hard roundtime (RT) that cannot be negated. When the spell is EVOKEd, it acts as a disabler, dealing reduced damage but subjecting the target to RT. The evoke version costs 5 mana and incurs 2 seconds of cast roundtime.",
+  "messaging": ">cast master\nYou gesture at a ghoul master.\nWarding failed!\nBlaze chars a ghoul master's left arm. What's left is unusable.\nThe ghoul master's wooden shield falls to the ground.\nBurst of flames to right arm toasts skin to elbows.\nMinor burns to head. That hurt a bit.\nThe flames around a ghoul master continue to burn!\nA ghoul master pounds at you with its fist!\nBy amazing chance, you evade the attack!\nA ghoul master falls to the ground and rolls, trying to smother the flames that surround it.\nThe flames surrounding a ghoul master quickly die down.",
+  "art": "Spells/519.png"
+}

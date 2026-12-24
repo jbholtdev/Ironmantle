@@ -1,0 +1,14 @@
+{
+  "id": 716,
+  "name": "Pestilence",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "acid",
+  "wiki": "https://gswiki.play.net/Pestilence_(716)",
+  "target": "Single",
+  "damage": "Disintegration",
+  "duration": "Special",
+  "description": "Pestilence may be cast as a reactive defensive spell, or as an offensive warding spell. In both cases the target is infected and follow-up Damage Over Time (DoT) cycles occur. Due to sorcery being a hybrid of elemental and spiritual magic, the disease from either version can affect undead. The DoT effect lasts for 1-10 rounds, determined by the warding margin ÷ 10. Each round triggers every 6 seconds and deals concussion damage based upon how many rounds the effect will last along with a weak disintegration critical. The former starts strong and gets weaker over time. If a target is already under the DoT effect, the spell can still be directly cast via warding for the initial damage. If one is infected by Pestilence, Undisease (113) will remove the DoT effect. If a target has Disease Resistance (104) active, it will get a second chance to ward the spell.",
+  "messaging": "Initial cast\nYou trace an intricate sign that contorts in the air while forcefully invoking Pestilence...\nYour spell is ready.\nYou gesture.\nA cankerous ripple of vesicles temporarily disfigures your face and travels down your body, leaving a sickly green miasma as it disappears.\nSelf-cast version ending\nYou exhale the last of a virulent green mist.\nReactive flare effect (with follow-up damage cycles)\nA lesser minotaur swings a curved silvery white greataxe at you!\nA clean miss.\nYou exhale a virulent green mist toward a lesser minotaur, instantly infecting him. The lesser minotaur convulses violently!\nGroove etched into skin of chest and quickly fills with blood.\nThe lesser minotaur is stunned!\n{The following cycles are damage over time}\nBlast creates interesting designs on torso, but little damage.\nPatches of flesh removed from left hand.\nUnpleasant wound to right arm!\nFlesh painfully vaporized from side!\nThe virulent green mist surrounding a lesser minotaur disperses.\nCAST as a warding spell (with follow-up damage cycles)\nYou gesture at a krag dweller.\nWarding failed!\nYou exhale a virulent green mist toward a krag dweller, instantly infecting it. The krag dweller convulses violently!\nPortions of eye socket turned to fine powder!\nHow irritating!\n(Forcing stance down to guarded)\nEyebrow and eyelashes of left eye melted off.\nTrendy!\nSurface of left leg etched to little effect.\nA small, but painful slice of neck vanishes!\nPoor strike removes hair from head, but little else.",
+  "art": "Spells/716.png"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "relnak",
+  "name": "relnak",
+  "noun": "relnak",
+  "level": 3,
+  "family": "Reptilian",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Catacombs"
+  ],
+  "terrain": ["tunnels"],
+  "carries": [],
+  "look": "The relnak is a low-slung, wide-bodied reptile of the chameleon family. Only a few feet long, it is deceptively fast despite its girth. Its skin is scaly, rough, and a uniform charcoal grey, except for the flaring, spiny sail that stands erect on its back. Extending from its thick neck to nearly the tip of its flicking tail, the sail's charcoal grey is punctuated by evenly spaced iridescent blue spines which glow brightly when the relnak is agitated.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/relnak"
+}

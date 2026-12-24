@@ -1,0 +1,25 @@
+{
+  "id": "naisirc",
+  "name": "naisirc",
+  "noun": "naisirc",
+  "level": 75,
+  "family": "Ghost",
+  "body": "hybrid",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "The Rift"
+  ],
+  "terrain": ["rift"],
+  "carries": [],
+  "look": "A dense cloud of flickering green pinpoints slowly revolves just above the ground, its mass spiked fitfully with outbursts of static electricity. In the next heartbeat, features, a tremendous torso, then massive arms knotted with thick muscles claim form from the hypnotic vapor. The naisirc moves lithely, belying its mighty proportions. As the naisirc stares at you, making a curious whispering noise, the spheres of glittering motes comprising its eyes send off crackles of furious viridian energy.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/naisirc"
+}

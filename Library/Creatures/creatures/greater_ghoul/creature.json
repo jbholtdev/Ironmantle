@@ -1,0 +1,31 @@
+{
+  "id": "greater_ghoul",
+  "name": "greater ghoul",
+  "noun": "ghoul",
+  "level": 3,
+  "family": "Ghoul",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Glaise Cnoc Cemetery",
+    "The Citadel",
+    "The Graveyard",
+    "Vornavian Coast"
+  ],
+  "terrain": ["graveyard", "tunnels", "castle", "coast"],
+  "carries": [
+    "a short sword",
+    "some dry-rotted rags"
+  ],
+  "look": "Larger and meaner then its lesser brethren, the greater ghoul shambles along with filth-encrusted claws and ragged bits of decaying flesh hanging from sharp fangs in its decaying jaws. A few filthy bits of rotting cloth still cling to its diseased and festering body as it wanders dimly in search of more flesh.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/greater_ghoul"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "silverback_orc",
+  "name": "silverback orc",
+  "noun": "orc",
+  "level": 14,
+  "family": "Orc",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "High Plains"
+  ],
+  "terrain": ["snow"],
+  "carries": [
+    "a falchion",
+    "a leather breastplate",
+    "a silver falchion"
+  ],
+  "look": "Silver-flecked eyes match the garish silver stripe down the silverback orc's back. It stands a hearty six feet tall, with pale white skin. Were it not for the flecks of blood and bits of tattered flesh sticking to its skin, it mayhaps be attractive. Or perhaps not.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/silverback_orc"
+}

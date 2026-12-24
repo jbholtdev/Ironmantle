@@ -1,0 +1,30 @@
+{
+  "id": "spectral_triton_defender",
+  "name": "spectral triton defender",
+  "noun": "defender",
+  "level": 98,
+  "family": "Triton",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Ruined Temple"
+  ],
+  "terrain": ["temple", "coast"],
+  "carries": [
+    "a lackluster blue steel harpoon",
+    "a thick canvas sling",
+    "a bronze-bound large driftwood shield",
+    "a tarnished dark silver harpoon"
+  ],
+  "look": "The triton defender forges ahead on powerful legs, as if unaware of their lack of substance, while thick and ropey muscles bunch powerfully along her oddly translucent arms. The skin covering her squat ethereal frame is the color of bleached, dirty leather and seems to retain the clammy wetness of living amphibians. Sweeping behind her muscled limbs, a long tail floats after the creature like a recently abandoned child.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/spectral_triton_defender"
+}

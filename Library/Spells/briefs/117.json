@@ -1,0 +1,12 @@
+{
+  "id": 117,
+  "name": "Spirit Strike",
+  "circle": "Minor Spiritual",
+  "type": "Offensive",
+  "effect": "blade",
+  "wiki": "https://gswiki.play.net/Spirit_Strike_(117)",
+  "duration": "2 min or until next attack",
+  "description": "Spirit Strike calls upon the spiritual forces to provide guidance for a brief period of time to increase the casters attack. If an attack is not made within 120 seconds, the spell will expire. It provides a base bonus of +75 to physical, ranged and bolt spell attack strength. If making multiple attacks at once, such as when using Multi-Strike or Two Weapon Combat, the AS bonus only applies to the first attack made. This spell is commonly available from blue crystals in the treasure system.",
+  "messaging": "Cast\nAn invisible force guides you.\nExpiration\nThe guiding force leaves you.\nReactivation w. Lore\nThe invisible force draws back to guide you once more.",
+  "art": "Spells/117.png"
+}

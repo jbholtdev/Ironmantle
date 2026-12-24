@@ -1,0 +1,29 @@
+{
+  "id": "putrefied_citadel_herald",
+  "name": "putrefied citadel herald",
+  "noun": "herald",
+  "level": 60,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "The Citadel"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [
+    "a polished red steel Hammer of Kai",
+    "an elongated star-topped runestaff",
+    "some worn dark opulent leather robes"
+  ],
+  "look": "Maggots crawl and writhe in the eye sockets of a putrefied Citadel herald. Replete in immaculate costume, the herald stands stiffly with an expression of disdain on her withered face of grey putrified skin. A large signet ring graces one of her two large wrinkled hands patiently folded one over the other. A polished, leather scroll case hangs at the herald's side, embossed with a large letter \"E.\"",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/putrefied_citadel_herald"
+}

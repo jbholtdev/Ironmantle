@@ -1,0 +1,25 @@
+{
+  "id": "siren_lizard",
+  "name": "siren lizard",
+  "noun": "lizard",
+  "level": 42,
+  "family": "Reptilian",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Fhorian Village"
+  ],
+  "terrain": ["town", "jungle"],
+  "carries": [],
+  "look": "The siren lizard has multicolored pastel skin which appears to be rather scaly, a long, blunt snout, sharp teeth, and a swiftly moving tail.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/siren_lizard"
+}

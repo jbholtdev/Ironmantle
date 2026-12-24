@@ -1,0 +1,29 @@
+{
+  "id": "night_mare",
+  "name": "night mare",
+  "noun": "mare",
+  "level": 43,
+  "family": "Equine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "corporeal undead",
+    "boss"
+  ],
+  "zones": [
+    "Shadow Valley"
+  ],
+  "terrain": ["desert", "tunnels"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye"
+  ],
+  "look": "Eyes glowing green with the hatred of the dead, the night mare's stare bores right through you. A magnificently beautiful equine, the night mare seems to be bathed in a deep green glow that tosses roiling shadows across her coat. Upon closer inspection, shadows can be seen that roil and crawl across its coat much like the nightmares that keep many awake at night. It is said that gazing upon a nightmare for too long will induce waking nightmares that are difficult to shake off.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/night_mare"
+}

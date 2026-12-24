@@ -1,0 +1,13 @@
+{
+  "id": 512,
+  "name": "Cold Snap",
+  "circle": "Major Elemental",
+  "type": "Attack",
+  "effect": "ice",
+  "wiki": "https://gswiki.play.net/Cold_Snap_(512)",
+  "target": "Multi-target",
+  "duration": "Standard",
+  "description": "Cold Snap is a multi-target warding spell that partially encases targets in ice, inflicting the rooted status effect. This causes a target to have -50 melee AS, -25 ranged AS, -25 DS, and be unable to initiate maneuvers. If cast a second time against targets that are already affected, the spell completely freezes them, inflicting the immobilized status effect and refreshing the duration. Cold Snap has standard multi-target disabling spell targeting and so will prefer targets that have not yet been rooted. However, if it is cast using CHANNEL, it will first seek out already rooted targets to freeze them. If a target is drenched from Minor Water (903 or 518) soaking, or if the spell is cast in a watery room, the affected target(s) suffer -25 penalty to Target Defense (TD). Targets fully frozen in ice will have a chance, based on Elemental Lore, Water, to shatter when an applicable bolt spe",
+  "messaging": "A blubbery humpbacked merrow raises one ill-made limb to point at you!\nAn airy mist rolls into the area, carrying a harsh chill with it.\nWarding failed!\nA blubbery humpbacked merrow's appearance of sharpened focus fades.\nThe mist leaves your lower half encased in a thick block of ice.",
+  "art": "Spells/512.png"
+}

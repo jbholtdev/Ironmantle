@@ -1,0 +1,11 @@
+{
+  "id": 1225,
+  "name": "Mindwipe",
+  "circle": "Minor Mental",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Mindwipe_(1225)",
+  "target": "Mass",
+  "description": "AOE/Multi-target spells underwent a revamp in December 2020. Until this article is updated, be sure to read the saved posts Mindwipe is a difficult-to-defend warding spell, with successes reducing the target's effective level. Dropping in level implicitly reduces a target's AS/DS/CS/TD values as well as any directly level-based checks. This spell will have a 20 TD pushdown for the mass version and a 30 TD pushdown for the single-target version. The mass version can hit 3 creatures + 1 for every 50 MMC skill bonus. A failed warding results in a 30 second debuff to the creature target’s level based on warding margin. A single target version of the spell may be cast for 5 mana, while the multiple-target version costs 10 mana. The drop in level will not affect experience or treasure.",
+  "art": "Spells/1225.png"
+}

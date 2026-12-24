@@ -1,0 +1,29 @@
+{
+  "id": "death_dirge",
+  "name": "death dirge",
+  "noun": "dirge",
+  "level": 9,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Plains of Bone",
+    "Vornavian Coast",
+    "The Graveyard"
+  ],
+  "terrain": ["graveyard", "coast", "desert", "forest"],
+  "carries": [
+    "a black scimitar"
+  ],
+  "look": "Defender of a battleground long lost in the terrain, the death dirge still maintains its post relentlessly, battling all that would attempt to invade its position. All that seems to remain in its consciousness are the orders to repel all who enter, a task it executes with single-minded fury.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/death_dirge"
+}

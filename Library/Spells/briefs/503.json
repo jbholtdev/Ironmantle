@@ -1,0 +1,11 @@
+{
+  "id": 503,
+  "name": "Thurfel's Ward",
+  "circle": "Major Elemental",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Thurfel%27s_Ward_(503)",
+  "description": "Thurfel's Ward is a defensive enhancement spell. It provides a base bonus of +20 to defensive strength. For each rank of Major Elemental spells known: the duration of the spell is extended by 60 seconds from its base duration. the DS bonus is increased by +1 for every 4 ranks known over 503 when selfcast. The DS bonus is capped at the caster's level. DS increase = [20 + ((Major Elemental Spell Ranks - 3) ÷ 4)] The DS bonus at 100 Major Elemental Spell Ranks is 44.",
+  "messaging": "The visible colors shown in the messaging depend on one's elemental attunement. If no attunement is chosen, or if it is set at random, a random color will display.\nInitial cast\nGlowing specks of <color> energy begin to spin around you.\nInitial cast (lightning attunement)\nGlowing specks of sparkling silver energy begin to spin around you.\nInitial cast (fire attunement)\nGlowing specks of light red energy begin to spin around you.\nInitial cast (water attunement)\nGlowing specks of deep blue energy begin to spin around you\nInitial cast (earth attunement)\nGlowing specks of dark brown energy begin to spin around you.\nInitial cast (air attunement)\nGlowing specks of translucent white energy begin to spin around you.\nWearing off\nThe glowing specks of energy surrounding you suddenly shoot off in all directions, then quickly fade away.",
+  "art": "Spells/503.png"
+}

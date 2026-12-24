@@ -1,0 +1,25 @@
+{
+  "id": "grisly_corpse_hulk",
+  "name": "grisly corpse hulk",
+  "noun": "hulk",
+  "level": 55,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 8,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Crawling Shore"
+  ],
+  "terrain": ["coast", "cave"],
+  "carries": [],
+  "look": "A grisly corpse hulk is a collection of corpse parts roughly arranged into a humanoid form within a handspan of a giant's height. Milky pinkish fluid drips from the uneven stitches that hold its body together. Its eyes are tiny and appear piggish in such an oversized head. They hold only a rudimentary spark of intellect. Appraisal: The corpse hulk is large in size, about eight feet high in its current state.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/grisly_corpse_hulk"
+}

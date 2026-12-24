@@ -1,0 +1,33 @@
+{
+  "id": "forest_bendith",
+  "name": "forest bendith",
+  "noun": "bendith",
+  "level": 40,
+  "family": "Fey",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Gyldemar Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [
+    "a braided vine necklace",
+    "a morning star",
+    "a rusted metal helm",
+    "a scimitar",
+    "a small cracked wooden shield",
+    "a stained leather helm",
+    "a warped wooden shield"
+  ],
+  "look": "Short and stumpy with pale yellowish skin, the forest bendith is hunched and her body is covered with greenish mosses of varying thickness. Imbedded into the soft flesh of her bulbous head are a pair of watery purple eyes which peer forth with a sense of malignant inquisitiveness. An odor of damp mold and rotting vegetation seems to hang about the diminutive being.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/forest_bendith"
+}

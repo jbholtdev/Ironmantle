@@ -1,0 +1,29 @@
+{
+  "id": "stone_mastiff",
+  "name": "stone mastiff",
+  "noun": "mastiff",
+  "level": 62,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "magical"
+  ],
+  "zones": [
+    "Stone Valley"
+  ],
+  "terrain": ["mountain", "cave"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye"
+  ],
+  "look": "The stone mastiff is a huge grey dog that seems to be formed of living stone. The mastiff is rectangular in shape, and the length of the mastiff from forechest to rear is around five feet. Massive and heavy boned, with a powerful muscle structure, this stone mastiff presents a formidable foe.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/stone_mastiff"
+}

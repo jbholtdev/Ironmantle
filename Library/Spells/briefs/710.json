@@ -1,0 +1,15 @@
+{
+  "id": 710,
+  "name": "Energy Maelstrom",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "wind",
+  "wiki": "https://gswiki.play.net/Energy_Maelstrom_(710)",
+  "target": "Room or Single",
+  "damage": "Hitpoint",
+  "critical": "Crush, Lightning, Impact",
+  "duration": "Instantaneous",
+  "description": "Energy Maelstrom has two versions that create either a \"raging tempest\" in the area or a \"tightly focused tempest\" on a single target. This causes several cycles of atmospheric abnormalities to pummel its victim(s). Storms start damage cycles 2 seconds after the initial cast, performing an SMRv2 based attack. The elemental damage type of the cycle is random, with character attunement to an element providing a higher chance for that element to be chosen.",
+  "messaging": "A stiff breeze begins to swirl around you. [initial messaging]\nThe winds swirl and intensify all around you, but you remain safely in the calm at the eye of the storm. [buildup cycle]\nViolent winds rip through the area! [damage cycle: impact]\nBrilliant flashes of lightning surround you! [damage cycle: lightning]\nLarge hailstones whip through the area! [damage cycle: crush]\nThe vortex of wind begins to weaken. [powerdown cycle]\nThe storm subsides and the air is calm again. [end messaging]",
+  "art": "Spells/710.png"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "treekin_sapling",
+  "name": "treekin sapling",
+  "noun": "sapling",
+  "level": null,
+  "family": null,
+  "body": "plant",
+  "body_is_a_guess": true,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [],
+  "terrain": [],
+  "carries": [],
+  "look": "Standing approximately five feet tall, this relatively mature sapling sways menacingly before you. Lambent yellow eyes and thick leg-shaped roots make it clear that this is no ordinary tree. Leaves cover the sapling from head to trunk, with two arm-shaped branches protruding from the canopy.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/treekin_sapling"
+}

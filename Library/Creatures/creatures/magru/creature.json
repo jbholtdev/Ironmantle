@@ -1,0 +1,23 @@
+{
+  "id": "magru",
+  "name": "magru",
+  "noun": "magru",
+  "level": 37,
+  "family": "Globoid",
+  "body": "blob",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "The Broken Lands"
+  ],
+  "terrain": ["desert", "temple", "cave"],
+  "carries": [],
+  "look": "The magru appears to be a huge, gelatinous red lump that pulses, swelling and shrinking slightly with a hypnotic rhythm. Its skin glistens with a dark, disgusting ooze.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/magru"
+}

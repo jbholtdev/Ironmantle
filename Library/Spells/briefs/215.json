@@ -1,0 +1,11 @@
+{
+  "id": 215,
+  "name": "Heroism",
+  "circle": "Major Spiritual",
+  "type": "Offensive",
+  "effect": "blade",
+  "wiki": "https://gswiki.play.net/Heroism_(215)",
+  "description": "Heroism draws additional fortitude from the surrounding lesser spirits. This serves to bolster the caster's courage and confidence, thus improving the caster's combat effectiveness. The spell also helps to bring the caster's mind and body into focus, allowing the caster to recover from both physical and mental fatigue at a faster rate. Heroism provides a base bonus of +25 to both physical attack strength, and bolt attack strength and +1 regeneration to both mana (MP) and health point (HP) every minute. The caster also gains 3 phantom levels against sheer fear attacks and an increase to the user's defense against a standard maneuver roll if the maneuver is able to be evaded. This spell is selfcast only.",
+  "messaging": "Start\nA brilliant aura surrounds you and sinks into your skin. You feel charged with extra vitality.\nEnd\nThe brilliant aura fades away from you.",
+  "art": "Spells/215.png"
+}

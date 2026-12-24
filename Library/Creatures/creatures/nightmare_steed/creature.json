@@ -1,0 +1,26 @@
+{
+  "id": "nightmare_steed",
+  "name": "nightmare steed",
+  "noun": "steed",
+  "level": 55,
+  "family": "Equine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Darkstone Castle",
+    "The Broken Lands"
+  ],
+  "terrain": ["castle", "desert", "temple", "cave"],
+  "carries": [],
+  "look": "The mighty nightmare steed stands defiantly at all around it staring blankly with cold rage, filled with malice and a clear desire to rend flesh from limb to limb. It has midnight black hair and a silky silver mane with occasional black streaks. The eyes of a nightmare steed shine with a brilliant red glow that never are seen to blink very often, if at all.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/nightmare_steed"
+}

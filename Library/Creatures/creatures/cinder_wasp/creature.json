@@ -1,0 +1,29 @@
+{
+  "id": "cinder_wasp",
+  "name": "cinder wasp",
+  "noun": "wasp",
+  "level": 46,
+  "family": "Wasp",
+  "body": "insect",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Volcano"
+  ],
+  "terrain": ["volcano"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a completely severed left leg"
+  ],
+  "look": "With a body length of nearly 1 foot, and a wingspan of 18 inches, a cinder wasp is without a doubt, the biggest wasp to be seen. The body is black with irridescent blue highlights. The wings are like soap bubbles, clear with rainbows of color shimmering across them. Large redly glowing compound eyes and a stinger large enough to make a nasty stiletto give this creature a distinctly threatening appearance.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/cinder_wasp"
+}

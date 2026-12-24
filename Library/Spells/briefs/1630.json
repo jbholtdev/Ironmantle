@@ -1,0 +1,15 @@
+{
+  "id": 1630,
+  "name": "Judgment",
+  "circle": "Paladin Base",
+  "type": "Attack",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Judgment_(1630)",
+  "target": "Multi-Target",
+  "damage": "Hitpoint",
+  "critical": "Holy",
+  "duration": "Instant",
+  "description": "Judgment, a powerful spell based on Casting Strength (CS), has the ability to strike multiple enemies with damage appropriate for the patron deity, and the spell will potentially force them to kneel or make them Staggered. A paladin is faced with many trials throughout her life which may force her to judge the condemned. Casting this spell, the paladin calls out to her patron for aid in assisting with the punishment of the unworthy, which results in the manifestation of the deity's influence. This focus serves as a conduit through the paladin, temporarily giving her the ability to punish as she sees fit.",
+  "messaging": "Arkati/Spirit\nMessaging\nPantheon of Liabo\nCharl\nYou briefly close your eyes, and the very air behind you ripples like a storm-ravaged ocean. A faint emerald light builds up and emanates from your hand before it takes the shape of an ethereal trident!\nA chain of lightning erupts from the tip of the ethereal trident, striking TARGET!\nThe ethereal trident dissolves into a spray of seawater.\nThis section has not been added yet; please add to it now!\nCholen\nYou briefly close your eyes, and a cloud of confetti rains down on you from above. A faint crimson light builds up and emanates from your hand before it takes the shape of an ethereal lute!\nA strum of crimson notes float out from the strings of the ethereal lute, striking TARGET!\nThe ethereal lute strikes a sharp cord and crumbles.\nCASTER briefly closes his eyes, and a cloud of confetti rains down on him from above. A faint crimson light builds up and emanates from CASTER's hand before it takes the shape of an ethereal lute, and CASTER thrusts it forward!\nEonak\nYou briefly close your eyes, and the repeated sound of metal striking metal rings out in the air around you. A faint golden light builds up and emanates from your hand before it takes the shape of an ethereal forging hammer!\nA shockwave of golden energy ripples out from the head of the ethereal forging hammer, striking TARGET!\nThe ethereal forging hammer fizzles into a puff of smoke.\nImaera",
+  "art": "Spells/1630.png"
+}

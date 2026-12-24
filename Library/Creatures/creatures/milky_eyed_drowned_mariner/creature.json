@@ -1,0 +1,25 @@
+{
+  "id": "milky_eyed_drowned_mariner",
+  "name": "milky-eyed drowned mariner",
+  "noun": "mariner",
+  "level": 106,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": true,
+  "size": null,
+  "height_ft": null,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "undead"
+  ],
+  "zones": [
+    "Sailor's Grief"
+  ],
+  "terrain": ["coast"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/milky-eyed_drowned_mariner"
+}

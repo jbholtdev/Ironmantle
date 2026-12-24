@@ -1,0 +1,32 @@
+{
+  "id": "spectral_lord",
+  "name": "spectral lord",
+  "noun": "lord",
+  "level": 36,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Wraithenmist"
+  ],
+  "terrain": ["darkwood"],
+  "carries": [
+    "a battered",
+    "a black steel ball & chain",
+    "a modwir hafted morning star",
+    "a reinforced shield",
+    "a rotting leather breastplate",
+    "some rusted double chain"
+  ],
+  "look": "But a shade of its original self, the spectral lord is a dim and flickering image of a noble. Sharp, hawk-like features, and narrowed brilliant eyes give the appearance of a keen intellect. Worn and rotting gear hangs from its body, deteriorating from centuries of disuse.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/spectral_lord"
+}

@@ -1,0 +1,315 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Ironmantle.Services;
+
+namespace Ironmantle.Models;
+
+public sealed class DockGroup
+{
+    public List<string> Tabs { get; set; } = [];
+
+    public string Active { get; set; } = string.Empty;
+
+    /// <summary>Height set by the user, or null to size to content or fill.</summary>
+    public double? Height { get; set; }
+
+    public bool Shut { get; set; }
+
+    /// <summary>Sits to the right of the group before it, sharing its row, instead of below it.</summary>
+    public bool Beside { get; set; }
+
+    /// <summary>How much of a shared row's width it gets, compared with its neighbours.</summary>
+    public double Share { get; set; } = 1;
+
+    public static DockGroup Of(params string[] tabs) => new() { Tabs = [.. tabs], Active = tabs[0] };
+
+    public static DockGroup Sized(double height, params string[] tabs)
+    {
+        var group = Of(tabs);
+        group.Height = height;
+        return group;
+    }
+}
+
+public sealed class FloatBounds
+{
+    public int X { get; set; }
+
+    public int Y { get; set; }
+
+    public double Width { get; set; }
+
+    public double Height { get; set; }
+}
+
+public sealed class DockLayout
+{
+    public List<DockGroup> Left { get; set; } = [];
+
+    public List<DockGroup> Center { get; set; } = [];
+
+    public List<DockGroup> Right { get; set; } = [];
+
+    public double LeftWidth { get; set; } = 252;
+
+    public double RightWidth { get; set; } = 262;
+
+    public bool HideLeft { get; set; }
+
+    public bool HideRight { get; set; }
+
+    public Dictionary<string, FloatBounds> Floating { get; set; } = [];
+
+    [JsonIgnore]
+    public IEnumerable<List<DockGroup>> Zones => [Left, Center, Right];
+
+    public bool Contains(string id) =>
+        Floating.ContainsKey(id) || Zones.Any(zone => zone.Any(group => group.Tabs.Contains(id)));
+
+    /// <summary>Takes a panel out of every group, dropping groups it leaves empty.</summary>
+    public void Remove(string id)
+    {
+        Floating.Remove(id);
+        foreach (var zone in Zones)
+        {
+            foreach (var group in zone)
+            {
+                var index = group.Tabs.IndexOf(id);
+                if (index < 0)
+                {
+                    continue;
+                }
+
+                group.Tabs.RemoveAt(index);
+                if (group.Active == id)
+                {
+                    group.Active = group.Tabs.Count == 0 ? string.Empty : group.Tabs[Math.Min(index, group.Tabs.Count - 1)];
+                }
+            }
+
+            DropEmpty(zone);
+        }
+    }
+
+    /// <summary>Takes out groups with nothing in them. If one led a shared row, the next takes over its place and height.</summary>
+    internal static void DropEmpty(List<DockGroup> zone)
+    {
+        for (var i = zone.Count - 1; i >= 0; i--)
+        {
+            if (zone[i]?.Tabs is { Count: > 0 })
+            {
+                continue;
+            }
+
+            if (zone[i] is { Beside: false } first && i + 1 < zone.Count && zone[i + 1].Beside)
+            {
+                zone[i + 1].Beside = false;
+                zone[i + 1].Height = first.Height;
+            }
+
+            zone.RemoveAt(i);
+        }
+
+        if (zone.Count > 0)
+        {
+            zone[0].Beside = false;
+        }
+    }
+
+    public static DockLayout Preset(string name) => name switch
+    {
+        "twodocks" => new DockLayout
+        {
+            LeftWidth = 226,
+            RightWidth = 236,
+            Left =
+            [
+                DockGroup.Of("mind"), DockGroup.Of("stance"), DockGroup.Of("enc"), DockGroup.Of("chips"),
+                DockGroup.Of("hands"), DockGroup.Of("body"), DockGroup.Sized(209, "effects", "buffs"),
+                DockGroup.Of("cool"), DockGroup.Of("xp"), DockGroup.Of("bounty", "loot"), DockGroup.Of("map", "room")
+            ],
+            Center = [DockGroup.Of("story", "speech", "familiar")],
+            Right =
+            [
+                DockGroup.Sized(320, "board"), DockGroup.Of("actions"),
+                DockGroup.Of("thoughts", "arrivals", "deaths"), DockGroup.Of("notes", "log")
+            ]
+        },
+        "rightdock" => new DockLayout
+        {
+            Center = [DockGroup.Sized(190, "thoughts", "speech", "arrivals", "deaths"), DockGroup.Of("story", "familiar")],
+            Right =
+            [
+                DockGroup.Of("mind"), DockGroup.Of("stance"), DockGroup.Of("enc"), DockGroup.Of("chips"),
+                DockGroup.Of("hands"), DockGroup.Sized(260, "board"), DockGroup.Of("actions"),
+                DockGroup.Sized(209, "effects", "buffs"), DockGroup.Of("cool"),
+                DockGroup.Of("body", "xp", "bounty", "loot"), DockGroup.Of("map", "room", "log")
+            ]
+        },
+        _ => new DockLayout
+        {
+            Left =
+            [
+                DockGroup.Of("mind"), DockGroup.Of("stance"), DockGroup.Of("enc"), DockGroup.Of("chips"),
+                DockGroup.Of("hands"), DockGroup.Of("body"), DockGroup.Sized(209, "effects", "buffs"),
+                DockGroup.Of("cool"), DockGroup.Of("board"), DockGroup.Of("actions"),
+                DockGroup.Sized(190, "map", "room", "loot", "xp")
+            ],
+            Center = [DockGroup.Of("story", "thoughts", "speech", "bounty", "arrivals", "deaths", "log")]
+        }
+    };
+}
+
+public sealed class HotButton
+{
+    public string Name { get; set; } = string.Empty;
+
+    public string Command { get; set; } = string.Empty;
+}
+
+/// <summary>Everything about the HUD that is remembered for one character.</summary>
+public sealed class HudSettings
+{
+    public const int ButtonCount = 10;
+
+    private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
+
+    public DockLayout Layout { get; set; } = DockLayout.Preset("leftdock");
+
+    public string Figure { get; set; } = "male";
+
+    /// <summary>What the game says this character is, male or female. Empty until it has been asked.</summary>
+    public string Sex { get; set; } = string.Empty;
+
+    /// <summary>Your picture in the Battlefield panel, as "class/variant". Empty until you pick one.</summary>
+    public string Look { get; set; } = string.Empty;
+
+    /// <summary>Double-clicking a room on the map walks there.</summary>
+    public bool MapTravel { get; set; } = true;
+
+    /// <summary>Leaves familiars, spirits, pets and shopkeepers out of the Battlefield panel.</summary>
+    public bool HideFriendlies { get; set; } = true;
+
+    /// <summary>Shuts the list of quests you could take, in the Quests panel.</summary>
+    public bool HideOfferedQuests { get; set; }
+
+    public double StorySize { get; set; } = 14;
+
+    public string Notes { get; set; } = string.Empty;
+
+    public List<HotButton> Buttons { get; set; } =
+    [
+        new() { Name = "Attack", Command = "attack" },
+        new() { Name = "Random target", Command = "target random" },
+        new() { Name = "Ambush", Command = "ambush" },
+        new() { Name = "Search", Command = "search" },
+        new() { Name = "Skin", Command = "skin" },
+        new() { Name = "Loot", Command = "loot room" }
+    ];
+
+    private static string PathFor(string? character)
+    {
+        var name = string.IsNullOrWhiteSpace(character) ? "_default" : character.Trim().ToLowerInvariant();
+        name = string.Concat(name.Where(ch => !Path.GetInvalidFileNameChars().Contains(ch)));
+        return Path.Combine(AppPaths.Root, "hud", name + ".json");
+    }
+
+    /// <summary>Loads a character's HUD, falling back to the shared default for a new character.</summary>
+    public static HudSettings Load(string? character)
+    {
+        foreach (var path in new[] { PathFor(character), PathFor(null) }.Distinct())
+        {
+            if (!File.Exists(path))
+            {
+                continue;
+            }
+
+            try
+            {
+                if (JsonSerializer.Deserialize<HudSettings>(File.ReadAllText(path), Options) is { } loaded)
+                {
+                    return loaded.Repair();
+                }
+            }
+            catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
+            {
+                // Keep the unreadable file so nothing the user made is lost.
+                try
+                {
+                    File.Copy(path, path + ".bad", overwrite: true);
+                }
+                catch (IOException)
+                {
+                }
+            }
+        }
+
+        return new HudSettings().Repair();
+    }
+
+    public void Save(string? character)
+    {
+        var path = PathFor(character);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        var temp = path + "." + Environment.ProcessId + ".tmp";
+        File.WriteAllText(temp, JsonSerializer.Serialize(this, Options));
+        File.Move(temp, path, overwrite: true);
+    }
+
+    private HudSettings Repair()
+    {
+        Buttons ??= [];
+        while (Buttons.Count < ButtonCount)
+        {
+            Buttons.Add(new HotButton());
+        }
+
+        Layout ??= DockLayout.Preset("leftdock");
+        foreach (var zone in Layout.Zones)
+        {
+            DockLayout.DropEmpty(zone);
+            foreach (var group in zone)
+            {
+                group.Share = group.Share is > 0.01 and < 100 ? group.Share : 1;
+            }
+
+            foreach (var group in zone.Where(group => !group.Tabs.Contains(group.Active)))
+            {
+                group.Active = group.Tabs[0];
+            }
+        }
+
+        // Society tasks are part of the Quests panel now, which keeps the bounty panel's id.
+        if (Layout.Contains("society"))
+        {
+            var alone = !Layout.Contains("bounty");
+            if (alone)
+            {
+                foreach (var group in Layout.Zones.SelectMany(zone => zone).Where(group => group.Tabs.Contains("society")))
+                {
+                    group.Tabs[group.Tabs.IndexOf("society")] = "bounty";
+                    group.Active = group.Active == "society" ? "bounty" : group.Active;
+                }
+
+                if (Layout.Floating.Remove("society", out var bounds))
+                {
+                    Layout.Floating["bounty"] = bounds;
+                }
+            }
+
+            Layout.Remove("society");
+        }
+
+        if (!Layout.Contains("story"))
+        {
+            Layout.Center.Insert(0, DockGroup.Of("story"));
+        }
+
+        StorySize = Math.Clamp(StorySize, 11, 20);
+        return this;
+    }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "twisted_being",
+  "name": "twisted being",
+  "noun": "being",
+  "level": 82,
+  "family": "Chimeric",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Old Ta'Faendryl"
+  ],
+  "terrain": ["temple", "forest", "tunnels"],
+  "carries": [],
+  "look": "The twisted being is a twisted amalgamation of flesh and other, less mentionable things. The chalky white skin of this being is rough and pebbly, similar to a reptile's. Two beady black eyes peer out from a snake-shaped head that is topped with a twisted, spiked crest which runs all the way down the being's spine and along its whip-like tail. Row upon row of deadly, razor-sharp teeth fill the being's mouth, and saliva drips from its thick purple tongue.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/twisted_being"
+}

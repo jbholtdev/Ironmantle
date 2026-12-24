@@ -1,0 +1,29 @@
+{
+  "id": "vapor_hound",
+  "name": "vapor hound",
+  "noun": "hound",
+  "level": 24,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Stormpeak"
+  ],
+  "terrain": ["mountain", "cave"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a completely severed right foreleg"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/vapor_hound"
+}

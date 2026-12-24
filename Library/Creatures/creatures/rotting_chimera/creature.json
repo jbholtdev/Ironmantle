@@ -1,0 +1,25 @@
+{
+  "id": "rotting_chimera",
+  "name": "rotting chimera",
+  "noun": "chimera",
+  "level": 46,
+  "family": "Chimeric",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 4,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Marsh Keep"
+  ],
+  "terrain": ["castle", "swamp"],
+  "carries": [],
+  "look": "The twisted and confused form of the rotting chimera is a testament to the sacrilege of mortals trying to wield the power of the gods. While its body looks to be primarily formed of a huge jaguar carcass, the degraded nature of the chimera does little to hide the disfigured appearance of a creature crafted from the parts of many beasts. Scales disperse into ragged patches of fur that thin out into dangling flesh. An enormous humanoid arm extends from one of the front shoulder blades of the beast while beneath it, her four legs are borrowed appendages from as many species. A huge scorpion tail rises high from the rear of the chimera, ready to strike. Sorrow-ridden eyes, one slitted, the other round, gaze into the distance as an uneven tempo of labored wheezing fills the fetid air. There are two types of rotting chimera. The above description is for the chimeras that have scorpion tails. For the webbing chimeras, the \"A huge scorpion tail rises high from the rear of the chimera, ready to strike.\" line is replaced with: The swollen abdomen of a mammoth arachnid has been grafted to the hind-quarters of the the chimera.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/rotting_chimera"
+}

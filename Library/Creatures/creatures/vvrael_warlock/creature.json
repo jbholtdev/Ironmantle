@@ -1,0 +1,33 @@
+{
+  "id": "vvrael_warlock",
+  "name": "Vvrael warlock",
+  "noun": "warlock",
+  "level": 84,
+  "family": "Vvrael",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "extraplanar",
+    "anti mana",
+    "boss"
+  ],
+  "zones": [
+    "The Rift"
+  ],
+  "terrain": ["rift"],
+  "carries": [
+    "a midnight black longsword",
+    "a midnight black ora choker",
+    "a midnight black spiked whip",
+    "a midnight black tower shield",
+    "some flowing midnight-black robes"
+  ],
+  "look": "The Vvrael warlock's figure is tall and thin, with stark proportions that call to mind sharp, unforgiving angles. His features are stoic, however the eyes held in that pale, rigidly handsome face are full of fury and malignant intent. The creature seems to move in slow motion, each gesture full of drama and elegance. But the appearance of languid grace is insubstantial. Experience soon dispells this illusion and reveals the true nature of this enemy, whose movements are both lightning quick and deadly.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/vvrael_warlock"
+}

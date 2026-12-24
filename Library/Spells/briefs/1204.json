@@ -1,0 +1,11 @@
+{
+  "id": 1204,
+  "name": "Foresight",
+  "circle": "Minor Mental",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Foresight_(1204)",
+  "description": "Foresight will bestow upon the target the ability to see visions of the future, thereby, enabling him/her to anticipate incoming attacks. This special ability translates into a bonus of +10 to physical Defensive Strength (DS).",
+  "messaging": "Situation\nPerspective\nMessaging\nInitial Cast\nFirst Person\nOpening your mind's eye to the progression of time, a myriad of possible future events fills your consciousness.\nThird Person\nEyes widening momentarily, <Person> gazes into the distance before adopting a thoughtful expression.\nWearing Off\nLike sand through an hourglass, your visions of the future slip away and fade from your mind.\n<Person> takes a deep breath, blinking a couple of times before resuming a calm expression.\nDeath\nA silver light faintly flickers around <Person>, then fades.\nExternal Links:\nMinor Mental Spell Circle: Foresight, on Play.net",
+  "art": "Spells/1204.png"
+}

@@ -1,0 +1,15 @@
+{
+  "id": 505,
+  "name": "Hand of Tonis",
+  "circle": "Major Elemental",
+  "type": "Attack",
+  "effect": "wind",
+  "wiki": "https://gswiki.play.net/Hand_of_Tonis_(505)",
+  "target": "Single",
+  "damage": "Hitpoint (Bolt)",
+  "critical": "Unbalance (Bolt)",
+  "duration": "5s + 1s per 2 warding failed",
+  "description": "Hand of Tonis is named after Tonis, the Arkati of speed, travel and thieves. There are two versions of this spell: an SMR attack which attempts to stun a target by stealing its breath, and bolt spell, which uses the Spell Aiming skill and becomes available with 20 ranks Elemental Lore, Air training. This second version, commonly referred to as Tonis Bolt, hurls a churning bolt of air at the target and is activated using EVOKE. The stun roundtime is determined by the endroll success margin. Stun RT (in seconds) = (ER - 100) ÷ 2.",
+  "messaging": "This section has not been added yet; please add to it now!",
+  "art": "Spells/505.png"
+}

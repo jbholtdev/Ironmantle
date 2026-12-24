@@ -1,0 +1,15 @@
+{
+  "id": 302,
+  "name": "Smite/Bane",
+  "circle": "Cleric Base",
+  "type": "Attack",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Bane_(302)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Plasma",
+  "duration": "Instantaneous",
+  "description": "This article is about the spell smite/bane. For \"creature/type bane\" items, see bane weapon. Depending on the deity a cleric worships, the cleric will receive either the spell Smite or the spell Bane. Both spells inflict damage on a host's body, with plasma flares that induce further harm. Smite's effectiveness leans toward the old ways of the clerics. It is a very powerful spell to be used upon the undead. Bane's effectiveness leans toward a darkened path of sorcery, and its power lies in harming the living. Specifically, on the CONVERT (verb) list, the upper half of Major Arkati/Spirit and Lesser Arkati/Spirit are Smite, and the lower half are Bane. Clerics who have not yet chosen a deity or are converted to Other/999 via CONVERT use Smite by default. Smite/Bane deals damage in two cycles. The first cycle deals hitpoint damage and has a maximum of 45 for a non-infused cast. The second ",
+  "messaging": "The following messaging with corresponding endrolls is based on CASTing or CHANNELing with no open hand. The endroll/messaging relationship changes when phantom endrolls are added to the attack. For example, channeling from guarded adds five phantom endrolls. These additional endrolls will change the endroll/messaging relationship. The smite messaging corresponding to a +101 endroll will shift from 'Tiny filaments of blue-white energy' to 'A scintilla of blue-white energy'.\nSmite Damage Messaging\nEndroll\nMessage\n101 - 105\nTiny filaments of blue-white energy pierce a <target>, lightly agitating a <target>'s skin.\n106 - 110\nA scintilla of blue-white energy slightly agitates a <target>.\n111 - 115\nSmall globes of blue-white energy crash into a <target>, causing small bruises to form.\n116 - 130\nPrismatic shards of blue-white energy shatter against a <target>, inflicting moderate wounds.\n131 - 145\nA pinpoint of blue-white energy traces its way along a <target>'s skin, leaving a blackened line in its wake.\n146 - 160\nA cascade of blue-white energy waves buffets a <target>.\n161 - 175\nAn explosion of blue-white energy near a <target> consumes the surrounding area with a blinding light.\n175 - 190\nMultiple rays of blue-white energy ignite several patches of a <target>'s skin in a blaze of energy.\n191 - 210\nLarge wisps of blue-white energy lash out at a <target>, cauterizing the impact marks on the skin in an instant.\n211+",
+  "art": "Spells/302.png"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "winged_viper",
+  "name": "winged viper",
+  "noun": "viper",
+  "level": 60,
+  "family": "Reptilian",
+  "body": "bird",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Red Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [],
+  "look": "The viper has a sinuous scaley body of purest white, feathered from snout to tail. Two majestic wings arch from its body roughly one-third of the way down its length. The viper's mouth is filled with long, needle sharp fangs, and its forked tongue flickers constantly to taste the air hungrily.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/winged_viper"
+}

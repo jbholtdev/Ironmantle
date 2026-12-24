@@ -1,0 +1,25 @@
+{
+  "id": "tusked_ursian",
+  "name": "tusked ursian",
+  "noun": "ursian",
+  "level": 37,
+  "family": "Bear",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Gyldemar Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [],
+  "look": "Standing nearly nine feet in height, the tusked ursian appears to be an unnatural union between a boar and a bear. Her yellow-tusked maw is lined with jagged fangs and beady eyes peer over a moist snout. Powerful limbs ending in black-nailed claws attest to the ferocity of this beast.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/tusked_ursian"
+}

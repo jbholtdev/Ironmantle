@@ -1,0 +1,15 @@
+{
+  "id": 110,
+  "name": "Unbalance",
+  "circle": "Minor Spiritual",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Unbalance_(110)",
+  "target": "Single",
+  "damage": "Health",
+  "critical": "Unbalance",
+  "duration": "5-20 sec.",
+  "description": "Unbalance calls upon the spiritual forces to throw the target off balance. On a successful standard maneuver roll, the target is Staggered and suffers an unbalancing injury, often resulting in the foe falling down. The duration of the Staggered effect is 5 to 20 seconds. (Note: This is different from the standard negative duration formula.) Some creatures (such as those that can float or fly) cannot be knocked down with this spell and would simply take some damage.",
+  "messaging": "You gesture at a shambling lurk.\nBands of spectral mist ripple and surge beneath a shambling lurk!\nThe shambling lurk's arm snaps trying to prevent fall.\nIt is knocked to the ground!\nThe shambling lurk is stunned!\nThe spectral mist suddenly shifts to a pale scaled shaper! (second strike)\nBands of spectral mist ripple and surge beneath a pale scaled shaper!\nUpward thrust lifts the scaled shaper several inches off the ground.\nThe scaled shaper is stunned!",
+  "art": "Spells/110.png"
+}

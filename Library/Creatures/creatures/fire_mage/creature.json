@@ -1,0 +1,30 @@
+{
+  "id": "fire_mage",
+  "name": "fire mage",
+  "noun": "mage",
+  "level": 71,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "element based",
+    "boss"
+  ],
+  "zones": [
+    "Eye of V'Tull"
+  ],
+  "terrain": ["volcano", "cave"],
+  "carries": [
+    "a gnarled black staff",
+    "some sooty black robes"
+  ],
+  "look": "The fire mage isn't tall, standing no more than five feet, but her harrowing image is more than intimidating. Blackened skin of her face is framed with a wild mane of silvery hair, which lifts in the smoke and flames rising from the mage's robes like writhing serpents. Twin pits of fire glare out of the apparition's eye sockets, constantly sweeping her surroundings with maleficent intent.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/fire_mage"
+}

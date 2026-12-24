@@ -1,0 +1,12 @@
+{
+  "id": 113,
+  "name": "Undisease",
+  "circle": "Minor Spiritual",
+  "type": "Utility",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Undisease_(113)",
+  "duration": "Instantaneous",
+  "description": "Undisease removes one disease from a given target. Some diseases are more persistent than others and may take several casts to undisease the target. The spell works on Pestilence's Damage Over Time effect.",
+  "messaging": "Cast\n!KR>incant 113\nYou gesture while calling upon the lesser spirits to aid you with the Undisease spell...\nYour spell is ready.\nYou gesture.\nYour skin feels healthier.\n3rd Person\n(Target)'s skin takes on a healthy glow.",
+  "art": "Spells/113.png"
+}

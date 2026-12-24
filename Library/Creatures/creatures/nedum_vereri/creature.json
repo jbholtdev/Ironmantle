@@ -1,0 +1,29 @@
+{
+  "id": "nedum_vereri",
+  "name": "nedum vereri",
+  "noun": "vereri",
+  "level": 18,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Temple of Love",
+    "Abbey"
+  ],
+  "terrain": ["temple", "mountain", "snow"],
+  "carries": [
+    "a gilt-thorned steel spikestar",
+    "an age-blanched raw silk shift patterned with faded red roses"
+  ],
+  "look": "Once a priestess, this woman's service to her deity has ended tragically with her binding to life after death. Tattered robes hang from her form, and although she is lovely in spite of her glowing eyes, you cannot look upon her for long without feeling that you might run from her in fear.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/nedum_vereri"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "agresh_troll_scout",
+  "name": "Agresh troll scout",
+  "noun": "scout",
+  "level": 14,
+  "family": "Troll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 8,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Grasslands"
+  ],
+  "terrain": ["grassland", "forest"],
+  "carries": [
+    "a war hammer",
+    "a wooden shield",
+    "some light leather"
+  ],
+  "look": "The troll scout grimaces as it surveys its surroundings with suspicion. Crudely drawn runic symbols painted with ash cover its face. Tufts of straggly, yellow hair are spread over its otherwise barren body giving it a vaguely lionish appearance. Only occasionally can sparks of true intelligence be seen in its otherwise dull eyes.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/agresh_troll_scout"
+}

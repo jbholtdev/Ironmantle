@@ -1,0 +1,15 @@
+{
+  "id": 910,
+  "name": "Major Shock",
+  "circle": "Wizard Base",
+  "type": "Attack",
+  "effect": "lightning",
+  "wiki": "https://gswiki.play.net/Major_Shock_(910)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Lightning",
+  "duration": "Instantaneous",
+  "description": "Major Shock is an elemental bolt spell which enables the caster to hurl a powerful bolt of lightning from the palm of the hand toward a designated target. This is a much more powerful version Minor Shock (901). Successful attacks will cause the target to sustain hitpoint damage and possibly lightning based critical injuries.",
+  "messaging": "Standard\nYou hurl a powerful lightning bolt at a dark orc!\nNasty shock to the head. The dark orc looks dazed and confused.\nThe dark orc is stunned!\nStun Shock effect\n>Incant 910\n>Your hands glow with power as you invoke the phrase for Major Shock...\nYour spell is ready.\nYou gesture at a hill troll.\nYou hurl a powerful lightning bolt at a hill troll!\nHeavy spark to left hand. Bet that hurts.\nTiny arcs of lightning briefly dance across a hill troll's skin!\n>Tiny arcs of lightning dance across a hill troll's skin!\nHe is stunned!\nHeavy spark to chest. Bet that hurts.\nNote: additional line spacing added for readability",
+  "art": "Spells/910.png"
+}

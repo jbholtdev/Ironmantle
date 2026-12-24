@@ -1,0 +1,25 @@
+{
+  "id": "lesser_mummy",
+  "name": "lesser mummy",
+  "noun": "mummy",
+  "level": 6,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "The Graveyard"
+  ],
+  "terrain": ["graveyard", "tunnels"],
+  "carries": [],
+  "look": "The lesser mummy scrapes slowly across the floor, dragging its form tirelessly in an attempt to find final rest. Its decayed flesh is barely contained in the remnants of its embalming strips, torn and unwrapping in its wake. Once a member of a proud and wealthy family, it has left its sarcophagus to discover someone who can help it and to kill all those who cannot.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lesser_mummy"
+}

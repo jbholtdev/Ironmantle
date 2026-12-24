@@ -1,0 +1,11 @@
+{
+  "id": 310,
+  "name": "Warding Sphere",
+  "circle": "Cleric Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Warding_Sphere_(310)",
+  "description": "Warding Sphere is a defensive enhancement spell. It provides a base bonus of +10 to defensive strength and target defense. Group members also gain the DS/TD benefits. For each rank of Cleric base spells known: the duration of the spell is extended by 60 seconds from its base 2 hour duration. the base defensive strength and target defense bonus is increased by +1 for every Cleric Base rank above 310 to a maximum bonus of +20 at rank 30 Cleric Base ranks. This bonus applies to both the caster and group members.",
+  "messaging": "A sphere of pure white light appears above you.\nA wispy tendril of pure magic reaches out to encircle you and those nearby.\nYou feel more secure basking in the glow of divine protection.\nYou suddenly feel less protected.",
+  "art": "Spells/310.png"
+}

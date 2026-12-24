@@ -1,0 +1,13 @@
+{
+  "id": 708,
+  "name": "Limb Disruption",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "blood",
+  "wiki": "https://gswiki.play.net/Limb_Disruption_(708)",
+  "target": "Single",
+  "duration": "Instantaneous",
+  "description": "Limb Disruption targets a limb of the victim, attempting to make it explode. This spell is modified by training in Sorcerous Lore, Necromancy and Spell Aiming. With the appropriate training, it is one of the most powerful disabling spells. Removing a hand or arm will cause a target to drop whatever is being carried in that hand/arm, and removing/breaking a leg will cause a target to fall. This spell is commonly found in pale thanot wands. The damage done to the limb depends on the severity of the warding endroll.",
+  "messaging": "Exploded limb\nYou gesture at a triton radical.\nThe dull golden nimbus surrounding a triton radical suddenly begins to glow brightly.\nWarding failed!\nThe triton radical's right leg explodes!\nA triton radical falls to the ground grasping his mangled right leg!\nAnimated leg\nA severed radical leg snaps suddenly, sending droplets of congealing blood in all directions. Its muscles convulse violently, as if with purpose, and it flings itself at a triton executioner, knocking him to the ground.",
+  "art": "Spells/708.png"
+}

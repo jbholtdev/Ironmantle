@@ -1,0 +1,25 @@
+{
+  "id": "red_bear",
+  "name": "red bear",
+  "noun": "bear",
+  "level": 16,
+  "family": "Bear",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Stone Valley"
+  ],
+  "terrain": ["mountain", "cave"],
+  "carries": [],
+  "look": "The red bear weighs around 600 pounds and is about seven feet long. This bear is a dark reddish-brown color and has a characteristic muscle hump over the shoulders, and has long vicious looking claws on his front paws.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/red_bear"
+}

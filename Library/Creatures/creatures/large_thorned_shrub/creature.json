@@ -1,0 +1,25 @@
+{
+  "id": "large_thorned_shrub",
+  "name": "large thorned shrub",
+  "noun": "shrub",
+  "level": 48,
+  "family": "Shrub",
+  "body": "plant",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Abandoned Farm"
+  ],
+  "terrain": ["grassland", "snow"],
+  "carries": [],
+  "look": "Sometime when you are clearing shrubs from your property, think back on how much easier it is than when the shrub decides it should be you that gets cleared.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/large_thorned_shrub"
+}

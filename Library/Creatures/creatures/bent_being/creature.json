@@ -1,0 +1,25 @@
+{
+  "id": "bent_being",
+  "name": "bent being",
+  "noun": "being",
+  "level": 82,
+  "family": "Chimeric",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Old Ta'Faendryl"
+  ],
+  "terrain": ["temple", "forest", "tunnels"],
+  "carries": [],
+  "look": "The bent being is a twisted amalgamation of flesh and other, less mentionable things. Stark white hair grows in random patches from the being's sickly green skin, especially around its face. The bent being has over-sized ears that look comical on an otherwise intimidating foe. Thick legs sprout from the being's midsection like tree trunks, ending in gigantic feet that could fit in no boot made for civilized creatures.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/bent_being"
+}

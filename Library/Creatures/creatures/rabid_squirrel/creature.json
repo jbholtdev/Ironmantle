@@ -1,0 +1,26 @@
+{
+  "id": "rabid_squirrel",
+  "name": "rabid squirrel",
+  "noun": "squirrel",
+  "level": 2,
+  "family": "Rodent",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Lower Dragonsclaw",
+    "Southern Snowfields"
+  ],
+  "terrain": ["forest", "snow", "tunnels"],
+  "carries": [],
+  "look": "A rabid squirrel is twice the size of your average squirrel. Its beady little eyes are blood-shot and watery and its mangy coat is a lusterless grey. The evil little creature slavers constantly and moves with terrifying speed.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/rabid_squirrel"
+}

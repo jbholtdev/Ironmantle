@@ -1,0 +1,24 @@
+{
+  "id": "grimswarm_orc_archer",
+  "name": "Grimswarm orc archer",
+  "noun": "archer",
+  "level": null,
+  "family": "Orc",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "grimswarm"
+  ],
+  "zones": [],
+  "terrain": [],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/Grimswarm"
+}

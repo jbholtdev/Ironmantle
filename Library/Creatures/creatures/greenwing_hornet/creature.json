@@ -1,0 +1,29 @@
+{
+  "id": "greenwing_hornet",
+  "name": "greenwing hornet",
+  "noun": "hornet",
+  "level": 18,
+  "family": "Wasp",
+  "body": "insect",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Castle Anwyn"
+  ],
+  "terrain": ["castle"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a completely severed left leg"
+  ],
+  "look": "If it wasn't for the huge size of this hornet, you might even call it kinda cute. The fuzzy body measures about 8 inches long and almost that big around. The wings are moving so fast that it seems as though the hornet is surrounded with a faint green haze. Darting here and there, with an agility astonishing in something this pudgy looking, it's enough to make one think twice before getting too close!",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/greenwing_hornet"
+}

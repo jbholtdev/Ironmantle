@@ -1,0 +1,15 @@
+{
+  "id": 415,
+  "name": "Elemental Strike",
+  "circle": "Minor Elemental",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Elemental_Strike_(415)",
+  "target": "Single",
+  "damage": "Health",
+  "critical": "Attuned element",
+  "duration": "Instantaneous",
+  "description": "Elemental Strike is a warding-based spell that inflicts a burst of elemental energy upon the target, causing immediate health point damage followed by a critical of a particular element. This spell also applies Staggered using the standard negative duration formula. One who is attuned to a particular element will produce an Elemental Strike of the selected element. If the caster is not attuned to any element, a random element out of the five will be chosen each time the spell is cast. Possible types of elemental criticals by attunement:",
+  "messaging": "Additional Elemental Strike\nIn the below attack the caster is attuned <random>.\n>Incant 415\nYou trace a simple rune while intoning the mystical phrase for Elemental Strike...\nYour spell is ready.\nYou gesture at a hill troll.\nWarding failed!\nRight eye socket explodes in a dazzling array of multi-colored sparks. Shocking death.\nThe hill troll falls to the ground and dies.\nThe deep blue glow leaves a hill troll.\nA vortex of elemental energy suddenly strikes a hill troll!\nThe icy blast tears into the hill troll's stomach!\nThe hill troll is stunned!",
+  "art": "Spells/415.png"
+}

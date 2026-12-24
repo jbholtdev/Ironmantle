@@ -1,0 +1,31 @@
+{
+  "id": "grutik_savage",
+  "name": "grutik savage",
+  "noun": "savage",
+  "level": 27,
+  "family": "Grutik",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Zaerthu Tunnels"
+  ],
+  "terrain": ["tunnels"],
+  "carries": [
+    "a crude stone axe",
+    "a crude wooden club",
+    "a crude wooden shield",
+    "a crude wooden spear",
+    "some crude leather armor"
+  ],
+  "look": "This misshapen humanoid has large luminous eyes from many years of living underground. It's dressed in scraps of leather armor and odd bits of mismatched clothing, apparently scavenged from various sources. The flesh you can see underneath is mostly grey though well muscled.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/grutik_savage"
+}

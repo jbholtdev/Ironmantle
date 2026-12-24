@@ -1,0 +1,32 @@
+{
+  "id": "sea_nymph",
+  "name": "sea nymph",
+  "noun": "nymph",
+  "level": 2,
+  "family": "Fey",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Coastal Cliffs",
+    "Vornavian Coast"
+  ],
+  "terrain": ["coast", "cave", "forest"],
+  "carries": [
+    "a blue-tasseled white steel spear",
+    "a dagger",
+    "a flowing white robe",
+    "a quartz-hilted sea blue steel knife",
+    "some flowing robes"
+  ],
+  "look": "Never found far from the life-giving sea, the sea nymph slips onto dry land to waylay unwary adventurers. Depending mostly on her seductive song, she charms her prey into submission, then strikes quickly and deeply with her dagger. From a distance she is often mistaken for a slim sylvan lady. The flowing robe she wears conceals the webbed appendages that give her speed in the ocean.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/sea_nymph"
+}

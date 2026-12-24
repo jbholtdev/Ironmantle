@@ -1,0 +1,32 @@
+{
+  "id": "mammoth_arachnid",
+  "name": "mammoth arachnid",
+  "noun": "arachnid",
+  "level": 30,
+  "family": "Arachnid",
+  "body": "spider",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Sorcerer's Isle",
+    "Spider Temple",
+    "Vornavian Coast"
+  ],
+  "terrain": ["darkwood", "temple", "coast", "forest"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a completely severed left foreleg",
+    "a completely severed right foreleg"
+  ],
+  "look": "The mammoth arachnid towers over its prey, fangs dripping poison mixed with fresh blood from its last kill shortly ago. Its entire body is draped with long, coal black hair, with the exception of a small patch on the very rear tip of its bulbous abdomen. This contains the spinnerets it uses to effectively web its prey before injecting the victim with a caustic poison, resulting in slow disintegration from the inside. The arachnid's eight crimson eyes dart about, making certain no prey, no matter how small, escapes.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/mammoth_arachnid"
+}

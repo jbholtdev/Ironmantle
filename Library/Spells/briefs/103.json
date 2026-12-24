@@ -1,0 +1,11 @@
+{
+  "id": 103,
+  "name": "Spirit Defense",
+  "circle": "Minor Spiritual",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Spirit_Defense_(103)",
+  "description": "Spirit Defense provides a bonus of +10 to defensive strength. It creates a bright aura around the target, making them appear more powerful. This spell is commonly known as a \"powerful look\" or simply a \"look\".",
+  "messaging": "Cast\nYou suddenly feel more powerful.\nExpiration\nThe powerful look leaves you.",
+  "art": "Spells/103.png"
+}

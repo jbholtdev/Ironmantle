@@ -1,0 +1,13 @@
+{
+  "id": 216,
+  "name": "Frenzy",
+  "circle": "Major Spiritual",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Frenzy_(216)",
+  "target": "Single",
+  "duration": "2 sec × warding margin",
+  "description": "Frenzy is a warding spell that forces the target into offensive stance. The spell's duration is 2 seconds per warding margin (endroll - 100). The target's spiritual target defense (TD) is lowered by 30 against this spell. This TD pushdown effect increases with the caster's training in Spiritual Lore, Summoning.",
+  "messaging": "Spell activation\n<Caster> gestures at you.\nWarding failed!\nYou suddenly feel angered beyond all reason, causing you to scream out in rage!\n>stance def\nYour rage causes you to use all of your skill in an all out attack! You are unable to change your stance.\nWearing off\nThe feeling of intense rage leaves you.\nThird Person View\n<Target> screams in rage.\n<Target> appears calmer.",
+  "art": "Spells/216.png"
+}

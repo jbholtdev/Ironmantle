@@ -1,0 +1,12 @@
+{
+  "id": 950,
+  "name": "Core Tap",
+  "circle": "Wizard Base",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Core_Tap_(950)",
+  "duration": "Immediate",
+  "description": "AOE/Multi-target spells underwent a revamp in December 2020. Until this article is updated, be sure to read the saved posts Core Tap allows the caster to specify up to 6 spells to instantly cast at all creatures in the room, up to the wizard's target cap of 5 + (Elemental Mana Control skill / 50). It has a base 1 minute cooldown. It can be used to cast any spell (including defensive spells, AoE spells, and single target spells). AoE spells are only cast once, not at each creature in the room. Due to the AoE nature of the spell, runestaves will not flare when casting this spell. Single target attack spells will cost 2x their mana cost when used in conjunction with 950. No matter what spells are used Core Tap will always cost a minimum of 50 mana.",
+  "messaging": "Third Person\nSwirling ribbons of fiery red, deep blue, earthen brown, and airy white energy rise up from the floor and surround Whirlin. They linger for a brief moment, then explode into a shower of sparks!\nWarcamp shroud\nA burst of flame from your roaring ball of fire flies off and hits a Grimswarm orc ranger.\nMinor burns to back. Looks uncomfortable.\nDistorted ripples begin to appear across the mystical shroud surrounding this area!\nYour hands glow with power as you invoke the phrase for Major Fire...\nYou gesture at a Grimswarm orc ranger.\nYou hurl a roaring ball of fire at a Grimswarm orc ranger!\nNasty burns to chest make you wish you never heard of heartburn.\nThe orc ranger rolls over and dies.\n{Spells dropping}\nThe roaring ball of fire strikes a Grimswarm orc ranger, blossoming into a much larger sphere of flame upon impact.\nThe ripples in the mystical shroud surrounding the area become more prominent!",
+  "art": "Spells/950.png"
+}

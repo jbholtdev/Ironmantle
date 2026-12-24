@@ -1,0 +1,11 @@
+{
+  "id": 1105,
+  "name": "Organ Repair",
+  "circle": "Empath Base",
+  "type": "Healing",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Organ_Repair_(1105)",
+  "duration": "Instantaneous",
+  "description": "The Organ Repair spell only heals the caster's own wounds. To heal other people, use the TRANSFER verb. Reduces the severity of one of the caster's organ injuries. Organ injuries are considered to be the back, the chest, the abdomen, and the right and left eyes. Initially, this spell can only cure minor wounds. Once an Empath has at least ten (10) Empath spell ranks, this spell can cure medium and major wounds at the cost of ten (10) mana points. This spell can also be cast using the CURE verb to target a specific organ wound.",
+  "art": "Spells/1105.png"
+}

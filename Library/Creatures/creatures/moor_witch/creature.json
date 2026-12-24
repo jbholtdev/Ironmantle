@@ -1,0 +1,29 @@
+{
+  "id": "moor_witch",
+  "name": "moor witch",
+  "noun": "witch",
+  "level": 34,
+  "family": "Witch",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Shattered Moors"
+  ],
+  "terrain": ["swamp", "castle"],
+  "carries": [
+    "a diaphanous robe",
+    "a twisted dagger"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/moor_witch"
+}

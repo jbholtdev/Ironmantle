@@ -1,0 +1,29 @@
+{
+  "id": "spectral_fisherman",
+  "name": "spectral fisherman",
+  "noun": "fisherman",
+  "level": 6,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Coastal Cliffs",
+    "Vornavian Coast"
+  ],
+  "terrain": ["coast", "cave", "forest"],
+  "carries": [
+    "a leather fisherman's apron",
+    "a trident"
+  ],
+  "look": "Excruciating pain reflected in his tired eyes and weathered face, the spectral fisherman still guards his now-destroyed fishing grounds, held by his love of the sea and the curse that binds his soul to the shore. Human in appearance, the spectral fisherman wields his weapon capably in defense of what he considers to be his, by right, by ancestry, and earned long ago by his own hand.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/spectral_fisherman"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "tawny_armor_clad_pegasus",
+  "name": "tawny armor-clad pegasus",
+  "noun": "pegasus",
+  "level": 115,
+  "family": "Equine",
+  "body": "hybrid",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Empyrean Onslaughts"
+  ],
+  "terrain": ["town", "grassland"],
+  "carries": [],
+  "look": "A magnificent creature, a tawny armor-clad pegasus has the body of a majestic horse, with a sleek coat that is the pale hue of the sky on a hazy, newborn day. Wings with feathers in all the pigments of the dawn, from soft pinks and corals to strident golds and fiery oranges, sprout from its shoulders, stretching to an impressive span. Its eyes are large and dark, full of intelligence, and its mane flows like liquid silver. The pegasus's hooves are shod in pure golvern.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/tawny_armor-clad_pegasus"
+}

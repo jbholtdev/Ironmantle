@@ -1,0 +1,11 @@
+{
+  "id": 1608,
+  "name": "Defense of the Faithful",
+  "circle": "Paladin Base",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Defense_of_the_Faithful_(1608)",
+  "description": "Defense of the Faithful bolsters weaknesses in the paladin's armor, granting +20 enhancive ranks of Armor Use. Recasting this also grants a 60 second Beacon of Courage effect that will redirect attacks made on the paladin's party members to the paladin. Any creature attacking a party member while this effect is active will be subject to hidden warding rolls and failing will redirect attacks for as long as the Beacon of Courage effect lasts. The effect also allows the Paladin to ignore Force on Force mechanics for at least one additional target, the number of targets increasing based on Spiritual Lore, Blessings. This spell is selfcast only.",
+  "messaging": "This spell has different messaging based on the caster's deity.\nPantheon of Liabo\nMotes of lambent white-gold light appear and begin to swirl around you, coalescing into a radiant aura.\nTARGET appears enthralled by the motes of lambent white-gold light.\nThe aura of lambent white-gold light motes surrounding you dissipates slowly, winking out of existence.\nPantheon of Lornon\nWisps of lucent silvered ebon smoke appear and begin to twist around you, coalescing into an incandescent veil.\nTARGET appears enthralled by the haze of lucent silvered ebon smoke.\nThe haze of lucent silvered ebon smoke surrounding you dissipates slowly, thinning until nonexistent.\nPantheon of Neutrality\nFingers of fog-hued mist appear and begin to twirl around you, coalescing into a scintillant miasma.\nTARGET appears enthralled by the miasma of fog-hued mist.\nThe miasma of fog-hued mist surrounding you dissipates slowly, waning until completely diminished.",
+  "art": "Spells/1608.png"
+}

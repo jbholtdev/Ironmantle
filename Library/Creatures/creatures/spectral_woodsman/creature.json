@@ -1,0 +1,32 @@
+{
+  "id": "spectral_woodsman",
+  "name": "spectral woodsman",
+  "noun": "woodsman",
+  "level": 35,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Abandoned Farm"
+  ],
+  "terrain": ["grassland", "snow"],
+  "carries": [
+    "a bruised left eye",
+    "a rusty woodsman's axe",
+    "a tattered plaid flannel shirt",
+    "a weathered plaid flannel cap",
+    "some heavy leather boots",
+    "some torn woodsman's leathers"
+  ],
+  "look": "The spectral woodsman floats through the forests it once knew in life, but the forests no longer know it. Now locked into an undead state, the spectral woodsman is merely a shade of its former self. The woodsman's sunken eyes stare out from darkened sockets and its long, unkempt hair flutters wildly as if in a strong wind. The spectral woodsman unceasingly seeks to destroy the living. If it cannot return to life, perhaps making everything dead will bring it all back to it.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/spectral_woodsman"
+}

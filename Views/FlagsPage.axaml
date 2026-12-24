@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Ironmantle.ViewModels"
+             x:Class="Ironmantle.Views.FlagsPage"
+             x:Name="Page"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+        <TextBlock Text="Flags" Classes="title" />
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,0,30,0">
+            <TextBlock Text="The game's own settings for this character. A change takes effect at once."
+                       Foreground="#A4A9B0"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Center" />
+            <Button Grid.Column="1" Classes="login-secondary" Content="Refresh" Command="{Binding RefreshFlagsCommand}" />
+        </Grid>
+        <ScrollViewer Grid.Row="2">
+            <ItemsControl ItemsSource="{Binding GameFlags}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:GameFlag">
+                        <Button Classes="iron-row flag"
+                                Classes.on="{Binding IsOn}"
+                                Command="{Binding #Page.((vm:MainWindowViewModel)DataContext).ToggleFlagCommand}"
+                                CommandParameter="{Binding}">
+                            <Grid ColumnDefinitions="24,140,*" ColumnSpacing="8">
+                                <Border Width="16" Height="16" BorderBrush="#8D7440" BorderThickness="1" Background="#0B0E13" VerticalAlignment="Center">
+                                    <Border Margin="3" Background="#E0B04C" IsVisible="{Binding IsOn}" />
+                                </Border>
+                                <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding About}" Foreground="#A4A9B0" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            </Grid>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+        <TextBlock Grid.Row="3" Text="{Binding FlagsNote}" Foreground="#F6E3B4" TextWrapping="Wrap" MinHeight="19" />
+    </Grid>
+</UserControl>

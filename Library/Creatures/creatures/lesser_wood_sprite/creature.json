@@ -1,0 +1,32 @@
+{
+  "id": "lesser_wood_sprite",
+  "name": "lesser wood sprite",
+  "noun": "sprite",
+  "level": 30,
+  "family": "Fey",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "tiny",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "magical"
+  ],
+  "zones": [
+    "Sorcerer's Isle"
+  ],
+  "terrain": ["darkwood"],
+  "carries": [
+    "a pitted iron falchion",
+    "a pitted iron jeddart-axe",
+    "a wood buckler",
+    "a wood composite bow",
+    "a wood-gripped estoc"
+  ],
+  "look": "Appearing more like an animated stick figure than a fleshy humanoid, the slight brown form of the lesser wood sprite stands just over two feet. Her eyes, two sparkling almond-shapes in her wood-like visage, belie a fervent sort of insanity as a frantic, incomprehensible whispering issues from her small mouth.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lesser_wood_sprite"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "arachne_acolyte",
+  "name": "arachne acolyte",
+  "noun": "acolyte",
+  "level": 23,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Spider Temple"
+  ],
+  "terrain": ["temple"],
+  "carries": [
+    "a chain hauberk",
+    "a war hammer",
+    "a wooden shield"
+  ],
+  "look": "The Arachne acolyte's head is clean shaven and bald. Where hair once grew, ornate tattoos of deep red hue decorate every visible bare body part. The Arachne acolytes are muscular but lean. Long years of study and training has produced fanatical allegiance to Arachne. Any semblance of humanity has long since been exorcised through torture and meditation. Only the zealous duty of Arachne now compels their existence.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/arachne_acolyte"
+}

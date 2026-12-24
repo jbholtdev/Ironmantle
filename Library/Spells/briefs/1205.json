@@ -1,0 +1,12 @@
+{
+  "id": 1205,
+  "name": "Glamour",
+  "circle": "Minor Mental",
+  "type": "Utility",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Glamour_(1205)",
+  "duration": "2 minutes",
+  "description": "Glamour allows the caster to enchant their appearance in order to become particularly appealing to other people. This results in a boost of +20 Trading ranks.",
+  "messaging": "Cast:\nFirst Person:\nYou compose your thoughts and open your mind, projecting a subtle aura of allure.\nThird Person:\nSomething about CASTER catches your eye, a certain appeal, though you can't quite put your finger on it.\nWearing off:\nYour charismatic projection falters and fades away.\nThe ineffable aura of allure fades from CASTER.",
+  "art": "Spells/1205.png"
+}

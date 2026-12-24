@@ -1,0 +1,13 @@
+{
+  "id": 703,
+  "name": "Corrupt Essence",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "curse",
+  "wiki": "https://gswiki.play.net/Corrupt_Essence_(703)",
+  "target": "Single or Ungrouped",
+  "duration": "15 sec",
+  "description": "AOE/Multi-target spells underwent a revamp in December 2020. Until this article is updated, be sure to read the saved posts The Corrupt Essence spell causes a \"blood red haze\" to surround the target, leaving them unable to cast a spell for fifteen seconds. Any attempts at casting will drain the appropriate amount of mana, but the spell will be blocked. It will also keep creatures from using magic items for the duration. Beware, this will not prevent a target from preparing a spell. If they prepare a spell it may still be cast once the duration has expired. Corrupt Essence will not stop certain spell-like effects from creature maneuvers, such as some variants of Major Elemental Wave. This spell has a Target Defense (TD) pushdown taking into account the caster's Wisdom bonus and the level difference, making it more difficult to resist. There is also an open cast, group friendly version of ",
+  "messaging": "Effect start\nYou feel weakened as a blood red haze forms around you.\nAttempt to cast while effect is active\nAs you focus on your magic, your vision swims with a swirling haze of crimson. A sharp, blinding pain explodes outward from your mind and radiates in throbbing waves across your skin, causing you to falter.\nEffect end\nThe blood red haze dissipates from around you.",
+  "art": "Spells/703.png"
+}

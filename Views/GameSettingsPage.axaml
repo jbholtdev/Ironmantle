@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="using:System"
+             xmlns:vm="using:Ironmantle.ViewModels"
+             x:Class="Ironmantle.Views.GameSettingsPage"
+             x:Name="Page"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+        <TextBlock Text="Game settings" Classes="title" />
+        <TextBlock Grid.Row="1" Text="These apply to all your characters." Foreground="#A4A9B0" />
+        <ScrollViewer Grid.Row="2">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Taskbar alerts" Classes="caps-title" />
+                <TextBlock Text="Flash the taskbar button when a window is behind others and" Foreground="#A4A9B0" TextWrapping="Wrap" />
+                <WrapPanel>
+                    <CheckBox Content="health drops under" IsChecked="{Binding AlertLowHealth}" />
+                    <TextBox Width="48" MaxLength="2" Text="{Binding AlertHealthUnder}" VerticalAlignment="Center" Margin="6,0,4,0" />
+                    <TextBlock Text="%" VerticalAlignment="Center" Margin="0,0,18,0" />
+                    <CheckBox Content="you are stunned" IsChecked="{Binding AlertStunned}" Margin="0,0,18,0" />
+                    <CheckBox Content="you die" IsChecked="{Binding AlertDead}" Margin="0,0,18,0" />
+                    <CheckBox Content="someone whispers to you" IsChecked="{Binding AlertWhisper}" Margin="0,0,18,0" />
+                    <CheckBox Content="the connection drops" IsChecked="{Binding AlertDisconnected}" />
+                </WrapPanel>
+                <TextBlock Text="Story colors" Classes="caps-title" Margin="0,8,0,0" />
+                <TextBlock Text="Text already on screen changes too. Highlights still go on top."
+                           Foreground="#A4A9B0"
+                           TextWrapping="Wrap"
+                           Margin="0,0,30,0" />
+                <ItemsControl ItemsSource="{Binding GameColorRows}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:GameColorViewModel">
+                            <Border x:Name="Row" Classes="profile-card" Padding="12,8" Margin="0,0,0,6">
+                                <StackPanel Spacing="6">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Text="{Binding Color.Name}" FontWeight="SemiBold" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Color.Sample}" Foreground="{Binding Color.Brush}" FontWeight="SemiBold" />
+                                    </Grid>
+                                    <WrapPanel>
+                                        <TextBox Width="96" Watermark="#RRGGBB" Text="{Binding Text}" Margin="0,0,12,0" />
+                                        <ItemsControl ItemsSource="{Binding #Page.((vm:MainWindowViewModel)DataContext).HighlightSwatches}" VerticalAlignment="Center" Margin="0,0,12,0">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal" Spacing="3" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="sys:String">
+                                                    <Button Width="20"
+                                                            Height="20"
+                                                            MinHeight="0"
+                                                            Padding="0"
+                                                            Focusable="False"
+                                                            Background="{Binding}"
+                                                            BorderBrush="#54482D"
+                                                            BorderThickness="1"
+                                                            ToolTip.Tip="{Binding}"
+                                                            Command="{Binding #Row.((vm:GameColorViewModel)DataContext).PickCommand}"
+                                                            CommandParameter="{Binding}" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <Button Classes="login-secondary" Content="Default" Command="{Binding ResetCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+        <TextBlock Grid.Row="3" Text="{Binding GameSettingsNote}" Foreground="#F6E3B4" TextWrapping="Wrap" MinHeight="19" />
+    </Grid>
+</UserControl>

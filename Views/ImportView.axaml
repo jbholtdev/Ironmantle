@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Ironmantle.ViewModels"
+             x:Class="Ironmantle.Views.ImportView"
+             x:Name="Page"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid>
+        <Border Background="#E6080A0D" />
+        <Border Classes="login-surface" HorizontalAlignment="Stretch" VerticalAlignment="Center" MaxWidth="860" MaxHeight="860" Margin="12">
+            <Panel>
+                <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="12" Margin="22,18">
+                    <TextBlock Text="Import from Wrayth" Classes="title" />
+
+                    <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                        <TextBox Watermark="Path to your exported Wrayth settings" Text="{Binding ImportPath}" />
+                        <Button Grid.Column="1" x:Name="BrowseButton" Classes="login-secondary" Content="Browse" />
+                        <Button Grid.Column="2" Classes="login-secondary" Content="Read file" Command="{Binding ReadImportCommand}" />
+                    </Grid>
+
+                    <ItemsControl Grid.Row="2" ItemsSource="{Binding ImportGroups}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ImportGroupViewModel">
+                                <Border Classes="profile-card import-group" Classes.open="{Binding IsOpen}" Padding="10,4" Margin="0,0,0,4">
+                                    <Grid ColumnDefinitions="118,72,*,Auto,Auto" ColumnSpacing="8">
+                                        <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}" FontWeight="SemiBold" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Count}" Foreground="#F6E3B4" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding About}" Foreground="#95A0AF" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="12" IsVisible="{Binding HasScopes}">
+                                            <CheckBox Content="All characters" IsChecked="{Binding ToAll}" />
+                                            <CheckBox Content="{Binding CharacterLabel}" IsChecked="{Binding ToCharacter}" IsVisible="{Binding HasCharacterScope}" />
+                                        </StackPanel>
+                                        <Button Grid.Column="4"
+                                                Classes="hud-choice"
+                                                Classes.on="{Binding IsOpen}"
+                                                Content="List"
+                                                VerticalAlignment="Center"
+                                                Command="{Binding #Page.((vm:MainWindowViewModel)DataContext).OpenImportGroupCommand}"
+                                                CommandParameter="{Binding}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Panel Grid.Row="3" IsVisible="{Binding HasImport}"><Grid RowDefinitions="Auto,*" RowSpacing="6" DataContext="{Binding OpenImportGroup}">
+                        <TextBox x:DataType="vm:ImportGroupViewModel" Watermark="Filter this list" Text="{Binding Filter}" />
+                        <ListBox Grid.Row="1" x:DataType="vm:ImportGroupViewModel" Classes="rows" ItemsSource="{Binding Shown}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ImportItemViewModel">
+                                    <CheckBox IsChecked="{Binding IsSelected}" IsEnabled="{Binding CanImport}" MinHeight="0" Padding="8,0,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                            <TextBlock Text="{Binding Title}"
+                                                       Foreground="{Binding Foreground}"
+                                                       Background="{Binding Background}"
+                                                       HorizontalAlignment="Left"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Details}" Foreground="#95A0AF" MaxWidth="380" TextTrimming="CharacterEllipsis" />
+                                        </Grid>
+                                    </CheckBox>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid></Panel>
+
+                    <Grid Grid.Row="4" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                        <TextBlock Text="{Binding ImportNote}" Foreground="#F6E3B4" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Classes="login-primary" Content="Import ticked" Command="{Binding RunImportCommand}" IsEnabled="{Binding HasImport}" />
+                        <Button Grid.Column="2" Classes="login-secondary" Content="Close" Command="{Binding CloseImportCommand}" />
+                    </Grid>
+                </Grid>
+                <Button Classes="modal-close-button"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0,12,12,0"
+                        Content="×"
+                        FontSize="18"
+                        ToolTip.Tip="Close"
+                        Command="{Binding CloseImportCommand}" />
+            </Panel>
+        </Border>
+    </Grid>
+</UserControl>

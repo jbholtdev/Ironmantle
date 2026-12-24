@@ -1,0 +1,23 @@
+{
+  "id": "cook_s_assistant",
+  "name": "cook's assistant",
+  "noun": "",
+  "level": 28,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "The Broken Lands"
+  ],
+  "terrain": ["desert", "temple", "cave"],
+  "carries": [],
+  "look": "Sheer culinary danger is embodied in this human's form. His bulbous face is flushed and grime-stained, perhaps from long hours slaving over a hot stove. Bloodshot, tired eyes flick back and forth nervously as the cook's assistant sizes up the intruders before him. His hands clench and unclench, causing the muscles in his hirsute arms to ripple powerfully. The liberal amount of blood, both fresh and dried, covering his yellowed apron indicates that this man is no stranger to hacking and dismembering.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/cook's_assistant"
+}

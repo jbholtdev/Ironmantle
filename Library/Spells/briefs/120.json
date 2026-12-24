@@ -1,0 +1,11 @@
+{
+  "id": 120,
+  "name": "Lesser Shroud",
+  "circle": "Minor Spiritual",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Lesser_Shroud_(120)",
+  "description": "Lesser Shroud provides a bonus of +15 to defensive strength and a bonus of +20 to spiritual target defense. For each rank of Minor Spiritual Base spells known: the duration of the spell is extended by 60 seconds from its base 2 hour duration the DS bonus is increased by +1 DS for every 2 ranks known over 120. the maximum DS benefit is +55 at 100 Minor Spiritual spell ranks. Lesser Shroud causes the caster to appear to be a minor god (an illusion).",
+  "messaging": "Cast\nYou suddenly feel a lot more powerful.\nYou are surrounded by a white light.\nExpiration\nThe white light leaves you.\nThe very powerful look leaves you.",
+  "art": "Spells/120.png"
+}

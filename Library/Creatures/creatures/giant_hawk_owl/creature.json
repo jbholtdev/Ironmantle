@@ -1,0 +1,26 @@
+{
+  "id": "giant_hawk_owl",
+  "name": "giant hawk-owl",
+  "noun": "hawk-owl",
+  "level": 28,
+  "family": "Bird",
+  "body": "bird",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Sorcerer's Isle",
+    "Teorainn Dale"
+  ],
+  "terrain": ["darkwood", "forest", "mountain"],
+  "carries": [],
+  "look": "This large, stocky owl seems designed for predation. Its sharp talons are only partially concealed by its feathered legs, and the hawk-owl's beak is comparatively small, but razor sharp. Coal black eyes are set deep in the great bird's mottled facial disks.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/giant_hawk-owl"
+}

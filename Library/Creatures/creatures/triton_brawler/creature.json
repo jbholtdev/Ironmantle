@@ -1,0 +1,26 @@
+{
+  "id": "triton_brawler",
+  "name": "triton brawler",
+  "noun": "brawler",
+  "level": 98,
+  "family": "Triton",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Atoll"
+  ],
+  "terrain": ["coast"],
+  "carries": [],
+  "look": "Wearing only a linen and leather pteruges, a triton brawler is covered in roughly inked black tattoos, a cavalcade of runes, sigils, and symbols twining about one another and obscuring his grey-blue flesh. Across his amphibian-like head is a tattoo of a powerful tentacle crushing a trident in its suckered grip. The brawler's eyes dart warily this way and that, and his tongue flicks in and out with deceptive laziness.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/triton_brawler"
+}

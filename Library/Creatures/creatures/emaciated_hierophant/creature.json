@@ -1,0 +1,28 @@
+{
+  "id": "emaciated_hierophant",
+  "name": "emaciated hierophant",
+  "noun": "hierophant",
+  "level": 66,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Temple Wyneb"
+  ],
+  "terrain": ["temple"],
+  "carries": [
+    "a dented iron pavis",
+    "a scorched rune-etched espadon"
+  ],
+  "look": "The emaciated hierophant stands short for a human, and might pass for one except for the storm grey eyes that swirl with unearthly energy. Long robes that appear to float in the air gap to reveal an ornate tunic and breeches with polished green leather boots to the knee. A long golden chain hangs about his neck, a small glowing red crystal suspended as a pendant there. Intricate tattoos cover his flesh, drawing ornate and unrecognizable patterns that glow a dull red and seem to pulse along as if it were blood.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/emaciated_hierophant"
+}

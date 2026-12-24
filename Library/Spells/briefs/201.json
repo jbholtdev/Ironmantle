@@ -1,0 +1,13 @@
+{
+  "id": 201,
+  "name": "Calm",
+  "circle": "Major Spiritual",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Calm_(201)",
+  "target": "Single",
+  "duration": "Standard",
+  "description": "Calm prevents the target from attacking for its duration on a successful warding roll. Under the influence of this spell, the target is soothed and calmed, inhibiting them from engaging in aggressive behavior. Actions involving combat or the casting of attack spells are not possible while in the calmed state. If the target is attacked, they will come out of their calmed state. Some creatures are immune to being calmed.",
+  "messaging": "SUCCESS\nA calm washes over {target}.\nINTERRUPTED\n{target} is enraged by your attack!\nEND\nThe calmed look leaves {target}.",
+  "art": "Spells/201.png"
+}

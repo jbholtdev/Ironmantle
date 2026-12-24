@@ -1,0 +1,8 @@
+{
+  "id": 1213,
+  "name": "Mind over Body",
+  "circle": "Minor Mental",
+  "type": "Utility",
+  "effect": "mind",
+  "art": "Spells/1213.png"
+}

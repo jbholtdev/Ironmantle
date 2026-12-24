@@ -1,0 +1,25 @@
+{
+  "id": "lesser_burrow_orc",
+  "name": "lesser burrow orc",
+  "noun": "orc",
+  "level": 7,
+  "family": "Orc",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Melgorehn's Valley"
+  ],
+  "terrain": ["grassland", "tunnels"],
+  "carries": [],
+  "look": "The burrow orc would stand roughly six feet high, were she not stooped over. She is thinner and more gaunt than the land-roaming orcs, with sickly white skin and no hair on her smelly frame. She seems more interested in stuffing herself and protecting her burrow than anything else.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lesser_burrow_orc"
+}

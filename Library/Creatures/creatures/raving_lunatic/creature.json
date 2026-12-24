@@ -1,0 +1,30 @@
+{
+  "id": "raving_lunatic",
+  "name": "raving lunatic",
+  "noun": "lunatic",
+  "level": 77,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "living",
+    "extraplanar",
+    "boss"
+  ],
+  "zones": [
+    "The Rift"
+  ],
+  "terrain": ["rift"],
+  "carries": [
+    "a twisted kris",
+    "some tattered rags"
+  ],
+  "look": "Perhaps driven mad by the shifting world around her, the raving lunatic babbles and chatters to herself, sometimes gleefully, sometimes angrily. A disgustingly corpulent humanoid, her rolls of pink flesh bounce and quiver as the raving lunatic staggers from area to area, not comprehending her surroundings. Clear spittle drools from her open mouth, and her unblinking eyes dart wildly about in unfocused confusion. She is a totally unpredictable foe.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/raving_lunatic"
+}

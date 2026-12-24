@@ -1,0 +1,8 @@
+{
+  "id": 408,
+  "name": "Disarm",
+  "circle": "Minor Elemental",
+  "type": "Utility",
+  "effect": "enchant",
+  "art": "Spells/408.png"
+}

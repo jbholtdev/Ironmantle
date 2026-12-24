@@ -1,0 +1,15 @@
+{
+  "id": 615,
+  "name": "Call Swarm",
+  "circle": "Ranger Base",
+  "type": "Attack",
+  "effect": "vines",
+  "wiki": "https://gswiki.play.net/Call_Swarm_(615)",
+  "target": "Creatures",
+  "damage": "Hitpoint",
+  "critical": "Poisoned, Diseased",
+  "duration": "Variable",
+  "description": "Using his/her innate ability to interact with nature, the ranger summons insects from the surrounding area to swarm against a foe. The venomous bites of the swarm of insects and their distracting noise aid the ranger on the battleground. When casting Call Swarm, the ranger's stance will determine the initial attack that the swarm will inflict upon its target. Only the initial effect is controllable; subsequent effects will be random. Success of the spell is based on the ranger's relative level, Discipline and Influence stat bonuses, and dedication to the Ranger Base spell circle. The swarm will move onto a new target once the first target has been killed, and will move rooms to chase its target. Training in Spiritual Lore, Summoning will increase the potency of the various effects.",
+  "messaging": "This section has not been added yet; please add to it now!",
+  "art": "Spells/615.png"
+}

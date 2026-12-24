@@ -1,0 +1,15 @@
+{
+  "id": 525,
+  "name": "Meteor Swarm",
+  "circle": "Major Elemental",
+  "type": "Attack",
+  "effect": "fire",
+  "wiki": "https://gswiki.play.net/Meteor_Swarm_(525)",
+  "target": "Multi-target",
+  "damage": "Health",
+  "critical": "Fire, Impact, Crush (indoors), Puncture (ice meteors)",
+  "duration": "Instant (barrage of 2-10 cycles)",
+  "description": "Perhaps one of the most destructive spells known to spell users is Meteor Swarm. The caster gestures heavenward and reaches into the blackness beyond the skies. Moments later, a short but devastating barrage of meteors smashes into the area. Creatures caught in the open may panic in terror before the first stone lands.",
+  "messaging": "Celestial sigils scintillate in the air around you as you gesture heavenward, reaching into the blackness beyond the skies.\nThe heavens darken. A low roar of parting air builds overhead as stardust streaks across the firmament.\nA devastating barrage of meteors crashes down from above to smite the area!\nBlazing meteorite fragments crash down onto a hill troll, dealing 45 damage!\nMiraculously, a hill troll avoids the fiery devastation!\nMeteors scream down from the sky to obliterate the surroundings!\nFlames from the fallen wreckage catch, building into a relentless inferno!\nThe inferno's flames engulf a hill troll!\nCruel tongues of flame race to engulf a hill troll, but he manages to get to safer ground.\nThe flames set a hill troll ablaze!\nThe last of the inferno gutters and dies, leaving the area blackened and battered.\nTerrible silence blankets the area as the meteors cease to fall.\nIndoors\nAn ominous roar of parting air resounds in the distance, making the ground underfoot tremble.\nA deafening crash from above rocks the area. Massive chunks of debris rain down around you!\nHuge chunks of debris continue to fall in a deadly rain!\nIce meteors (EVOKE with 50+ Water Lore)\nTerrible, crystalline cracks fill the air as a storm of jagged ice meteors hammers the surroundings!\nImmense shards of ice crash down on a hill troll, dealing 45 damage!\nThe melting ice leaves a hill troll soaked!\nJagged ice meteors continue to pound the area!",
+  "art": "Spells/525.png"
+}

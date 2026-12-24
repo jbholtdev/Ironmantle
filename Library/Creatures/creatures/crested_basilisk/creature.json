@@ -1,0 +1,28 @@
+{
+  "id": "crested_basilisk",
+  "name": "crested basilisk",
+  "noun": "basilisk",
+  "level": 22,
+  "family": "Basilisk",
+  "body": "hybrid",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Outlands",
+    "Rambling Meadows",
+    "Yegharren Plains"
+  ],
+  "terrain": ["grassland", "forest"],
+  "carries": [],
+  "look": "The crested basilisk is the size of a large dog, but its vicious-looking talons and sharp, hooked beak are fearsome weapons indeed. Looking like a cross between a huge fighting rooster and a serpentine lizard, the crested basilisk gazes around with its hypnotic, paralyzing eyes as its scaled reptilian tail whips back and forth. A bright red crest, more reminiscent of a lizard than of a chicken, adorns its feathered head and neck.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/crested_basilisk"
+}

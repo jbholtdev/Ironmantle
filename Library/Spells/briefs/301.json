@@ -1,0 +1,13 @@
+{
+  "id": 301,
+  "name": "Prayer of Holding",
+  "circle": "Cleric Base",
+  "type": "Attack",
+  "effect": "bind",
+  "wiki": "https://gswiki.play.net/Prayer_of_Holding_(301)",
+  "target": "Single",
+  "duration": "Variable",
+  "description": "Prayer of Holding is a warding spell that allows clerics to interfere with the power controlling undead creatures. Targets are rendered immobile, unable to attack and given a substantial defense penalty. Every seven seconds (the minimum duration of the spell), the creature has a random chance to break out of the binding and end the spell. Cleric spell ranks and the warding margin reduce this chance. As time goes on, the spell weakens and the chance for the creature to break the spell increases.",
+  "messaging": ">incant 301\nYou chant a reverent litany, clasping your hands while focusing upon the Prayer of Holding spell...\nYour spell is ready.\nYou gesture at a spectral miner.\nWarding failed!\nA spectral miner shudders in mid-stride, then suddenly ceases all movement.",
+  "art": "Spells/301.png"
+}

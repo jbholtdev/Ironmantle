@@ -1,0 +1,15 @@
+{
+  "id": 317,
+  "name": "Divine Fury",
+  "circle": "Cleric Base",
+  "type": "Attack",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Divine_Fury_(317)",
+  "target": "Single",
+  "damage": "Health",
+  "critical": "Plasma, Holy",
+  "duration": "Instantaneous",
+  "description": "Divine Fury is a warding spell for which a cleric calls upon their chosen deity to unleash severe damage upon the target. It can be CHANNELed for additional damage. Divine Fury deals health (HP) damage immediately, followed by a plasma critical cycle, then a chance for an additional plasma critical based upon training in Spiritual Lore, Religion, and finally a deity-dependent critical cycle based on the cleric's CONVERT status.",
+  "messaging": "HP damage, base plasma critical, additional plasma critical, and deity-based disruption critical:\nYou gesture at a scaly hisskra champion.\nParticles of dust and soot rise from the floor at your feet as you release a pulsating, platinum ripple of energy toward a scaly hisskra champion!\nWarding failed!\nMuscle and bone blasted to pieces by searing wave of energy!\nThe champion's backsword falls to the ground.\nThe hisskra champion's skeletal structure and muscle tissue reduced to fine ash!\nBones shatter in the hisskra champion's shield arm.",
+  "art": "Spells/317.png"
+}

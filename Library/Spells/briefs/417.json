@@ -1,0 +1,14 @@
+{
+  "id": 417,
+  "name": "Elemental Dispel",
+  "circle": "Minor Elemental",
+  "type": "Attack",
+  "effect": "arcane",
+  "wiki": "https://gswiki.play.net/Elemental_Dispel_(417)",
+  "target": "Single target",
+  "damage": "Electric, impact, fire, or ice",
+  "duration": "Instantaneous",
+  "description": "Elemental Dispel, when targeted at a character or creature, has one of three results: It causes the target to lose any currently prepared spell, along with the mana it would have required to cast that spell. May inflict nerve damage when dispelling a prepared spell from a target. It causes a spell that is currently cast on the target to be dispelled (i.e. if the target had Elemental Defense I active then Elemental Defense I would be removed). The mana cost for removing a spell is reduced by one (1) mana per seventy-five (75) skill bonus in the Elemental Mana Control skill. It causes the target to lose a portion, or even all of its mana. This costs a flat 5 mana and is not reduced by training in Elemental Mana Control. When cast on an item, the spell has a chance to drain charges, dispel any stored spells, or remove another type of special quality. When cast at an Elementally Bladed weapo",
+  "messaging": "This section has not been added yet; please add to it now!",
+  "art": "Spells/417.png"
+}

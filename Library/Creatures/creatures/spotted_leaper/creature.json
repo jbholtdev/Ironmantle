@@ -1,0 +1,26 @@
+{
+  "id": "spotted_leaper",
+  "name": "spotted leaper",
+  "noun": "leaper",
+  "level": 4,
+  "family": "Leaper",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Rambling Meadows",
+    "Noralgar Forest"
+  ],
+  "terrain": ["grassland", "forest"],
+  "carries": [],
+  "look": "The spotted leaper appears a bizarre cross between a wolf and a frog. Perhaps six feet from snout to rump, covered with slick, hairless skin that is a dark green color with occasional pink splotches, it lacks all trace of fur but has a set of fangs worthy of any wolf that ever strode the land. Extra long front legs tipped with raking claws give it the bounding gait that has earned it its name.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/spotted_leaper"
+}

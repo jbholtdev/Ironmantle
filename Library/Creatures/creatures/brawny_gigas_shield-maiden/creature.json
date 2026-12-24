@@ -1,0 +1,27 @@
+{
+  "id": "brawny_gigas_shield-maiden",
+  "name": "brawny gigas shield-maiden",
+  "noun": "shield-maiden",
+  "level": 106,
+  "family": "Gigas",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 30,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Hinterwilds"
+  ],
+  "terrain": ["snow", "forest", "cave"],
+  "carries": [
+    "a gilded steel breastplate adorned with faint scrollwork",
+    "a gold-tipped heavy spear",
+    "a riveted golden targe"
+  ],
+  "look": "Voluptuous and sturdy of build, the gigas shield-maiden has the musculature of a seasoned fighter and the cool gaze of a practiced tactician. Towering at nearly thirty feet in height, the shield-maiden moves with a dangerous grace. The armor {pronoun} wears is not ornate, but it shines like hammered gold and barely makes a sound as {pronoun} moves.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/Brawny_gigas_shield-maiden"
+}

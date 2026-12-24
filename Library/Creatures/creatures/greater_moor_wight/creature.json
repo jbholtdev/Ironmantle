@@ -1,0 +1,31 @@
+{
+  "id": "greater_moor_wight",
+  "name": "greater moor wight",
+  "noun": "wight",
+  "level": 39,
+  "family": "Wight",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Miasmal Forest",
+    "Yegharren Plains"
+  ],
+  "terrain": ["swamp", "grassland", "forest"],
+  "carries": [
+    "a rusty steel flyssa",
+    "a wickedly curved scimitar",
+    "a large dual-bit handaxe",
+    "some rancid brown brigandine"
+  ],
+  "look": "Once beautiful beyond comprehension, the moor wight before you is now as disgusting as it was once charming. The wight has a slender, decaying body hidden by tattered and fading robes. Plainly written across the moor wight's face is an expression of eternal anguish and pain, silently speaking of the horrific events which unfolded during its life to bring it to this sad state.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/greater_moor_wight"
+}

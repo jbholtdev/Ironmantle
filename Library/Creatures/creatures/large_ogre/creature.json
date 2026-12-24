@@ -1,0 +1,34 @@
+{
+  "id": "large_ogre",
+  "name": "large ogre",
+  "noun": "ogre",
+  "level": 15,
+  "family": "Ogre",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 9,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Citadel",
+    "Upper Trollfang",
+    "Vornavian Coast",
+    "Central Caravansary"
+  ],
+  "terrain": ["forest", "castle", "coast", "desert"],
+  "carries": [
+    "a mace",
+    "a spear",
+    "a wooden shield",
+    "some double chain",
+    "some full leather"
+  ],
+  "look": "Even while slightly hunched over, the large ogre is taller than any giantman. Heavily muscled, his long arms hang nearly to the ground, ending in massive hands that easily crush anything unlucky enough to be in their grasp. The large ogre squints, as if barely able to see through his long, matted hair or extremely puzzled by the world around him. When standing downwind of this creature, it is evident that a bath is long overdue.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/large_ogre"
+}

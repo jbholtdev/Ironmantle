@@ -1,0 +1,27 @@
+{
+  "id": "barghest",
+  "name": "barghest",
+  "noun": "barghest",
+  "level": 35,
+  "family": "Canine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead"
+  ],
+  "zones": [
+    "Yegharren Plains"
+  ],
+  "terrain": ["grassland", "forest"],
+  "carries": [
+    "a bruised left eye"
+  ],
+  "look": "The ghostly counterpart of her living canine brothers, the barghest shimmers like a growling mass of mist as she raises her spectral head in a piercing, mournful howl. The undead beast appears to be nearly transparent, but the blood and shreds of flesh on her slavering jaws suggest that she is capable of considerable corpoeral harm.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/barghest"
+}

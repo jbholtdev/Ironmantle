@@ -1,0 +1,31 @@
+{
+  "id": "frozen_corpse",
+  "name": "frozen corpse",
+  "noun": "corpse",
+  "level": 42,
+  "family": "Zombie",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": true,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "corporeal undead",
+    "boss"
+  ],
+  "zones": [
+    "Sleeping Lady Mountains",
+    "Pinefar Forests"
+  ],
+  "terrain": ["snow"],
+  "carries": [
+    "a large ice pick",
+    "a mountaineer's pack",
+    "some rotted leather"
+  ],
+  "look": "Unearthed from his place of resting by the avalanches, the frozen corpse stiffly roams the ice fields looking for rest again. Ranging from dwarf to giantman in size, the frozen corpse attacks ruthlessly any living thing in his path, perhaps blaming the living for his current predicament. His features are taut and drawn, but most of the flesh is still intact, preserved by the subzero cold. His movements are punctuated by the loud screeching of ice against ice in his joints and a continual crackling as his frozen appendages fracture.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/frozen_corpse"
+}

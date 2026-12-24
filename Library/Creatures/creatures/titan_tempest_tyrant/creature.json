@@ -1,0 +1,30 @@
+{
+  "id": "titan_tempest_tyrant",
+  "name": "titan tempest tyrant",
+  "noun": "tyrant",
+  "level": 83,
+  "family": "Giant",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 13,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Stormpeak"
+  ],
+  "terrain": ["mountain", "cave"],
+  "carries": [
+    "a crude feras morning star",
+    "a crude zorchar khopesh",
+    "a jagged feras spikestar",
+    "some ornate brass scalemail"
+  ],
+  "look": "Though powerfully muscled, the tempest tyrant is so tall and long of limb that she looks well-proportioned, even agile. Ritual scars like lightning bolts fork down her immense arms, and matching tattoos in metallic ink gleam electric blue from her severe face. They curve around each eye and fan out onto her hollow cheeks, lending her unforgiving features an alien cast. Assess The tempest tyrant is huge in size and about thirteen feet high in her current state.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/titan_tempest_tyrant"
+}

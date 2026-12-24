@@ -1,0 +1,12 @@
+{
+  "id": 1140,
+  "name": "Solace",
+  "circle": "Empath Base",
+  "type": "Healing",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Solace_(1140)",
+  "duration": "30+ minutes or 3+ charges",
+  "description": "Solace establishes an IMPRINT on a player character target with guaranteed success and no spirit cost, allowing the empath to remotely TRANSFER wounds and scars while the spell is active. It grants 3 + (Mental Lore, Transference Bonus / 50) charges and lasts the standard imprint duration. Additionally, for 30 seconds after the casting of Solace, the empath can transfer from the target patient regardless of whether they are \"in combat\" or not, bypassing the normal combat restriction on remote transfers. The base version of the spell may be cast on any player in the same realm. Mental Lore, Transference also increases the range of Solace to adjacent realms at 35 ranks, near-adjacent at 70 ranks, and far at 105 ranks. Solace has a 60 minute cooldown which can be reduced by 12 seconds for every rank of Spiritual Lore, Blessings. Note: Free-to-Play (F2P) accounts are not eligible for using th",
+  "messaging": "You gesture into the air.\nA nebulous wisp of your own spirit separates from your body and darts away, seeking Adventurer. Almost immediately, you can feel a connection with him.\nThrough your spirit you feel Adventurer... He has 133 out of 160 health. He has a minor right arm injury, a minor left arm injury, a minor left hand injury, and a medium back injury.\n>transfer Adventurer\nYou cannot transfer blood loss from afar.\n>transfer Adventurer back\nYou close your eyes and reach out along your spiritual connection to Adventurer.\nYou draw the medium wound afflicting Adventurer's back to yourself along your spiritual connection to him.\n>transfer Adventurer left hand\nYou draw the minor wound afflicting Adventurer's left hand to yourself along your spiritual connection to him.\n>transfer Adventurer left arm\nYou draw the minor wound afflicting Adventurer's left arm to yourself along your spiritual connection to him.\n>transfer Adventurer right arm\nYou draw the minor wound afflicting Adventurer's right arm to yourself along your spiritual connection to him.\n>imprint check\nYou close your eyes and reach out with your mind, searching for your spiritual presence throughout the land...\nThrough your spiritual connection you sense Adventurer... He has 139 out of 160 health. The imprint will hold through 4 more transfers and last about 33 more minutes.",
+  "art": "Spells/1140.png"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "spotted_gnarp",
+  "name": "spotted gnarp",
+  "noun": "gnarp",
+  "level": 1,
+  "family": "Caprine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 2,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Yander's Farm"
+  ],
+  "terrain": ["grassland"],
+  "carries": [],
+  "look": "Oh, what a thing of horror is the curl-horned spotted gnarp! Huge floppy ears stand out from her long snout like horizontal bunny ears, and her eyes are deep, liquid pools of irascibility and indecision. The creature's ponderous spotted belly hangs from a ridge-like backbone, which tapers in a long tail with a curly tip. Swishing her tail viciously, the gnarp minces about on cloven hooves, her massive curled horns overbalancing her head as she tears at the scattered herbage with her large, formidable teeth.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/spotted_gnarp"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "blazing_red_phoenix",
+  "name": "blazing red phoenix",
+  "noun": "phoenix",
+  "level": 90,
+  "family": "Elemental",
+  "body": "bird",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "element based",
+    "magical"
+  ],
+  "zones": [
+    "Volcanic Flats"
+  ],
+  "terrain": ["volcano"],
+  "carries": [
+    "a firewheel arrow fletched with plain white feathers"
+  ],
+  "look": "Composed entirely of elemental flame, the majestic blazing red phoenix resembles a deadly bird of prey, with a short hooked beak, a compact muscular frame, wide wingspan, and sharp talons. Its unearthly form is a constant wreathing of elemental fire that is at once blinding as it is scalding.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/blazing_red_phoenix"
+}

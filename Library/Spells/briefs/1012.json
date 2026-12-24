@@ -1,0 +1,12 @@
+{
+  "id": 1012,
+  "name": "Sonic Weapon Song",
+  "circle": "Bard Base",
+  "type": "Utility",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Sonic_Weapon_Song_(1012)",
+  "duration": "as long as bard",
+  "description": "Sonic Weapon Song is similar to Sonic Shield Song (1009), except it creates a weapon to be wielded in the right hand. The base enchant of the weapon is +10 (2x), and is increased by +1 for every two Bard Base circle ranks, up to a maximum bonus of +35; essentially a 7x weapon. Because the spell rank bonus includes all of the ranks prior to learning the spell, and the spell itself, a Sonic Weapon will actually be +16 when the spell is learned (the bonus is also rounded up). Additionally, the bonus provided by spell ranks is not capped at level. Training in the appropriate weapon type is required to be successful with using a Sonic Weapon, just as it is required to generate attack strength with a normal weapon. The exception is a runestaff, for which a bard must train just like a pure does to receive the appropriate defense. Elemental flares of air--using the impact critical table--are inh",
+  "messaging": "Start\n>prep 1012\nYou change your tune slightly, adding the element for Sonic Weapon Song to your song...\n>sing trident\nYou weave another verse into your harmony.\nYou begin singing and focus your voice into a vortex of air shaped like a sonic trident, centered on your right hand.\nPrimary flare (exists as part of the spell)\n** Your sonic <weapon name> unleashes a blast of sonic energy at <the target>! **\nSecondary flare (conferred by Lore)\n** With a loud snap, a blast of energy bursts from your sonic <weapon>! **\nEnd\n>stop 1012\nYour sonic trident dissipates.\nYou stop singing Sonic Weapon Song.",
+  "art": "Spells/1012.png"
+}

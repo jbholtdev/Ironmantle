@@ -1,0 +1,28 @@
+{
+  "id": "lithe_veiled_sentinel",
+  "name": "lithe veiled sentinel",
+  "noun": "sentinel",
+  "level": 96,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Shadow of the Sanctum"
+  ],
+  "terrain": ["temple", "desert"],
+  "carries": [
+    "a flowing green shroud",
+    "a patterned bronze cutlass"
+  ],
+  "look": "Blessed with an improbably lithe physique and muscles like corded iron, a lithe veiled sentinel is a short female with a face deeply darkened and lined by the sun's ungentle kiss. Her eyes are constantly, warily moving, and with every darting motion, they flash with a sharp-edged lambency like the glint of moonlight off of a shard of blue-green glass. The woman wears her shirt open to the waist, but is swathed in a shroud of green silk that flows in a rippling current on the air behind her. She is deadly grace embodied.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/lithe_veiled_sentinel"
+}

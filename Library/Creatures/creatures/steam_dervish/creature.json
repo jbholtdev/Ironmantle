@@ -1,0 +1,31 @@
+{
+  "id": "steam_dervish",
+  "name": "steam dervish",
+  "noun": "dervish",
+  "level": 84,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based",
+    "magical"
+  ],
+  "zones": [
+    "McKyren's End"
+  ],
+  "terrain": ["cave"],
+  "carries": [
+    "a dripping glaes chain hauberk",
+    "a steaming glaes longsword",
+    "a warped glaes buckler"
+  ],
+  "look": "This wiry humanoid resembles a gaunt human with badly blistered and burnt skin. In the place of eyes, two steaming holes glower with malevolent intent. A persistent cloud of steam emanates from the steam dervish, extending an aura of oppressive humidity around her.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/steam_dervish"
+}

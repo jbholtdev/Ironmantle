@@ -1,0 +1,26 @@
+{
+  "id": "massive_black_boar",
+  "name": "massive black boar",
+  "noun": "boar",
+  "level": 59,
+  "family": "Suine",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Blighted Forest",
+    "Red Forest"
+  ],
+  "terrain": ["darkwood", "forest"],
+  "carries": [],
+  "look": "The black boar snorts loudly and scrapes at the ground, peering around with his close-set, bloodshot eyes in hopes of finding something he can gore into a bloody pulp or pound into the earth. His body is covered with coarse, black hair, and dull grey tusks protrude from each side of his gaping mouth. A good ten feet long from dripping snout to curly tail and weighing more than a ton, the black boar moves with surprising speed and dexterity as he bears down, squealing furiously, on his intended prey. The murderous glint in the boar's eyes betrays an intelligence much greater than his mundane kin.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/massive_black_boar"
+}

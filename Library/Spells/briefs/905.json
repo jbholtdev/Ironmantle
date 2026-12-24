@@ -1,0 +1,11 @@
+{
+  "id": 905,
+  "name": "Prismatic Guard",
+  "circle": "Wizard Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Prismatic_Guard_(905)",
+  "description": "Prismatic Guard is a defensive enhancement spell. It provides: a base bonus of +5 to physical defensive strength (DS) a base bonus of +20 to bolt defensive strength (DS) For each rank of Wizard Base spells known: the duration of the spell is extended by 60 seconds from its base 2 hour duration. the physical DS bonus is increased by +1 for every 4 ranks known over 905. the bolt DS bonus is increased by +1 for every 4 ranks known over 905. The DS bonus is capped at the caster's level. Total physical DS benefit = 5 + [(Wizard Base ranks-5) ÷ 4)] + (1 per seed 5 Elemental Lore, Earth ranks) Total bolt DS benefit = 20 + [(Wizard Base ranks-5) ÷ 4)] + (1 per seed 5 Elemental Lore, Earth ranks) This spell is selfcast only.",
+  "messaging": "Initial cast:\nMulticolored rays shoot out of your body and flow into the shimmering sphere around you.\nWearing off:\nThe shimmering multicolored sphere fades from around you.",
+  "art": "Spells/905.png"
+}

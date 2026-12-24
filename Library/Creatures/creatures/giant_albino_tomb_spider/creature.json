@@ -1,0 +1,25 @@
+{
+  "id": "giant_albino_tomb_spider",
+  "name": "giant albino tomb spider",
+  "noun": "spider",
+  "level": 30,
+  "family": "Arachnid",
+  "body": "spider",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 3,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Graveyard"
+  ],
+  "terrain": ["graveyard", "tunnels"],
+  "carries": [],
+  "look": "Glowing an eerie, pale white, the albino tomb spider clambers through underground tunnels, grottos and caves in search of anything alive it can trap and consume. Its long, thin forelegs reach out to grasp and drag potential food back to the glistening fangs, while its shorter, muscular back legs propel it forward with surprising speed. Totally hairless, the albino tomb spider gazes around through the only bodily part that has any color--its oversized crimson eyes.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/giant_albino_tomb_spider"
+}

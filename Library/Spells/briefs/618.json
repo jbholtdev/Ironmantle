@@ -1,0 +1,11 @@
+{
+  "id": 618,
+  "name": "Mobility",
+  "circle": "Ranger Base",
+  "type": "Defensive",
+  "effect": "wind",
+  "wiki": "https://gswiki.play.net/Mobility_(618)",
+  "description": "Mobility increases ability to react to many maneuver attacks, providing the equivalent of 20 Dodge ranks, 20 ranks of Stalking and Hiding, and also providing rangers a bonus to STEALing. Training in the Ranger Base spell circle adds +1 to phantom Dodge ranks, +1 phantom Stalking and Hiding ranks for every spell rank over 618, and also increases the ranger-only bonus to stealing. The spell will protect the user from a Combat Maneuver (CM) if the maneuver is able to be evaded. The bonus for this spell caps at level and at 100 Ranger Base ranks.",
+  "messaging": "Start\nYou suddenly feel much more dextrous.\nEnd\nYou no longer feel so dextrous.",
+  "art": "Spells/618.png"
+}

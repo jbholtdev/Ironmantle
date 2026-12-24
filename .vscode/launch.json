@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Ironmantle (Debug)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build Ironmantle",
+      "program": "${workspaceFolder}/bin/Debug/net9.0/Ironmantle.exe",
+      "env": {
+        "AVALONIA_TELEMETRY_OPTOUT": "1",
+        "DOTNET_ENVIRONMENT": "Development"
+      },
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}

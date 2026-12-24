@@ -1,0 +1,29 @@
+{
+  "id": "water_witch",
+  "name": "water witch",
+  "noun": "witch",
+  "level": 5,
+  "family": "Witch",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "element based"
+  ],
+  "zones": [
+    "Vornavian Coast"
+  ],
+  "terrain": ["coast", "forest", "cave"],
+  "carries": [
+    "a spear",
+    "a wooden shield"
+  ],
+  "look": "The water witch is never found far from its life-giving oceans. Although the water witch is humanoid in shape, it has well-defined piscatorial features including bright crimson, flaring gills and light green, scaly skin. A spiny, dull red sail stands erect on the top of its head, becoming an angry scarlet when danger approaches. The water witch prefers lonely, shallow bays where it can waylay an occasional single adventurer before returning quickly to the seas.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/water_witch"
+}

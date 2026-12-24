@@ -1,0 +1,29 @@
+{
+  "id": "darkly_inked_fetish_master",
+  "name": "darkly inked fetish master",
+  "noun": "master",
+  "level": 104,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "extraplanar",
+    "living"
+  ],
+  "zones": [
+    "The Rift"
+  ],
+  "terrain": ["rift"],
+  "carries": [
+    "a stout rotting wood staff",
+    "some loosely fitted torn ochre robes"
+  ],
+  "look": "A darkly inked fetish master can be found in the Scatter in the Rift. This creature is a child-like voodoo witch doctor, drawing upon elaborate inked designs on its skin for its dark powers. The masters cast mostly Sorcerer spells and can summon a cluster of wooden dolls on their current target, who would lay down a barrage of attacks. Dark-ringed eyes stare out of a face that is gaunt and ashen as a darkly inked fetish master looks on. Beginning at its hairline, a labyrinthine pattern of tattoos in ebon ink crawl across the fetish master's skin, spanning brow and cheeks alike. The designs sheath every inch of exposed skin not shrouded beneath its tattered robes. In a grotesque display, the fetish master's lips have been peeled back from its gums, secured in place by a set of discolored hooks. Perhaps not the intention, but the effect creates a perpetual, toothy grin that seems to hold no amusement, but ample amounts of malice.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/darkly_inked_fetish_master"
+}

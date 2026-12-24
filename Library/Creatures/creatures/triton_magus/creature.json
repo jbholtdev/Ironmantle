@@ -1,0 +1,28 @@
+{
+  "id": "triton_magus",
+  "name": "triton magus",
+  "noun": "magus",
+  "level": 102,
+  "family": "Triton",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Ruined Temple"
+  ],
+  "terrain": ["temple", "coast"],
+  "carries": [
+    "a dried seaweed-wrapped longbow",
+    "a mildewed rough leather quiver"
+  ],
+  "look": "Moving quietly on wide, webbed feet, the triton magus seems to slip between the shadows, her damp mottled flesh shifting colors with the surroundings. The creature pauses frequently, her flared nostrils quivering as if seeking beings as nearly invisible as herself. A long row of tiny needle-sharp teeth protrudes from grey gums, visible behind her curled, wet lips. A loose robe in varying shades of grey and green covers the magus, hanging just below her twitching tail.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/triton_magus"
+}

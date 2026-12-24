@@ -1,0 +1,15 @@
+{
+  "id": 111,
+  "name": "Fire Spirit",
+  "circle": "Minor Spiritual",
+  "type": "Attack",
+  "effect": "fire",
+  "wiki": "https://gswiki.play.net/Fire_Spirit_(111)",
+  "target": "Single (multiples possible)",
+  "damage": "Health",
+  "critical": "Fire",
+  "duration": "Instantaneous",
+  "description": "Fire Spirit conjures a ball of fire that can be aimed at a target or sent up into the sky. When cast at a target, Fire Spirit is a bolt spell. Spell Aiming is the most important skill in determining whether the spell successfully hits. If the ball of fire hits the target, the target will experience damage from the initial hit as well as elemental critical damage as a result of the explosion. The explosion can result in splash damage to other targets in the room (randomly up to 8 targets by default, modified by Spiritual Lore, Summoning and Multi Opponent Combat). The severity of the secondary splash critical is partly dependent on caster/target level difference. When cast without a target, this spell will send a bright fiery ball into the sky, which can be seen by anyone standing outside. Do this only when standing outside or it will rebound on you!",
+  "messaging": "Aimed Spell\nYou utter a light chant and raise your hands, beckoning the lesser spirits to aid you with the Fire Spirit spell...\nYour spell is ready.\nYou gesture at a giant marmot.\nYou hurl a roaring ball of fire at a giant marmot!\nA large patch of flesh is seared off a giant marmot's back.\nThe giant marmot is stunned!\nThe roaring ball of fire strikes a giant marmot, blossoming into a much larger sphere of flame upon impact.\nFire completely surrounds a giant marmot. Blood boils and heart stops.\nThe giant marmot collapses to the ground, emits a final squeal, and dies.\nOpen Cast\nA flare leaves your hand and shoots up into the sky where it hangs for a few moments before exploding into a breathtaking array of colors. The sheer brightness of the image before you lingers in your sight for several seconds after the explosion can no longer be seen.\nA colorful flare rises into the air high above Wehnimer's Landing.",
+  "art": "Spells/111.png"
+}

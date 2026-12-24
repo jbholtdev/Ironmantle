@@ -1,0 +1,28 @@
+{
+  "id": "greater_construct",
+  "name": "greater construct",
+  "noun": "construct",
+  "level": 96,
+  "family": "Golem",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 18,
+  "undead": false,
+  "see_through": false,
+  "boss": "miniboss",
+  "kinds": [
+    "magical",
+    "boss"
+  ],
+  "zones": [
+    "Old Ta'Faendryl"
+  ],
+  "terrain": ["temple", "forest", "tunnels"],
+  "carries": [
+    "a polished steel shield"
+  ],
+  "look": "The white granite-like features of the greater construct hold no hints of the giant creature's intentions or motivations. Its alabaster skin made more of the hardest rock than any living tissue makes the construct a formidable opponent for any who dare to trifle with it. Massing more than ten giantmen, it is a mountain of rock when in motion and very little, man or animal can oppose its desired path of travel once it is in motion.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/greater_construct"
+}

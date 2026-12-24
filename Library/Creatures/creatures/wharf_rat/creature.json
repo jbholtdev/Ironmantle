@@ -1,0 +1,23 @@
+{
+  "id": "wharf_rat",
+  "name": "wharf rat",
+  "noun": "rat",
+  "level": null,
+  "family": "Rodent",
+  "body": "quadruped",
+  "body_is_a_guess": false,
+  "size": "small",
+  "height_ft": 1,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Rocky Shoals"
+  ],
+  "terrain": ["coast"],
+  "carries": [],
+  "look": "With scruffy brown fur and dark black naked ears, the wharf rat stands nearly two feet in height. An elongated snout with violently twitching whiskers gives this ferocious beast its keen sense of smell and the ability to detect even the most stealthy of adventurers. Its beady eyes glare back with unrestrained hatred as drool dribbles down from its vicious maw and clings to the neck of its dirty pelt. Routinely seen in great packs, the rat has brought more than one over-eager adventurer to an early grave.",
+  "look_from": "wiki",
+  "wiki": "https://gswiki.play.net/wharf_rat"
+}

@@ -1,0 +1,303 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Ironmantle.ViewModels"
+             xmlns:views="using:Ironmantle.Views"
+             x:Class="Ironmantle.Views.ProfileView"
+             x:DataType="vm:MainWindowViewModel">
+    <UserControl.DataTemplates>
+        <DataTemplate x:DataType="vm:HotkeyBindingViewModel">
+            <Border Classes="profile-card" Padding="12">
+                <Grid ColumnDefinitions="190,*,Auto" ColumnSpacing="14">
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="{Binding GestureDisplay}"
+                                   FontFamily="Cascadia Mono, Consolas, Courier New"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#FFFFFF" />
+                        <TextBlock Text="{Binding BindingSet}"
+                                   Foreground="#95A0AF"
+                                   FontSize="12" />
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding ActionText}"
+                               Classes="mono"
+                               Foreground="#D9DFE7"
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center" />
+
+                    <Border Grid.Column="2"
+                            Classes="login-badge"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding IsBuiltIn}">
+                        <TextBlock Text="Built-in"
+                                   Foreground="#F6E3B4"
+                                   FontWeight="SemiBold" />
+                    </Border>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </UserControl.DataTemplates>
+
+    <Grid>
+        <Border Background="#E6080A0D" />
+
+        <!-- Stretched up to its largest size, so it never follows what is on the page. -->
+        <Border Classes="login-surface"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                MaxWidth="1160"
+                MaxHeight="780">
+            <Grid ColumnDefinitions="280,*">
+                <Button Classes="modal-close-button"
+                        Grid.Column="1"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0,12,12,0"
+                        ZIndex="5"
+                        Content="×"
+                        FontSize="18"
+                        ToolTip.Tip="Close"
+                        Command="{Binding CloseProfileOverlayCommand}" />
+                <Border Classes="login-rail" Padding="24">
+                    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="18">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Profile" Classes="title" />
+                            <TextBlock Text="Hotkeys and settings for your characters."
+                                       Foreground="#A4A9B0"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Spacing="8">
+                            <ToggleButton Classes="window-chip"
+                                          Content="Scripts"
+                                          IsChecked="{Binding IsScriptsSectionVisible}"
+                                          Command="{Binding OpenProfileScriptsCommand}" />
+                            <ToggleButton Classes="window-chip"
+                                          Content="Highlights"
+                                          IsChecked="{Binding IsHighlightsSectionVisible}"
+                                          Command="{Binding OpenProfileHighlightsCommand}" />
+                            <ToggleButton Classes="window-chip"
+                                          Content="Key Bindings"
+                                          IsChecked="{Binding IsKeyBindingsSectionVisible}"
+                                          Command="{Binding OpenProfileKeyBindingsCommand}" />
+                            <ToggleButton Classes="window-chip"
+                                          Content="Game settings"
+                                          IsChecked="{Binding IsGameSectionVisible}"
+                                          Command="{Binding OpenProfileGameCommand}" />
+                            <ToggleButton Classes="window-chip"
+                                          Content="Flags"
+                                          IsChecked="{Binding IsFlagsSectionVisible}"
+                                          Command="{Binding OpenProfileFlagsCommand}" />
+                            <ToggleButton Classes="window-chip"
+                                          Content="Advanced"
+                                          IsChecked="{Binding IsAdvancedSectionVisible}"
+                                          Command="{Binding OpenProfileAdvancedCommand}" />
+                        </StackPanel>
+
+                        <Border Grid.Row="2"
+                                IsVisible="{Binding IsKeyBindingsSectionVisible}"
+                                VerticalAlignment="Top"
+                                Classes="profile-card"
+                                Background="#0D1116">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Keybinding syntax"
+                                           Foreground="#F6E3B4"
+                                           FontWeight="SemiBold" />
+                                <TextBlock Text="\x clears the main input field."
+                                           TextWrapping="Wrap"
+                                           Classes="mono"
+                                           Foreground="#D9DFE7" />
+                                <TextBlock Text="@ leaves the cursor at that position."
+                                           TextWrapping="Wrap"
+                                           Classes="mono"
+                                           Foreground="#D9DFE7" />
+                                <TextBlock Text="\r sends whatever comes before it."
+                                           TextWrapping="Wrap"
+                                           Classes="mono"
+                                           Foreground="#D9DFE7" />
+                                <TextBlock Text="[command] expands to \xcommand\r."
+                                           TextWrapping="Wrap"
+                                           Classes="mono"
+                                           Foreground="#D9DFE7" />
+                            </StackPanel>
+                        </Border>
+
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="2" Classes="login-panel">
+                    <Grid>
+                        <views:ScriptsPage IsVisible="{Binding IsScriptsSectionVisible}" />
+
+                        <views:HighlightsPage IsVisible="{Binding IsHighlightsSectionVisible}" />
+
+                        <Grid IsVisible="{Binding IsKeyBindingsSectionVisible}"
+                              RowDefinitions="Auto,Auto,*,Auto"
+                              RowSpacing="18">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Key Bindings"
+                                           Classes="title" />
+                                <TextBlock Text="Choose a binding set, review active mappings, and add new hotkeys by pressing the actual combo you want."
+                                           Foreground="#A4A9B0"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="Keybinding set" Classes="metric-label" />
+                                    <ComboBox Classes="login-field"
+                                              MinWidth="140"
+                                              ItemsSource="{Binding KeyBindingSetOptions}"
+                                              SelectedItem="{Binding SelectedKeyBindingSet, Mode=TwoWay}" />
+                                </StackPanel>
+
+                                <Button Grid.Column="1"
+                                        x:Name="AddKeyBindingButton"
+                                        Classes="login-primary"
+                                        VerticalAlignment="Bottom"
+                                        Content="Add binding"
+                                        Click="AddKeyBindingButton_OnClick" />
+                                <Button Grid.Column="2"
+                                        Classes="login-danger"
+                                        VerticalAlignment="Bottom"
+                                        Content="Remove selected"
+                                        Command="{Binding RemoveSelectedKeyBindingCommand}" />
+                            </Grid>
+
+                            <Grid Grid.Row="2" RowDefinitions="Auto,*" RowSpacing="10">
+                                <Grid ColumnDefinitions="190,*,Auto" ColumnSpacing="14" Margin="20,0,24,0">
+                                    <TextBlock Text="Key"
+                                               Classes="metric-label" />
+                                    <TextBlock Grid.Column="1"
+                                               Text="Action"
+                                               Classes="metric-label" />
+                                    <TextBlock Grid.Column="2"
+                                               Text="Type"
+                                               Classes="metric-label"
+                                               HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <ListBox Grid.Row="1"
+                                         Classes="login-list"
+                                         ItemsSource="{Binding VisibleKeyBindings}"
+                                         SelectedItem="{Binding SelectedHotkeyBinding, Mode=TwoWay}" />
+                            </Grid>
+
+                            <Border Grid.Row="3" Classes="profile-card" Background="#0D1116">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="Macro example"
+                                               Foreground="#F6E3B4"
+                                               FontWeight="SemiBold" />
+                                    <TextBlock Text="\xstow right\rget @\rstow right"
+                                               Classes="mono"
+                                               Foreground="#FFFFFF" />
+                                    <TextBlock Text="This clears the input, sends stow right, leaves the cursor after get, then sends stow right once you finish the target."
+                                               Foreground="#A4A9B0"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <views:GameSettingsPage IsVisible="{Binding IsGameSectionVisible}" />
+
+                        <views:FlagsPage IsVisible="{Binding IsFlagsSectionVisible}" />
+
+                        <Grid IsVisible="{Binding IsAdvancedSectionVisible}"
+                              RowDefinitions="Auto,Auto,*"
+                              RowSpacing="18">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Advanced"
+                                           Classes="title" />
+                                <TextBlock Text="Not built yet: low-level settings and debugging controls."
+                                           Foreground="#A4A9B0"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <Border Grid.Row="1" Classes="profile-card">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="Planned"
+                                               Foreground="#F6E3B4"
+                                               FontWeight="SemiBold" />
+                                    <TextBlock Text="Profile export, low-level settings, and debugging controls will land here."
+                                               Foreground="#D9DFE7"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Grid IsVisible="{Binding IsKeyBindingEditorVisible}"
+                              ZIndex="5">
+                            <Border Background="#C0000000" CornerRadius="0" />
+
+                            <Border Classes="profile-card"
+                                    Width="620"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Padding="20">
+                                <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="16">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Text="Add Key Binding"
+                                                   Classes="title" />
+                                        <TextBlock Text="Press the combo you want, then enter what it should do. This binding will be saved into the selected set."
+                                                   Foreground="#A4A9B0"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+
+                                    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <StackPanel Spacing="6">
+                                            <TextBlock Text="Captured Keys" Classes="metric-label" />
+                                            <Border x:Name="KeyBindingCaptureBox"
+                                                    Classes="profile-card"
+                                                    Focusable="True"
+                                                    KeyDown="KeyBindingCaptureBox_OnKeyDown"
+                                                    Background="#090C10"
+                                                    BorderBrush="#D3AB58">
+                                                <TextBlock Text="{Binding PendingKeyGestureDisplay}"
+                                                           Classes="mono"
+                                                           Foreground="#FFFFFF" />
+                                            </Border>
+                                        </StackPanel>
+
+                                        <Border Grid.Column="1"
+                                                Classes="login-badge"
+                                                VerticalAlignment="Bottom">
+                                            <TextBlock Text="{Binding SelectedKeyBindingSet}"
+                                                       Foreground="#D9DFE7"
+                                                       FontWeight="SemiBold" />
+                                        </Border>
+                                    </Grid>
+
+                                    <StackPanel Grid.Row="2" Spacing="6">
+                                        <TextBlock Text="Action" Classes="metric-label" />
+                                        <TextBox Classes="login-field"
+                                                 AcceptsReturn="True"
+                                                 Height="92"
+                                                 TextWrapping="Wrap"
+                                                 Watermark="Examples: [NW], \xstow right\rget @\rstow right, or spell macros"
+                                                 Text="{Binding PendingHotkeyActionText, Mode=TwoWay}" />
+                                    </StackPanel>
+
+                                    <Grid Grid.Row="3" ColumnDefinitions="Auto,Auto,*" ColumnSpacing="12">
+                                        <Button Classes="login-primary"
+                                                Content="Save Binding"
+                                                Command="{Binding SavePendingKeyBindingCommand}" />
+                                        <Button Grid.Column="1"
+                                                Classes="login-secondary"
+                                                Content="Cancel"
+                                                Command="{Binding CancelPendingKeyBindingCommand}" />
+                                        <TextBlock Grid.Column="2"
+                                                   Text="Use \x to clear, @ to leave the cursor, \r to send, and [command] as shorthand for \xcommand\r."
+                                                   Foreground="#A4A9B0"
+                                                   TextWrapping="Wrap"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

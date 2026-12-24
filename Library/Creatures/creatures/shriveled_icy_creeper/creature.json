@@ -1,0 +1,25 @@
+{
+  "id": "shriveled_icy_creeper",
+  "name": "shriveled icy creeper",
+  "noun": "creeper",
+  "level": 50,
+  "family": "Creeper",
+  "body": "plant",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 3,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Abandoned Farm"
+  ],
+  "terrain": ["grassland", "snow"],
+  "carries": [],
+  "look": "Looking nearly to expire, this creeper definitely falls into the unhealthy category but don't let looks fool you. If you or a friend falls into it, it is likely that you or they will fall into an unhealthy ... or dead category too!",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/shriveled_icy_creeper"
+}

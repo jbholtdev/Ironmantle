@@ -1,0 +1,26 @@
+{
+  "id": "aivren",
+  "name": "aivren",
+  "noun": "aivren",
+  "level": 86,
+  "family": "Aivren",
+  "body": "bird",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "The Rift"
+  ],
+  "terrain": ["rift"],
+  "carries": [],
+  "look": "Leathery, ochre wings extending as wide as a giantman is tall, the aivren wheels and swoops with amazing dexterity. The aivren flies low over the landscape, snapping up anything remotely edible in its long, pointed beak or sharp, descending claws. Charcoal grey on the underbelly and a dusky ochre on the back, its speed often surprises its foes, allowing the aivren to strike the death blow before the opponent can react.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/aivren"
+}

@@ -1,0 +1,11 @@
+{
+  "id": 1601,
+  "name": "Mantle of Faith",
+  "circle": "Paladin Base",
+  "type": "Defensive",
+  "effect": "ward",
+  "wiki": "https://gswiki.play.net/Mantle_of_Faith_(1601)",
+  "description": "Beseeching their chosen Patron Arkati, the Paladin attempts to call a mantle down upon them, providing a protective, cloaking barrier. It provides a bonus of +5 to defensive strength and spiritual target defense.",
+  "messaging": "Cast\nA whirl of spiritual energy streaks down from above, creating a dully illuminated mantle around your form.\nRecast\nThe dully illuminated mantle surrounding your form seems to gain some cohesion.\nExpiration\nThe dully illuminated mantle protecting you begins to falter, then completely fades away.",
+  "art": "Spells/1601.png"
+}

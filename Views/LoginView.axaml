@@ -1,0 +1,227 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Ironmantle.ViewModels"
+             xmlns:model="using:Ironmantle.Models"
+             xmlns:views="using:Ironmantle.Views"
+             x:Class="Ironmantle.Views.LoginView"
+             x:Name="Root"
+             x:DataType="vm:MainWindowViewModel">
+    <Panel>
+        <views:LoginBackdrop />
+
+        <Button Classes="hud-flat"
+                Content="Look around without signing in"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="12"
+                Command="{Binding CloseLoginOverlayCommand}" />
+
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+            <StackPanel MaxWidth="860" Margin="24,48" VerticalAlignment="Center" Spacing="22">
+                <StackPanel HorizontalAlignment="Center" Spacing="2">
+                    <views:Crest Width="84" Height="94" HorizontalAlignment="Center" />
+                    <TextBlock Text="Ironmantle" Classes="wordmark" HorizontalAlignment="Center" />
+                    <TextBlock Text="A front end for GemStone IV" Foreground="#A4A9B0" FontSize="16" HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <Border Classes="iron-frame" IsVisible="{Binding CanReconnect}">
+                    <Grid ColumnDefinitions="*,Auto" Margin="20,14">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Connection lost" Classes="caps-title" />
+                            <TextBlock Foreground="#D9DFE7" TextTrimming="CharacterEllipsis">
+                                <Run Text="{Binding ReconnectName, Mode=OneWay}" FontWeight="SemiBold" />
+                                <Run Text="{Binding ReconnectDetail, Mode=OneWay}" Foreground="#95A0AF" />
+                            </TextBlock>
+                        </StackPanel>
+                        <Button Grid.Column="1"
+                                Classes="iron-primary"
+                                Content="Reconnect"
+                                MinWidth="150"
+                                HorizontalContentAlignment="Center"
+                                VerticalAlignment="Center"
+                                IsEnabled="{Binding !IsLoginBusy}"
+                                Command="{Binding ReconnectCommand}" />
+                    </Grid>
+                </Border>
+
+                <Border Classes="iron-frame" IsVisible="{Binding HasQuickLogins}">
+                    <StackPanel Margin="20,14,12,12" Spacing="8">
+                        <TextBlock Text="Quick play" Classes="caps-title" />
+                        <ScrollViewer MaxHeight="210">
+                            <ItemsControl ItemsSource="{Binding QuickLogins}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="3" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="model:QuickLogin">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Button Classes="character"
+                                                    Margin="0,0,0,8"
+                                                    ToolTip.Tip="{Binding AccountName}"
+                                                    IsEnabled="{Binding !#Root.((vm:MainWindowViewModel)DataContext).IsLoginBusy}"
+                                                    Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).PlayQuickLoginCommand}"
+                                                    CommandParameter="{Binding}">
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding CharacterName}" Classes="character-name" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding Detail}" Foreground="#95A0AF" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Grid.Column="1"
+                                                    Classes="iron-row forget"
+                                                    Margin="0,0,8,8"
+                                                    VerticalAlignment="Stretch"
+                                                    ToolTip.Tip="Options">
+                                                <TextBlock Text="⋮" FontSize="18" Foreground="#A4A9B0" />
+                                                <Button.Flyout>
+                                                    <Flyout Placement="Bottom" FlyoutPresenterClasses="iron">
+                                                        <StackPanel Spacing="10" MinWidth="190">
+                                                            <CheckBox Content="Log in through Lich"
+                                                                      IsChecked="{Binding ThroughLich, Mode=OneWay}"
+                                                                      Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).SwitchQuickLoginRouteCommand}"
+                                                                      CommandParameter="{Binding}" />
+                                                            <Button Classes="iron-danger"
+                                                                    Content="Remove from Quick play"
+                                                                    Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).RemoveQuickLoginCommand}"
+                                                                    CommandParameter="{Binding}" />
+                                                        </StackPanel>
+                                                    </Flyout>
+                                                </Button.Flyout>
+                                            </Button>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="iron-frame">
+                    <Grid ColumnDefinitions="290,1,*" MinHeight="400">
+                        <Grid RowDefinitions="Auto,*,Auto" Margin="20,16">
+                            <TextBlock Text="Accounts" Classes="caps-title" />
+
+                            <ScrollViewer Grid.Row="1" Margin="0,8" MaxHeight="280" VerticalAlignment="Top">
+                                <Panel>
+                                    <TextBlock Text="None saved yet. Sign in below and tick Remember to keep one here."
+                                               IsVisible="{Binding HasNoSavedAccounts}"
+                                               Foreground="#95A0AF"
+                                               TextWrapping="Wrap" />
+                                    <ItemsControl ItemsSource="{Binding SavedAccounts}" IsVisible="{Binding HasSavedAccounts}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="model:SavedAccountInfo">
+                                                <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,4">
+                                                    <Button Classes="iron-row"
+                                                            Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).OpenAccountCommand}"
+                                                            CommandParameter="{Binding}">
+                                                        <TextBlock Text="{Binding AccountName}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                    </Button>
+                                                    <Button Grid.Column="1"
+                                                            Classes="iron-row forget"
+                                                            ToolTip.Tip="Forget this account">
+                                                        <Path Data="M2 2 L10 10 M10 2 L2 10" Stroke="#A4A9B0" StrokeThickness="1.5" />
+                                                        <Button.Flyout>
+                                                            <Flyout Placement="Right" FlyoutPresenterClasses="iron">
+                                                                <StackPanel Spacing="10" MaxWidth="220">
+                                                                    <TextBlock Text="Forget this account? Its Quick play characters go too, and you will need to type its password again." TextWrapping="Wrap" />
+                                                                    <Button Classes="iron-danger"
+                                                                            Content="Forget it"
+                                                                            Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).ForgetSavedAccountCommand}"
+                                                                            CommandParameter="{Binding}" />
+                                                                </StackPanel>
+                                                            </Flyout>
+                                                        </Button.Flyout>
+                                                    </Button>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Panel>
+                            </ScrollViewer>
+
+                            <StackPanel Grid.Row="2" Spacing="4" KeyDown="Form_OnKeyDown">
+                                <Border Height="1" Background="#54482D" Margin="0,0,0,8" />
+                                <TextBlock Text="Account" Classes="field-label" />
+                                <TextBox Text="{Binding AccountName, Mode=TwoWay}" />
+                                <TextBlock Text="Password" Classes="field-label" Margin="0,6,0,0" />
+                                <TextBox PasswordChar="•" Text="{Binding AccountPassword, Mode=TwoWay}" />
+                                <CheckBox Content="Remember on this computer" IsChecked="{Binding RememberAccount, Mode=TwoWay}" Margin="0,4,0,2" />
+                                <Button Classes="iron-primary"
+                                        Content="Sign in"
+                                        HorizontalAlignment="Stretch"
+                                        IsEnabled="{Binding !IsLoginBusy}"
+                                        Command="{Binding FetchCharactersCommand}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Grid.Column="1" Background="#54482D" />
+
+                        <Grid Grid.Column="2" RowDefinitions="Auto,*,Auto" Margin="20,16">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Characters" Classes="caps-title" />
+                                <CheckBox Grid.Column="1"
+                                          Content="Log in through Lich"
+                                          ToolTip.Tip="On: your ; scripts work. Off: connects straight to the game without Lich."
+                                          IsChecked="{Binding ThroughLich, Mode=TwoWay}"
+                                          VerticalAlignment="Center" />
+                            </Grid>
+
+                            <StackPanel Grid.Row="1"
+                                        IsVisible="{Binding HasNoLoginCharacters}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Spacing="10">
+                                <views:Crest Width="44" Height="50" Opacity="0.3" HorizontalAlignment="Center" />
+                                <TextBlock Text="Choose an account to see its characters." Foreground="#95A0AF" HorizontalAlignment="Center" />
+                            </StackPanel>
+
+                            <ScrollViewer Grid.Row="1" IsVisible="{Binding HasLoginCharacters}" Margin="0,8" MaxHeight="520" VerticalAlignment="Top">
+                                <ItemsControl ItemsSource="{Binding LoginCharacters}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Columns="2" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="model:LoginCharacterInfo">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                            <Button Classes="character"
+                                                    Margin="0,0,0,8"
+                                                    IsEnabled="{Binding !#Root.((vm:MainWindowViewModel)DataContext).IsLoginBusy}"
+                                                    Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).LoginCharacterCommand}"
+                                                    CommandParameter="{Binding}">
+                                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                                    <views:Crest Width="24" Height="27" VerticalAlignment="Center" />
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding CharacterName}" Classes="character-name" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Text="{Binding GameName}" Foreground="#95A0AF" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Button>
+                                            <Button Grid.Column="1"
+                                                    Classes="iron-row forget"
+                                                    Margin="0,0,8,8"
+                                                    VerticalAlignment="Stretch"
+                                                    ToolTip.Tip="Save to Quick play for one-click login. Also saves this account's password, encrypted, on this computer."
+                                                    Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).SaveCharacterProfileCommand}"
+                                                    CommandParameter="{Binding}">
+                                                <Path Data="M8 1 L10.1 5.8 L15.3 6.3 L11.4 9.8 L12.5 15 L8 12.3 L3.5 15 L4.6 9.8 L0.7 6.3 L5.9 5.8 Z" Stroke="#D3AB58" StrokeThickness="1.3" />
+                                            </Button>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+
+                            <StackPanel Grid.Row="2" Spacing="8">
+                                <ProgressBar Classes="iron" IsIndeterminate="{Binding IsLoginBusy}" Opacity="{Binding IsLoginBusy, Converter={x:Static views:LoginView.BusyOpacity}}" />
+                                <TextBlock Text="{Binding StatusLine}" Foreground="#D9DFE7" TextWrapping="Wrap" MinHeight="20" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Panel>
+</UserControl>

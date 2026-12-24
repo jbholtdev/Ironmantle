@@ -1,0 +1,15 @@
+{
+  "id": 609,
+  "name": "Sun Burst",
+  "circle": "Ranger Base",
+  "type": "Attack",
+  "effect": "holy",
+  "wiki": "https://gswiki.play.net/Sunburst_(609)",
+  "target": "Room, Single",
+  "damage": "Single-target: Health",
+  "critical": "Single-target: Fire (Nature)",
+  "duration": "Immediate",
+  "description": "When CAST open, Sun Burst emits a great pulse of light from the caster's hand, causing all creatures, characters and objects hidden in the room to become unhidden. While this will not reveal invisible targets to the caster, it will make the caster aware of their presence. Objects revealed include arrows or thrown weapons. The open-cast spell version will also subject room targets to a warding roll. When successful, living targets will be blinded, suffer a severe Perception loss of at least 85% of ranks, as well as a decreased chance to evade any incoming attacks. Undead targets will recoil from the intense burst of light, giving them roundtime. Targets that cannot see due to injury, the Blind (311) spell, or previous effects of a focused Sun Burst are immune. When focused on a single target, Sun Burst inflicts moderate Fire damage in addition to the debuff effects applied by the open ver",
+  "messaging": "Interaction with Moonbeam\nYou gesture while summoning the spirits of nature to aid you with the Moonbeam spell...\nYour spell is ready.\nYou gesture at a war griffin.\nTapping the moons above, you draw down a shaft of coruscating moonlight and bathe a war griffin in its lucent glow.\nA war griffin is caught fast, the light of the moon arresting its movements.\nSoot brown specks of leaf mold trail in the wake of a war griffin's movements, distorted by a murky haze.\nThe vitality of nature bestows you with a burst of strength!\nYou gesture while summoning the spirits of nature to aid you with the Sunburst spell...\nA sudden burst of bright light emanates from your hand toward a war griffin!\nWarding failed!\nThe murky haze surrounding a war griffin seems to feed the sudden burst of flames!\nBurst of flames to left eye incinerates eyelid. Gruesome.\nTendrils of fiery incandescence sear through the coruscating moonlight enveloping a war griffin!\nThe war griffin's lungs superheat forcing plasma up through nose and mouth!\nThe war griffin crashes to the ground, motionless.\nA war griffin's movements no longer appear hampered as the lunar light encircling it fades away.",
+  "art": "Spells/609.png"
+}

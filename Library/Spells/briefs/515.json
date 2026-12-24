@@ -1,0 +1,12 @@
+{
+  "id": 515,
+  "name": "Rapid Fire",
+  "circle": "Major Elemental",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Rapid_Fire_(515)",
+  "duration": "60 seconds",
+  "description": "While Rapid Fire is active, it will reduce the cast roundtime of all subsequent spells to 1 second. Once the effect ends, there is a short recovery period (i.e. cooldown) of 90 seconds before the spell can be used again without an extra penalty. If the spell is recast during the recovery period, all subsequent spells cast cost an additional 5 mana. Training in Elemental Mana Control will reduce the recovery period. Rapid Fire is not restricted to self-cast; it can be cast on other characters. This spell cannot be imbedded or found normally on scrolls. Rapid Fire does not affect the cast roundtime from magic items or spellsongs. The spell will not automatically prepare the same spell again. Casting Rapid Fire incurs no cast roundtime.",
+  "messaging": "Start\nYou feel the magic surge through you.\nEnd\nAs the surge of magic departs, you feel a slight elemental fatigue settle in.\nCooldown\nYou notice the feeling of elemental fatigue fade away.\nWater Lore (no cooldown)\nMoisture beads on the surface of your skin then evaporates away, taking with it your recent elemental fatigue.\nAir Lore (converted channel)\nSeeing an opportunity, you accelerate time and empower your spell!",
+  "art": "Spells/515.png"
+}

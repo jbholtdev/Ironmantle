@@ -1,0 +1,23 @@
+{
+  "id": "shelfae_guard",
+  "name": "shelfae guard",
+  "noun": "guard",
+  "level": 7,
+  "family": "Shelfae",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Cliffwalk"
+  ],
+  "terrain": ["coast", "mountain"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/shelfae_guard"
+}

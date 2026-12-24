@@ -1,0 +1,32 @@
+{
+  "id": "ithzir_herald",
+  "name": "Ithzir herald",
+  "noun": "herald",
+  "level": 92,
+  "family": "Ithzir",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "extraplanar"
+  ],
+  "zones": [
+    "Old Ta'Faendryl"
+  ],
+  "terrain": ["temple", "forest", "tunnels"],
+  "carries": [
+    "a curved crystal-edged blade",
+    "a curved silvery blade",
+    "a gleaming crystal-edged broadsword",
+    "a polished steel shield",
+    "some sleek studded leather"
+  ],
+  "look": "A trio of black tattooed stripes run from center of the Ithzir herald's forehead and over the crown of his bald, blue-skinned head. The Ithzir herald is slightly taller than a human, and while his humanoid form is similar to scores of other races, the hairless, blue body is nonetheless alien in its appearance. The herald wears a fine silvery-blue tunic crossed with a green tabard.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ithzir_herald"
+}

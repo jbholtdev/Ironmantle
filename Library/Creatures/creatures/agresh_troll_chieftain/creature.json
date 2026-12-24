@@ -1,0 +1,32 @@
+{
+  "id": "agresh_troll_chieftain",
+  "name": "Agresh troll chieftain",
+  "noun": "chieftain",
+  "level": 20,
+  "family": "Troll",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 9,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Grasslands"
+  ],
+  "terrain": ["grassland", "forest"],
+  "carries": [
+    "a flail",
+    "a leather helm",
+    "a military pick",
+    "a visored helm",
+    "an augmented breastplate",
+    "some brigandine armor"
+  ],
+  "look": "The troll chieftain splatters its surroundings with flecks of spittle as it lifts its head and snarls. Crudely drawn symbols painted with ash on its face do little to improve its gruesome visage as it scrunches its face into an expression of rage. Tufts of golden hair on its otherwise barren body make it look that much more ugly.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/agresh_troll_chieftain"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "fallen_crusader",
+  "name": "fallen crusader",
+  "noun": "crusader",
+  "level": 97,
+  "family": "Ghost",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": true,
+  "boss": null,
+  "kinds": [
+    "non corporeal undead",
+    "extraplanar"
+  ],
+  "zones": [
+    "The Rift"
+  ],
+  "terrain": ["rift"],
+  "carries": [
+    "a gilt-edged steel talon sword",
+    "a gold-spiked black morning star",
+    "a pitted golden chain hauberk",
+    "a reinforced dark steel kite shield"
+  ],
+  "look": "Roiling wisps of ethereal green mist fill in the form of a muscled warrior. Fleshy tones, segments of armor, and humanoid features flicker across her visage, as if the mist was remembering bits and pieces of the paladin's former body, if for only moments at a time. Unable to hold corporeal form, the only meaningful remnants of the crusader's prior existence are her stark conviction, held now in eyes which are no more than swirling grey voids, and her martial prowess.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/fallen_crusader"
+}

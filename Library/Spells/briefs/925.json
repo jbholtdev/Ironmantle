@@ -1,0 +1,11 @@
+{
+  "id": 925,
+  "name": "Enchant",
+  "circle": "Wizard Base",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Enchant_(925)",
+  "duration": "Permanent",
+  "description": "\"Enchant\" redirects here. For other uses, see Enchant (disambiguation). This article is for the new Enchant (925) released during the Spring Spectacular 2019 updates. For the prior version of the spell, please see Enchant Item (925). The Enchant spell is the final step of Enchanting: the process of magically enhancing a properly prepared weapon, armor, or shield. Each successful enchantment provides a permanent +1 bonus to the item's attack strength (AS) or defensive strength (DS), as applicable.",
+  "art": "Spells/925.png"
+}

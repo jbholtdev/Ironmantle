@@ -1,0 +1,31 @@
+{
+  "id": "illoke_jarl",
+  "name": "Illoke jarl",
+  "noun": "jarl",
+  "level": 89,
+  "family": "Giant",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "huge",
+  "height_ft": 23,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Bowels of Thanatoph"
+  ],
+  "terrain": ["cave"],
+  "carries": [
+    "a grey stone crescent symbol",
+    "a heavy black stone hammer",
+    "a massive iron-banded greatshield",
+    "a massive pitted iron pavis",
+    "a slate grey stone hammer"
+  ],
+  "look": "The hulking frame of the Illoke jarl towers high overhead, ready to obliterate any who would intrude upon his territory. Craggy, deep grey skin sheathes him in a natural armor, with little hindrance to his movements. A pair of piercing black eyes stare out with contempt, barely distinguishable against his dark complexion. In contrast, a shimmering crimson symbol of Illoke is chiseled deep into his forehead, radiating a dull red glow.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/illoke_jarl"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "mistydeep_siren",
+  "name": "mistydeep siren",
+  "noun": "siren",
+  "level": 2,
+  "family": "Fey",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 5,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "The Toadwort"
+  ],
+  "terrain": ["swamp"],
+  "carries": [
+    "a curved bracelet dagger",
+    "a pale water silk drape",
+    "a wavy silvered dirk",
+    "some soft gossamer robes"
+  ],
+  "look": "The Mistydeep siren's pale eyes are initially glazed like two frosted, opaque panes of glass but they slowly melt to a warm blue as she transfixes her gaze onto her victims. She uses her melodious voice to allure, along with innocent blue eyes, whispering soft promises of pleasure to entice victims into her control. From a distance away, the Mistydeep siren looks like beautiful maiden with softly draping robes walking aimlessly along the shorelines but without the influence of glamor, it becomes obvious this is no helpless maiden. Her bluish corpselike skin and milky eyes is a dead give away of her true nature to any wary adventurer.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/mistydeep_siren"
+}

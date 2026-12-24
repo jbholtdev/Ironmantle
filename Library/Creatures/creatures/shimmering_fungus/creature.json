@@ -1,0 +1,23 @@
+{
+  "id": "shimmering_fungus",
+  "name": "shimmering fungus",
+  "noun": "fungus",
+  "level": 35,
+  "family": "Fungus",
+  "body": "plant",
+  "body_is_a_guess": false,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Wraithenmist"
+  ],
+  "terrain": ["darkwood"],
+  "carries": [],
+  "look": "A shimmering fungus has got to be one of the largest fungi in the lands. Easily four feet tall, the fungi is nearly invisible against the backdrop of its surroundings thanks to its blended colors. The wide cap of the fungus exposes the large sacs on its underside, waiting to spread new spores on the wind. Light catches off the top of the cap, causing it to glitter slightly.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/shimmering_fungus"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 217,
+  "name": "Mass Interference",
+  "circle": "Major Spiritual",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Mass_Interference_(217)",
+  "target": "Multi-target",
+  "duration": "60 sec.",
+  "description": "Mass Interference is the mass attack version of Interference. As such, it can affect multiple targets in a room rather than a single target. Mass Interference is an autosuccess spell and will automatically succeed when cast on a target no more than 10 levels above the caster. Against a bounty boss or ascension creature, it can succeed up to 20 levels above, with a 10% failure chance per level difference over 10. Failing due to the failure chance will grant a stacking 20% decrease to the failure chance on subsequent casts.",
+  "art": "Spells/217.png"
+}

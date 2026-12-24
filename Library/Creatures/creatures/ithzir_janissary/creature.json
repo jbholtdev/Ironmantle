@@ -1,0 +1,31 @@
+{
+  "id": "ithzir_janissary",
+  "name": "Ithzir janissary",
+  "noun": "janissary",
+  "level": 92,
+  "family": "Ithzir",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "extraplanar"
+  ],
+  "zones": [
+    "Old Ta'Faendryl"
+  ],
+  "terrain": ["temple", "forest", "tunnels"],
+  "carries": [
+    "a blued steel hauberk",
+    "a polished steel shield",
+    "a spiral-hafted crystal-edged handaxe",
+    "a spiral-hafted handaxe"
+  ],
+  "look": "The Ithzir janissary's movements are both aggressive and graceful, his muscular, lithe form the envy of any acrobat or student of the martial arts. Wide, upward-slanted, green eyes take in his surroundings with an easy confidence, as if the fate of any opponent is not a matter of chance, only of time. The Ithzir janissary is a head taller than a human, and while his humanoid form is similar to scores of other races, the hairless, blue-skinned body is nonetheless alien in its appearance. The janissary wears a crisply-cut silvery blue tunic emblazoned with a feline silhouette on the right breast.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/ithzir_janissary"
+}

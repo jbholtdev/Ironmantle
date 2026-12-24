@@ -1,0 +1,26 @@
+{
+  "id": "necrotic_snake",
+  "name": "necrotic snake",
+  "noun": "snake",
+  "level": 48,
+  "family": "Reptilian",
+  "body": "snake",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 1,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "Marsh Keep",
+    "Fethayl Bog"
+  ],
+  "terrain": ["swamp", "castle"],
+  "carries": [],
+  "look": "The fearsome product of magical experimentation, the necrotic snake is larger than most men. Rotting scales cover the length of the undead reptile in a diamond pattern formed of various hues of brown, gold, and black. Large gashes in the snake's side reveal thin rib bones and the carcasses of previous meals, while leaking rancid fumes into the surrounding air.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/necrotic_snake"
+}

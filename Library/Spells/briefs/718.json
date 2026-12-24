@@ -1,0 +1,15 @@
+{
+  "id": 718,
+  "name": "Torment",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "blood",
+  "wiki": "https://gswiki.play.net/Torment_(718)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Unbalance, Slash, Puncture",
+  "duration": "Instantaneous",
+  "description": "Torment temporarily summons a demonic force to do battle with the caster's target. The demon is quite fickle and will end its assault if it is warded. Training in Sorcerous Lore, Demonology can enhance this spell. Initial cast of this spell will perform a Warding attack at the target, performing an initial attack round on success. On failure, the spell ends. Every 2 seconds after the initial cast, the demon will lash out at the target in the form of a warding attack using the sorcerer's CS. These attacks will often result in unbalance, slash, or puncture critical injuries. If the demonic force does not succeed at warding the target on a given round, the spell ends. If not warded, this will continue for a maximum of 10 rounds.",
+  "messaging": "An ancient ghoul master gestures at you!\nWarding failed!\nAn ancient ghoul master glares malevolently at you.\nYou feel a threatening dark force very close to you.\nA dark force tears at your body!\nPerson is engulfed in an eerie, dark haze!\nHe flinches in pain!\nYou are engulfed in an eerie, dark haze!\nGruesome, slashing blow to the side of your head!\nSkull split open! Brain (and life) vanishes in a fine mist.",
+  "art": "Spells/718.png"
+}

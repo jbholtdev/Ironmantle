@@ -1,0 +1,23 @@
+{
+  "id": "amaranthine_kraken_tentacle",
+  "name": "amaranthine kraken tentacle",
+  "noun": "tentacle",
+  "level": 113,
+  "family": "Kraken",
+  "body": "worm",
+  "body_is_a_guess": true,
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Sailor's Grief"
+  ],
+  "terrain": ["coast"],
+  "carries": [],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/amaranthine_kraken_tentacle"
+}

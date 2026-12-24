@@ -1,0 +1,12 @@
+{
+  "id": 203,
+  "name": "Manna",
+  "circle": "Major Spiritual",
+  "type": "Utility",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Manna_(203)",
+  "duration": "5 minutes per bite",
+  "description": "Through the use of this spell, the caster calls into being special food with potent qualities. Persons who partake of the magically created food (via EAT) will experience accelerated mana and spirit recovery. The effect will fade immediately upon entering combat (attacking, casting a spell of war, or being attacked). The mana regeneration rate is based on the bread maker's Major Spiritual spell ranks. The formula is: The mana regeneration benefit from Manna stacks with that of Heroism (215). Spirit is restored at a rate of 1 every 4 minutes and cannot be improved through any additional training. Each race can create a handful of different types of bread. When cast, a random type is created. However, typing SUMMON while the spell is prepared will list available options that you can specify to create a specific type of manna bread! Rarely, you may even have the opportunity to create unique",
+  "messaging": "Start\n>EAT MY BREAD\nYou take a bite of your manna bread.\nThe spiritual nourishment has a replenishing effect upon you.\nThat was the last of it!\nMana regeneration\nYou feel more refreshed.\nExpiration\nThe replenishing effect fades, but you are left with a feeling of wellbeing.\nPerson looks less calm and refreshed than a moment ago.",
+  "art": "Spells/203.png"
+}

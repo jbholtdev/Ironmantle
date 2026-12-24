@@ -1,0 +1,11 @@
+{
+  "id": 535,
+  "name": "Haste",
+  "circle": "Major Elemental",
+  "type": "Utility",
+  "effect": "wind",
+  "wiki": "https://gswiki.play.net/Haste_(535)",
+  "description": "Since mid-2015 there has been a considerable amount of development with Hot Summer Nights 2015, the Elemental Lore Review, and the Teleportation review. Pages with this banner have been affected by development and are in various stages of update progress, but not yet complete. Haste reduces nearly all roundtimes (RT) except for the offensive combat actions, and selected utility actions, that are affected by the Celerity spell. Example areas of RT reduction are the imposed RT from offensive creature and combat maneuvers carried out against the caster, or the movement RT incurred when traversing certain obstacles. Training in additional ranks of the Major Elemental spell circle (benefit capped at level) and Elemental Lore, Air increase the RT reduction by 1% for every five ranks, as shown in the following formula: The maximum possible RT reduction that can be attained with this spell is a ",
+  "messaging": "Initial cast\nYou begin to notice the world slow down around you. Strange.\nWearing off\nYou notice that things have returned to their normal speed.",
+  "art": "Spells/535.png"
+}

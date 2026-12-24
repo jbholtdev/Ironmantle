@@ -1,0 +1,12 @@
+{
+  "id": 305,
+  "name": "Preservation",
+  "circle": "Cleric Base",
+  "type": "Utility",
+  "effect": "heal",
+  "wiki": "https://gswiki.play.net/Preservation_(305)",
+  "duration": "600 seconds",
+  "description": "Preservation, or lifekeep (LK), strengthens the bond tethering the soul to the corpse after death, preventing an adventurer from decaying or departing normally. However, one can still depart after using the UNLINK verb. Casting Preservation on an already kept body does nothing, one must wait for the spell to dissipate before casting it again. When the spell dissipates the default decay timer reactivates, this can act like a buffer so that Preservation may be cast again before the body decays. Clerics may APPRAISE dead adventurers to see whether or not they are under the effects of preservation (whether from the spell, flask, or other means), and if so, for how long the effect will last.",
+  "messaging": "A luminescent web briefly forms around PERSON, then fades into the body.",
+  "art": "Spells/305.png"
+}

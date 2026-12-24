@@ -1,0 +1,11 @@
+{
+  "id": 1201,
+  "name": "Soothing Word",
+  "circle": "Minor Mental",
+  "type": "Utility",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Soothing_Word_(1201)",
+  "description": "Soothing Word immediately removes a detrimental emotional effect from the target (fear, rage, etc.).",
+  "messaging": "First Person\n(Frenzy active)\n>incant 1201\nYou fold your hands and deeply intone a sonorous mantra, focusing your mind upon the Soothing Word spell...\nYour spell is ready.\nYou gesture.\nYou whisper a soothing word to yourself.\nThe feeling of intense rage leaves you.\nThird Person\n<Monk> whispers a soothing word to himself.\n<Monk> appears calmer.",
+  "art": "Spells/1201.png"
+}

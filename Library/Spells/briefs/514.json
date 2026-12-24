@@ -1,0 +1,14 @@
+{
+  "id": 514,
+  "name": "Stone Fist",
+  "circle": "Major Elemental",
+  "type": "Attack",
+  "effect": "earth",
+  "wiki": "https://gswiki.play.net/Stone_Fist_(514)",
+  "target": "Single",
+  "damage": "Health",
+  "critical": "Impact (Throw/Pound), Crush (Slap)",
+  "description": "Stone Fist is a warding spell that uses the earth element to conjure a massive stone fist. This fist will grab on to the enemy, leaving it rooted where it stands, thus hampering combat by imposing a penalty of -50 AS to melee attacks, -25 AS to ranged attacks, and -25 DS, and preventing maneuvers; the target may still be able to perform actions, such as attacking and spell prepping/casting. This condition does not stack with other conditions. The duration is a base of 15 seconds with an additional 1 second per 4 warding failure (e.g. a 161 endroll will double the duration to 30 seconds). Rooted targets are immune to additional casts of the spell. After the initial 14 mana cast, the fist remains linked to the caster's hand and the caster may command the fist to perform various actions that may result in hitpoint and/or critical damage, as well as the target being subject to roundtime (RT)",
+  "messaging": "Initial cast\n>incant 514\nYou intone a phrase of elemental power while raising your hands, invoking Stone Fist...\nYou gesture at a giant ant.\nYour spell is ready.\nThe floor beneath you rumbles, then erupts in a shower of rubble that coalesces in to a large, pudgy hand in mid-air.\nWarding failed!\nA giant ant tries to avoid the stone hand, but it soon catches it with a loose grip that\nquickly tightens.\nWAVE\nThe stone hand waves a hill troll around violently, leaving it looking dizzy and confused.\nPUSH\nThe stone hand pushes a hill troll violently, and it rolls helplessly to the floor.\nSuddenly, the stone hand erupts into a myriad of stone fragments that hit the floor and crumble into invisible dust.\nTHROW\nGood blow to right arm!\nThe hill troll crumples to the ground and dies.\nSuddenly, the stone hand erupts into a myriad of stone fragments that hit the ground and\ncrumble into invisible dust.\nSLAP\nHard blow breaks the femur!\nThe hill troll is stunned!\nSuddenly, the stone hand erupts into a myriad of stone fragments that hit the ground and crumble into invisible dust.\nCLENCH\nBlow to abdomen breaks the dark orc almost in two!\nPOUND\nBlow to neck tears tissue.\nVersus non-corporeal creatures\n>You gesture at a wraith",
+  "art": "Spells/514.png"
+}

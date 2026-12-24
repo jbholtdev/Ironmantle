@@ -1,0 +1,28 @@
+{
+  "id": "decaying_citadel_guardsman",
+  "name": "decaying citadel guardsman",
+  "noun": "guardsman",
+  "level": 56,
+  "family": "Humanoid",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 6,
+  "undead": true,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "corporeal undead"
+  ],
+  "zones": [
+    "The Citadel"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [
+    "a tarnished and rusted Hammer of Kai",
+    "some faded buff and blue hauberk"
+  ],
+  "look": "Blazing white balefire fills the eye sockets of the Citadel guardsman, who is dressed in the deteriorating remains of a once resplendent uniform of buff and blue. The taut, sinewy flesh stretched over the guardsman's exposed face and hands is riddled with gaping holes that reveal the desiccated remains of muscle and cartilage. Gripped firmly in hands of exposed bone and flesh is an immaculate Hammer of Kai, which is aflame in a radiant white fire that burns along its blade.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/decaying_citadel_guardsman"
+}

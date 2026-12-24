@@ -1,0 +1,26 @@
+{
+  "id": "horned_vor_taz",
+  "name": "horned vor'taz",
+  "noun": "vor'taz",
+  "level": 48,
+  "family": "Vor'taz",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 7,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living",
+    "magical"
+  ],
+  "zones": [
+    "Gyldemar Forest"
+  ],
+  "terrain": ["forest"],
+  "carries": [],
+  "look": "His fanged mouth frothing and snapping at the air, the horned vor'taz glares about with hate-filled eyes. Greater than the size of a human, the frame of the vor'taz is covered in dull grey flesh which is spotted with wart-like bumps. Affixed to his heavily muscled neck, the bony skull of the vor'taz supports a cruel horn which slashes back and forth in a menacing fashion.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/horned_vor'taz"
+}

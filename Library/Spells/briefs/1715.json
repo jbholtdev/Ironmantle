@@ -1,0 +1,14 @@
+{
+  "id": 1715,
+  "name": "Firestorm",
+  "circle": "Arcane",
+  "type": "Attack",
+  "effect": "fire",
+  "wiki": "https://gswiki.play.net/Firestorm_(1715)",
+  "target": "Ungrouped",
+  "damage": "Hitpoint",
+  "critical": "Fire",
+  "duration": "Variable",
+  "description": "Firestorm causes a rain of fire to fall in the area for the duration of the spell. Each combatant in the room who is not grouped with the caster must make a roll to avoid being struck by one of the fire balls. Cloud spells will dissipate if their caster is not in the same room. Spells such as Spirit Dispel (119), Elemental Dispel (417), Mental Dispel (1218), Breeze (612), Hand of Tonis (505) and Call Wind (912) will cause it to instantly disperse. Killing the caster is also an effective means to rid a room of a cloud. This spell can commonly be found in a handful of fine firestone dust available through the treasure system. This spell is native to the Wizard Base spell circle.",
+  "art": "Spells/1715.png"
+}

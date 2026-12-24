@@ -1,0 +1,12 @@
+{
+  "id": 116,
+  "name": "Locate Person",
+  "circle": "Minor Spiritual",
+  "type": "Utility",
+  "effect": "enchant",
+  "wiki": "https://gswiki.play.net/Locate_Person_(116)",
+  "duration": "Instantaneous",
+  "description": "Locate Person may be cast on any player character and and will give a brief vision of where they are, provided they are in the open and within the same realm. The spell's range can be extended through Spiritual Lore (see below: Lore Benefits). When cast within the spell's effective range, this spell returns text as if someone in the same room as the target used the LOOK verb, as it shows the room title, description, individuals present, creatures and items present, and the obvious exits of the room. In addition, everyone in the target character's room will see the text: \"Suddenly you have the strangest feeling that you are being watched. The feeling fades as quickly as it came.\" If the person being located is outside the spell's range, the target will not sense the spell, and the caster will receive an unique out of range message based on the realm the target is within. Casting the spell",
+  "messaging": "These visions are shown if the target is too far away and the caster cannot see the exact room.\nLocation\nMessage\nBroken Lands\nPatterned as if by an enormous jeweler's hammer, the landscape is riddled with vast craters and jagged rocks.\nDark structures, alien and malignant in design, are patrolled by the haunted cries of jackals and the clacking of enormous beetles.\nCysaegir\nDragonflies, damselflies, and bees dance upon the flower-laden winds of a city that is cradled within the trees.\nThe spray of a nearby waterfall creates a prismatic rainbow in the gentle mists that caress the vibrant foliage near a pebble-edged brook.\nIcemule Trace or Trail\nCradled to the bosom of a glacier, the small city, filled with quaint little cottages, people bustling about their business eagerly, and the aroma of fresh-baked bread hanging in the air, is not dampened in the least by the endless leagues of snow that blanket it.\nFarms, shrines, and graveyards mark the countryside, their abandoned structures only slightly paler than the ice that they rest within.\nKraken's Fall\nDark storm clouds encompass a single tropical island in its eye. Ships cresting the horizon are racing against the wind to reach landfall to avoid its wrath. In its center, the waters beneath the ships glitter like a bright blue sapphire.",
+  "art": "Spells/116.png"
+}

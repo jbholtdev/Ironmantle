@@ -1,0 +1,11 @@
+{
+  "id": 1209,
+  "name": "Dragonclaw",
+  "circle": "Minor Mental",
+  "type": "Offensive",
+  "effect": "blade",
+  "wiki": "https://gswiki.play.net/Dragonclaw_(1209)",
+  "description": "While under the effects of the Dragonclaw spell, the caster's hands will grow hard and scaly, much like the skin of a dragon. This added toughness is manifested by a +10 increase to the caster's Unarmed Attack Factor (UAF). The caster will also be able to hit magical creatures without special equipment, and if a random flare should occur, the attack will bypass all of the target's magical defense, reducing their Unarmed Defense Factor (UDF). These effects apply to all unarmed attacks (jab, punch, kick, and grapple). Training in Mental Lore, Transformation provides an additional +1 bonus to the caster's UAF at 1 rank, to a maximum bonus of +24 at 300 ranks (seed 1 of the Summation Chart). This is unachievable for monks though as they have a max of 101 ranks with training, 151 ranks with full enhancives, and 201 to include full enhancives and Ascension skill training. This spell is selfcas",
+  "messaging": "Initial Cast\n>pre 1209\nYou fold your hands and deeply intone a sonorous mantra, focusing your mind upon the Dragonclaw spell...\nYour spell is ready.\n>cast\nYou gesture.\nYour hands grow hard and scaly.\nWearing Off\nThe scales covering your hands turn brittle and flake away.\nFlare Effect\nIn the first attack (no flare) the target has its normal UDF of 68.\n>pun You attempt to punch a hobgoblin shaman!\nYou have decent positioning against a hobgoblin shaman.\nWild swing heavily impacts right forearm, fracturing the bone!\nThe hobgoblin shaman is stunned!\nIn the next attack, the flare effect reduces the target's UDF by an amount equal to the DS bonus it receives from the Spirit Shield (202) spell. The Spirit Warding II (107) spell does not affect the outcome of the attack since it doesn't add to the target's DS bonus. If the target only had spell 107, then the flare would not activate.\nAs you strike, a deep golden light surrounds your hands!\nSpinning backfist bruises internal organs.\nThe hobgoblin shaman screams up at the heavens, then collapses and dies.\nThe deep blue glow leaves a hobgoblin shaman.\nThe dim aura fades from around a hobgoblin shaman.",
+  "art": "Spells/1209.png"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "massive_grahnk",
+  "name": "massive grahnk",
+  "noun": "grahnk",
+  "level": 20,
+  "family": "Grahnk",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 9,
+  "undead": false,
+  "see_through": false,
+  "boss": "pack",
+  "kinds": [
+    "living",
+    "boss"
+  ],
+  "zones": [
+    "Thurfel's Island"
+  ],
+  "terrain": ["castle", "tunnels"],
+  "carries": [
+    "a coral shield",
+    "a heavy stone club",
+    "a squid-crested breastplate"
+  ],
+  "look": "Taller than a giant, the massive grahnk bears similarities to both a troll and an ogre. The beast has rippling muscles easily capable of tearing an arm or leg from its socket.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/massive_grahnk"
+}

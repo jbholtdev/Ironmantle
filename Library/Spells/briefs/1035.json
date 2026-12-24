@@ -1,0 +1,12 @@
+{
+  "id": 1035,
+  "name": "Song of Tonis",
+  "circle": "Bard Base",
+  "type": "Defensive",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Song_of_Tonis_(1035)",
+  "duration": "Bonus",
+  "description": "While singing this song, a Bard magically imparts all members of his or her party with additional speed, making all of their actions a bit quicker, and giving them an increased chance to dodge incoming attacks. Specifically, Song of Tonis increases the defensive equivalent of the group's Dodging skill by +20 ranks as well as adding a -1 second haste effect.",
+  "messaging": "Spell starting, part of bard's group:\nKout changes his tune, adding a new element to his song...\nKout skillfully begins to weave another verse into his harmony.\nAs Kout sings, a squall of wind briefly swirls around you. You feel yourself moving more smoothly and quickly than before!\nSpell start, not part of bard's group:\nAs Bard sings, a squall of wind briefly swirls about him.\nSpell Fading (third person):\nKout seems to slow down and become a bit less nimble.\nSpell Fading (first person):\nYou hear a laugh and a clink of coins, and become a bit less nimble.\nReturn to the top of this page.\nExternal Links:\nBard Base Spell Circle: Song of Tonis, on Play.net",
+  "art": "Spells/1035.png"
+}

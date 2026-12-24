@@ -1,0 +1,12 @@
+{
+  "id": 1617,
+  "name": "Zealot",
+  "circle": "Paladin Base",
+  "type": "Offensive",
+  "effect": "blade",
+  "wiki": "https://gswiki.play.net/Zealot_(1617)",
+  "duration": "Indefinite (aura)",
+  "description": "Focusing entirely on the offensive, Zealot enables the paladin to bolster their resolve and that of their party. The paladin and everyone in their group gains a +30 bonus to Melee Attack Strength (AS). If anyone leaves the paladin's group, they will lose the effect of the spell. Zealot is an aura spell that will remain active until the paladin STOPs it, dies, or switches to another aura type. A paladin can only maintain one aura at a time, but multiple paladins grouped together can benefit from each other's auras if they are different. Training in Spiritual Lore, Religion will increase the AS benefit.",
+  "messaging": "Cast\nA surge of radiant energy coalesces around you and those nearby.\nYour spirit is empowered with an overwhelming sense of determination and resolve.\nDistant sounds of fifes and drums resound in the back of your mind, spurring you into a delirium of confidence and resolve -- as if compelled by some irresistible divine exhortation.\nExpiration\nYou feel less resolved as the divine urging subsides, fading into obscurity.\nConflict with\nDivine Shield (1609) active\nA surge of radiant energy coalesces around you then fades into obscurity.",
+  "art": "Spells/1617.png"
+}

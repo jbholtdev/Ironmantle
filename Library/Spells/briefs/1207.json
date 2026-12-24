@@ -1,0 +1,13 @@
+{
+  "id": 1207,
+  "name": "Force Projection",
+  "circle": "Minor Mental",
+  "type": "Attack",
+  "effect": "mind",
+  "wiki": "https://gswiki.play.net/Force_Projection_(1207)",
+  "target": "Single",
+  "duration": "Instantaneous",
+  "description": "Force Projection is a single target knockdown spell that uses the standard maneuver roll, but is difficult to resist. The caster's strength with Force Projection increases with training in Minor Mental spell ranks and with Mental Lore, Manipulation. Force Projection is more difficult to resist than Elemental Wave, and can knock flying creatures out of the air.",
+  "messaging": ">prep 1207\nYou take a deep breath and focus inward, raising a hand and quietly murmuring the words of the Force Projection spell...\nYour spell is ready.\n>cast seer\nYou gesture at an Ithzir seer.\nA translucent force moves outward from you and toward an Ithzir seer.\nAn Ithzir seer is buffeted by the force and is knocked to the ground.",
+  "art": "Spells/1207.png"
+}

@@ -1,0 +1,13 @@
+{
+  "id": 717,
+  "name": "Evil Eye",
+  "circle": "Sorcerer Base",
+  "type": "Attack",
+  "effect": "curse",
+  "wiki": "https://gswiki.play.net/Evil_Eye_(717)",
+  "target": "Single or Room",
+  "duration": "Instantaneous",
+  "description": "Evil Eye gives the caster a deadly stare, instilling intense fear into the target(s). Depending upon the severity of the warding failure, the terrified target may freeze, run away, or outright die. Player characters subjected to this may be so scared, it will cause them to run until within the safety of the nearest town. Evil Eye can be cast both targeted and open cast. When open cast, targets are chosen using the Multi-target spell system. Undead creatures are immune to Evil Eye.",
+  "messaging": "Instant Death\n>incant 717\nYou trace an intricate sign that contorts in the air while forcefully invoking Evil Eye...\nYour spell is ready.\nYou gesture at a dark orc.\nYou stare at a dark orc.\nWarding failed!\nThe dark orc looks at you in utter terror!\nThe dark orc drops its scimitar.\nThe dark orc drops its reinforced shield.\nThe dark orc lets out a blood curdling scream!\nA dark orc gives a last shudder and dies.\n>l orc\nYou see a fairly typical dark orc that is lying down.\nShe is dead, but she has no visible injuries.\nMass Evil Eye\nYou gesture.\nYour fiery red eye turns to stare at a giant fog beetle.\nA giant fog beetle looks at your fiery red eye in fear!\nThe giant fog beetle lets out a blood curdling scream!\nThe giant fog beetle falls to the ground and lies twitching for a moment before going still.\nYour fiery red eye turns to stare at a jungle troll.\nA jungle troll looks at your fiery red eye in fear!\nThe jungle troll drops its bamboo-hilted machete.\nThe jungle troll lets out a blood curdling scream!\nThe jungle troll falls to the ground as the stillness of death overtakes her.\nThe deep blue glow leaves a jungle troll.\nTips:\nSet the following alias to easily use mass Evil Eye remotely with The Lich:\n;alias add meep=tell mdemon to release \\rprep 717 \\rcast \\rtell mdemon to carry",
+  "art": "Spells/717.png"
+}

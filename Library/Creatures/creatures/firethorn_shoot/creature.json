@@ -1,0 +1,23 @@
+{
+  "id": "firethorn_shoot",
+  "name": "firethorn shoot",
+  "noun": "shoot",
+  "level": 44,
+  "family": "Plant",
+  "body": "plant",
+  "body_is_a_guess": false,
+  "size": "medium",
+  "height_ft": 4,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [],
+  "zones": [
+    "Fhorian Village"
+  ],
+  "terrain": ["town", "jungle"],
+  "carries": [],
+  "look": "The firethorn shoot is comprised of a light brown, round, bamboo-like stalk rising off flexible roots. Near the top, several leafy green fronds, laden with thorns, curl away from the main stalk. A mobile, half-intelligent plant, the firethorn shoot ambles about looking for carriers in which to implant its thorny seeds in the hope that they will be taken far from the original plant to grown a new firethorn shoot. Unfortunately, the implantation process often kills the carrier.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/firethorn_shoot"
+}

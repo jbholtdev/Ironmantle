@@ -1,0 +1,30 @@
+{
+  "id": "pra_eda",
+  "name": "pra'eda",
+  "noun": "pra'eda",
+  "level": 29,
+  "family": "Canine",
+  "body": "biped",
+  "body_is_a_guess": false,
+  "size": "large",
+  "height_ft": 6,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "kinds": [
+    "living"
+  ],
+  "zones": [
+    "Vornavian Coast"
+  ],
+  "terrain": ["coast", "forest", "cave"],
+  "carries": [
+    "a bruised left eye",
+    "a bruised right eye",
+    "a completely severed left arm",
+    "a completely severed right arm"
+  ],
+  "look": "The pra'eda before you stands on two legs, but the golden eyes that glare from either side of its fanged, canine snout and its coat of grizzled fur make it difficult to determine whether it is more human or wolf in nature. A stench of blood and rotting flesh emanates from its fanged jaws, and its rough, tattered clothing is stained with dirt and gore.",
+  "look_from": "Lich",
+  "wiki": "https://gswiki.play.net/pra'eda"
+}

@@ -1,0 +1,12 @@
+{
+  "id": 1018,
+  "name": "Song of Power",
+  "circle": "Bard Base",
+  "type": "Utility",
+  "effect": "song",
+  "wiki": "https://gswiki.play.net/Song_of_Power_(1018)",
+  "duration": "As long as the Bard is singing the song",
+  "description": "Song of Power causes the bard to become a moving mana node, thereby increasing the mana regeneration rate of anyone in the caster's group. Specifically, the 'off node' mana recovery is set to what characters would have on a node while the on-node recovery rate increases from 25% to 30% of max mana expressed as trunc (max mana * 0.3). However, be warned that the song can be very volatile if sung too long. Many suggest to stop the song after a few song renewals and then restart it.",
+  "messaging": "Cast\nYou feel completely in touch with the flows of mana.\nAs you sing, you feel the mana around you begin to swirl and move with a subtle grace.\nRenewal no warning\nThe mana around you continues to gracefully swirl and move.\nNote: Despite this message, you can still fail your next renewal if you maintain this song too long.\nRenewal with warning\nYou struggle to maintain control of the flows of mana.\nRenewal Failure\nYou struggle in vain to maintain the flows of mana as they break free from your control!\nAn uncontrolled vortex of mana rages in the air above you!\nYou are caught by the vortex!\nHead reduced to a charred stump.\nExpiration\nThe mana around you slowly returns to its natural state.\nInteraction with Mana Focus (418):\nUtilizing this spell with Mana Focus (418) simultaneously will increase the chance of chaos when manipulating mana.\nWhen the following message appears, stop singing Song of Power immediately or risk getting a rank 3 head/nerve critical with high likelihood of death.\nAs you sing, you feel the mana around you begin to fold and shift in a sudden chaotic frenzy!",
+  "art": "Spells/1018.png"
+}

@@ -1,0 +1,15 @@
+{
+  "id": 903,
+  "name": "Minor Water",
+  "circle": "Wizard Base",
+  "type": "Attack",
+  "effect": "water",
+  "wiki": "https://gswiki.play.net/Minor_Water_(903)",
+  "target": "Single",
+  "damage": "Hitpoint",
+  "critical": "Impact",
+  "duration": "Instantaneous",
+  "description": "Minor Water is an elemental bolt spell that enables the caster to send a bolt of highly compressed water from the palm of the hand toward a designated target. Successful attacks will cause the target to sustain hitpoint damage and possibly impact based critical injuries. This spell can also typically be found in aquamarine wands dropped as treasure items from creatures or available for purchase from certain shops within each town. It can be imbedded into appropriate items by skilled wizards who have knowledge of the Magic Item Creation (420) spell. Properly trained alchemists can create iridescent opal wands which contain the Minor Water (903) spell. When a target is rooted by Cold Snap (512), if Minor Water is cast at the target it will be converted to Minor Cold (1709). This requires training in Elemental Lore, Water. With 20 ranks in Elemental Lore, Fire, this spell can be EVOKEd to c",
+  "messaging": "Standard cast\n>prep 903\nYour hands glow with power as you invoke the phrase for Minor Water...\nYour spell is ready.\n>cast nymph\nYou gesture at a sea nymph.\nYou hurl a stream of water at a sea nymph!\nMassive blow to left eye sending bone back into the brain!\nThe sea nymph falls to the ground and dies.\nStandard cast with soaking effect\n>incant 903\nYou gesture at a hill troll.\nYou hurl a stream of water at a hill troll!\nNice blow to left arm!\nThe hill troll is stunned!\nThe water completely drenches a hill troll!\nSoaking effect wearing off\nThe majority of the water drenching a hill troll appears to have dried.\nMinor Steam Version (evoke)\n>evoke wraith\n>You gesture at a wraith.\nYou hurl a seething blast of steam at a wraith!\nSmash to the cheek deforms left eye socket.\nVapor swirls as the ethereal bones reform.",
+  "art": "Spells/903.png"
+}
