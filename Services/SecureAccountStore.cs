@@ -10,9 +10,14 @@ using Ironmantle.Models;
 
 namespace Ironmantle.Services;
 
+/// <summary>Accounts to sign in with, passwords encrypted with <see cref="AccountKey"/>.</summary>
 public sealed class SecureAccountStore
 {
+    private const string Scheme = "aes-gcm-v2";
+
+    /// <summary>What Ironmantle 1.0.0 wrote. Its key stopped working when Windows changed version.</summary>
     private const string SchemeAesGcmV1 = "aes-gcm-v1";
+
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
         WriteIndented = true,
@@ -21,7 +26,7 @@ public sealed class SecureAccountStore
 
     private readonly string _rootPath;
     private readonly string _storePath;
-    private readonly string _installSecretPath;
+    private readonly string _oldSecretPath;
 
     public SecureAccountStore()
     {
@@ -29,7 +34,85 @@ public sealed class SecureAccountStore
 
         Directory.CreateDirectory(_rootPath);
         _storePath = Path.Combine(_rootPath, "saved-accounts.json");
-        _installSecretPath = Path.Combine(_rootPath, "saved-accounts.key");
+        _oldSecretPath = Path.Combine(_rootPath, "saved-accounts.key");
+        UpgradeOldEntries();
+    }
+
+    /// <summary>Encrypts passwords from 1.0.0 the new way, then drops the old key.</summary>
+    private void UpgradeOldEntries()
+    {
+        try
+        {
+            var entries = LoadEntries();
+            var old = entries.Where(entry => entry.Scheme == SchemeAesGcmV1).ToList();
+            if (old.Count == 0)
+            {
+                return;
+            }
+
+            foreach (var entry in old)
+            {
+                if (Open(entry) is { } password)
+                {
+                    Seal(entry, password);
+                    if (Open(entry) != password)
+                    {
+                        return;
+                    }
+                }
+            }
+
+            SaveEntries(entries);
+            if (entries.All(entry => entry.Scheme != SchemeAesGcmV1))
+            {
+                File.Delete(_oldSecretPath);
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException)
+        {
+            // They still open the old way; the next start tries again.
+        }
+    }
+
+    private static void Seal(StoredAccount entry, string password)
+    {
+        var key = AccountKey.ForSaving();
+        var plain = Encoding.UTF8.GetBytes(password);
+        entry.ProtectedPassword = Convert.ToBase64String(Encrypt(plain, key, Encoding.UTF8.GetBytes(entry.AccountName)));
+        entry.Scheme = Scheme;
+        CryptographicOperations.ZeroMemory(key);
+        CryptographicOperations.ZeroMemory(plain);
+    }
+
+    /// <summary>The password, or null if no key here opens it.</summary>
+    private string? Open(StoredAccount entry)
+    {
+        var keys = entry.Scheme switch
+        {
+            Scheme => AccountKey.ForReading(),
+            SchemeAesGcmV1 when File.Exists(_oldSecretPath) => [DeriveCredentialKey()],
+            _ => []
+        };
+        foreach (var key in keys)
+        {
+            try
+            {
+                var plain = Decrypt(Convert.FromBase64String(entry.ProtectedPassword), key, Encoding.UTF8.GetBytes(entry.AccountName));
+                var password = Encoding.UTF8.GetString(plain);
+                CryptographicOperations.ZeroMemory(plain);
+                return password;
+            }
+            catch (Exception ex) when (ex is CryptographicException or FormatException)
+            {
+                // Not this key.
+            }
+            finally
+            {
+                CryptographicOperations.ZeroMemory(key);
+            }
+        }
+
+        return null;
     }
 
     public IReadOnlyList<SavedAccountInfo> ListAccounts()
@@ -47,75 +130,30 @@ public sealed class SecureAccountStore
         var entry = LoadEntries().FirstOrDefault(candidate =>
             candidate.AccountName.Equals(normalizedAccount, StringComparison.OrdinalIgnoreCase));
 
-        if (entry is null || string.IsNullOrWhiteSpace(entry.ProtectedPassword))
-        {
-            return false;
-        }
-
-        if (!string.Equals(entry.Scheme, SchemeAesGcmV1, StringComparison.OrdinalIgnoreCase))
-        {
-            return false;
-        }
-
         try
         {
-            var protectedBytes = Convert.FromBase64String(entry.ProtectedPassword);
-            var key = DeriveCredentialKey();
-            var aad = Encoding.UTF8.GetBytes(normalizedAccount);
-            var clearBytes = Decrypt(protectedBytes, key, aad);
-
-            password = Encoding.UTF8.GetString(clearBytes);
-
-            CryptographicOperations.ZeroMemory(clearBytes);
-            CryptographicOperations.ZeroMemory(key);
-            CryptographicOperations.ZeroMemory(aad);
-            CryptographicOperations.ZeroMemory(protectedBytes);
-            return true;
+            password = entry is null ? string.Empty : Open(entry) ?? string.Empty;
         }
-        catch (CryptographicException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return false;
+            // The key cannot be read; the login screen asks for the password.
         }
-        catch (FormatException)
-        {
-            return false;
-        }
+
+        return password.Length > 0;
     }
 
     public void Save(string accountName, string password)
     {
         var normalizedAccount = NormalizeAccount(accountName);
         var entries = LoadEntries();
-        var key = DeriveCredentialKey();
-        var aad = Encoding.UTF8.GetBytes(normalizedAccount);
-        var plainBytes = Encoding.UTF8.GetBytes(password);
-        var protectedBytes = Encrypt(plainBytes, key, aad);
-
-        var encodedPassword = Convert.ToBase64String(protectedBytes);
-
-        CryptographicOperations.ZeroMemory(key);
-        CryptographicOperations.ZeroMemory(aad);
-        CryptographicOperations.ZeroMemory(plainBytes);
-        CryptographicOperations.ZeroMemory(protectedBytes);
-
-        var existing = entries.FirstOrDefault(entry =>
-            entry.AccountName.Equals(normalizedAccount, StringComparison.OrdinalIgnoreCase));
-
-        if (existing is null)
+        var entry = entries.FirstOrDefault(candidate => candidate.AccountName.Equals(normalizedAccount, StringComparison.OrdinalIgnoreCase));
+        if (entry is null)
         {
-            entries.Add(new StoredAccount
-            {
-                AccountName = normalizedAccount,
-                Scheme = SchemeAesGcmV1,
-                ProtectedPassword = encodedPassword
-            });
-        }
-        else
-        {
-            existing.Scheme = SchemeAesGcmV1;
-            existing.ProtectedPassword = encodedPassword;
+            entries.Add(entry = new StoredAccount());
         }
 
+        entry.AccountName = normalizedAccount;
+        Seal(entry, password);
         SaveEntries(entries);
     }
 
@@ -156,13 +194,14 @@ public sealed class SecureAccountStore
     private void SaveEntries(List<StoredAccount> entries)
     {
         var json = JsonSerializer.Serialize(entries, SerializerOptions);
-        File.WriteAllText(_storePath, json);
+        AppPaths.WriteWhole(_storePath, json);
         ApplyUserOnlyPermissionsIfSupported(_storePath);
     }
 
+    // The rest is only for reading what 1.0.0 saved.
     private byte[] DeriveCredentialKey()
     {
-        var installSecret = LoadOrCreateInstallSecret();
+        var installSecret = File.ReadAllBytes(_oldSecretPath);
         var machineContextBytes = Encoding.UTF8.GetBytes(BuildMachineContext());
 
         try
@@ -179,19 +218,6 @@ public sealed class SecureAccountStore
             CryptographicOperations.ZeroMemory(installSecret);
             CryptographicOperations.ZeroMemory(machineContextBytes);
         }
-    }
-
-    private byte[] LoadOrCreateInstallSecret()
-    {
-        if (File.Exists(_installSecretPath))
-        {
-            return File.ReadAllBytes(_installSecretPath);
-        }
-
-        var secret = RandomNumberGenerator.GetBytes(32);
-        File.WriteAllBytes(_installSecretPath, secret);
-        ApplyUserOnlyPermissionsIfSupported(_installSecretPath);
-        return secret;
     }
 
     private string BuildMachineContext()
@@ -298,7 +324,7 @@ public sealed class SecureAccountStore
     {
         public string AccountName { get; set; } = string.Empty;
 
-        public string Scheme { get; set; } = SchemeAesGcmV1;
+        public string Scheme { get; set; } = string.Empty;
 
         public string ProtectedPassword { get; set; } = string.Empty;
     }
