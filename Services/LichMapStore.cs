@@ -122,6 +122,9 @@ public static partial class LichMapStore
     /// <summary>Reads the database once, on a background thread, the first time a map is shown.</summary>
     public static Task<LichMaps> LoadAsync() => _loading ??= Task.Run(ReadAsync);
 
+    /// <summary>Has the next look read the database again, after Lich's folder changed.</summary>
+    public static void Forget() => _loading = null;
+
     private static async Task<LichMaps> ReadAsync()
     {
         var maps = new LichMaps();

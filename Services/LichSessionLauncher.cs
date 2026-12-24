@@ -36,7 +36,7 @@ public static class LichSessionLauncher
     public static async Task<int> StartAsync(SimuLaunchInfo login, string? lichPath, string? rubyPath, string? dataDir, CancellationToken cancellationToken)
     {
         var script = FindLich(lichPath)
-                     ?? throw new InvalidOperationException("Could not find lich.rbw. Keep Ironmantle inside your Lich folder, or start it with --lich-path.");
+                     ?? throw new InvalidOperationException("Could not find lich.rbw. Use Find Lich on the login screen to show where it is.");
         var port = ReservePort();
         var ticket = Path.Combine(Path.GetTempPath(), $"ironmantle-{Guid.NewGuid():N}.sal");
         try

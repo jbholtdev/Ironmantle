@@ -32,6 +32,32 @@ public partial class MainWindowViewModel
         }
     }
 
+    /// <summary>True when Lich is not in any of the places we know, so the login screen asks for it.</summary>
+    public bool NeedsLich => LichSessionLauncher.FindLich(_startupOptions.LichPath) is null;
+
+    /// <summary>Takes the lich.rbw picked on the login screen.</summary>
+    public void UseLich(string file)
+    {
+        if (!Path.GetFileName(file).Equals("lich.rbw", StringComparison.OrdinalIgnoreCase) || !File.Exists(file))
+        {
+            StatusLine = "That is not Lich. Pick the file named lich.rbw in your Lich folder.";
+            return;
+        }
+
+        try
+        {
+            AppPaths.PickLich(Path.GetDirectoryName(Path.GetFullPath(file))!);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            StatusLine = $"Could not save the Lich folder: {ex.Message}";
+            return;
+        }
+
+        LichMapStore.Forget();
+        OnPropertyChanged(nameof(NeedsLich));
+        StatusLine = "Lich found.";
+    }
     public IAsyncRelayCommand<QuickLogin?> PlayQuickLoginCommand { get; private set; } = null!;
 
     public IRelayCommand<QuickLogin?> RemoveQuickLoginCommand { get; private set; } = null!;
@@ -155,7 +181,7 @@ public partial class MainWindowViewModel
             // Fail before using up a login ticket.
             if (LichSessionLauncher.FindLich(_startupOptions.LichPath) is null)
             {
-                throw new InvalidOperationException("could not find lich.rbw. Untick \"Log in through Lich\" to play without scripts.");
+                throw new InvalidOperationException("could not find Lich. Press Find Lich to show where it is, or untick \"Log in through Lich\" to play without scripts.");
             }
 
             if (LichSessionLauncher.FindAbandoned(character, gameCode) is int running)

@@ -9,7 +9,7 @@
         Height="1000"
         MinWidth="760"
         MinHeight="560"
-        Icon="/Assets/avalonia-logo.ico"
+        Icon="/Assets/ironmantle.ico"
         Title="{Binding WindowTitle}">
     <Panel>
         <ContentControl x:Name="HudHost" />

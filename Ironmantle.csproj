@@ -4,6 +4,8 @@
     <TargetFramework>net9.0</TargetFramework>
     <AssemblyName>Ironmantle</AssemblyName>
     <RootNamespace>Ironmantle</RootNamespace>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Assets\ironmantle.ico</ApplicationIcon>
     <RollForward>Major</RollForward>
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>

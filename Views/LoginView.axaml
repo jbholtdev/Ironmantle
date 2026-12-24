@@ -160,11 +160,17 @@
                         <Grid Grid.Column="2" RowDefinitions="Auto,*,Auto" Margin="20,16">
                             <Grid ColumnDefinitions="*,Auto">
                                 <TextBlock Text="Characters" Classes="caps-title" />
-                                <CheckBox Grid.Column="1"
-                                          Content="Log in through Lich"
-                                          ToolTip.Tip="On: your ; scripts work. Off: connects straight to the game without Lich."
-                                          IsChecked="{Binding ThroughLich, Mode=TwoWay}"
-                                          VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                                    <Button Classes="iron-primary"
+                                            Content="Find Lich..."
+                                            ToolTip.Tip="Show where lich.rbw is, so your ; scripts and maps work"
+                                            IsVisible="{Binding NeedsLich}"
+                                            Click="FindLich_OnClick" />
+                                    <CheckBox Content="Log in through Lich"
+                                              ToolTip.Tip="On: your ; scripts work. Off: connects straight to the game without Lich."
+                                              IsChecked="{Binding ThroughLich, Mode=TwoWay}"
+                                              VerticalAlignment="Center" />
+                                </StackPanel>
                             </Grid>
 
                             <StackPanel Grid.Row="1"

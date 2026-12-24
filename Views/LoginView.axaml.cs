@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data.Converters;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Ironmantle.Controls;
 using Ironmantle.ViewModels;
@@ -19,6 +20,13 @@ public partial class LoginView : UserControl
         InitializeComponent();
     }
 
+    private async void FindLich_OnClick(object? sender, RoutedEventArgs e)
+    {
+        if (await FilePick.OpenAsync(this, "Find Lich", "Lich", "lich.rbw") is { } file && DataContext is MainWindowViewModel viewModel)
+        {
+            viewModel.UseLich(file);
+        }
+    }
     private void Form_OnKeyDown(object? sender, KeyEventArgs e)
     {
         if (e.Key == Key.Enter && e.Source is TextBox && DataContext is MainWindowViewModel { IsLoginBusy: false } viewModel)

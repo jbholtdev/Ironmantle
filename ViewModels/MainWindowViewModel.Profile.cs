@@ -552,7 +552,26 @@ public sealed partial class MainWindowViewModel
 
     private static string GetHotkeyProfilesDirectory()
     {
-        return Path.Combine(AppContext.BaseDirectory, "RuntimeData", "Profiles");
+        var folder = Path.Combine(AppPaths.Root, "Profiles");
+        var old = Path.Combine(AppContext.BaseDirectory, "RuntimeData", "Profiles");
+        if (!Directory.Exists(folder) && Directory.Exists(old))
+        {
+            // They used to be kept beside the program, where another copy of it could not see them.
+            try
+            {
+                Directory.CreateDirectory(folder);
+                foreach (var file in Directory.GetFiles(old, "*.json"))
+                {
+                    File.Copy(file, Path.Combine(folder, Path.GetFileName(file)));
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // Still there to copy by hand.
+            }
+        }
+
+        return folder;
     }
 
     private string? GetHotkeyCharacterScope()
