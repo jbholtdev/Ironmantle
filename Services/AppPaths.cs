@@ -15,8 +15,8 @@ public static class AppPaths
                 "Ironmantle");
 
     /// <summary>
-    /// Walks up from the executable to the folder that holds lich.rbw.
-    /// IRONMANTLE_LICH names the folder when the app is kept somewhere else.
+    /// The folder that holds lich.rbw: one above the executable, the one picked on the login screen, or
+    /// a usual place. IRONMANTLE_LICH names a folder to start from instead of the executable's.
     /// </summary>
     public static string? FindLichRoot()
     {
@@ -29,8 +29,41 @@ public static class AppPaths
             }
         }
 
-        return null;
+        if (ReadPickedLich() is { } picked)
+        {
+            return picked;
+        }
+
+        return start != AppContext.BaseDirectory ? null : UsualLichFolders().FirstOrDefault(HasLich);
     }
+
+    /// <summary>Remembers a Lich folder for every Ironmantle on this computer.</summary>
+    public static void PickLich(string folder) => WriteWhole(PickedLichFile, folder);
+
+    private static string PickedLichFile => Path.Combine(Root, "lich-folder.txt");
+
+    private static bool HasLich(string folder) => File.Exists(Path.Combine(folder, "lich.rbw"));
+
+    private static string? ReadPickedLich()
+    {
+        try
+        {
+            return File.Exists(PickedLichFile) && File.ReadAllText(PickedLichFile).Trim() is { Length: > 0 } folder && HasLich(folder) ? folder : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    private static string[] UsualLichFolders() =>
+    [
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Lich5"),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Lich5"),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Lich5"),
+        @"C:\Lich5",
+        @"C:\Games\Lich5"
+    ];
 
     /// <summary>A name with the characters Windows does not allow in file names taken out.</summary>
     public static string SafeName(string name)

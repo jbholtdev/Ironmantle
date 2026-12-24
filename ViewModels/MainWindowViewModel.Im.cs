@@ -2,9 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 using Ironmantle.Models;
 using Ironmantle.Services;
 
@@ -30,10 +28,6 @@ public sealed partial class MainWindowViewModel
         "!im group leave <group> [name]",
         "The command can be anything you could type there: look, ;go2 bank, .eg sword"
     ];
-
-    // Waiting for the game's answer to GROUP before sending to whoever is in it.
-    private (string Command, bool Self, DateTime At)? _groupQuestion;
-    private readonly StringBuilder _groupAnswer = new();
 
     private void RunImCommand(string text)
     {
@@ -69,9 +63,7 @@ public sealed partial class MainWindowViewModel
                         return;
                     }
 
-                    _groupQuestion = (rest, word.EndsWith("all", StringComparison.OrdinalIgnoreCase), DateTime.UtcNow);
-                    _groupAnswer.Clear();
-                    _ = SendRawCommandAsync("group", appendLocalEcho: false);
+                    ImSendToParty(rest, word.EndsWith("all", StringComparison.OrdinalIgnoreCase));
                     return;
 
                 case "group":
@@ -137,6 +129,8 @@ public sealed partial class MainWindowViewModel
                 var join = action.Equals("join", StringComparison.OrdinalIgnoreCase);
                 var name = tail.Length > 0 ? tail : CharacterName;
                 var now = SavedGroups.Change(scripts, group, name, join);
+                ReadSavedNames();
+                GroupChanged?.Invoke();
                 Im($"{name} {(join ? "joined" : "left")} {group}. Members: {(now.Count == 0 ? "none" : string.Join(", ", now))}.");
                 return;
 
@@ -214,32 +208,16 @@ public sealed partial class MainWindowViewModel
         _ = SubmitAsync(command);
     }
 
-    /// <summary>The game has answered GROUP: whichever of your characters it names are in it.</summary>
-    private void FinishGroupQuestion()
+    private void ImSendToParty(string command, bool self) => AskParty(names =>
     {
-        if (_groupQuestion is not { } question)
+        if (names is null)
         {
+            Im($"the game did not say who is in your group, so nothing was sent: {command}");
             return;
         }
 
-        if (DateTime.UtcNow - question.At > TimeSpan.FromSeconds(10))
-        {
-            // Never run an old command because GROUP was typed later for some other reason.
-            _groupQuestion = null;
-            Im($"the game did not say who is in your group, so nothing was sent: {question.Command}");
-            return;
-        }
-
-        // Other text can get in before the answer; keep collecting until all of it is here.
-        if (GroupAnswer().Match(_groupAnswer.ToString()) is not { Success: true } answer)
-        {
-            return;
-        }
-
-        _groupQuestion = null;
-        var members = GroupMembers.Where(member => Regex.IsMatch(answer.Value, $@"\b{Regex.Escape(member.Name)}\b")).ToList();
-        ImSend(members, question.Command, question.Self);
-    }
+        ImSend(GroupMembers.Where(member => names.Contains(member.Name, StringComparer.OrdinalIgnoreCase)).ToList(), command, self);
+    });
 
     private bool IsMe(string name) => name.Equals(CharacterName, StringComparison.OrdinalIgnoreCase);
 
@@ -252,8 +230,4 @@ public sealed partial class MainWindowViewModel
         var space = text.IndexOf(' ');
         return space < 0 ? (text, string.Empty) : (text[..space], text[(space + 1)..].Trim());
     }
-
-    // The same first and last lines ;scriptbusctl looks for.
-    [GeneratedRegex(@"^(?:You are|But you are not|You are not)\b(?:(?!^(?:You are|But you are not)\b)[\s\S])*?GROUP HELP", RegexOptions.Multiline | RegexOptions.IgnoreCase)]
-    private static partial Regex GroupAnswer();
 }

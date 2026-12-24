@@ -139,7 +139,11 @@ public sealed class MapView(GameState game) : HudWidget(game, HudTopic.Room)
     {
         try
         {
-            _maps ??= await LichMapStore.LoadAsync();
+            if (_maps is not { Rooms.Count: > 0 })
+            {
+                _maps = await LichMapStore.LoadAsync();
+            }
+
             var spot = Here();
             if (request != _request)
             {

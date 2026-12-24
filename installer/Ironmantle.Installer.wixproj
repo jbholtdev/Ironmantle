@@ -1,0 +1,19 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <!-- Makes installer/bin/Release/Ironmantle-<version>.msi:  dotnet build installer -c Release
+       The version comes from Ironmantle.csproj. Raise it there for every release. -->
+  <PropertyGroup>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <AppVersion>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\Ironmantle.csproj')), '&lt;Version&gt;([\d.]+)').Groups[1].Value)</AppVersion>
+    <OutputName>Ironmantle-$(AppVersion)</OutputName>
+    <PublishFolder>$(MSBuildThisFileDirectory)obj\app\</PublishFolder>
+    <DefineConstants>AppVersion=$(AppVersion);App=$(PublishFolder);Library=$(MSBuildThisFileDirectory)..\Library\</DefineConstants>
+    <!-- The art is already compressed. -->
+    <DefaultCompressionLevel>low</DefaultCompressionLevel>
+  </PropertyGroup>
+
+  <!-- With its own copy of .NET, so there is nothing else to install. -->
+  <Target Name="PublishApp" BeforeTargets="BeforeBuild">
+    <RemoveDir Directories="$(PublishFolder)" />
+    <Exec Command="dotnet publish &quot;$(MSBuildThisFileDirectory)..\Ironmantle.csproj&quot; -c Release -r win-x64 --self-contained -p:DebugType=none -o &quot;$(PublishFolder.TrimEnd('\'))&quot; -v quiet --nologo" />
+  </Target>
+</Project>
