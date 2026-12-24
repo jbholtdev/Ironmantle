@@ -14,6 +14,12 @@ public static class AppPaths
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "Ironmantle");
 
+    /// <summary>Holds the key to the saved passwords, away from the data folder.</summary>
+    public static string KeyFolder { get; } =
+        Environment.GetEnvironmentVariable("IRONMANTLE_DATA") is { Length: > 0 }
+            ? Path.Combine(Root, "key")
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".ironmantle");
+
     /// <summary>
     /// The folder that holds lich.rbw: one above the executable, the one picked on the login screen, or
     /// a usual place. IRONMANTLE_LICH names a folder to start from instead of the executable's.
