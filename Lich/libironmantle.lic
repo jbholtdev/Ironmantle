@@ -1,0 +1,182 @@
+=begin
+  libironmantle.lic:
+
+            author: Bhuryn
+              game: GemStone
+              tags: ironmantle, library, group, healing
+           version: 0.1
+
+  Lets scripts read the state of every character playing in Ironmantle on this PC: wounds, scars,
+  health, mana, conditions, roundtime and room. Nothing is sent to the game. The Ironmantle module
+  is part of this library, not of Lich. Needs Ironmantle 1.0.8 or later.
+
+    Script.loadlib('ironmantle')
+
+    Ironmantle.injured.each { |who| echo "#{who.name}: #{who.wounds} missing #{who.missing_health}" }
+    echo 'help!' if Ironmantle['Khalaya']&.stunned?
+
+    Ironmantle.connected?        is an Ironmantle there to ask?
+    Ironmantle.all               everyone playing, this character too
+    Ironmantle['Khalaya']        one of them, or nil
+    Ironmantle.injured           those with a wound, a scar or missing health, worst first
+    Ironmantle.watch { |who| }   stays, and calls the block each time somebody changes
+
+  Each one has: name, wounds and scars (such as {'left arm' => 2}), missing_health, max_health,
+  percent_health, missing_mana, max_mana, percent_mana, roundtime, room (the game's own number),
+  line, injured?, and dead? webbed? stunned? bleeding? prone? kneeling? sitting? poisoned?
+  diseased? hidden? invisible? grouped? overexerted?
+
+  Numbers that Ironmantle does not know yet are nil.
+
+  Improvements:
+  Major_change.feature_addition.bugfix
+    v0.1 - Initial release
+=end
+
+require 'socket'
+
+module Ironmantle
+  PORT = 47_116 unless const_defined?(:PORT, false)
+  # How long to leave it alone when there is no Ironmantle to ask.
+  RETRY_SECONDS = 5 unless const_defined?(:RETRY_SECONDS, false)
+  # Ironmantle itself sends news this often, so asking again sooner gets the same answer.
+  FRESH_SECONDS = 0.1 unless const_defined?(:FRESH_SECONDS, false)
+  # In the order of the digits.
+  PARTS = [
+    'head', 'neck', 'chest', 'abdomen', 'back', 'right arm', 'left arm', 'right hand', 'left hand',
+    'right leg', 'left leg', 'right eye', 'left eye', 'nerves'
+  ].freeze unless const_defined?(:PARTS, false)
+  CONDITIONS = {
+    dead: 'D', webbed: 'W', stunned: 'S', bleeding: 'B', prone: 'P', kneeling: 'K', sitting: 'T',
+    poisoned: 'O', diseased: 'I', hidden: 'H', invisible: 'V', grouped: 'J', overexerted: 'X'
+  }.freeze unless const_defined?(:CONDITIONS, false)
+
+  # Anything else is an Ironmantle from before 1.0.8, or another program.
+  LINE = /\A[^:~]+:\d{14}~[^~]+~[^~]+~[^~]+~\d+~\d+/.freeze unless const_defined?(:LINE, false)
+
+  class Member
+    attr_reader :line, :name, :wounds, :scars, :missing_health, :max_health, :missing_mana, :max_mana, :roundtime, :room
+
+    # "Khalaya:40005000000004~128/180~50/260~SBP~9~7120"
+    def initialize(line)
+      @line = line
+      @name, rest = line.split(':', 2)
+      injuries, health, mana, @conditions, roundtime, room = rest.split('~')
+      @wounds = {}
+      @scars = {}
+      PARTS.zip(injuries.chars) do |part, digit|
+        rank = digit.to_i
+        if rank > 3
+          @wounds[part] = rank - 3
+        elsif rank.positive?
+          @scars[part] = rank
+        end
+      end
+      @missing_health, @max_health = amounts(health)
+      @missing_mana, @max_mana = amounts(mana)
+      @roundtime = roundtime.to_i
+      @room = room.to_i
+    end
+
+    CONDITIONS.each { |name, letter| define_method("#{name}?") { @conditions.include?(letter) } }
+
+    def percent_health
+      percent(@missing_health, @max_health)
+    end
+
+    def percent_mana
+      percent(@missing_mana, @max_mana)
+    end
+
+    def injured?
+      !@wounds.empty? || !@scars.empty? || @missing_health.to_i.positive?
+    end
+
+    # Higher is worse: the worst wound counts most, then blood, then scars.
+    def severity
+      (@wounds.values.max.to_i * 100) + (100 - (percent_health || 100)) + @wounds.values.sum + @scars.values.sum
+    end
+
+    private
+
+    def amounts(text)
+      text.split('/').map { |number| number =~ /\A\d+\z/ ? number.to_i : nil }
+    end
+
+    def percent(missing, most)
+      return nil unless missing && most.to_i.positive?
+
+      ((most - missing) * 100.0 / most).round
+    end
+  end
+
+  class << self
+    def all
+      ask || []
+    end
+
+    def [](name)
+      all.find { |member| member.name.casecmp?(name.to_s) }
+    end
+
+    def injured
+      all.select(&:injured?).sort_by { |member| -member.severity }
+    end
+
+    def connected?
+      !ask.nil?
+    end
+
+    # Runs until the script ends. Joins again by itself when Ironmantle closes and comes back.
+    def watch
+      loop do
+        connect do |socket|
+          socket.write("watch\n")
+          while (line = socket.gets)
+            yield Member.new(line.chomp) if line.match?(LINE)
+          end
+        end
+        sleep RETRY_SECONDS
+      end
+    end
+
+    private
+
+    # Nil when there is no Ironmantle to ask.
+    def ask
+      return nil if @retry_at && @retry_at > Time.now
+      return @members if @members && @fresh_until > Time.now
+
+      members = connect do |socket|
+        socket.write("state\n")
+        lines = []
+        while (line = read_line(socket))
+          raise IOError, 'not an answer' unless line.match?(LINE)
+
+          lines << Member.new(line)
+        end
+        lines
+      end
+      @retry_at = members ? nil : Time.now + RETRY_SECONDS
+      @fresh_until = Time.now + FRESH_SECONDS
+      @members = members
+    end
+
+    # A line, or nil at the end. An Ironmantle that has stopped answering is not waited for.
+    def read_line(socket)
+      raise IOError, 'no answer' unless socket.wait_readable(1)
+
+      socket.gets&.chomp
+    end
+
+    def connect
+      # Windows takes two seconds to refuse a connection to a port nobody is using.
+      socket = Socket.tcp('127.0.0.1', PORT, connect_timeout: 0.3)
+      yield socket
+    rescue SystemCallError, IOError
+      nil
+    ensure
+      socket&.close
+    end
+  end
+end

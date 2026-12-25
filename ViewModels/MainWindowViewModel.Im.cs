@@ -18,6 +18,9 @@ public sealed partial class MainWindowViewModel
     [
         "!im who                          characters you can reach",
         "!im <character> <command>        one character (the start of the name is enough)",
+        "!im injured                      who is hurt, and where",
+        "!im state [character]            everyone in one short line each, for scripts",
+        "!im state help                   what those lines mean, and how a script gets them",
         "!im all <command>                everyone, this character too",
         "!im others <command>             everyone but this character",
         "!im current <command>            those in your in-game group now",
@@ -43,15 +46,19 @@ public sealed partial class MainWindowViewModel
             switch (word.ToLowerInvariant())
             {
                 case "" or "help":
-                    foreach (var line in ImHelp)
-                    {
-                        FeedLines.Add(new FeedLineViewModel(string.Empty, line, ScriptAccentBrush) { Mono = true });
-                    }
-
+                    ImList(ImHelp);
                     return;
 
                 case "who":
                     Im(GroupMembers.Count == 0 ? "no other characters are playing." : $"reaches {Names(GroupMembers)}.");
+                    return;
+
+                case "injured" or "hurt":
+                    ImInjured();
+                    return;
+
+                case "state":
+                    ImState(rest);
                     return;
 
                 case "all":
@@ -114,6 +121,61 @@ public sealed partial class MainWindowViewModel
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
             Im($"that did not work: {ex.Message}");
+        }
+    }
+
+    private void ImList(IEnumerable<string> lines)
+    {
+        foreach (var line in lines)
+        {
+            FeedLines.Add(new FeedLineViewModel(string.Empty, line, ScriptAccentBrush) { Mono = true });
+        }
+    }
+
+    private void ImState(string who)
+    {
+        if (who.Equals("help", StringComparison.OrdinalIgnoreCase))
+        {
+            ImList(GroupState.Help);
+            return;
+        }
+
+        var shown = _group.Everyone().Where(member => member.Name.StartsWith(who, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (shown.Count == 0)
+        {
+            Im(who.Length == 0 ? "nobody is playing." : $"no character called \"{who}\" is playing.");
+            return;
+        }
+
+        ImList(shown.Select(member => GroupState.Encode(member, DateTime.UtcNow)));
+    }
+
+    private void ImInjured()
+    {
+        var anyone = false;
+        foreach (var member in _group.Everyone())
+        {
+            var troubles = member.Injuries
+                .OrderBy(injury => injury.Scar)
+                .ThenByDescending(injury => injury.Rank)
+                .Select(injury => $"{Controls.Paperdoll.ShortName(injury.Area)} {(injury.Scar ? "scar" : "wound")} {injury.Rank}")
+                .ToList();
+            if (GroupState.MissingHealth(member) is > 0 and var missing)
+            {
+                troubles.Add($"missing {missing} health");
+            }
+
+            troubles.AddRange(member.Indicators.Where(name => name is "DEAD" or "BLEEDING" or "POISONED" or "DISEASED").Select(name => name.ToLowerInvariant()));
+            if (troubles.Count > 0)
+            {
+                anyone = true;
+                Im($"{member.Name}: {string.Join(", ", troubles)}");
+            }
+        }
+
+        if (!anyone)
+        {
+            Im("nobody is hurt.");
         }
     }
 

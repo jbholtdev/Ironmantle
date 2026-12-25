@@ -1,4 +1,8 @@
+using System.IO;
+using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Ironmantle.Services;
 using Ironmantle.ViewModels;
 
 namespace Ironmantle.Views;
@@ -21,6 +25,30 @@ public partial class HighlightsPage : UserControl
                 viewModel.HighlightSound = path;
             }
         };
+
+        PlayButton.IsVisible = WindowsButton.IsVisible = Sounds.CanPlay;
+        WindowsButton.Click += (_, _) => ShowWindowsSounds();
+
+        // Another window may have changed it.
+        AttachedToVisualTree += (_, _) => (DataContext as MainWindowViewModel)?.CheckMute();
+    }
+
+    /// <summary>Picking one plays it, and the list stays open to try the next.</summary>
+    private void ShowWindowsSounds()
+    {
+        var sounds = Sounds.BuiltIn();
+        var list = new ListBox { ItemsSource = sounds.Select(Path.GetFileNameWithoutExtension).ToList(), Width = 260, MaxHeight = 320 };
+        list.SelectionChanged += (_, _) =>
+        {
+            if (list.SelectedIndex >= 0 && DataContext is MainWindowViewModel viewModel)
+            {
+                viewModel.HighlightSound = sounds[list.SelectedIndex];
+                viewModel.PlayHighlightSoundCommand.Execute(null);
+            }
+        };
+        var flyout = new Flyout { Content = list, Placement = PlacementMode.Top };
+        flyout.FlyoutPresenterClasses.Add("iron");
+        flyout.ShowAt(WindowsButton);
     }
 
     private void PickFor(bool background)

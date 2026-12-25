@@ -50,7 +50,7 @@ public sealed class HighlightRowViewModel(HighlightRule rule)
 
         if (rule.Sound is not null)
         {
-            parts.Add("sound");
+            parts.Add(File.Exists(rule.Sound) ? "sound" : "sound missing");
         }
 
         return string.Join(", ", parts);
@@ -84,6 +84,8 @@ public sealed partial class MainWindowViewModel
     public IRelayCommand SaveHighlightCommand { get; private set; } = null!;
 
     public IRelayCommand RemoveHighlightCommand { get; private set; } = null!;
+
+    public IRelayCommand PlayHighlightSoundCommand { get; private set; } = null!;
 
     public IRelayCommand NewHighlightCommand { get; private set; } = null!;
 
@@ -187,6 +189,28 @@ public sealed partial class MainWindowViewModel
         set => SetProperty(ref _highlightSound, value);
     }
 
+    /// <summary>For every open window, so it is read afresh each time.</summary>
+    public bool MuteSounds
+    {
+        get => Sounds.Muted;
+        set
+        {
+            try
+            {
+                Sounds.Muted = value;
+                HighlightNote = value ? "Highlight sounds are off in every window." : "Highlight sounds are on.";
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                HighlightNote = $"Could not save: {ex.Message}";
+            }
+
+            OnPropertyChanged();
+        }
+    }
+
+    public void CheckMute() => OnPropertyChanged(nameof(MuteSounds));
+
     public bool HighlightWholeLine
     {
         get => _highlightWholeLine;
@@ -230,6 +254,8 @@ public sealed partial class MainWindowViewModel
     {
         SaveHighlightCommand = new RelayCommand(SaveHighlight);
         RemoveHighlightCommand = new RelayCommand(RemoveHighlight);
+        PlayHighlightSoundCommand = new RelayCommand(PlayHighlightSound);
+        _highlighter.SoundFailed += (path, problem) => AppendLines(FeedLines, WarningBrush, $"* A highlight's sound cannot play, {problem}: {path}");
         NewHighlightCommand = new RelayCommand(() =>
         {
             SelectedHighlight = null;
@@ -364,7 +390,22 @@ public sealed partial class MainWindowViewModel
             HighlightStore.Put(rules, rule);
         });
         SelectedHighlight = HighlightRows.FirstOrDefault(row => row.Rule == rule);
-        HighlightNote = "Saved.";
+        HighlightNote = sound.Length > 0 && Sounds.Problem(sound) is { } problem ? $"Saved, but the sound cannot play: {problem}." : "Saved.";
+    }
+
+    /// <summary>The sound in the box, saved or not. Plays even while sounds are muted.</summary>
+    private void PlayHighlightSound()
+    {
+        var sound = HighlightSound.Trim().Trim('"');
+        if (sound.Length == 0)
+        {
+            HighlightNote = "Pick a sound first.";
+            return;
+        }
+
+        HighlightNote = Sounds.Problem(sound) is { } problem ? $"That sound cannot play: {problem}."
+            : Sounds.Play(sound) ? $"Playing {Path.GetFileName(sound)}."
+            : "Windows would not play that sound.";
     }
 
     private void RemoveHighlight()

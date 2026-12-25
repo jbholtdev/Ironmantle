@@ -83,9 +83,15 @@
 
                 <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
                     <TextBox Watermark="Sound to play (.wav), if any" Text="{Binding HighlightSound}" />
-                    <Button Grid.Column="1" x:Name="BrowseButton" Classes="login-secondary" Content="Browse" />
-                    <Button Grid.Column="2" Classes="login-primary" Content="Save" Command="{Binding SaveHighlightCommand}" />
-                    <Button Grid.Column="3" Classes="login-danger" Content="Remove" Command="{Binding RemoveHighlightCommand}" IsEnabled="{Binding HasSelectedHighlight}" />
+                    <Button Grid.Column="1" x:Name="PlayButton" Classes="login-secondary" Content="Play" Command="{Binding PlayHighlightSoundCommand}" />
+                    <Button Grid.Column="2" x:Name="WindowsButton" Classes="login-secondary" Content="Windows sounds" />
+                    <Button Grid.Column="3" x:Name="BrowseButton" Classes="login-secondary" Content="Browse" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                    <CheckBox Content="Mute highlight sounds, all windows" IsChecked="{Binding MuteSounds}" />
+                    <Button Grid.Column="1" Classes="login-primary" Content="Save" Command="{Binding SaveHighlightCommand}" />
+                    <Button Grid.Column="2" Classes="login-danger" Content="Remove" Command="{Binding RemoveHighlightCommand}" IsEnabled="{Binding HasSelectedHighlight}" />
                 </Grid>
             </StackPanel>
         </Border>

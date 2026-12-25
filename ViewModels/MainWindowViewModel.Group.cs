@@ -10,7 +10,7 @@ namespace Ironmantle.ViewModels;
 /// <summary>Your other characters on this PC, one Ironmantle window each.</summary>
 public sealed partial class MainWindowViewModel
 {
-    private const HudTopic SharedTopics = HudTopic.Vitals | HudTopic.Status | HudTopic.Injuries | HudTopic.Room | HudTopic.Timers;
+    private const HudTopic SharedTopics = HudTopic.Vitals | HudTopic.Status | HudTopic.Injuries | HudTopic.Room | HudTopic.Timers | HudTopic.Effects;
 
     private readonly LocalGroup _group = new();
     private readonly Dictionary<string, GroupMember> _members = [];
@@ -124,6 +124,9 @@ public sealed partial class MainWindowViewModel
         DispatcherTimer.RunOnce(SendGroupStatus, TimeSpan.FromMilliseconds(100));
     }
 
+    private bool IsOverexerted() =>
+        Game.EffectsIn(GameState.DebuffGroup).Any(effect => effect.Name.Equals(GroupState.Overexerted, StringComparison.OrdinalIgnoreCase) && effect.Remaining(DateTime.UtcNow) > 0);
+
     private void SendGroupStatus()
     {
         _groupQueued = false;
@@ -144,7 +147,7 @@ public sealed partial class MainWindowViewModel
             ManaText = mana.Text,
             Look = Hud.Look,
             RoomId = Game.RoomId,
-            Indicators = Game.Indicators.Order().ToList(),
+            Indicators = Game.Indicators.Concat(IsOverexerted() ? [GroupState.Overexerted] : []).Order().ToList(),
             Injuries = Game.Injuries.OrderBy(injury => injury.Key).Select(injury => new GroupInjury(injury.Key, injury.Value.Rank, injury.Value.Scar)).ToList(),
             RoundtimeEnds = Game.RoundtimeEnds,
             Cast = _lastCast
