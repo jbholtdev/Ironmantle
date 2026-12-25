@@ -53,6 +53,26 @@ public sealed partial class HudView
         }
     }
 
+    private Control BuildSpiritsButton()
+    {
+        var button = HudTheme.FlatButton(string.Empty, () => _vm.SetHideSpirits(!_vm.Hud.HideSpirits), "hud-flat");
+        ToolTip.SetTip(button, "Pets, familiars, spirits and anything else that will not fight you");
+        button.AttachedToVisualTree += (_, _) =>
+        {
+            _vm.GroupChanged += Name;
+            _vm.HudLoaded += Name;
+            Name();
+        };
+        button.DetachedFromVisualTree += (_, _) =>
+        {
+            _vm.GroupChanged -= Name;
+            _vm.HudLoaded -= Name;
+        };
+        return button;
+
+        void Name() => button.Content = _vm.Hud.HideSpirits ? "Show friendlies" : "Hide friendlies";
+    }
+
     private void ShowLooks(Control from, PlacementMode place)
     {
         var looks = ArtLibrary.Looks();

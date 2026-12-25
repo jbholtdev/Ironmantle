@@ -647,7 +647,8 @@ public sealed class BattleScene : Control
     private void DrawPlace(DrawingContext context, Rect all)
     {
         var image = _scene?.File is { } file ? ArtLibrary.Painting(file) : null;
-        image ??= _place is not null ? ArtLibrary.Painting(_place) : null;
+        // Not while the right one is still being read, or the default would flash up first.
+        image ??= (_place ?? (_scene?.File is null ? ArtLibrary.DefaultPlace : null)) is { } place ? ArtLibrary.Painting(place) : null;
         if (image is not null)
         {
             DrawPainting(context, image, all);

@@ -16,6 +16,16 @@ namespace Ironmantle.Controls;
 public sealed class GroupBanner : HudWidget
 {
     private const double Banner = 45;
+    private const double BurdenWidth = 22;
+    private const int BurdenLevels = 9;
+
+    private static readonly IBrush LightLoad = HudTheme.Solid("#A4A9B0");
+    private static readonly IBrush MiddlingLoad = HudTheme.Solid("#FFB15C");
+    private static readonly IBrush HeavyLoad = HudTheme.Solid("#FF7A66");
+    private static readonly IPen Unlit = new Pen(HudTheme.Solid("#3E444D"), 2.5);
+    private static readonly Geometry DownArrow = Geometry.Parse("M-1.5,-4.5 H1.5 V0 H4 L0,4.5 L-4,0 H-1.5 Z");
+    private static readonly Geometry[] BurdenRing = Enumerable.Range(0, BurdenLevels).Select(Segment).ToArray();
+
     private const double IconSize = 20;
     private const double RoundtimeSize = 22;
 
@@ -23,13 +33,12 @@ public sealed class GroupBanner : HudWidget
     private static readonly IBrush Trouble = HudTheme.Solid("#E0A02C");
     private static readonly IBrush Danger = HudTheme.Solid("#D3202C");
     private static readonly IBrush Link = HudTheme.Solid("#8FBCFF");
-    private static readonly IBrush Lost = HudTheme.Solid("#FF9D9D");
+    private static readonly IBrush Lost = HudTheme.Solid("#FF6B6B");
     private static readonly IBrush Fine = HudTheme.Down("#1D2229", "#14181D");
     private static readonly IBrush Alarm = HudTheme.Down("#3A171B", "#220E11");
 
     private static readonly IBrush RoundtimeFill = HudTheme.Solid("#4A1318");
     private static readonly IPen RoundtimeRing = new Pen(HudTheme.Solid("#E5404B"), 2);
-    private static readonly IPen Apart = new Pen(HudTheme.Solid("#E5303C"), 2);
 
     private readonly MainWindowViewModel _vm;
     private readonly List<(Rect Box, long Room, string Name)> _rooms = [];
@@ -117,13 +126,9 @@ public sealed class GroupBanner : HudWidget
     private void Draw(DrawingContext context, GroupMember member, Rect box)
     {
         var danger = IsDanger(member);
-        context.FillRectangle(danger ? Alarm : Fine, box);
-        context.FillRectangle(danger ? Danger : IsTrouble(member) ? Trouble : Calm, box.WithWidth(4));
-
-        if (IsApart(member))
-        {
-            context.DrawRectangle(Apart, box.Deflate(1));
-        }
+        var apart = IsApart(member);
+        context.FillRectangle(danger || apart ? Alarm : Fine, box);
+        context.FillRectangle(danger || apart ? Danger : IsTrouble(member) ? Trouble : Calm, box.WithWidth(4));
 
         // First line: name, whatever is in effect and roundtime.
         var mid = box.Y + 12;
@@ -140,7 +145,7 @@ public sealed class GroupBanner : HudWidget
         // The circle's place is kept when it is empty, so the icons never move.
         right -= RoundtimeSize + 6;
         var states = StateStrip.InEffect(member.Indicators);
-        var icons = states.Count * (IconSize + 2);
+        var icons = (states.Count * (IconSize + 2)) + (member.Burden > 0 ? BurdenWidth : 0);
         var x = 10 + HudTheme.Text(context, member.Name, HudTheme.CapsHeavy, 16, HudTheme.Gold, 10, mid, Math.Max(40, right - 14 - icons)) + 6;
         foreach (var state in states)
         {
@@ -151,6 +156,11 @@ public sealed class GroupBanner : HudWidget
 
             HudTheme.Art(context, state.Art, x, mid - (IconSize / 2), IconSize / 40);
             x += IconSize + 2;
+        }
+
+        if (member.Burden > 0 && x + BurdenWidth <= right + 2)
+        {
+            DrawBurden(context, member.Burden, x + 2, mid);
         }
 
         // Second line: health and mana, the worst injuries that fit, and the room at the far right.
@@ -166,7 +176,8 @@ public sealed class GroupBanner : HudWidget
         if (member.RoomId.Length > 0)
         {
             var number = RoomOf(member);
-            var ink = number is null ? HudTheme.Dim : IsApart(member) ? Lost : Link;
+            // A red banner is for danger or for somebody who is not with you. The number tells which.
+            var ink = apart ? Lost : number is null ? HudTheme.Dim : Link;
             var wide = HudTheme.Text(context, number?.ToString() ?? "u" + member.RoomId, HudTheme.Semi, 14, ink, right, mid, alignRight: true);
             if (number is { } room)
             {
@@ -192,6 +203,36 @@ public sealed class GroupBanner : HudWidget
             Paperdoll.Dot(context, new Point(x + 7, mid), hurt[i].Rank, hurt[i].Scar);
             HudTheme.Text(context, name, HudTheme.Regular, 13, HudTheme.Ink, x + 17, mid);
             x += width + 7;
+        }
+    }
+
+    /// <summary>One piece of the ring around the arrow, clockwise from the top.</summary>
+    private static Geometry Segment(int index)
+    {
+        const double radius = 8.5;
+        const double gap = 14;
+        const double step = 360.0 / BurdenLevels;
+        static Point At(double degrees) => new(radius * Math.Sin(degrees * Math.PI / 180), -radius * Math.Cos(degrees * Math.PI / 180));
+        var arc = new StreamGeometry();
+        using var draw = arc.Open();
+        draw.BeginFigure(At((index * step) + (gap / 2)), isFilled: false);
+        draw.ArcTo(At(((index + 1) * step) - (gap / 2)), new Size(radius, radius), 0, isLargeArc: false, SweepDirection.Clockwise);
+        draw.EndFigure(isClosed: false);
+        return arc;
+    }
+
+    /// <summary>A small arrow pointing down in a ring with a piece lit for each level: one for Light, up to nine.</summary>
+    private static void DrawBurden(DrawingContext context, int level, double x, double mid)
+    {
+        var ink = level >= 6 ? HeavyLoad : level >= 3 ? MiddlingLoad : LightLoad;
+        var lit = new Pen(ink, 2.5);
+        using (context.PushTransform(Matrix.CreateTranslation(x + 10, mid)))
+        {
+            context.DrawGeometry(ink, null, DownArrow);
+            for (var i = 0; i < BurdenLevels; i++)
+            {
+                context.DrawGeometry(null, i < level ? lit : Unlit, BurdenRing[i]);
+            }
         }
     }
 
@@ -242,6 +283,16 @@ public sealed class GroupBanner : HudWidget
         var member = shown[index];
         var lines = new List<string> { $"{member.Name}: health {member.HealthText}, mana {member.ManaText}" };
         lines.AddRange(StateStrip.InEffect(member.Indicators).Select(state => state.Name));
+        if (IsApart(member))
+        {
+            lines.Add("In another room");
+        }
+
+        if (member.Burden > 0)
+        {
+            lines.Add($"Encumbrance: {member.BurdenText} ({member.Burden} of 9)");
+        }
+
         lines.AddRange(Worst(member).Select(injury => $"{Paperdoll.ShortName(injury.Area)}: rank {injury.Rank} {(injury.Scar ? "scar" : "wound")}"));
         ToolTip.SetTip(this, string.Join("\n", lines));
     }

@@ -94,6 +94,12 @@ public sealed class GameState
 
     public List<Foe> Creatures { get; } = [];
 
+    /// <summary>Clouds, voids, webs and the like in the room, which somebody made.</summary>
+    public List<Foe> Hazards { get; } = [];
+
+    /// <summary>How often the room shows "obvious signs of someone hiding". The game does not say who, or how many each stands for.</summary>
+    public int HiddenPeople { get; set; }
+
     public Dictionary<string, CreatureVitals> CreatureStates { get; } = [];
 
     public HashSet<string> TargetIds { get; } = [];
@@ -170,6 +176,8 @@ public sealed class GameState
         Injuries.Clear();
         Effects.Clear();
         Creatures.Clear();
+        Hazards.Clear();
+        HiddenPeople = 0;
         CreatureStates.Clear();
         _friends.Clear();
         TargetIds.Clear();

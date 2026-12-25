@@ -10,7 +10,7 @@ namespace Ironmantle.ViewModels;
 /// <summary>Your other characters on this PC, one Ironmantle window each.</summary>
 public sealed partial class MainWindowViewModel
 {
-    private const HudTopic SharedTopics = HudTopic.Vitals | HudTopic.Status | HudTopic.Injuries | HudTopic.Room | HudTopic.Timers | HudTopic.Effects;
+    private const HudTopic SharedTopics = HudTopic.Vitals | HudTopic.Status | HudTopic.Injuries | HudTopic.Room | HudTopic.Timers | HudTopic.Effects | HudTopic.Encumbrance;
 
     private readonly LocalGroup _group = new();
     private readonly Dictionary<string, GroupMember> _members = [];
@@ -105,6 +105,13 @@ public sealed partial class MainWindowViewModel
         GroupChanged?.Invoke();
     }
 
+    public void SetHideSpirits(bool hide)
+    {
+        Hud.HideSpirits = hide;
+        QueueHudSave();
+        GroupChanged?.Invoke();
+    }
+
     public void SetHideDead(bool hide)
     {
         Hud.HideDead = hide;
@@ -123,6 +130,20 @@ public sealed partial class MainWindowViewModel
         _groupQueued = true;
         DispatcherTimer.RunOnce(SendGroupStatus, TimeSpan.FromMilliseconds(100));
     }
+
+    /// <summary>The steps in which the game describes a load, by percentage: https://gswiki.play.net/Encumbrance</summary>
+    public static int BurdenLevel(Gauge load) => load == Gauge.Empty || load.Text is "" or "None" ? 0 : load.Percent switch
+    {
+        <= 10 => 1,
+        <= 20 => 2,
+        <= 30 => 3,
+        <= 40 => 4,
+        <= 50 => 5,
+        <= 65 => 6,
+        <= 80 => 7,
+        <= 100 => 8,
+        _ => 9
+    };
 
     private bool IsOverexerted() =>
         Game.EffectsIn(GameState.DebuffGroup).Any(effect => effect.Name.Equals(GroupState.Overexerted, StringComparison.OrdinalIgnoreCase) && effect.Remaining(DateTime.UtcNow) > 0);
@@ -149,6 +170,8 @@ public sealed partial class MainWindowViewModel
             RoomId = Game.RoomId,
             Indicators = Game.Indicators.Concat(IsOverexerted() ? [GroupState.Overexerted] : []).Order().ToList(),
             Injuries = Game.Injuries.OrderBy(injury => injury.Key).Select(injury => new GroupInjury(injury.Key, injury.Value.Rank, injury.Value.Scar)).ToList(),
+            Burden = BurdenLevel(Game.Encumbrance),
+            BurdenText = Game.Encumbrance == Gauge.Empty ? string.Empty : Game.Encumbrance.Text,
             RoundtimeEnds = Game.RoundtimeEnds,
             Cast = _lastCast
         });

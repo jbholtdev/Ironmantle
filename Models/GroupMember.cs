@@ -30,6 +30,12 @@ public sealed record GroupMember
 
     public List<GroupInjury> Injuries { get; init; } = [];
 
+    /// <summary>How weighed down: 0 for not at all, 1 for Light, up to 9.</summary>
+    public int Burden { get; init; }
+
+    /// <summary>The game's word for it, such as "Very Heavy".</summary>
+    public string BurdenText { get; init; } = string.Empty;
+
     /// <summary>UTC. Every window is on the same clock.</summary>
     public DateTime RoundtimeEnds { get; init; }
 

@@ -759,10 +759,23 @@ public sealed partial class GameStreamReader(GameState state)
         CreatureRead?.Invoke(id, before, now);
     }
 
+    public static int SignsOfHiding(string text) => HidingRegex().Count(text);
+
+    // The list is from hazardwindow.lic. Scenery, such as a vine-covered wall, has a negative number.
+    private static bool IsHazard(FeedLinkSegmentViewModel link) =>
+        !link.Strong && link.ObjectId is { Length: > 0 } id && id[0] != '-' &&
+        (link.Noun?.ToLowerInvariant() is "cloud" or "clouds" or "sandstorm" or "vine" or "vines" or "web" or "webs" or "whirlwind" or "vortex" ||
+         HazardRegex().IsMatch(link.Text));
+
     // Creatures are the bold links in the room's object list; what follows one is its condition.
     private void ReadCreatures(FeedSegmentViewModel[] segments)
     {
         state.Creatures.Clear();
+        state.Hazards.Clear();
+        state.HiddenPeople = SignsOfHiding(string.Concat(segments.Select(segment => segment.Text)));
+        state.Hazards.AddRange(segments.OfType<FeedLinkSegmentViewModel>()
+            .Where(IsHazard)
+            .Select(link => new Foe(link.ObjectId!, ArticleRegex().Replace(link.Text, string.Empty), string.Empty, false, false)));
         for (var i = 0; i < segments.Length; i++)
         {
             if (segments[i] is not FeedLinkSegmentViewModel { Strong: true, ObjectId.Length: > 0 } link)
@@ -1023,6 +1036,12 @@ public sealed partial class GameStreamReader(GameState state)
 
     [GeneratedRegex(@"^(\d+):(\d+):(\d+)$")]
     private static partial Regex TimeRegex();
+
+    [GeneratedRegex("obvious signs of someone hiding", RegexOptions.IgnoreCase)]
+    private static partial Regex HidingRegex();
+
+    [GeneratedRegex(@"\b(?:glimmering boltstone apparatus|unearthly silvery blue globe|ghostly rift|black void)\b", RegexOptions.IgnoreCase)]
+    private static partial Regex HazardRegex();
 
     [GeneratedRegex(@"^(Injury|Scar|Nsys)(\d)", RegexOptions.IgnoreCase)]
     private static partial Regex InjuryRegex();
