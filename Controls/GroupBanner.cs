@@ -125,7 +125,7 @@ public sealed class GroupBanner : HudWidget
             context.DrawRectangle(Apart, box.Deflate(1));
         }
 
-        // First line: name, whatever is in effect, room and roundtime.
+        // First line: name, whatever is in effect and roundtime.
         var mid = box.Y + 12;
         var right = box.Right - 6;
         var seconds = GameState.SecondsLeft(member.RoundtimeEnds, DateTime.UtcNow);
@@ -137,21 +137,8 @@ public sealed class GroupBanner : HudWidget
             context.DrawText(count, new Point(center.X - (count.Width / 2), center.Y - (count.Height / 2)));
         }
 
-        // The circle's place is kept when it is empty, so the room number never moves.
+        // The circle's place is kept when it is empty, so the icons never move.
         right -= RoundtimeSize + 6;
-        if (member.RoomId.Length > 0)
-        {
-            var number = RoomOf(member);
-            var ink = number is null ? HudTheme.Dim : IsApart(member) ? Lost : Link;
-            var wide = HudTheme.Text(context, number?.ToString() ?? "u" + member.RoomId, HudTheme.Semi, 14, ink, right, mid, alignRight: true);
-            if (number is { } room)
-            {
-                context.FillRectangle(ink, new Rect(right - wide, mid + 8, wide, 1));
-                _rooms.Add((new Rect(right - wide - 5, box.Y, wide + 10, 24), room, member.Name));
-            }
-
-            right -= wide + 8;
-        }
         var states = StateStrip.InEffect(member.Indicators);
         var icons = states.Count * (IconSize + 2);
         var x = 10 + HudTheme.Text(context, member.Name, HudTheme.CapsHeavy, 16, HudTheme.Gold, 10, mid, Math.Max(40, right - 14 - icons)) + 6;
@@ -166,7 +153,7 @@ public sealed class GroupBanner : HudWidget
             x += IconSize + 2;
         }
 
-        // Second line: health and mana, then the worst injuries that fit.
+        // Second line: health and mana, the worst injuries that fit, and the room at the far right.
         // Narrow docks drop the labels: red is health, blue is mana.
         var bar = Math.Round(Math.Clamp(box.Width * 0.2, 44, 96));
         var labelled = bar >= 76;
@@ -175,13 +162,28 @@ public sealed class GroupBanner : HudWidget
         HudTheme.Meter(context, new Rect(8 + bar + 3, y, bar, 18), MeterStyle.Mana, labelled ? "MP" : string.Empty, Now(member.ManaText), member.Mana, labelled ? 24 : 0, showPercent: false);
         x = 8 + (bar * 2) + 11;
         mid = y + 9;
+        right = box.Right - 6;
+        if (member.RoomId.Length > 0)
+        {
+            var number = RoomOf(member);
+            var ink = number is null ? HudTheme.Dim : IsApart(member) ? Lost : Link;
+            var wide = HudTheme.Text(context, number?.ToString() ?? "u" + member.RoomId, HudTheme.Semi, 14, ink, right, mid, alignRight: true);
+            if (number is { } room)
+            {
+                context.FillRectangle(ink, new Rect(right - wide, mid + 8, wide, 1));
+                _rooms.Add((new Rect(right - wide - 5, y - 1, wide + 10, box.Bottom - y + 1), room, member.Name));
+            }
+
+            right -= wide + 8;
+        }
+
         var hurt = Worst(member).ToList();
         for (var i = 0; i < hurt.Count; i++)
         {
             var name = Paperdoll.ShortName(hurt[i].Area);
             var width = 19 + HudTheme.Label(name, HudTheme.Regular, 13, HudTheme.Ink).WidthIncludingTrailingWhitespace;
             var rest = hurt.Count - i;
-            if (x + width + (rest > 1 ? 24 : 0) > box.Right - 4)
+            if (x + width + (rest > 1 ? 24 : 0) > right)
             {
                 HudTheme.Text(context, $"+{rest}", HudTheme.Semi, 13, HudTheme.Gold, x, mid);
                 break;
