@@ -55,6 +55,16 @@ public sealed class StoryView : UserControl
         };
         _scroll.ScrollChanged += OnScrollChanged;
 
+        // ScrollChanged says nothing about a jump made while it is being handled, such as following new lines
+        // to the end, so what to draw comes from the position itself.
+        _scroll.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == ScrollViewer.OffsetProperty || e.Property == ScrollViewer.ViewportProperty)
+            {
+                _page.Show(_scroll.Offset.Y, _scroll.Viewport.Height);
+            }
+        };
+
         // While text is being selected: hold still for new lines, and scroll when the mouse goes past an edge.
         _drag = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(40) };
         _drag.Tick += (_, _) => FollowDrag();
@@ -181,7 +191,6 @@ public sealed class StoryView : UserControl
 
     private void OnScrollChanged(object? sender, ScrollChangedEventArgs e)
     {
-        _page.Show(_scroll.Offset.Y, _scroll.Viewport.Height);
         if (e.ExtentDelta.Y != 0 || e.ViewportDelta.Y != 0 || e.ViewportDelta.X != 0)
         {
             if (_pinned)

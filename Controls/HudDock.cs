@@ -38,7 +38,7 @@ public sealed class HudPanel(string id, string title, string shelf, string about
 
     public string Shelf { get; } = shelf;
 
-    public string About { get; } = about;
+    public string About { get; set; } = about;
 
     public PanelShape Shape { get; } = shape;
 
@@ -68,6 +68,7 @@ public sealed class HudDock : Grid
     private readonly Dictionary<string, HudPanel> _panels;
     private readonly Control _footer;
     private readonly Action _changed;
+    private readonly Panel _parked = new() { IsVisible = false };
     private readonly Canvas _overlay = new() { IsHitTestVisible = false, ZIndex = 50 };
     private readonly Rectangle _dropMark = new()
     {
@@ -106,6 +107,7 @@ public sealed class HudDock : Grid
 
     public void SetLayout(DockLayout layout)
     {
+        using var hold = new Held(_panels.Values);
         CloseWindows();
         _layout = layout;
         Rebuild();
@@ -263,6 +265,7 @@ public sealed class HudDock : Grid
 
     public void Rebuild()
     {
+        using var hold = new Held(_panels.Values);
         foreach (var panel in _panels.Values)
         {
             if (!_windows.ContainsKey(panel.Id))
@@ -300,6 +303,17 @@ public sealed class HudDock : Grid
             AddColumn(BuildZone("right", _layout.Right), new GridLength(_layout.RightWidth));
         }
 
+        // A web page behind another tab or in a hidden dock goes on running, out of sight.
+        _parked.Children.Clear();
+        foreach (var panel in _panels.Values.Where(panel => _layout.Contains(panel.Id) && !_layout.Floating.ContainsKey(panel.Id)))
+        {
+            if (panel.Content is WebPane { Parent: null } page)
+            {
+                _parked.Children.Add(page);
+            }
+        }
+
+        Children.Add(_parked);
         Grid.SetColumnSpan(_overlay, ColumnDefinitions.Count);
         Children.Add(_overlay);
     }
@@ -311,6 +325,14 @@ public sealed class HudDock : Grid
         Children.Add(view);
     }
 
+    /// <summary>Lets web pages move without starting over, until it is disposed.</summary>
+    private sealed class Held(IEnumerable<HudPanel> panels) : IDisposable
+    {
+        private readonly List<IDisposable> _pages = panels.Select(panel => panel.Content).OfType<WebPane>().Where(page => page.Parent is not null).Select(page => page.Hold()).ToList();
+
+        public void Dispose() => _pages.ForEach(page => page.Dispose());
+    }
+
     private static void Detach(HudPanel panel)
     {
         switch (panel.Content.Parent)
@@ -320,6 +342,9 @@ public sealed class HudDock : Grid
                 break;
             case ContentControl host:
                 host.Content = null;
+                break;
+            case Panel parked:
+                parked.Children.Remove(panel.Content);
                 break;
         }
     }
@@ -718,6 +743,11 @@ public sealed class HudDock : Grid
     private void ShowMark(Rect? mark)
     {
         _dropMark.IsVisible = mark is not null;
+        foreach (var page in _panels.Values.Select(panel => panel.Content).OfType<WebPane>())
+        {
+            page.Masked = mark is not null;
+        }
+
         if (mark is { } box)
         {
             Canvas.SetLeft(_dropMark, box.X);
@@ -900,6 +930,7 @@ public sealed class HudDock : Grid
             return;
         }
 
+        using var hold = new Held([panel]);
         var size = panel.Content.Bounds.Size;
         var corner = at ?? this.PointToScreen(new Point(Bounds.Width / 3, Bounds.Height / 4));
         _layout.Remove(id);
@@ -953,7 +984,11 @@ public sealed class HudDock : Grid
             return;
         }
 
+        using var hold = new Held([panel]);
         Detach(panel);
+
+        // Layout work still waiting here for something that is already in another window would be an error.
+        UpdateLayout();
         panel.Unread = 0;
         var window = new Window
         {
@@ -971,7 +1006,9 @@ public sealed class HudDock : Grid
         window.Closing += (_, e) =>
         {
             RememberBounds(panel.Id, window);
+            using var moving = new Held([panel]);
             ((Border)window.Content!).Child = null;
+            window.UpdateLayout();
 
             // Closing the panel's own window docks it again; closing the game keeps it floating for next time.
             if (e.CloseReason == WindowCloseReason.WindowClosing && _windows.Remove(panel.Id))

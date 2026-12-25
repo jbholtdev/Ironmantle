@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Ironmantle.ViewModels;
 
 namespace Ironmantle.Controls;
@@ -18,6 +19,7 @@ public abstract class HudWidget : Control
     private readonly HudTopic _topics;
     private readonly bool _timed;
     private string _shownTime = string.Empty;
+    private double _wanted;
 
     protected HudWidget(GameState game, HudTopic topics, bool timed = false)
     {
@@ -48,8 +50,7 @@ public abstract class HudWidget : Control
         }
 
         OnGameChanged();
-        InvalidateMeasure();
-        InvalidateVisual();
+        Redraw();
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -67,8 +68,7 @@ public abstract class HudWidget : Control
         }
 
         OnGameChanged();
-        InvalidateMeasure();
-        InvalidateVisual();
+        Redraw();
     }
 
     private void OnTick(object? sender, EventArgs e)
@@ -81,8 +81,28 @@ public abstract class HudWidget : Control
 
         _shownTime = time;
         OnGameChanged();
+        Redraw();
+    }
+
+    /// <summary>
+    /// Repaints, and has the dock share its height out again when the content got taller or shorter. A panel
+    /// is measured at the height it has, so by itself the dock would not notice.
+    /// </summary>
+    protected void Redraw()
+    {
         InvalidateMeasure();
         InvalidateVisual();
+        if (Bounds.Width <= 0)
+        {
+            return;
+        }
+
+        var wanted = MeasureOverride(new Size(Bounds.Width, double.PositiveInfinity)).Height;
+        if (wanted != _wanted)
+        {
+            _wanted = wanted;
+            this.FindAncestorOfType<ZoneStack>()?.InvalidateMeasure();
+        }
     }
 
     protected static double Finite(double value, double fallback) => double.IsFinite(value) ? value : fallback;
@@ -234,28 +254,6 @@ public sealed class StateStrip(GameState game) : HudWidget(game, HudTopic.Status
     {
         base.OnPointerMoved(e);
         ToolTip.SetTip(this, string.Join(", ", Shown().Select(item => item.Name)));
-    }
-}
-
-/// <summary>What you are holding, and the spell you have ready.</summary>
-public sealed class HandsList(GameState game) : HudWidget(game, HudTopic.Hands)
-{
-    private const double Row = 21;
-
-    protected override Size MeasureOverride(Size available) => new(Finite(available.Width, 240), (Row * 3) + 4);
-
-    public override void Render(DrawingContext context)
-    {
-        (string Tag, string Value, ArtShape[] Art)[] rows =
-            [("Left", Game.LeftHand, HudArt.Left), ("Right", Game.RightHand, HudArt.Right), ("Prep", Game.PreparedSpell, HudArt.Prep)];
-        for (var i = 0; i < rows.Length; i++)
-        {
-            var mid = 2 + (Row * (i + 0.5));
-            HudTheme.Art(context, rows[i].Art, 6, mid - 9.5, 0.95);
-            HudTheme.Text(context, rows[i].Tag, HudTheme.Regular, 13, HudTheme.Dim, 30, mid);
-            var empty = rows[i].Value.Length == 0;
-            HudTheme.Text(context, empty ? "none" : rows[i].Value, HudTheme.Semi, 15, empty ? HudTheme.Dim : HudTheme.White, 71, mid, Bounds.Width - 77);
-        }
     }
 }
 
@@ -448,8 +446,7 @@ public sealed class EffectList : HudWidget
         {
             _onlyHarmful = value;
             OnGameChanged();
-            InvalidateMeasure();
-            InvalidateVisual();
+            Redraw();
         }
     }
 

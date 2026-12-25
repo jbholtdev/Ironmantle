@@ -76,8 +76,7 @@ public sealed class GroupBanner : HudWidget
             _ = LearnRoomNumbersAsync();
         }
 
-        InvalidateMeasure();
-        InvalidateVisual();
+        Redraw();
     }
 
     protected override string TimeKey() =>

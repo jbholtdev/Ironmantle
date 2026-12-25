@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Threading;
@@ -277,6 +278,12 @@ public sealed partial class MainWindowViewModel
             return;
         }
 
+        // Shown in the Hands panel.
+        if (stream.Equals("reserve", StringComparison.OrdinalIgnoreCase))
+        {
+            TakeReserveLine(string.Concat(line.Segments.Select(segment => segment.Text)));
+            return;
+        }
         // The room panel is built from the room's parts instead.
         if (stream.Equals("room", StringComparison.OrdinalIgnoreCase))
         {
@@ -296,6 +303,25 @@ public sealed partial class MainWindowViewModel
         }
     }
 
+    /// <summary>"  Slot 2: a silver wand" or "  Slot 2: (empty)". The game sends every slot each time.</summary>
+    private void TakeReserveLine(string text)
+    {
+        if (ReserveSlot().Match(text) is not { Success: true } match || int.Parse(match.Groups[1].Value) is not (> 0 and <= 9 and var slot))
+        {
+            return;
+        }
+
+        while (Game.Reserve.Count < slot)
+        {
+            Game.Reserve.Add(string.Empty);
+        }
+
+        Game.Reserve[slot - 1] = match.Groups[2].Value is "(empty)" ? string.Empty : match.Groups[2].Value;
+        Game.Touch(HudTopic.Hands);
+    }
+
+    [GeneratedRegex(@"^\s*Slot (\d):\s*(?:(?:an?|some|the)\s+)?(\S.*?)\s*$")]
+    private static partial Regex ReserveSlot();
     /// <summary>The line with the time it arrived in front, in the style Windows is set to.</summary>
     private static FeedLineViewModel WithTime(FeedLineViewModel line) =>
         line.Segments.All(segment => string.IsNullOrWhiteSpace(segment.Text))

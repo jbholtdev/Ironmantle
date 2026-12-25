@@ -175,6 +175,8 @@ public sealed class HotButton
 public sealed class HudSettings
 {
     public const int ButtonCount = 10;
+    public const string StowLeft = "stow left";
+    public const string StowRight = "stow right";
 
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
 
@@ -202,6 +204,12 @@ public sealed class HudSettings
 
     public double StorySize { get; set; } = 14;
 
+    /// <summary>What clicking the left hand in the Hands panel sends.</summary>
+    public string LeftHandCommand { get; set; } = StowLeft;
+
+    public string RightHandCommand { get; set; } = StowRight;
+    /// <summary>Rows left out of the Hands panel: "spell", "reserve1", "reserve2" and so on.</summary>
+    public HashSet<string> HiddenHandRows { get; set; } = [];
     public string Notes { get; set; } = string.Empty;
 
     public List<HotButton> Buttons { get; set; } =
@@ -271,6 +279,10 @@ public sealed class HudSettings
             Buttons.Add(new HotButton());
         }
 
+        LeftHandCommand = string.IsNullOrWhiteSpace(LeftHandCommand) ? StowLeft : LeftHandCommand;
+        RightHandCommand = string.IsNullOrWhiteSpace(RightHandCommand) ? StowRight : RightHandCommand;
+
+        HiddenHandRows ??= [];
         Layout ??= DockLayout.Preset("leftdock");
         foreach (var zone in Layout.Zones)
         {

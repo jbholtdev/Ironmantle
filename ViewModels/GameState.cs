@@ -84,6 +84,9 @@ public sealed class GameState
 
     public string PreparedSpell { get; set; } = string.Empty;
 
+    /// <summary>What is in each RESERVE slot, empty text for a free one. As many as the subscription gives.</summary>
+    public List<string> Reserve { get; } = [];
+
     /// <summary>Body area id to (rank, isScar).</summary>
     public Dictionary<string, (int Rank, bool Scar)> Injuries { get; } = new(StringComparer.OrdinalIgnoreCase);
 
@@ -163,6 +166,7 @@ public sealed class GameState
         Mind = Stance = Encumbrance = Gauge.Empty;
         Indicators.Clear();
         LeftHand = RightHand = PreparedSpell = string.Empty;
+        Reserve.Clear();
         Injuries.Clear();
         Effects.Clear();
         Creatures.Clear();

@@ -139,6 +139,7 @@ public sealed class BattleScene : Control
         _vm.Battle.Damaged += OnDamaged;
         _vm.Battle.Missed += OnMissed;
         ArtLibrary.Loaded += Refresh;
+        ArtLibrary.LooksChanged += FindLooks;
         Refresh();
     }
 
@@ -151,6 +152,7 @@ public sealed class BattleScene : Control
         _vm.Battle.Damaged -= OnDamaged;
         _vm.Battle.Missed -= OnMissed;
         ArtLibrary.Loaded -= Refresh;
+        ArtLibrary.LooksChanged -= FindLooks;
         _timer.Stop();
         _actors.Clear();
         _floaters.Clear();
@@ -208,11 +210,7 @@ public sealed class BattleScene : Control
             _bursts.Clear();
             _hostile.Clear();
             _fighting = _placed = false;
-            foreach (var actor in _actors)
-            {
-                // Look for new pictures of your own characters.
-                actor.Look = null;
-            }
+            ForgetLooks();
         }
 
         var health = _game.Vitals.GetValueOrDefault("health", Gauge.Empty);
@@ -270,6 +268,20 @@ public sealed class BattleScene : Control
         return actor;
     }
 
+    private void FindLooks()
+    {
+        ForgetLooks();
+        Refresh();
+    }
+
+    /// <summary>Has the pictures of your own characters looked up again.</summary>
+    private void ForgetLooks()
+    {
+        foreach (var actor in _actors)
+        {
+            actor.Look = null;
+        }
+    }
     private Actor Ours(string id, string name, string look, double percent, string text, IEnumerable<string> indicators)
     {
         var actor = Find(id);

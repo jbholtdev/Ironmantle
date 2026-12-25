@@ -24,7 +24,7 @@ namespace Ironmantle.Views;
 /// <summary>The game screen: a slim header, the docks, and the compass, vitals and command line.</summary>
 public sealed partial class HudView : Grid, ILinkClicks
 {
-    private static readonly string[] Shelves = ["Streams", "Character", "Combat", "World", "Tools", "Script windows"];
+    private static readonly string[] Shelves = ["Streams", "Character", "Combat", "World", "Tools", WebShelf, "Script windows"];
 
     private readonly MainWindowViewModel _vm;
     private readonly GameState _game;
@@ -160,7 +160,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         Add("stance", "Stance", "Character", "Current stance", PanelShape.Slim, () => Bar(HudTopic.Stance, new MeterRow("Stance", MeterStyle.Stance, game => game.Stance)));
         Add("enc", "Encumbrance", "Character", "Current load", PanelShape.Slim, () => Bar(HudTopic.Encumbrance, new MeterRow("Enc", MeterStyle.Encumbrance, game => game.Encumbrance)));
         Add("chips", "State", "Character", "Posture and active conditions", PanelShape.Whole, () => new StateStrip(_game));
-        Add("hands", "Hands", "Character", "What you hold and your prepared spell", PanelShape.Whole, () => new HandsList(_game));
+        Add("hands", "Hands", "Character", "What you hold and your prepared spell", PanelShape.Whole, () => new HandsList(_game, () => _vm.Hud, Send, _vm.QueueHudSave));
         Add("body", "Injuries", "Character", "Wounds and scars", PanelShape.Whole, () => _doll = new Paperdoll(_game, Send) { Female = _vm.Hud.Figure == "female" });
         Add("effects", "Effects", "Character", "Buffs and debuffs together", PanelShape.Fit, () => Scroll(_effects = new EffectList(_game, "No active effects")), EffectCounts);
         Add("spells", "Active spells", "Character", "Spells only", PanelShape.Fit, () => Scroll(new EffectList(_game, "No active spells", GameState.SpellGroup)));
@@ -187,6 +187,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         Add("notes", "Notes", "Tools", "Your notes for this character", PanelShape.Grow, BuildNotes);
         Add("log", "Session log", "Tools", "Connection and app messages", PanelShape.Grow, () => Text(_vm.StatusLines, "Nothing yet."));
         CountUnread("log", _vm.StatusLines);
+        ReadWebPanels();
     }
 
     private MeterStack Bar(HudTopic topic, MeterRow row) => new(_game, topic, false, 23, 58, row);
@@ -535,7 +536,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         foreach (var shelf in Shelves)
         {
             var items = _panels.Values.Where(panel => panel.Shelf == shelf).ToList();
-            if (items.Count == 0)
+            if (items.Count == 0 && shelf != WebShelf)
             {
                 continue;
             }
@@ -543,6 +544,12 @@ public sealed partial class HudView : Grid, ILinkClicks
             // Put each shelf under the shortest column so far.
             var stack = stacks.MinBy(candidate => candidate.Children.Count)!;
             stack.Children.Add(new TextBlock { Text = shelf, Classes = { "caps-heading" }, Margin = new Thickness(0, 6, 0, 2) });
+            if (shelf == WebShelf)
+            {
+                stack.Children.Add(BuildWebShelf());
+                continue;
+            }
+
             foreach (var panel in items)
             {
                 stack.Children.Add(PickerRow(panel));
