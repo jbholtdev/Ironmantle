@@ -66,6 +66,7 @@ public partial class MainWindowViewModel
 
     private void InitializeLogin()
     {
+        InitializeLaunchGroups();
         PlayQuickLoginCommand = new AsyncRelayCommand<QuickLogin?>(PlayQuickLoginAsync);
         RemoveQuickLoginCommand = new RelayCommand<QuickLogin?>(RemoveQuickLogin);
         SwitchQuickLoginRouteCommand = new RelayCommand<QuickLogin?>(SwitchQuickLoginRoute);
@@ -83,6 +84,8 @@ public partial class MainWindowViewModel
         {
             QuickLogins.Add(quick);
         }
+
+        ShowLaunchGroups();
     }
 
     private void ChangeLoginSettings(Action<LoginSettings> change)
@@ -121,6 +124,7 @@ public partial class MainWindowViewModel
 
         ChangeLoginSettings(settings =>
         {
+            var groups = settings.Quick.Find(quick => quick.IsFor(account, character.CharacterName, character.GameCode))?.Groups ?? [];
             settings.Quick.RemoveAll(quick => quick.IsFor(account, character.CharacterName, character.GameCode));
             settings.Quick.Add(new QuickLogin
             {
@@ -128,7 +132,8 @@ public partial class MainWindowViewModel
                 CharacterName = character.CharacterName,
                 GameCode = character.GameCode,
                 GameName = character.GameName,
-                ThroughLich = ThroughLich
+                ThroughLich = ThroughLich,
+                Groups = groups
             });
         });
         StatusLine = $"{character.CharacterName} is saved to Quick play.";
@@ -155,6 +160,10 @@ public partial class MainWindowViewModel
             foreach (var match in settings.Quick.Where(other => other.IsFor(quick.AccountName, quick.CharacterName, quick.GameCode)))
             {
                 match.ThroughLich = !quick.ThroughLich;
+                if (quick.GroupsEdited)
+                {
+                    match.Groups = quick.Groups;
+                }
             }
         });
     }
