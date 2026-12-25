@@ -1,24 +1,15 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <!-- For the person installing it only, in AppData\Local\Programs, so it needs no administrator
-       and people can add their own sprites to Library\custom. -->
+  <!-- For the person installing it only, in AppData\Local\Programs, so it needs no administrator.
+       The artwork is not in here: Ironmantle downloads it, see release.ps1. -->
   <Package Name="Ironmantle" Manufacturer="Ironmantle" Version="$(AppVersion)" Scope="perUserOrMachine"
            UpgradeCode="6f0f3c0e-6a52-4c0a-9a53-0d1f3a8e7b21">
     <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer Ironmantle is already installed." />
-    <MediaTemplate EmbedCab="yes" CompressionLevel="low" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
     <Icon Id="AppIcon.exe" SourceFile="..\Assets\ironmantle.ico" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon.exe" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
-      <Directory Id="INSTALLFOLDER" Name="Ironmantle">
-        <Directory Id="LibraryFolder" Name="Library">
-          <Directory Id="BackgroundsFolder" Name="Backgrounds" />
-          <Directory Id="CreaturesFolder" Name="Creatures" />
-          <Directory Id="SpellsFolder" Name="Spells" />
-          <Directory Id="CustomFolder" Name="custom">
-            <Directory Id="ExampleFolder" Name="Example" />
-          </Directory>
-        </Directory>
-      </Directory>
+      <Directory Id="INSTALLFOLDER" Name="Ironmantle" />
     </StandardDirectory>
 
     <Feature Id="Main">
@@ -31,22 +22,6 @@
           <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="Ironmantle" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon.exe" Advertise="yes" />
         </File>
       </Component>
-
-      <!-- Only what Ironmantle reads: no briefs, prompts or art tools, and nobody's own sprites. -->
-      <Files Directory="LibraryFolder" Include="$(Library)**\*.png">
-        <Exclude Files="$(Library)custom\**" />
-        <Exclude Files="$(Library)Creatures\preview-*.png" />
-      </Files>
-      <Component Directory="BackgroundsFolder"><File Source="$(Library)Backgrounds\zones.json" /></Component>
-      <Component Directory="BackgroundsFolder"><File Source="$(Library)Backgrounds\scenes.json" /></Component>
-      <Component Directory="BackgroundsFolder"><File Source="$(Library)Backgrounds\zone-terrain.json" /></Component>
-      <!-- People edit this one, so updates and uninstalling leave it alone. -->
-      <Component Directory="BackgroundsFolder" Permanent="yes" NeverOverwrite="yes" Guid="b0b4a4c5-53d7-4f0e-8c55-8f2f5f6c9e10"><File Source="$(Library)Backgrounds\rooms.json" /></Component>
-      <Component Directory="CreaturesFolder"><File Source="$(Library)Creatures\creatures.json" /></Component>
-      <Component Directory="SpellsFolder"><File Source="$(Library)Spells\spells.json" /></Component>
-      <Component Directory="CustomFolder"><File Source="$(Library)custom\HOW-TO.md" /></Component>
-      <Component Directory="CustomFolder"><File Source="$(Library)custom\sprite.ps1" /></Component>
-      <Files Directory="ExampleFolder" Include="$(Library)custom\Example\*.png" />
     </Feature>
   </Package>
 </Wix>

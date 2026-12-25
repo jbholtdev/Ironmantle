@@ -329,7 +329,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         name.Bind(TextBlock.TextProperty, new Binding(nameof(MainWindowViewModel.CharacterName)) { Source = _vm });
 
         var menu = HudTheme.FlatButton("Menu", () => { }, "hud-flat");
-        menu.Flyout = BuildMenu();
+        menu.Flyout = BuildMenu(menu);
         Button lich = null!;
         lich = HudTheme.FlatButton("Lich", () =>
         {
@@ -340,12 +340,12 @@ public sealed partial class HudView : Grid, ILinkClicks
         var left = HudTheme.FlatButton("Left dock", () => _dock.ToggleSide(true));
         var right = HudTheme.FlatButton("Right dock", () => _dock.ToggleSide(false));
 
-        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*,Auto,Auto,Auto,Auto,Auto") };
+        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,Auto") };
         var room = new DockPanel { HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(12, 0) };
         DockPanel.SetDock(_roomNumber, Avalonia.Controls.Dock.Right);
         room.Children.Add(_roomNumber);
         room.Children.Add(_roomTitle);
-        Control[] cells = [crest, name, room, _panelsButton, left, right, lich, menu];
+        Control[] cells = [crest, name, room, BuildUpdateButton(), _panelsButton, left, right, lich, menu];
         for (var i = 0; i < cells.Length; i++)
         {
             Grid.SetColumn(cells[i], i);
@@ -355,11 +355,13 @@ public sealed partial class HudView : Grid, ILinkClicks
         return new Border { Child = row, Background = HudTheme.Down("#20252C", "#13171C"), BorderBrush = HudTheme.BrassLine, BorderThickness = new Thickness(0, 0, 0, 1) };
     }
 
-    private MenuFlyout BuildMenu()
+    private MenuFlyout BuildMenu(Control from)
     {
         MenuItem Item(string header, System.Windows.Input.ICommand command) => new() { Header = header, Command = command };
         var exit = new MenuItem { Header = "Exit" };
         exit.Click += (_, _) => (TopLevel.GetTopLevel(this) as Window)?.Close();
+        var updates = new MenuItem { Header = "Check for updates..." };
+        updates.Click += (_, _) => AskForUpdates(from);
         return new MenuFlyout
         {
             Placement = PlacementMode.BottomEdgeAlignedRight,
@@ -377,6 +379,7 @@ public sealed partial class HudView : Grid, ILinkClicks
                 new Separator(),
                 new MenuItem { Header = "Import", Items = { Item("Wrayth...", _vm.OpenWraythImportCommand) } },
                 new Separator(),
+                updates,
                 exit
             }
         };

@@ -4,6 +4,7 @@ using Avalonia.Data.Core;
 using Avalonia.Data.Core.Plugins;
 using System.Linq;
 using Avalonia.Markup.Xaml;
+using Ironmantle.Services;
 using Ironmantle.ViewModels;
 using Ironmantle.Views;
 
@@ -23,10 +24,13 @@ public partial class App : Application
             // Avoid duplicate validations from both Avalonia and the CommunityToolkit. 
             // More info: https://docs.avaloniaui.net/docs/guides/development-guides/data-validation#manage-validationplugins
             DisableAvaloniaDataAnnotationValidation();
-            desktop.MainWindow = new MainWindow
+            ArtLibrary.BringOwnFiles();
+            var window = new MainWindow
             {
                 DataContext = new MainWindowViewModel(Program.StartupArguments),
             };
+            desktop.MainWindow = window;
+            window.Opened += (_, _) => window.Hud?.WatchForUpdates();
         }
 
         base.OnFrameworkInitializationCompleted();
