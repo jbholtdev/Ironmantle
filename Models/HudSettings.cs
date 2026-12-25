@@ -213,6 +213,10 @@ public sealed class HudSettings
     public string RightHandCommand { get; set; } = StowRight;
     /// <summary>Rows left out of the Hands panel: "spell", "reserve1", "reserve2" and so on.</summary>
     public HashSet<string> HiddenHandRows { get; set; } = [];
+
+    /// <summary>Percent of experience going to Ascension, as last shown by ASCENSION EXP. Null until then.</summary>
+    public int? AscensionRate { get; set; }
+
     public string Notes { get; set; } = string.Empty;
 
     public List<HotButton> Buttons { get; set; } =
