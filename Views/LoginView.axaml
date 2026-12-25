@@ -46,7 +46,29 @@
 
                 <Border Classes="iron-frame" IsVisible="{Binding HasQuickLogins}">
                     <StackPanel Margin="20,14,12,12" Spacing="8">
-                        <TextBlock Text="Quick play" Classes="caps-title" />
+                        <Grid ColumnDefinitions="Auto,*">
+                            <TextBlock Text="Quick play" Classes="caps-title" VerticalAlignment="Center" />
+                            <ItemsControl Grid.Column="1" ItemsSource="{Binding LaunchGroups}" HorizontalAlignment="Right">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel HorizontalAlignment="Right" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="model:LaunchGroup">
+                                        <Button Classes="iron-primary"
+                                                Margin="0,0,8,4"
+                                                MaxWidth="300"
+                                                ToolTip.Tip="Logs in everyone in this group. One plays in this window, and each of the others gets a new one."
+                                                IsEnabled="{Binding !#Root.((vm:MainWindowViewModel)DataContext).IsLoginBusy}"
+                                                Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).PlayGroupCommand}"
+                                                CommandParameter="{Binding}">
+                                            <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
                         <ScrollViewer MaxHeight="210">
                             <ItemsControl ItemsSource="{Binding QuickLogins}">
                                 <ItemsControl.ItemsPanel>
@@ -59,13 +81,15 @@
                                         <Grid ColumnDefinitions="*,Auto">
                                             <Button Classes="character"
                                                     Margin="0,0,0,8"
+                                                    VerticalAlignment="Stretch"
                                                     ToolTip.Tip="{Binding AccountName}"
                                                     IsEnabled="{Binding !#Root.((vm:MainWindowViewModel)DataContext).IsLoginBusy}"
                                                     Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).PlayQuickLoginCommand}"
                                                     CommandParameter="{Binding}">
-                                                <StackPanel VerticalAlignment="Center">
+                                                <StackPanel VerticalAlignment="Center" Margin="0,5">
                                                     <TextBlock Text="{Binding CharacterName}" Classes="character-name" TextTrimming="CharacterEllipsis" />
                                                     <TextBlock Text="{Binding Detail}" Foreground="#95A0AF" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding GroupText, Mode=OneWay}" IsVisible="{Binding HasGroups}" Foreground="#D3AB58" FontSize="13" TextTrimming="CharacterEllipsis" />
                                                 </StackPanel>
                                             </Button>
                                             <Button Grid.Column="1"
@@ -75,12 +99,19 @@
                                                     ToolTip.Tip="Options">
                                                 <TextBlock Text="⋮" FontSize="18" Foreground="#A4A9B0" />
                                                 <Button.Flyout>
-                                                    <Flyout Placement="Bottom" FlyoutPresenterClasses="iron">
-                                                        <StackPanel Spacing="10" MinWidth="190">
+                                                    <Flyout Placement="Bottom" FlyoutPresenterClasses="iron" Closed="QuickOptions_OnClosed">
+                                                        <StackPanel Spacing="10" Width="230">
                                                             <CheckBox Content="Log in through Lich"
                                                                       IsChecked="{Binding ThroughLich, Mode=OneWay}"
                                                                       Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).SwitchQuickLoginRouteCommand}"
                                                                       CommandParameter="{Binding}" />
+                                                            <StackPanel Spacing="4">
+                                                                <TextBlock Text="Groups" Classes="field-label" />
+                                                                <TextBox Text="{Binding GroupText, Mode=TwoWay}"
+                                                                         Watermark="Hunters, Town"
+                                                                         ToolTip.Tip="Characters with the same group name can be started together. Put commas between several."
+                                                                         KeyDown="Groups_OnKeyDown" />
+                                                            </StackPanel>
                                                             <Button Classes="iron-danger"
                                                                     Content="Remove from Quick play"
                                                                     Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).RemoveQuickLoginCommand}"

@@ -114,6 +114,10 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
         {
             _ = LaunchSessionAsync(ThroughLich);
         }
+        else
+        {
+            PlayRequestedQuickLogin(args);
+        }
     }
 
     public string CharacterName
