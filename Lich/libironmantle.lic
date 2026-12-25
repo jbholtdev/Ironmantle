@@ -4,11 +4,13 @@
             author: Bhuryn
               game: GemStone
               tags: ironmantle, library, group, healing
-           version: 0.1
+           version: 0.2
 
-  Lets scripts read the state of every character playing in Ironmantle on this PC: wounds, scars,
-  health, mana, conditions, roundtime and room. Nothing is sent to the game. The Ironmantle module
-  is part of this library, not of Lich. Needs Ironmantle 1.0.8 or later.
+  Lets scripts read the state of every character playing in Ironmantle on this PC (wounds, scars,
+  health, mana, conditions, roundtime and room), put their own panels in Ironmantle, and send
+  messages to scripts of your other characters. Nothing is sent to the game. The Ironmantle module
+  is part of this library, not of Lich. Reading needs Ironmantle 1.0.8 or later, panels and messages
+  1.1.0.
 
     Script.loadlib('ironmantle')
 
@@ -28,11 +30,55 @@
 
   Numbers that Ironmantle does not know yet are nil.
 
+  Panels:
+
+    panel = Ironmantle.panel('heal', title: 'Group Heal')
+    panel.label(:status, 'Idle', color: :gray)
+    panel.bar(:mana, 80, text: 'Mana')
+    panel.toggle(:full, 'Heal scars', false) { |on| echo "scars: #{on}" }
+    panel.row do
+      panel.button(:now, 'Heal now') { heal_now }
+      panel.button(:stop, 'Stop') { Script.current.kill }
+    end
+    panel.table(:group, %w[Name Health], [['Mxena', { text: '54%', color: :red }]]) { |row| echo row[0] }
+
+    panel[:status] = 'Healing Mxena'          change what a control shows
+    panel[:full]                              what it shows, or what the player chose
+    panel.set(:status, color: :green)         change anything else about it
+
+  The first argument names the control. The kinds:
+
+    label(id, text, color:, hint:)
+    bar(id, number, text:, max: 100, note:, color:, hint:)
+    button(id, text, color:, hint:) { }
+    toggle(id, text, on, hint:) { |on| }
+    choice(id, choices, picked, text:, hint:) { |choice| }
+    field(id, text, text:, hint:) { |typed| }        after Enter, or on leaving the field
+    table(id, columns, rows, hint:) { |row| }        the block gets the clicked row's texts
+    list(id, lines, hint:) { |line| }                a table with one column
+
+  Every one also takes enabled: false. Colors are red, orange, amber, green, blue, purple, gold,
+  gray, white or '#rrggbb'. Also: row { } puts controls side by side, remove(id), close, open? and
+  wait, which waits until the panel is closed.
+
+  The panel is in the window of the character running the script (or character: 'Mxena'), stays where
+  the player puts it, and goes away when the script ends. A block runs beside the script, one at a
+  time. Without an Ironmantle the calls do nothing and the panel appears once there is one.
+
+  Messages between your characters:
+
+    Ironmantle.on_message { |from, text| echo "#{from}: #{text}" }     goes on listening beside the script
+    Ironmantle.tell('Mxena', 'heal me')       true if a script there was listening
+
   Improvements:
   Major_change.feature_addition.bugfix
     v0.1 - Initial release
+    v0.2 - Panels in Ironmantle, and messages between characters
 =end
 
+require 'json'
+require 'openssl'
+require 'securerandom'
 require 'socket'
 
 module Ironmantle
@@ -41,6 +87,7 @@ module Ironmantle
   RETRY_SECONDS = 5 unless const_defined?(:RETRY_SECONDS, false)
   # Ironmantle itself sends news this often, so asking again sooner gets the same answer.
   FRESH_SECONDS = 0.1 unless const_defined?(:FRESH_SECONDS, false)
+  GREETING = 'ironmantle-script 1 '.freeze unless const_defined?(:GREETING, false)
   # In the order of the digits.
   PARTS = [
     'head', 'neck', 'chest', 'abdomen', 'back', 'right arm', 'left arm', 'right hand', 'left hand',
@@ -110,7 +157,262 @@ module Ironmantle
     end
   end
 
+  # A panel in an Ironmantle window. Changes are sent by a thread of its own, so the script never waits
+  # for them, and only the latest state of a control goes out when it changes quickly.
+  class Panel
+    def initialize(id, title, character, script)
+      @open = { id: "#{script}/#{id}", title: title, script: script }
+      @character = character
+      @lock = Mutex.new
+      @changed = ConditionVariable.new
+      @controls = {}
+      @blocks = {}
+      @news = {}
+      @rows = 0
+      @row = 0
+      @events = Queue.new
+      @threads = [Thread.new { stay_connected }, Thread.new { send_news }, Thread.new { run_blocks }]
+    end
+
+    def label(id, text = '', **more)
+      put(id, 'label', { value: text.to_s, **more })
+    end
+
+    def bar(id, number = 0, **more)
+      put(id, 'bar', { value: number, **more })
+    end
+
+    def button(id, text = id.to_s, **more, &block)
+      put(id, 'button', { value: text.to_s, **more }, block)
+    end
+
+    def toggle(id, text = id.to_s, on = false, **more, &block)
+      put(id, 'toggle', { text: text.to_s, value: on ? true : false, **more }, block)
+    end
+
+    def choice(id, choices, picked = nil, **more, &block)
+      put(id, 'choice', { choices: choices.map(&:to_s), value: picked&.to_s, **more }, block)
+    end
+
+    def field(id, value = '', **more, &block)
+      put(id, 'field', { value: value.to_s, **more }, block)
+    end
+
+    def table(id, columns, rows = [], **more, &block)
+      put(id, 'table', { columns: columns&.map(&:to_s), value: rows, click: !block.nil?, **more }, block)
+    end
+
+    def list(id, lines = [], **more, &block)
+      table(id, nil, lines, **more, &(block && proc { |row| block.call(row.first) }))
+    end
+
+    # Controls made in the block sit side by side.
+    def row
+      @row = (@rows += 1)
+      yield
+    ensure
+      @row = 0
+    end
+
+    def [](id)
+      @lock.synchronize { @controls[id.to_s]&.fetch(:value, nil) }
+    end
+
+    def []=(id, value)
+      set(id, value: value)
+    end
+
+    def set(id, **changes)
+      @lock.synchronize do
+        now = @controls[id.to_s] or raise ArgumentError, "there is no #{id.inspect} in this panel"
+        store(now.merge(tidy(now[:type], changes)))
+      end
+      self
+    end
+
+    def remove(id)
+      @lock.synchronize do
+        next unless @controls.delete(id.to_s)
+
+        @blocks.delete(id.to_s)
+        @news[id.to_s] = { remove: id.to_s }
+        @changed.signal
+      end
+    end
+
+    # Whether it is in a window right now.
+    def open?
+      !@socket.nil?
+    end
+
+    def close
+      @closed = true
+      @threads.each { |thread| thread.kill unless thread == Thread.current }
+      @threads.last.kill
+    end
+
+    def wait
+      @threads.first.join
+    end
+
+    private
+
+    def put(id, type, details, block = nil)
+      @lock.synchronize do
+        @blocks[id.to_s] = block
+        store({ id: id.to_s, type: type, line: @row }.merge(tidy(type, details)))
+      end
+      self
+    end
+
+    def store(control)
+      return if @controls[control[:id]] == control
+
+      @controls[control[:id]] = control
+      @news[control[:id]] = { set: control }
+      @changed.signal
+    end
+
+    def tidy(type, details)
+      details = details.dup
+      details[:color] = details[:color].to_s if details[:color]
+      if type == 'table' && details[:value]
+        details[:value] = details[:value].map do |row|
+          Array(row.is_a?(Hash) ? [row] : row).map do |cell|
+            cell.is_a?(Hash) ? { text: cell[:text].to_s, color: cell[:color]&.to_s } : { text: cell.to_s }
+          end
+        end
+      elsif details.key?(:value) && !%w[bar toggle].include?(type)
+        details[:value] = details[:value].to_s
+      end
+      details
+    end
+
+    def stay_connected
+      until @closed
+        Ironmantle.with_window(@character) do |socket|
+          @lock.synchronize do
+            socket.puts(JSON.generate(open: @open))
+            @news = @controls.transform_values { |control| { set: control } }
+            @socket = socket
+            @changed.signal
+          end
+          Ironmantle.each_line(socket) { |line| hear(JSON.parse(line)) }
+        ensure
+          @socket = nil
+        end
+        sleep RETRY_SECONDS
+      end
+    end
+
+    def send_news
+      loop do
+        socket, lines = @lock.synchronize do
+          @changed.wait(@lock) while @news.empty? || @socket.nil?
+          news = @news.values
+          @news = {}
+          [@socket, news]
+        end
+        begin
+          socket.write(lines.map { |line| "#{JSON.generate(line)}\n" }.join)
+        rescue SystemCallError, IOError
+          # The window closed. Everything is sent again to the next one.
+          @socket = nil if @socket.equal?(socket)
+        end
+      end
+    end
+
+    def hear(event)
+      id = event['id']
+      value = event['value']
+      block = @lock.synchronize do
+        control = @controls[id] or next
+        # What the player chose is not news to send back.
+        @controls[id] = control.merge(value: value) if %w[toggle choice field].include?(control[:type])
+        @blocks[id]
+      end
+      @events << [block, value] if block
+    end
+
+    def run_blocks
+      loop do
+        block, value = @events.pop
+        begin
+          value.nil? ? block.call : block.call(value)
+        rescue StandardError => e
+          Ironmantle.complain("#{@open[:title]}: #{e.message} (#{e.backtrace&.first})")
+        end
+      end
+    end
+  end
+
   class << self
+    # Puts a panel in the window of the character running this script. See the top of this file.
+    def panel(id, title: id.to_s, character: nil)
+      Panel.new(id.to_s, title.to_s, character || my_name, my_script)
+    end
+
+    # Hands a message to every script that listens on that character. True if there was one.
+    def tell(name, text)
+      told = 0
+      with_window(name) do |socket|
+        socket.puts(JSON.generate(tell: { from: my_name.to_s, text: text.to_s }))
+        told = JSON.parse(read_line(socket) || '{}')['told'].to_i
+      end
+      told.positive?
+    end
+
+    # Calls the block with who sent it and the text, beside the script, until the script ends.
+    def on_message
+      name = my_name
+      Thread.new do
+        loop do
+          with_window(name) do |socket|
+            socket.puts(JSON.generate(listen: true))
+            each_line(socket) do |line|
+              message = JSON.parse(line)['message'] or next
+              begin
+                yield message['from'], message['text']
+              rescue StandardError => e
+                complain("on_message: #{e.message} (#{e.backtrace&.first})")
+              end
+            end
+          end
+          sleep RETRY_SECONDS
+        end
+      end
+    end
+
+    # Used by the panels: every line until the other end closes. On Windows a thread that waits in gets
+    # cannot always be killed, so it waits a little at a time and a script that ends does not hang on.
+    def each_line(socket)
+      loop do
+        next unless socket.wait_readable(0.25)
+
+        line = socket.gets or return
+        yield line
+      end
+    end
+
+    # Used by the panels: a connection to the window of that character, or nil if there is none.
+    def with_window(name)
+      port = connect do |socket|
+        socket.write("port #{name}\n")
+        answer = read_line(socket)
+        answer.to_i if answer&.match?(/\A\d+\z/)
+      end
+      return nil unless port.to_i.positive?
+
+      connect(port) do |socket|
+        greet(socket)
+        yield socket
+      end
+    end
+
+    def complain(text)
+      respond("--- ironmantle: #{text}")
+    end
+
     def all
       ask || []
     end
@@ -132,15 +434,49 @@ module Ironmantle
       loop do
         connect do |socket|
           socket.write("watch\n")
-          while (line = socket.gets)
-            yield Member.new(line.chomp) if line.match?(LINE)
-          end
+          each_line(socket) { |line| yield Member.new(line.chomp) if line.match?(LINE) }
         end
         sleep RETRY_SECONDS
       end
     end
 
     private
+
+    def my_name
+      XMLData.name
+    end
+
+    def my_script
+      Script.current&.name || 'script'
+    end
+
+    # Both ends show that they can read this user's key, without sending it.
+    def greet(socket)
+      key = File.binread(File.join(data_folder, 'group.key'))
+      mine = SecureRandom.hex(16).upcase
+      socket.puts(GREETING + mine)
+      hello = read_line(socket).to_s
+      raise IOError, 'not Ironmantle' unless hello.start_with?(GREETING)
+
+      theirs = hello.delete_prefix(GREETING)
+      socket.puts(proof(key, 'script', theirs, mine))
+      raise IOError, 'not this Ironmantle' unless read_line(socket) == proof(key, 'window', mine, theirs)
+    end
+
+    def proof(key, role, challenge, own)
+      OpenSSL::HMAC.hexdigest('SHA256', key, "#{role}|#{challenge}|#{own}").upcase
+    end
+
+    def data_folder
+      return ENV['IRONMANTLE_DATA'] unless ENV['IRONMANTLE_DATA'].to_s.empty?
+
+      base = if ENV['LOCALAPPDATA'] then ENV['LOCALAPPDATA']
+             elsif RUBY_PLATFORM.include?('darwin') then File.join(Dir.home, 'Library', 'Application Support')
+             elsif ENV['XDG_DATA_HOME'].to_s.empty? then File.join(Dir.home, '.local', 'share')
+             else ENV['XDG_DATA_HOME']
+             end
+      File.join(base, 'Ironmantle')
+    end
 
     # Nil when there is no Ironmantle to ask.
     def ask
@@ -169,11 +505,11 @@ module Ironmantle
       socket.gets&.chomp
     end
 
-    def connect
+    def connect(port = PORT)
       # Windows takes two seconds to refuse a connection to a port nobody is using.
-      socket = Socket.tcp('127.0.0.1', PORT, connect_timeout: 0.3)
+      socket = Socket.tcp('127.0.0.1', port, connect_timeout: 0.3)
       yield socket
-    rescue SystemCallError, IOError
+    rescue SystemCallError, IOError, JSON::ParserError
       nil
     ensure
       socket&.close

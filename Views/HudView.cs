@@ -24,7 +24,7 @@ namespace Ironmantle.Views;
 /// <summary>The game screen: a slim header, the docks, and the compass, vitals and command line.</summary>
 public sealed partial class HudView : Grid, ILinkClicks
 {
-    private static readonly string[] Shelves = ["Streams", "Character", "Combat", "World", "Tools", WebShelf, "Script windows"];
+    private static readonly string[] Shelves = ["Streams", "Character", "Combat", "World", "Tools", WebShelf, ScriptShelf, "Script windows"];
 
     private readonly MainWindowViewModel _vm;
     private readonly GameState _game;
@@ -78,6 +78,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         AddHandler(PointerPressedEvent, OnAnyPress, RoutingStrategies.Tunnel);
         vm.IsPanelOpen = _dock.IsOpen;
         vm.HudLoaded += OnHudLoaded;
+        WatchScriptPanels();
         vm.FigureFound += () => SetFigure(_vm.Hud.Figure);
         vm.PanelRequested += id =>
         {
@@ -636,6 +637,7 @@ public sealed partial class HudView : Grid, ILinkClicks
     {
         _vm.Hud.Layout = DockLayout.Preset(name);
         _dock.SetLayout(_vm.Hud.Layout);
+        PlaceScriptPanels();
         OnLayoutChanged();
     }
 
@@ -661,6 +663,7 @@ public sealed partial class HudView : Grid, ILinkClicks
 
         _scriptHosts.Clear();
         _dock.SetLayout(_vm.Hud.Layout);
+        PlaceScriptPanels();
         OnLayoutChanged();
     }
 

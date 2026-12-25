@@ -34,6 +34,7 @@ public sealed partial class MainWindowViewModel
         };
         _group.MemberChanged += member => Dispatcher.UIThread.Post(() => OnMember(member));
         _group.CommandReceived += command => Dispatcher.UIThread.Post(() => OnGroupCommand(command));
+        StartScriptDoor();
         _group.Start();
     }
 
@@ -173,7 +174,8 @@ public sealed partial class MainWindowViewModel
             Burden = BurdenLevel(Game.Encumbrance),
             BurdenText = Game.Encumbrance == Gauge.Empty ? string.Empty : Game.Encumbrance.Text,
             RoundtimeEnds = Game.RoundtimeEnds,
-            Cast = _lastCast
+            Cast = _lastCast,
+            ScriptPort = _scriptDoor.Port
         });
     }
 }

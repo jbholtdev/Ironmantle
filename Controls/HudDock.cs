@@ -206,6 +206,39 @@ public sealed class HudDock : Grid
         Commit();
     }
 
+    /// <summary>A panel that comes and goes. It returns to where it was last time, or opens like any other.</summary>
+    public void AddPanel(HudPanel panel)
+    {
+        _panels[panel.Id] = panel;
+        if (_layout.Contains(panel.Id))
+        {
+            Commit();
+            RestoreWindows();
+        }
+        else
+        {
+            Open(panel.Id);
+        }
+    }
+
+    /// <summary>Takes the panel away but keeps its place.</summary>
+    public void RemovePanel(string id)
+    {
+        if (_windows.Remove(id, out var window))
+        {
+            RememberBounds(id, window);
+            window.Close();
+        }
+
+        if (_panels.TryGetValue(id, out var panel))
+        {
+            Detach(panel);
+            _panels.Remove(id);
+        }
+
+        Commit();
+    }
+
     public void ToggleSide(bool left)
     {
         if (left)
