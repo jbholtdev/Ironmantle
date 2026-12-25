@@ -15,6 +15,7 @@ sealed class Program
     {
         StartupArguments = args;
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        Services.AppUpdates.StartInstaller();
     }
 
     // Avalonia configuration, don't remove; also used by visual designer.

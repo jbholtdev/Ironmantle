@@ -25,6 +25,7 @@ public partial class App : Application
             // More info: https://docs.avaloniaui.net/docs/guides/development-guides/data-validation#manage-validationplugins
             DisableAvaloniaDataAnnotationValidation();
             ArtLibrary.BringOwnFiles();
+            AppUpdates.RemoveUsedInstallers();
             var window = new MainWindow
             {
                 DataContext = new MainWindowViewModel(Program.StartupArguments),

@@ -8,6 +8,13 @@
     <Icon Id="AppIcon.exe" SourceFile="..\Assets\ironmantle.ico" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon.exe" />
 
+    <!-- Ironmantle's own updates ask for this, so that it opens again by itself. -->
+    <Property Id="REOPEN" Secure="yes" />
+    <CustomAction Id="Reopen" FileRef="AppExe" ExeCommand="" Return="asyncNoWait" />
+    <InstallExecuteSequence>
+      <Custom Action="Reopen" After="InstallFinalize" Condition="REOPEN = 1 AND NOT REMOVE" />
+    </InstallExecuteSequence>
+
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="INSTALLFOLDER" Name="Ironmantle" />
     </StandardDirectory>
