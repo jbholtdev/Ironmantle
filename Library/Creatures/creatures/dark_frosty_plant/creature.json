@@ -17,7 +17,7 @@
   "zones": [
     "Abandoned Farm"
   ],
-  "terrain": ["grassland", "snow"],
+  "terrain": ["farmland", "snow"],
   "carries": [],
   "look": "Though this plant with its droopy leafs and sickly flowers is a bit on the far gone side, it might still benefit from being re-potted. Preferably six feet under!",
   "look_from": "Lich",

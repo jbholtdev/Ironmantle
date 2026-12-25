@@ -19,7 +19,7 @@
     "Upper Trollfang",
     "Vornavian Coast"
   ],
-  "terrain": ["forest", "swamp", "coast", "cave"],
+  "terrain": ["pinewood", "swamp", "coast", "cave"],
   "carries": [
     "a wooden shield"
   ],

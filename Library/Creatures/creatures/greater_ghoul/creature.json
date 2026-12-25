@@ -20,7 +20,7 @@
     "The Graveyard",
     "Vornavian Coast"
   ],
-  "terrain": ["graveyard", "tunnels", "castle", "coast"],
+  "terrain": ["graveyard", "tunnels", "castleyard", "coast"],
   "carries": [
     "a short sword",
     "some dry-rotted rags"

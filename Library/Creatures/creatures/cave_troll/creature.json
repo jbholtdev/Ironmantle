@@ -20,7 +20,7 @@
     "Upper Trollfang",
     "Crystal Caves"
   ],
-  "terrain": ["cave", "forest", "coast", "mountain"],
+  "terrain": ["cave", "rockcave", "coast", "pinewood"],
   "carries": [
     "a short sword",
     "a spear",

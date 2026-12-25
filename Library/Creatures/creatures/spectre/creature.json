@@ -19,7 +19,7 @@
     "Wolves' Den",
     "Plains of Bone"
   ],
-  "terrain": ["cave", "coast", "graveyard", "forest"],
+  "terrain": ["coast", "rockcave", "graveyard", "forest"],
   "carries": [
     "a pitted battle axe",
     "a rusty metal breastplate",

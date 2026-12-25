@@ -17,7 +17,7 @@
   "zones": [
     "Castle Varunar"
   ],
-  "terrain": ["castle", "tunnels"],
+  "terrain": ["castleyard", "castle", "tunnels"],
   "carries": [
     "a barbed whip",
     "a wickedly curved scimitar",

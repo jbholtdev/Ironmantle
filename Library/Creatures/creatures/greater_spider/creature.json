@@ -20,7 +20,7 @@
     "Crystal Caves",
     "Sea Caverns"
   ],
-  "terrain": ["cave", "graveyard", "coast", "tunnels"],
+  "terrain": ["cave", "graveyard", "coast", "seacave"],
   "carries": [
     "a bruised left eye",
     "a bruised right eye",

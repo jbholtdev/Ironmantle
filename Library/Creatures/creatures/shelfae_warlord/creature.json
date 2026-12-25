@@ -17,7 +17,7 @@
   "zones": [
     "Plains of Vornavis"
   ],
-  "terrain": ["grassland", "forest"],
+  "terrain": ["farmland", "forest"],
   "carries": [
     "a falchion",
     "a wooden shield"

@@ -167,7 +167,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         Add("buffs", "Buffs", "Character", "Beneficial effects only", PanelShape.Fit, () => Scroll(new EffectList(_game, "No buffs", GameState.BuffGroup)));
         Add("debuffs", "Debuffs", "Character", "Harmful effects only", PanelShape.Fit, () => Scroll(new EffectList(_game, "No debuffs", GameState.DebuffGroup)));
         Add("cool", "Cooldowns", "Character", "Ability cooldowns", PanelShape.Fit, () => Scroll(new EffectList(_game, "No cooldowns", GameState.CooldownGroup)));
-        Add("xp", "Exp", "Character", "Level and training points", PanelShape.Fit, () => Scroll(new ExperienceCard(_game, _vm.OpenGoals)));
+        Add("xp", "Exp", "Character", "Level and training points", PanelShape.Fit, () => Scroll(new ExperienceCard(_game, _vm.OpenGoals, () => _vm.Hud.AscensionRate)));
         Stream("inventory", "Worn items", "Character", "What you are wearing", "No inventory sent yet.");
         Stream("spellbook", "Spells", "Character", "Spells you know", "No spells sent yet.");
 

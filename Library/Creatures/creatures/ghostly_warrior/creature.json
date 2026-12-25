@@ -17,7 +17,7 @@
   "zones": [
     "Wolves' Den"
   ],
-  "terrain": ["cave"],
+  "terrain": ["rockcave"],
   "carries": [
     "a broadsword",
     "a flail",

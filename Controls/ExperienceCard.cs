@@ -21,6 +21,9 @@ public sealed class ExperienceCard : HudWidget
     /// <summary>One ascension point is earned for every this much ascension experience.</summary>
     private const long PerAscensionPoint = 50_000;
 
+    /// <summary>At the level cap, one physical and one mental point are earned for every this much experience.</summary>
+    private const long PerTrainingPoint = 2_500;
+
     private const string GoalsText = "Goals";
 
     private static readonly IBrush LinkBrush = HudTheme.Solid("#7DB4FF");
@@ -36,17 +39,67 @@ public sealed class ExperienceCard : HudWidget
     ];
 
     private readonly Action _goals;
+    private readonly Func<int?> _rate;
     private Rect _link;
     private bool _over;
 
-    public ExperienceCard(GameState game, Action goals) : base(game, HudTopic.Experience)
+    /// <param name="rate">Percent of experience going to Ascension, or null if not known.</param>
+    public ExperienceCard(GameState game, Action goals, Func<int?> rate) : base(game, HudTopic.Experience)
     {
+        _rate = rate;
         _goals = goals;
         ToolTip.SetShowDelay(this, 300);
     }
 
     protected override Size MeasureOverride(Size available) =>
-        new(Finite(available.Width, 200), Game.Experience.Count == 0 ? Head + 20 : Head + Bar + 5 + Cells + 4 + (Rows().Count * Row) + 3);
+        new(Finite(available.Width, 200), Game.Experience.Count == 0 ? Head + 20 : Head + BarsHeight() + 5 + Cells + 4 + (Rows().Count * Row) + 3);
+
+    private double BarsHeight() => (Bars().Count * (Bar + 3)) - 3;
+
+    private long? Number(string id) =>
+        long.TryParse(Text(id), NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value >= 0 ? value : null;
+
+    /// <summary>
+    /// The next level or training point, and the next ascension point. Whichever one no experience is
+    /// going to is left out.
+    /// </summary>
+    private List<(string Text, double Percent, bool ShowPercent)> Bars()
+    {
+        var bars = new List<(string, double, bool)>();
+        var rate = _rate();
+
+        // "55249 until next level", or at the cap "12511913 experience", which is listed below anyway.
+        var next = Text("nextLvlPB");
+        var ascension = Number("ascension_exp");
+        if (next.Contains("until", StringComparison.Ordinal))
+        {
+            bars.Add(($"{Grouped(FirstWord(next))} to go", Game.LevelPercent, true));
+        }
+        else if (Number("exp") is { } experience)
+        {
+            if (rate != 100 || ascension is null)
+            {
+                bars.Add(Toward(experience, PerTrainingPoint, "TP"));
+            }
+        }
+        else
+        {
+            bars.Add((Grouped(FirstWord(next)) + next[FirstWord(next).Length..], Game.LevelPercent, false));
+        }
+
+        if (ascension is { } earned && (rate > 0 || (rate is null && earned > 0)))
+        {
+            bars.Add(Toward(earned, PerAscensionPoint, "ATP"));
+        }
+
+        return bars;
+    }
+
+    private static (string, double, bool) Toward(long experience, long each, string point)
+    {
+        var done = experience % each;
+        return ($"{(each - done).ToString("N0", CultureInfo.InvariantCulture)} to next {point}", 100.0 * done / each, true);
+    }
 
     private string Text(string id) => Game.Experience.Find(row => row.Id == id).Text ?? string.Empty;
 
@@ -91,19 +144,14 @@ public sealed class ExperienceCard : HudWidget
         var level = Text("yourLvl");
         HudTheme.Text(context, level.Length > 0 ? level : "Experience", HudTheme.CapsHeavy, 19, HudTheme.Gold, Side, (Head / 2) - 0.5, _link.X - Side - 6);
 
-        // "55249 until next level", or at the cap "12511913 experience", which is listed below anyway:
-        // there the bar counts towards the next ascension point instead.
-        var next = Text("nextLvlPB");
-        var climbing = next.Contains("until", StringComparison.Ordinal);
-        var ascending = long.TryParse(Text("ascension_exp"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var ascension) && ascension >= 0 && !climbing;
-        var earned = ascension % PerAscensionPoint;
-        HudTheme.Meter(context, new Rect(Side - 2, Head, width - (2 * Side) + 4, Bar), MeterStyle.Experience, string.Empty,
-            climbing ? $"{Grouped(FirstWord(next))} to go"
-                : ascending ? $"{(PerAscensionPoint - earned).ToString("N0", CultureInfo.InvariantCulture)} to next ATP"
-                : Text("exp").Length > 0 ? "Level cap reached" : Grouped(FirstWord(next)) + next[FirstWord(next).Length..],
-            ascending ? 100.0 * earned / PerAscensionPoint : Game.LevelPercent, 0, climbing || ascending);
+        var y = Head;
+        foreach (var bar in Bars())
+        {
+            HudTheme.Meter(context, new Rect(Side - 2, y, width - (2 * Side) + 4, Bar), MeterStyle.Experience, string.Empty, bar.Text, bar.Percent, 0, bar.ShowPercent);
+            y += Bar + 3;
+        }
 
-        var y = Head + Bar + 5;
+        y += 2;
         (string Id, string Label)[] points = [("PTPs", "Physical"), ("MTPs", "Mental"), ("ATPs", "Ascension")];
         var step = (width - (2 * Side) + 4) / points.Length;
         for (var i = 0; i < points.Length; i++)
@@ -138,7 +186,10 @@ public sealed class ExperienceCard : HudWidget
         var at = e.GetPosition(this);
         SetOver(_link.Contains(at));
         ToolTip.SetTip(this, _over ? "Set your skill goals (opens your browser)"
-            : at.Y > Head + Bar && at.Y < Head + Bar + 5 + Cells ? "Training points you have not spent" : null);
+            : at.Y > Head && at.Y <= Head + BarsHeight() ? _rate() is { } rate
+                ? $"{rate}% of your experience goes to Ascension. ASCENSION SET changes it; type ASCENSION EXP afterwards to update this."
+                : "Type ASCENSION EXP once, and this shows only the bars your experience goes to."
+            : at.Y > Head + BarsHeight() && at.Y < Head + BarsHeight() + 5 + Cells ? "Training points you have not spent" : null);
     }
 
     protected override void OnPointerExited(PointerEventArgs e)

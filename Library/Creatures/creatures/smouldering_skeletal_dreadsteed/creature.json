@@ -17,7 +17,7 @@
   "zones": [
     "Moonsedge"
   ],
-  "terrain": ["castle"],
+  "terrain": ["castleyard", "castle"],
   "carries": [
     "some black steel chain barding"
   ],

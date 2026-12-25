@@ -17,7 +17,7 @@
   "zones": [
     "Graendlor Pasture"
   ],
-  "terrain": ["grassland"],
+  "terrain": ["farmland"],
   "carries": [
     "a shepherd's crook",
     "some dirty brown robes",

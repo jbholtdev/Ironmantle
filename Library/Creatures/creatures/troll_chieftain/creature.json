@@ -17,7 +17,7 @@
   "zones": [
     "Hidden Vale"
   ],
-  "terrain": ["cave"],
+  "terrain": ["rockcave"],
   "carries": [
     "a battle axe",
     "a flail",

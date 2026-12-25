@@ -17,7 +17,7 @@
   "zones": [
     "Abandoned Farm"
   ],
-  "terrain": ["grassland", "snow"],
+  "terrain": ["farmland", "snow"],
   "carries": [],
   "look": "Looking nearly to expire, this creeper definitely falls into the unhealthy category but don't let looks fool you. If you or a friend falls into it, it is likely that you or they will fall into an unhealthy ... or dead category too!",
   "look_from": "Lich",

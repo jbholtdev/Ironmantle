@@ -17,7 +17,7 @@
   "zones": [
     "The Citadel"
   ],
-  "terrain": ["castle", "tunnels"],
+  "terrain": ["castleyard", "castle", "tunnels"],
   "carries": [
     "a tarnished and rusted Hammer of Kai",
     "some faded buff and blue hauberk"

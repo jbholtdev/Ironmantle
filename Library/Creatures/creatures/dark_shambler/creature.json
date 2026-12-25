@@ -20,7 +20,7 @@
     "Upper Trollfang",
     "Abbey"
   ],
-  "terrain": ["forest", "graveyard", "coast", "temple"],
+  "terrain": ["graveyard", "coast", "pinewood", "temple"],
   "carries": [
     "a blackened twohanded sword",
     "a broadsword",

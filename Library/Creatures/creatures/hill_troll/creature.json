@@ -20,7 +20,7 @@
     "Upper Trollfang",
     "Slope"
   ],
-  "terrain": ["forest", "cave", "mountain"],
+  "terrain": ["pinewood", "rockcave", "mountain", "cave"],
   "carries": [
     "a cudgel",
     "a reinforced shield",

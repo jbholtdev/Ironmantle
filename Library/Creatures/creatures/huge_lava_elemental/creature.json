@@ -18,7 +18,7 @@
   "zones": [
     "Elemental Confluence"
   ],
-  "terrain": ["rift"],
+  "terrain": ["elemental"],
   "carries": [],
   "look": "The lava elemental is a bubbling mound of lava, across which an occasional warped face appears before dissolving away. Various appendages form and melt away constantly, as the alien creature goes about its business.",
   "look_from": "Lich",

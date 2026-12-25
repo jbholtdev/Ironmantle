@@ -7,12 +7,20 @@ Ironmantle reads these files for its Battlefield panel (Panels > Combat > Battle
 - [Characters](Characters/characters.json) lists three male and three female designs for each of the [ten playable professions](https://gswiki.play.net/Category:Professions). Resolve each path relative to Characters and append `/idle.png` or `/attack.png`. Players face right.
 - [Creatures](Creatures/README.md) face left. All 628 entries have idle, attack and prone poses inside `Creatures/creatures/<id>/`. Unknown creatures use [one ghost](Creatures/default.png). A knocked-down creature stays visible until it gets up or dies. Remove it on death. The [level 11–22 prompts](Creatures/prompts-levels-11-22.json) and [remaining creature prompts](Creatures/prompts-remaining.json) cover the later batches. In the final batch, each row shows one creature in idle, attack and prone poses from left to right.
 - Each pose uses a transparent 768 by 768 PNG anchored at (384, 700). Flying creatures hover at y = 640 and fall to y = 700 when prone. Play idle, briefly switch to attack, then return to idle. A spellcaster can use the attack pose for casting.
-- [Backgrounds](Backgrounds/zones.json) maps exact zone names to wide paintings. Place the ground line at 84% of the stage height. These are original interpretations of the zones in the creature briefs. Every other zone shares one of 17 [scene types](Backgrounds/SCENES.md). The [Glatoph description](https://gswiki.play.net/Glatoph) informed the glacier and steel doors.
+- [Backgrounds](Backgrounds/zones.json) maps exact zone names to wide paintings. Place the ground line at 84% of the stage height. These are original interpretations of the zones in the creature briefs. Every other zone shares one of 28 [scene types](Backgrounds/SCENES.md). The [Glatoph description](https://gswiki.play.net/Glatoph) informed the glacier and steel doors.
 - [Spells](Spells/spells.json) lists 307 named entries with 306 numbered sheets and 21 shared fallback effects. Heal and Harm share 1101. Preserve both name and number to determine who receives the effect.
 
 The built-in image generator produced the original artwork from the [initial prompts](prompts.json) and [level 1–10 creature prompts](Creatures/prompts-levels-1-10.json). Each attack and prone sheet uses its idle sheet as reference. The bard and paladin idle sheets include a second pass for transparency. Character sheets use male variants 1 through 3 across the top and female variants 1 through 3 below. Creature sheets follow the order in the prompts.
 
+## Weapon flares and combat abilities
+
+[Flares/triggers.json](Flares/triggers.json) maps combat messages to 100 flare sheets and 43 ability sheets in `Flares/`. These animations play over an actor without starting another swing or cast. Flare frames last 32 ms and ability frames last 55 ms. The messages follow Lich's `lib/gemstone/combat/defs/flares.rb`, `scripts/flare_patterns.rb` and the start messages in `data/effect-list.xml`.
+
+Each rule names its PNG without the extension. Use `target` for the victim, `source` for the wielder or `me` for the player. Each pattern needs at least one literal word in `hints` to pass the fast text filter. Holy Fire uses the named damage line when present. Rusalkan armor can knock down several enemies with one wave.
+
 ## Spell-specific effects
+
+The optional `scale` in [spells.json](Spells/spells.json) multiplies the displayed width and height around the target. It defaults to 1. The sheet dimensions stay the same.
 
 Ironmantle knows exactly which spell was cast, so any spell can have its own animation. Save it as `Spells/<id>.png`, for example `Spells/908.png` for Major Fire. Nothing else needs changing: a spell without its own file uses the shared effect named in [spells.json](Spells/spells.json).
 

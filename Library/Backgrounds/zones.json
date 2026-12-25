@@ -5,5 +5,6 @@
   {"zone":"Stormpeak","file":"stormpeak.png"},
   {"zone":"Lower Dragonsclaw","file":"lower_dragonsclaw.png"},
   {"zone":"Dark Caverns","file":"dark_caverns.png"},
-  {"zone":"Glatoph","file":"glatoph.png"}
+  {"zone":"Glatoph","file":"glatoph.png"},
+  {"zone":"The Rift","file":"the_rift.png"}
 ]

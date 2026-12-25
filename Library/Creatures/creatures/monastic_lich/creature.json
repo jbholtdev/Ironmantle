@@ -17,7 +17,7 @@
   "zones": [
     "Lysierian Hills"
   ],
-  "terrain": ["forest", "tunnels"],
+  "terrain": ["pinewood", "tunnels"],
   "carries": [
     "a blackened shield",
     "a blackened visor",

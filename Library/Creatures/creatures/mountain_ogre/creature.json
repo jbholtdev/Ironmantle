@@ -19,7 +19,7 @@
     "Abbey",
     "Liath Bheinn and Aillidh Brae"
   ],
-  "terrain": ["mountain", "forest", "temple", "snow"],
+  "terrain": ["mountain", "pinewood", "temple", "snow"],
   "carries": [
     "a crude pine mattock",
     "a cudgel",

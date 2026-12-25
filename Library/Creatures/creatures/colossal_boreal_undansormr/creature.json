@@ -15,7 +15,7 @@
   "zones": [
     "Hinterwilds"
   ],
-  "terrain": ["snow", "forest", "cave"],
+  "terrain": ["snowforest", "icecave", "snow"],
   "carries": [],
   "look": "Gleaming scales protect the vermiform body of a colossal boreal undansormr. Most of the undansormr's natural armor is of cinereous hue, but there are occasional glints of striking teal or shocking blue, especially along the creature's raised spine. the undansormr's visage boasts a trio of glowing amber eyes. The two smaller ones are laterally placed, while the largest dominates the center of the undansormr's serpentine head. More eyes dot the sinuous length of the beast, though with less regular configuration and sizing.",
   "look_from": "wiki",

@@ -18,7 +18,7 @@
     "Coastal Cliffs",
     "Southern Snowfields"
   ],
-  "terrain": ["coast", "snow", "cave"],
+  "terrain": ["coast", "snow", "seacave"],
   "carries": [],
   "look": "The leaper appears a bizarre cross between a wolf and a frog. Perhaps six feet from snout to rump, covered with slick, hairless skin in a dark green, it lacks all trace of fur but has a set of fangs worthy of any wolf that ever strode the land. Extra long front legs tipped with raking claws give it the bounding gait that has earned its name. The leaper is medium in size and about three feet high.",
   "look_from": "Lich",

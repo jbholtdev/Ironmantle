@@ -17,7 +17,7 @@
   "zones": [
     "Upper Trollfang"
   ],
-  "terrain": ["forest", "mountain", "cave"],
+  "terrain": ["pinewood", "mountain", "cave"],
   "carries": [],
   "look": "The great brown bear weighs around 500 pounds and is about eight feet long. This bear is dark brown in color and has a characteristic muscle hump over the shoulders and longer claws on her front paws than on her rear paws.",
   "look_from": "Lich",

@@ -15,7 +15,7 @@
   "zones": [
     "Hinterwilds"
   ],
-  "terrain": ["snow", "forest", "cave"],
+  "terrain": ["snowforest", "icecave", "snow"],
   "carries": [],
   "look": "",
   "look_from": null,

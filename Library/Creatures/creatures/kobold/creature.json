@@ -21,7 +21,7 @@
     "Southern Snowfields",
     "Plains of Vornavis"
   ],
-  "terrain": ["forest", "tunnels", "snow", "grassland"],
+  "terrain": ["forest", "tunnels", "snow", "farmland"],
   "carries": [
     "a javelin",
     "a ratty sack",

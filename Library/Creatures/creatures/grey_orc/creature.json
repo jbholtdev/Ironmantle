@@ -19,7 +19,7 @@
     "Upper Trollfang",
     "Liath Bheinn and Aillidh Brae"
   ],
-  "terrain": ["mountain", "grassland", "forest", "cave"],
+  "terrain": ["mountain", "farmland", "pinewood", "cave"],
   "carries": [
     "a blackened composite bow",
     "a deerskin quiver",

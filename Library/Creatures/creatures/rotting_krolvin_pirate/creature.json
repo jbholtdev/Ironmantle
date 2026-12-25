@@ -17,7 +17,7 @@
   "zones": [
     "The Citadel"
   ],
-  "terrain": ["castle", "tunnels"],
+  "terrain": ["castleyard", "castle", "tunnels"],
   "carries": [
     "a corroded long-handled gaff",
     "some rotting studded leather"

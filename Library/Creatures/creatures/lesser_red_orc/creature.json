@@ -18,7 +18,7 @@
     "Coastal Cliffs",
     "Yander's Farm"
   ],
-  "terrain": ["coast", "grassland", "cave"],
+  "terrain": ["coast", "farmland", "seacave"],
   "carries": [
     "a leather breastplate",
     "a leather helm",

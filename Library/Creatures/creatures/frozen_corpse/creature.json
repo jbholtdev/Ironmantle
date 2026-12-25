@@ -19,7 +19,7 @@
     "Sleeping Lady Mountains",
     "Pinefar Forests"
   ],
-  "terrain": ["snow"],
+  "terrain": ["snow", "snowforest"],
   "carries": [
     "a large ice pick",
     "a mountaineer's pack",

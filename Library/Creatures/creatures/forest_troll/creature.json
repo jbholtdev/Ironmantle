@@ -18,7 +18,7 @@
     "Upper Trollfang",
     "Vornavian Coast"
   ],
-  "terrain": ["forest", "coast", "cave", "mountain"],
+  "terrain": ["pinewood", "coast", "cave", "mountain"],
   "carries": [
     "a bruised left eye",
     "a bruised right eye",

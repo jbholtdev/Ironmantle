@@ -19,7 +19,7 @@
     "Cairnfang",
     "Southern Snowfields"
   ],
-  "terrain": ["castle", "forest", "snow", "tunnels"],
+  "terrain": ["castleyard", "forest", "snow", "castle"],
   "carries": [],
   "look": "An undead version of the domesticated breed, these were one of the earlier attempts by the Council of Twelve to create undead. They litter the countryside, viciously attacking any living thing they see.",
   "look_from": "Lich",

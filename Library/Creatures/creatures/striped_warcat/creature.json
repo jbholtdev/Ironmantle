@@ -18,7 +18,7 @@
     "Lysierian Hills",
     "Dubh Brugh"
   ],
-  "terrain": ["tunnels", "forest"],
+  "terrain": ["tunnels", "pinewood"],
   "carries": [],
   "look": "The striped warcat is a large ornery cat. It is fairly large, standing roughly a head over a halfling. Wide, tapering grey stripes run down the side of its black fur. Its amber eyes gleam hypnotically as it stares back in your direction.",
   "look_from": "Lich",

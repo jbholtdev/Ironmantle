@@ -17,7 +17,7 @@
   "zones": [
     "Castle Varunar"
   ],
-  "terrain": ["castle", "tunnels"],
+  "terrain": ["castleyard", "castle", "tunnels"],
   "carries": [
     "a rusted steel chanfron",
     "some rotting studded leather barding",

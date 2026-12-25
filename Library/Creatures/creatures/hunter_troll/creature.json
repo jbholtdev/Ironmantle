@@ -17,7 +17,7 @@
   "zones": [
     "Teorainn Dale"
   ],
-  "terrain": ["forest", "mountain"],
+  "terrain": ["pinewood", "mountain"],
   "carries": [
     "a chain hauberk",
     "a jeddart-axe"

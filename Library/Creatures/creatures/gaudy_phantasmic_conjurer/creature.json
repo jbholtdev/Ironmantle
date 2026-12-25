@@ -17,7 +17,7 @@
   "zones": [
     "Moonsedge"
   ],
-  "terrain": ["castle"],
+  "terrain": ["castleyard", "castle"],
   "carries": [
     "a glowing ethereal staff capped with a flickering crystal sphere"
   ],

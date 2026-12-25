@@ -17,7 +17,7 @@
   "zones": [
     "Abandoned Farm"
   ],
-  "terrain": ["grassland", "snow"],
+  "terrain": ["farmland", "snow"],
   "carries": [],
   "look": "Sometime when you are clearing shrubs from your property, think back on how much easier it is than when the shrub decides it should be you that gets cleared.",
   "look_from": "Lich",

@@ -15,7 +15,7 @@
   "zones": [
     "The Hive"
   ],
-  "terrain": ["cave"],
+  "terrain": ["hive"],
   "carries": [
     "some tattered clothing scraps"
   ],

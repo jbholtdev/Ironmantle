@@ -19,7 +19,7 @@
     "Smuggling Tunnels",
     "Abandoned Farm"
   ],
-  "terrain": ["tunnels", "graveyard", "grassland", "snow"],
+  "terrain": ["tunnels", "graveyard", "farmland", "snow"],
   "carries": [
     "a broadsword",
     "a handaxe",

@@ -17,7 +17,7 @@
   "zones": [
     "Crawling Shore"
   ],
-  "terrain": ["coast", "cave"],
+  "terrain": ["coast", "seacave"],
   "carries": [
     "some tattered hide clothing adorned with bone buttons"
   ],

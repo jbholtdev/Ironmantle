@@ -15,7 +15,7 @@
   "zones": [
     "Hinterwilds"
   ],
-  "terrain": ["snow", "forest", "cave"],
+  "terrain": ["snowforest", "icecave", "snow"],
   "carries": [
     "a suit of tanned boarhide adorned with crudely etched bronze disks",
     "an immense fel-hafted handaxe"

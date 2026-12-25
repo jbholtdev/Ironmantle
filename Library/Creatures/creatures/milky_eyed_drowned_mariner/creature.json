@@ -17,7 +17,7 @@
   "zones": [
     "Sailor's Grief"
   ],
-  "terrain": ["coast"],
+  "terrain": ["shipwreck", "coast"],
   "carries": [],
   "look": "",
   "look_from": null,

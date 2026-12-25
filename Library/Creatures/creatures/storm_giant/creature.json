@@ -20,7 +20,7 @@
     "Upper Trollfang",
     "Ice Plains"
   ],
-  "terrain": ["mountain", "forest", "snow", "cave"],
+  "terrain": ["mountain", "pinewood", "snow", "cave"],
   "carries": [
     "a morning star",
     "a reinforced shield",

@@ -17,7 +17,7 @@
   "zones": [
     "Old Ta'Faendryl"
   ],
-  "terrain": ["temple", "forest", "tunnels"],
+  "terrain": ["darkruins", "forest", "tunnels"],
   "carries": [
     "a dusty knapsack",
     "a filthy knapsack",

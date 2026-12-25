@@ -18,7 +18,7 @@
   "zones": [
     "Elemental Confluence"
   ],
-  "terrain": ["rift"],
+  "terrain": ["elemental"],
   "carries": [],
   "look": "The steam elemental is a dense cloud of solid steam, occasionally manifesting a mouth or tendrils with which to affect its surroundings. It constantly expands and contracts, but never loses its unbearably hot aura.",
   "look_from": "Lich",

@@ -17,7 +17,7 @@
   "zones": [
     "Castle Anwyn"
   ],
-  "terrain": ["castle"],
+  "terrain": ["castleyard", "castle"],
   "carries": [
     "a corroded steel dagger",
     "a rotting wooden shield",

@@ -18,7 +18,7 @@
     "Coastal Cliffs",
     "Plains of Vornavis"
   ],
-  "terrain": ["coast", "grassland", "cave", "forest"],
+  "terrain": ["coast", "farmland", "seacave", "forest"],
   "carries": [
     "a halberd"
   ],

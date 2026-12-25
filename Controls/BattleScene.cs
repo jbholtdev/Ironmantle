@@ -46,8 +46,9 @@ public sealed class BattleScene : Control
     private static readonly IBrush Plate = HudTheme.Solid("#B00B0E13");
     private static readonly IBrush Hostile = HudTheme.Solid("#FFB3B3");
     private static readonly IBrush Condition = HudTheme.Solid("#FFCB70");
-    private static readonly IBrush Hurt = HudTheme.Solid("#FF5A4A");
+    private static readonly IBrush Hurt = HudTheme.Solid("#FFE12E");
     private static readonly IBrush HurtMine = HudTheme.Solid("#FF9A3D");
+    private static readonly IPen Outline = new Pen(Brushes.Black, 5, lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round);
     private static readonly IBrush Miss = HudTheme.Solid("#D9DFE7");
     private static readonly IPen Ring = new Pen(HudTheme.Solid("#FFD24A"), 2);
     private static readonly IPen HoverRing = new Pen(HudTheme.Solid("#90FFFFFF"), 1.5);
@@ -130,7 +131,7 @@ public sealed class BattleScene : Control
 
     private sealed record Floater(Actor Over, string Text, IBrush Brush, double Size, DateTime At, double Side);
 
-    private sealed record Burst(Actor Over, Sprite Sprite, DateTime At);
+    private sealed record Burst(Actor Over, Sprite Sprite, DateTime At, double Scale, TimeSpan Frame);
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
@@ -139,6 +140,7 @@ public sealed class BattleScene : Control
         _vm.GroupChanged += Refresh;
         _vm.HudLoaded += Refresh;
         _vm.Battle.Acted += OnActed;
+        _vm.Battle.Flared += OnFlared;
         _vm.Battle.Damaged += OnDamaged;
         _vm.Battle.Missed += OnMissed;
         ArtLibrary.Loaded += Refresh;
@@ -152,6 +154,7 @@ public sealed class BattleScene : Control
         _vm.GroupChanged -= Refresh;
         _vm.HudLoaded -= Refresh;
         _vm.Battle.Acted -= OnActed;
+        _vm.Battle.Flared -= OnFlared;
         _vm.Battle.Damaged -= OnDamaged;
         _vm.Battle.Missed -= OnMissed;
         ArtLibrary.Loaded -= Refresh;
@@ -383,9 +386,20 @@ public sealed class BattleScene : Control
 
         if (act.Effect is not null && _actors.FirstOrDefault(actor => actor.Id == act.To) is { } to)
         {
-            _bursts.Add(new Burst(to, ArtLibrary.EffectSprite(act.Effect), _hitAt));
+            _bursts.Add(new Burst(to, ArtLibrary.EffectSprite(act.Effect), _hitAt, ArtLibrary.EffectScale(act.Effect), EffectFrame));
         }
 
+        Wake();
+    }
+
+    private void OnFlared(string id, string effect)
+    {
+        // Better to leave one out than to show it long after the hit, or a pile of them at once.
+        if (_bursts.Count >= 30 || HitTime() - DateTime.UtcNow > TimeSpan.FromSeconds(1.5)) return;
+        if (_actors.FirstOrDefault(actor => actor.Id == id) is not { } actor) return;
+        var quick = effect.StartsWith("flare", StringComparison.Ordinal);
+        _bursts.Add(new Burst(actor, ArtLibrary.EffectSprite(effect), HitTime(),
+            quick ? .88 : 1, quick ? TimeSpan.FromMilliseconds(32) : EffectFrame));
         Wake();
     }
 
@@ -408,14 +422,14 @@ public sealed class BattleScene : Control
 
         var at = HitTime();
         actor.HurtAt = at;
-        Float(actor, amount.ToString(), actor.Ours ? HurtMine : Hurt, amount >= 100 ? 26 : 21, at);
+        Float(actor, amount.ToString(), actor.Ours ? HurtMine : Hurt, amount >= 100 ? 34 : 27, at);
     }
 
     private void OnMissed(string id, string word)
     {
         if (_actors.FirstOrDefault(actor => actor.Id == id) is { } actor)
         {
-            Float(actor, word, Miss, 15, HitTime());
+            Float(actor, word, Miss, 18, HitTime());
         }
     }
 
@@ -425,7 +439,7 @@ public sealed class BattleScene : Control
     {
         // Numbers close together fan out instead of covering each other.
         var close = _floaters.Count(floater => floater.Over == actor && at - floater.At < TimeSpan.FromMilliseconds(700));
-        _floaters.Add(new Floater(actor, text, brush, size, at, close == 0 ? 0 : ((close + 1) / 2) * (close % 2 == 0 ? -28 : 28)));
+        _floaters.Add(new Floater(actor, text, brush, size, at, close == 0 ? 0 : ((close + 1) / 2) * (close % 2 == 0 ? -36 : 36)));
         while (_floaters.Count > 60)
         {
             _floaters.RemoveAt(0);
@@ -438,7 +452,7 @@ public sealed class BattleScene : Control
     {
         var now = DateTime.UtcNow;
         _floaters.RemoveAll(floater => now - floater.At > FloatLength);
-        _bursts.RemoveAll(burst => now - burst.At > EffectFrame * Math.Max(1, burst.Sprite.Frames(Sprite.Idle).Length));
+        _bursts.RemoveAll(burst => now - burst.At > burst.Frame * Math.Max(1, burst.Sprite.Frames(Sprite.Idle).Length));
         if (_actors.RemoveAll(actor => now - actor.LeftAt > LeaveLength) > 0)
         {
             Arrange(Bounds.Size, jump: false);
@@ -592,8 +606,8 @@ public sealed class BattleScene : Control
             var frames = burst.Sprite.Frames(Sprite.Idle);
             if (frames.Length > 0)
             {
-                var frame = frames[Math.Min(frames.Length - 1, (int)((now - burst.At) / EffectFrame))];
-                var width = Math.Max(90, burst.Over.Size * 1.05);
+                var frame = frames[Math.Min(frames.Length - 1, (int)((now - burst.At) / burst.Frame))];
+                var width = Math.Max(90, burst.Over.Size * 1.05) * burst.Scale;
                 context.DrawImage(frame.Image, frame.Source, burst.Over.Body.Center is var at ? new Rect(at.X - (width / 2), at.Y - (width / 2), width, width) : all);
             }
         }
@@ -621,7 +635,11 @@ public sealed class BattleScene : Control
             var x = Math.Clamp(floater.Over.Body.Center.X + floater.Side - (label.Width / 2), 2, Math.Max(2, all.Width - label.Width - 2));
             var y = Math.Max(2, floater.Over.Body.Center.Y - (floater.Size / 2) - (age * 46));
             using var fade = context.PushOpacity(age < 0.6 ? 1 : (1 - age) / 0.4);
-            context.DrawText(HudTheme.Label(floater.Text, HudTheme.CapsHeavy, floater.Size, Brushes.Black), new Point(x + 1.5, y + 1.5));
+            if (label.BuildGeometry(new Point(x, y)) is { } shape)
+            {
+                context.DrawGeometry(null, Outline, shape);
+            }
+
             context.DrawText(label, new Point(x, y));
         }
     }

@@ -7,7 +7,7 @@
   {"scene":"snow","file":"southern_snowfields.png","inside":false,"climate":[5,6]},
   {"scene":"tunnels","file":"scenes/tunnels.png","until":"dark_caverns.png","inside":true},
   {"scene":"temple","file":"scenes/temple.png"},
-  {"scene":"castle","file":"scenes/castle.png"},
+  {"scene":"castle","file":"scenes/castle.png","inside":true},
   {"scene":"grassland","file":"scenes/grassland.png","inside":false,"terrain":[4,11,13]},
   {"scene":"swamp","file":"scenes/swamp.png","inside":false,"terrain":[9]},
   {"scene":"desert","file":"scenes/desert.png","inside":false,"terrain":[5]},
@@ -15,5 +15,16 @@
   {"scene":"darkwood","file":"scenes/darkwood.png","inside":false},
   {"scene":"jungle","file":"scenes/jungle.png","inside":false,"terrain":[8]},
   {"scene":"town","file":"scenes/town.png","inside":false,"terrain":[1]},
-  {"scene":"rift","file":"scenes/rift.png"}
+  {"scene":"rift","file":"scenes/rift.png"},
+  {"scene":"pinewood","file":"scenes/pinewood.png","inside":false,"terrain":[6,7]},
+  {"scene":"castleyard","file":"scenes/castleyard.png","inside":false},
+  {"scene":"snowforest","file":"scenes/snowforest.png","inside":false,"terrain":[6,7],"climate":[5,6]},
+  {"scene":"farmland","file":"scenes/farmland.png","inside":false,"terrain":[4,11,13]},
+  {"scene":"seacave","file":"scenes/seacave.png","inside":true},
+  {"scene":"shipwreck","file":"scenes/shipwreck.png","inside":false,"terrain":[3]},
+  {"scene":"icecave","file":"scenes/icecave.png","inside":true},
+  {"scene":"rockcave","file":"scenes/rockcave.png","inside":true},
+  {"scene":"darkruins","file":"scenes/darkruins.png"},
+  {"scene":"hive","file":"scenes/hive.png","inside":true},
+  {"scene":"elemental","file":"scenes/elemental.png"}
 ]

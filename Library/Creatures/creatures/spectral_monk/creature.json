@@ -17,7 +17,7 @@
   "zones": [
     "Lysierian Hills"
   ],
-  "terrain": ["forest", "tunnels"],
+  "terrain": ["pinewood", "tunnels"],
   "carries": [
     "a black skull-cap",
     "a long blackened scythe",

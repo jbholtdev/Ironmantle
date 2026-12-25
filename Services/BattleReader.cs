@@ -33,6 +33,9 @@ public sealed partial class BattleReader(GameState state)
 
     public event Action<BattleAct>? Acted;
 
+    // A flare rides on a hit. It must not trigger a second attack or cast.
+    public event Action<string, string>? Flared;
+
     public event Action<string, int>? Damaged;
 
     public event Action<string, string>? Missed;
@@ -42,6 +45,7 @@ public sealed partial class BattleReader(GameState state)
 
     public void Reset()
     {
+        PrepareFlares();
         _explained.Clear();
         EndBlock();
     }
@@ -53,6 +57,10 @@ public sealed partial class BattleReader(GameState state)
         _spell = null;
         _castTime = false;
         _reached.Clear();
+        _pendingFlares.Clear();
+        _holyFire.Clear();
+        _flareVictim = _waveFallback = _lastAttacker = null;
+        _waveVictims.Clear();
     }
 
     /// <summary>Stands in for a spell the library does not list, so that casting it still shows.</summary>
@@ -70,6 +78,7 @@ public sealed partial class BattleReader(GameState state)
     public void OnLine(FeedLineViewModel line)
     {
         var (text, sides) = Read(line);
+        var flare = TryFlare(text, sides);
         var damage = DamageRegex().Match(text);
         if (damage.Success)
         {
@@ -78,12 +87,17 @@ public sealed partial class BattleReader(GameState state)
             var named = sides.LastOrDefault(side => side.At < damage.Index);
 
             // "You hit for 12" says who struck, not who was hurt.
-            var to = named.Id is null || (named.Id == Me && !HurtMeRegex().IsMatch(text)) ? _target : named.Id;
+            var to = named.Id is null || (named.Id == Me && !HurtMeRegex().IsMatch(text)) ? _flareVictim ?? _target : named.Id;
             if (to is not null && amount > 0)
             {
                 Explain(to, amount);
             }
 
+            return;
+        }
+
+        if (flare)
+        {
             return;
         }
 
@@ -125,6 +139,14 @@ public sealed partial class BattleReader(GameState state)
     /// <summary>The game finished answering: nothing after this belongs to what came before.</summary>
     public void OnPrompt()
     {
+        var fallback = _guess?.To ?? _target ?? state.CurrentTargetId;
+        FinishFlares(fallback);
+        while (_holyFire.TryDequeue(out var victim))
+            if ((victim ?? fallback) is { } id)
+                Flared?.Invoke(id, "flareholyfire");
+        if (_waveFallback is not null && _waveVictims.Count == 0)
+            Flared?.Invoke(_waveFallback, "flarerusalkan");
+
         // Plenty of spells never roll, but they were still cast. One that is ready now was only prepared.
         if (_castTime && _reached.Count == 0 && _spell is not null && state.PreparedSpell.Length == 0)
         {
@@ -193,6 +215,8 @@ public sealed partial class BattleReader(GameState state)
 
         _guess = null;
         _target = guess.To;
+        _lastAttacker = guess.From;
+        _flareVictim = null;
 
         // Each creature a spell reaches shows it.
         var effect = _castTime && (guess.From is null or Me) ? _spell : null;
@@ -202,6 +226,7 @@ public sealed partial class BattleReader(GameState state)
         }
 
         Acted?.Invoke(effect is null ? new BattleAct(guess.From, guess.To, null) : new BattleAct(Me, guess.To, ArtLibrary.EffectOf(effect)));
+        FinishFlares(guess.To);
     }
 
     private (string Text, List<(string Id, int At)> Sides) Read(FeedLineViewModel line)

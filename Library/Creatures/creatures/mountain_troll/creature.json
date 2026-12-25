@@ -18,7 +18,7 @@
     "Hidden Vale",
     "Noralgar Forest"
   ],
-  "terrain": ["cave", "forest", "grassland"],
+  "terrain": ["rockcave", "forest", "grassland"],
   "carries": [
     "a bruised left eye",
     "a bruised right eye",

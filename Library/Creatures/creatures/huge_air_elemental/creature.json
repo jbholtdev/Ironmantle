@@ -18,7 +18,7 @@
   "zones": [
     "Elemental Confluence"
   ],
-  "terrain": ["rift"],
+  "terrain": ["elemental"],
   "carries": [],
   "look": "The air elemental is a vaguely humanoid whirlwind of unusually dense air. Its constant spin is almost hypnotic, though it radiates a palpable disdain for all solid life.",
   "look_from": "Lich",

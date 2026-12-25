@@ -17,7 +17,7 @@
   "zones": [
     "Hinterwilds"
   ],
-  "terrain": ["snow", "forest", "cave"],
+  "terrain": ["snowforest", "icecave", "snow"],
   "carries": [],
   "look": "Wings of stygian darkness enshroud the huge black bird. When not in motion, there is an ominous and unnatural stillness to the valravn that marks it as otherworldly. Where eyes should be, there are strange hollows that occasionally flicker with scintillating golden light.",
   "look_from": "Lich",
