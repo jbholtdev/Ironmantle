@@ -26,10 +26,11 @@ public sealed partial class BattleReader
         if (_flarePatterns.TryGetValue(pattern, out var cached)) return cached;
         try
         {
+            // NonBacktracking keeps the time in step with the line's length, so there is no time limit: the
+            // first use is slow on a busy computer, and giving up would lose the flare.
             // The game puts two spaces between sentences; a pattern may have been written with one.
             return _flarePatterns[pattern] = new Regex(SentenceGapRegex().Replace(pattern, " +"),
-                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.NonBacktracking,
-                TimeSpan.FromMilliseconds(35));
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
         }
         catch (Exception e) when (e is ArgumentException or NotSupportedException)
         {
@@ -59,10 +60,7 @@ public sealed partial class BattleReader
             foreach (var pattern in rule.Patterns)
             {
                 if (string.IsNullOrEmpty(pattern)) continue;
-                Match? match;
-                try { match = FlarePattern(pattern)?.Match(text); }
-                catch (RegexMatchTimeoutException) { continue; }
-                if (match is not { Success: true }) continue;
+                if (FlarePattern(pattern)?.Match(text) is not { Success: true } match) continue;
 
                 string? Resolve(Group group)
                 {
