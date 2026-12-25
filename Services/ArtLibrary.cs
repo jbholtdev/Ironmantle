@@ -358,6 +358,9 @@ public static partial class ArtLibrary
         return Get(file, "biped", () => Single(file), ReadSheet);
     }
 
+    /// <summary>What the battlefield shows until it knows of a better place.</summary>
+    public const string DefaultPlace = "scenes/castle.png";
+
     /// <summary>
     /// The painting for a fight, as a file in Backgrounds: the zone's own if it has one, otherwise the
     /// shared scene that best suits the creatures and what the game says about the room. Null if none does.

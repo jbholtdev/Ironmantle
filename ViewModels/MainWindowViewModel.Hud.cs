@@ -247,6 +247,7 @@ public sealed partial class MainWindowViewModel
 
         if (stream.Length == 0)
         {
+            WatchHiding(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchParty(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchAscension(string.Concat(line.Segments.Select(segment => segment.Text)));
         }

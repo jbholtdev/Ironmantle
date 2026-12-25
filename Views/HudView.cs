@@ -172,11 +172,11 @@ public sealed partial class HudView : Grid, ILinkClicks
         Stream("spellbook", "Spells", "Character", "Spells you know", "No spells sent yet.");
 
         Add("group", "Group", "Combat", "Your other characters on this PC", PanelShape.Fit, () => Scroll(new GroupBanner(_vm)), BuildGroupFilter);
-        Add("board", "Combat", "Combat", "Creatures here; click one to target it", PanelShape.Grow, () => Scroll(new FoeList(_game, Send, (foe, click) => ShowMenu(foe.Id.ToString(), foe.Name.Split(' ')[^1], foe.Name, click))));
+        Add("board", "Room", "Combat", "People, hazards and creatures here; click one to target it", PanelShape.Grow, () => Scroll(new RoomList(_vm, Send, (foe, click) => ShowMenu(foe.Id, foe.Name.Split(' ')[^1], foe.Name, click))), BuildSpiritsButton);
         _panels["battle"] = new HudPanel("battle", "Battlefield", "Combat", "The fight drawn out; click a creature to target it", PanelShape.Grow, BuildBattle) { HeaderTools = BuildLookButton, TopHeight = 340 };
         Add("actions", "Action buttons", "Combat", "Ten buttons you name and set yourself", PanelShape.Whole, BuildActions);
 
-        Add("room", "Room", "World", "Room description and exits", PanelShape.Grow, BuildRoom);
+        Add("room", "Room text", "World", "Room description and exits", PanelShape.Grow, BuildRoom);
         Add("map", "Map", "World", "Lich's area map, centred on you; double-click a room to walk there", PanelShape.Grow, BuildMap, BuildMapTools);
         Add("bounty", "Quests", "World", "Bounty, society task and quests, with progress", PanelShape.Fit, () => Scroll(new QuestCard(_vm, Send)));
         CountUnread("bounty", _vm.StreamLines("bounty"));

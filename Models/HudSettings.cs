@@ -196,6 +196,9 @@ public sealed class HudSettings
     /// <summary>Leaves familiars, spirits, pets and shopkeepers out of the Battlefield panel.</summary>
     public bool HideFriendlies { get; set; } = true;
 
+    /// <summary>Leaves spirits, familiars and other harmless things out of the Room panel.</summary>
+    public bool HideSpirits { get; set; }
+
     /// <summary>Leaves dead creatures out of the Battlefield panel and shows how many there are instead.</summary>
     public bool HideDead { get; set; }
 

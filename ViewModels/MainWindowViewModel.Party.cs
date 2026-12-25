@@ -204,6 +204,26 @@ public sealed partial class MainWindowViewModel
         GroupChanged?.Invoke();
     }
 
+    /// <summary>The people in the room who are not in your group.</summary>
+    public List<string> Strangers() =>
+        Game.RoomParts.GetValueOrDefault("players")?.Segments
+            .OfType<FeedLinkSegmentViewModel>()
+            .Select(link => link.Noun is { Length: > 0 } noun ? noun : link.Text)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Where(name => !_party.Contains(name) && !IsMe(name))
+            .ToList() ?? [];
+
+    /// <summary>The room as the story shows it says whether somebody hides there.</summary>
+    private void WatchHiding(string text)
+    {
+        var signs = GameStreamReader.SignsOfHiding(text);
+        if ((signs > 0 || text.Contains("You also see", StringComparison.Ordinal)) && signs != Game.HiddenPeople)
+        {
+            Game.HiddenPeople = signs;
+            Game.Touch(HudTopic.Room);
+        }
+    }
+
     private bool IsHere(string name) =>
         GroupMembers.Any(member => member.Name.Equals(name, StringComparison.OrdinalIgnoreCase) && member.RoomId == Game.RoomId);
 
