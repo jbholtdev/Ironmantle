@@ -4,7 +4,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <AssemblyName>Ironmantle</AssemblyName>
     <RootNamespace>Ironmantle</RootNamespace>
-    <Version>1.0.3</Version>
+    <Version>1.0.4</Version>
     <ApplicationIcon>Assets\ironmantle.ico</ApplicationIcon>
     <RollForward>Major</RollForward>
     <Nullable>enable</Nullable>
@@ -29,6 +29,7 @@
     <!-- Avalonia.Diagnostics is left out on purpose: it takes F12, which players bind. -->
     <PackageReference Include="Avalonia.Controls.WebView" Version="11.4.1" />
     <PackageReference Include="Avalonia.AvaloniaEdit" Version="11.3.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.1" />
   </ItemGroup>
 </Project>

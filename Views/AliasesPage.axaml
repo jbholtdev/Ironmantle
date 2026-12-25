@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Ironmantle.ViewModels"
+             x:Class="Ironmantle.Views.AliasesPage"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="12">
+        <StackPanel Spacing="6">
+            <TextBlock Text="Aliases" Classes="title" />
+            <TextBlock Text="Type something short and send something longer. A character's own alias is used before one for all characters."
+                       Foreground="#A4A9B0"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+            <ComboBox MinWidth="150" ItemsSource="{Binding AliasScopes}" SelectedItem="{Binding AliasScope}" />
+            <TextBox Grid.Column="1" Watermark="Filter" Text="{Binding AliasFilter}" />
+            <Button Grid.Column="2" Classes="login-secondary" Content="New" Command="{Binding NewAliasCommand}" />
+            <Button Grid.Column="3" Classes="login-secondary" Content="Copy from Lich" ToolTip.Tip="Copies the aliases of all your characters. Ones you already have here stay as they are, and nothing changes in Lich." Command="{Binding CopyLichAliasesCommand}" />
+        </Grid>
+
+        <Panel Grid.Row="2">
+            <ListBox Classes="rows" ItemsSource="{Binding AliasRows}" SelectedItem="{Binding SelectedAlias}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AliasRowViewModel">
+                        <Grid ColumnDefinitions="150,*,Auto" ColumnSpacing="10" Background="Transparent">
+                            <TextBlock Text="{Binding Trigger}" Foreground="#F6E3B4" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Grid.Column="1" Text="{Binding Commands}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Grid.Column="2" Text="{Binding Note}" Foreground="#95A0AF" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock IsVisible="{Binding !AliasRows.Count}" Text="Nothing here yet." Foreground="#95A0AF" Margin="14,12" />
+        </Panel>
+
+        <Border Grid.Row="3" Classes="profile-card">
+            <Grid ColumnDefinitions="190,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="When I type" Classes="metric-label" />
+                    <TextBox Watermark="test" Text="{Binding AliasTrigger}" MaxLength="100" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="6">
+                    <TextBlock Text="Send this, one command per line" Classes="metric-label" />
+                    <TextBox AcceptsReturn="True" Height="92" TextWrapping="Wrap" Watermark="!im current info" Text="{Binding AliasCommands}" />
+                </StackPanel>
+                <TextBlock Grid.Row="1"
+                           Grid.ColumnSpan="2"
+                           Text="Anything you can type works, such as ;go2 bank, .myscript or !im all look. \? stands for whatever you type after the alias. Without it, a one-line alias gets that added to its end."
+                           Foreground="#A4A9B0"
+                           TextWrapping="Wrap" />
+                <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                    <Button Classes="login-primary" Content="Save" Command="{Binding SaveAliasCommand}" />
+                    <Button Classes="login-danger" Content="Remove" Command="{Binding RemoveAliasCommand}" IsEnabled="{Binding HasSelectedAlias}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TextBlock Grid.Row="4" Text="{Binding AliasNote}" Foreground="#F6E3B4" TextWrapping="Wrap" MinHeight="19" />
+    </Grid>
+</UserControl>

@@ -94,7 +94,7 @@ public sealed partial class MainWindowViewModel
     public void ReceiveText(string chunk) => _reader.Feed(chunk);
 
     /// <summary>Sends what a button, compass point or creature row stands for.</summary>
-    public Task SendFromHudAsync(string command) => SubmitAsync(command);
+    public Task SendFromHudAsync(string command) => RunCommandAsync(command);
 
     /// <summary>Opens the default browser. Tests put something else here.</summary>
     internal Action<string> OpenBrowser { get; set; } = address => Process.Start(new ProcessStartInfo(address) { UseShellExecute = true })?.Dispose();
@@ -176,6 +176,7 @@ public sealed partial class MainWindowViewModel
         LoadPersistedHotkeyBindings();
         RefreshVisibleKeyBindings();
         ReloadHighlights();
+        ReloadAliases();
         _listPending = false;
         _lichRunning = [];
         _scriptFeed = null;

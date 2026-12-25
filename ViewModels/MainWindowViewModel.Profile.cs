@@ -103,6 +103,7 @@ public sealed partial class MainWindowViewModel
         ProfileSection.Scripts => "Scripts",
         ProfileSection.Highlights => "Highlights",
         ProfileSection.KeyBindings => "Key Bindings",
+        ProfileSection.Aliases => "Aliases",
         ProfileSection.Game => "Game settings",
         ProfileSection.Flags => "Flags",
         ProfileSection.Advanced => "Advanced",
@@ -140,6 +141,7 @@ public sealed partial class MainWindowViewModel
         InitializeScripts();
         InitializeNewScript();
         InitializeHighlights();
+        InitializeAliases();
         InitializeGameSettings();
         InitializeImport();
     }
@@ -154,6 +156,10 @@ public sealed partial class MainWindowViewModel
             IsAddingScript = false;
             LoadScripts();
         }
+        else if (section == ProfileSection.Aliases)
+        {
+            ReloadAliases();
+        }
         else if (section == ProfileSection.Flags)
         {
             AskForFlags();
@@ -167,6 +173,7 @@ public sealed partial class MainWindowViewModel
         OnPropertyChanged(nameof(IsScriptsSectionVisible));
         OnPropertyChanged(nameof(IsHighlightsSectionVisible));
         OnPropertyChanged(nameof(IsKeyBindingsSectionVisible));
+        OnPropertyChanged(nameof(IsAliasesSectionVisible));
         OnPropertyChanged(nameof(IsGameSectionVisible));
         OnPropertyChanged(nameof(IsFlagsSectionVisible));
         OnPropertyChanged(nameof(IsAdvancedSectionVisible));

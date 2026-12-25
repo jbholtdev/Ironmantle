@@ -8,6 +8,7 @@ public enum ProfileSection
     Scripts,
     Highlights,
     KeyBindings,
+    Aliases,
     Game,
     Flags,
     Advanced

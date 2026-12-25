@@ -82,6 +82,10 @@
                                           IsChecked="{Binding IsKeyBindingsSectionVisible}"
                                           Command="{Binding OpenProfileKeyBindingsCommand}" />
                             <ToggleButton Classes="window-chip"
+                                          Content="Aliases"
+                                          IsChecked="{Binding IsAliasesSectionVisible}"
+                                          Command="{Binding OpenProfileAliasesCommand}" />
+                            <ToggleButton Classes="window-chip"
                                           Content="Game settings"
                                           IsChecked="{Binding IsGameSectionVisible}"
                                           Command="{Binding OpenProfileGameCommand}" />
@@ -131,6 +135,8 @@
                         <views:ScriptsPage IsVisible="{Binding IsScriptsSectionVisible}" />
 
                         <views:HighlightsPage IsVisible="{Binding IsHighlightsSectionVisible}" />
+
+                        <views:AliasesPage IsVisible="{Binding IsAliasesSectionVisible}" />
 
                         <Grid IsVisible="{Binding IsKeyBindingsSectionVisible}"
                               RowDefinitions="Auto,Auto,*,Auto"
