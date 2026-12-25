@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
@@ -111,7 +112,7 @@ public sealed partial class HudView
         }
         else if (_installer is not null)
         {
-            Say("It is ready to install. Close every Ironmantle window; it then installs and opens again.");
+            Say("It is ready to install. Close your other Ironmantle windows first. This one then closes, installs the update and opens again.");
             Press("Close this window and install", InstallUpdate, first: true);
         }
         else
@@ -227,8 +228,19 @@ public sealed partial class HudView
         FillUpdateCard();
     }
 
+    /// <summary>Tests put something else here.</summary>
+    internal Func<int> OthersOpen { get; set; } = AppUpdates.OthersOpen;
+
     private void InstallUpdate()
     {
+        if (OthersOpen() is > 0 and var others)
+        {
+            var names = _vm.GroupMembers.Select(member => member.Name).Where(name => name.Length > 0).ToList();
+            _updateNote = $"Not yet: {others} other Ironmantle {(others == 1 ? "window is" : "windows are")} still open{(names.Count > 0 ? $" ({string.Join(", ", names)})" : string.Empty)}. Close {(others == 1 ? "it" : "them")}, then press this again.";
+            FillUpdateCard();
+            return;
+        }
+
         try
         {
             AppUpdates.InstallAfterExit(_installer!);

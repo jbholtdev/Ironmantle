@@ -105,6 +105,13 @@ public sealed partial class MainWindowViewModel
         GroupChanged?.Invoke();
     }
 
+    public void SetHideDead(bool hide)
+    {
+        Hud.HideDead = hide;
+        QueueHudSave();
+        GroupChanged?.Invoke();
+    }
+
     /// <summary>A burst of game text becomes one message.</summary>
     private void QueueGroupStatus()
     {

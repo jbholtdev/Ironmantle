@@ -31,6 +31,8 @@ public sealed partial class HudView
         button = HudTheme.FlatButton("My look", () => ShowLooks(button, PlacementMode.BottomEdgeAlignedRight), "hud-flat");
         var friends = HudTheme.FlatButton(string.Empty, () => _vm.SetHideFriendlies(!_vm.Hud.HideFriendlies), "hud-flat");
         ToolTip.SetTip(friends, "Familiars, spirits, pets, escorts and shopkeepers");
+        var dead = HudTheme.FlatButton(string.Empty, () => _vm.SetHideDead(!_vm.Hud.HideDead), "hud-flat");
+        ToolTip.SetTip(dead, "Dead creatures. While they are hidden, the corner shows how many there are.");
         friends.AttachedToVisualTree += (_, _) =>
         {
             _vm.GroupChanged += Name;
@@ -42,9 +44,13 @@ public sealed partial class HudView
             _vm.GroupChanged -= Name;
             _vm.HudLoaded -= Name;
         };
-        return new StackPanel { Orientation = Orientation.Horizontal, Children = { friends, button } };
+        return new StackPanel { Orientation = Orientation.Horizontal, Children = { dead, friends, button } };
 
-        void Name() => friends.Content = _vm.Hud.HideFriendlies ? "Show friendlies" : "Hide friendlies";
+        void Name()
+        {
+            friends.Content = _vm.Hud.HideFriendlies ? "Show friendlies" : "Hide friendlies";
+            dead.Content = _vm.Hud.HideDead ? "Show dead" : "Hide dead";
+        }
     }
 
     private void ShowLooks(Control from, PlacementMode place)

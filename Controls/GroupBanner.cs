@@ -17,6 +17,7 @@ public sealed class GroupBanner : HudWidget
 {
     private const double Banner = 45;
     private const double IconSize = 20;
+    private const double RoundtimeSize = 22;
 
     private static readonly IBrush Calm = HudTheme.Solid("#2F7D55");
     private static readonly IBrush Trouble = HudTheme.Solid("#E0A02C");
@@ -26,6 +27,8 @@ public sealed class GroupBanner : HudWidget
     private static readonly IBrush Fine = HudTheme.Down("#1D2229", "#14181D");
     private static readonly IBrush Alarm = HudTheme.Down("#3A171B", "#220E11");
 
+    private static readonly IBrush RoundtimeFill = HudTheme.Solid("#4A1318");
+    private static readonly IPen RoundtimeRing = new Pen(HudTheme.Solid("#E5404B"), 2);
     private static readonly IPen Apart = new Pen(HudTheme.Solid("#E5303C"), 2);
 
     private readonly MainWindowViewModel _vm;
@@ -128,9 +131,14 @@ public sealed class GroupBanner : HudWidget
         var seconds = GameState.SecondsLeft(member.RoundtimeEnds, DateTime.UtcNow);
         if (seconds > 0)
         {
-            right -= HudTheme.Text(context, $"RT {seconds}", HudTheme.Bold, 14, HudTheme.Solid("#FF9D9D"), right, mid, alignRight: true) + 8;
+            var center = new Point(right - (RoundtimeSize / 2), mid);
+            context.DrawEllipse(RoundtimeFill, RoundtimeRing, center, (RoundtimeSize / 2) - 1, (RoundtimeSize / 2) - 1);
+            var count = HudTheme.Label(seconds.ToString(), HudTheme.Bold, seconds > 99 ? 10 : 13, HudTheme.White);
+            context.DrawText(count, new Point(center.X - (count.Width / 2), center.Y - (count.Height / 2)));
         }
 
+        // The circle's place is kept when it is empty, so the room number never moves.
+        right -= RoundtimeSize + 6;
         if (member.RoomId.Length > 0)
         {
             var number = RoomOf(member);

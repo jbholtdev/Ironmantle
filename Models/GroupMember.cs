@@ -48,5 +48,8 @@ public sealed record GroupInjury(string Area, int Rank, bool Scar);
 /// <summary>A command one window asks others to run. To holds window ids.</summary>
 public sealed record GroupCommand(string From, List<string> To, string Text);
 
-/// <summary>One line between windows: either a status or a command.</summary>
-public sealed record GroupMessage(GroupMember? Status = null, GroupCommand? Command = null);
+/// <summary>
+/// One line between windows: a status, a command, or from the host, who takes over if it goes: window ids,
+/// its own first. An empty one only says the host is alive.
+/// </summary>
+public sealed record GroupMessage(GroupMember? Status = null, GroupCommand? Command = null, List<string>? Line = null);

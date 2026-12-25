@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Text;
@@ -18,7 +19,9 @@ namespace Ironmantle.Services;
 /// <summary>
 /// Shares character status between the Ironmantle windows on this PC. The first window takes a fixed
 /// port and listens; later ones find it taken and join. The listener passes everyone's status along.
-/// If it closes, the rest go through the same steps and one of them takes over.
+/// It also keeps a line, in the order they joined: if it closes or stops answering, the next in line
+/// takes the port at once and the rest join that one. Whoever gets the port is the host, whatever the
+/// line says, so there cannot be two.
 /// Windows run commands they receive, so it is loopback only and both ends must prove they can read
 /// the key in this user's data folder before anything else is listened to.
 /// </summary>
@@ -28,6 +31,19 @@ public sealed class LocalGroup : IAsyncDisposable
     private const int MaxLine = 16 * 1024;
     private const int MaxPeers = 40;
     private static readonly TimeSpan GreetingWait = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan PingEvery = TimeSpan.FromSeconds(4);
+
+    /// <summary>A host this quiet has frozen.</summary>
+    private static readonly TimeSpan QuietLimit = TimeSpan.FromSeconds(15);
+
+    /// <summary>How long each window gives the one ahead of it in line.</summary>
+    private static readonly TimeSpan TurnWait = TimeSpan.FromMilliseconds(500);
+
+    /// <summary>How long the others have to come back once there is a new host. They stay listed until then.</summary>
+    private static readonly TimeSpan ReturnWait = TimeSpan.FromSeconds(4);
+
+    /// <summary>A command nobody could pass on for this long is dropped, not run late.</summary>
+    private static readonly TimeSpan CommandLife = TimeSpan.FromSeconds(10);
 
     private static readonly int FirstPort =
         int.TryParse(Environment.GetEnvironmentVariable("IRONMANTLE_GROUP_PORT"), out var custom) ? custom : 47116;
@@ -37,6 +53,28 @@ public sealed class LocalGroup : IAsyncDisposable
     private readonly ConcurrentDictionary<Peer, byte> _peers = new();
     private readonly byte[] _key = LoadKey();
     private readonly string _id = Guid.NewGuid().ToString("N");
+
+    /// <summary>Not heard from since the last host went.</summary>
+    private readonly ConcurrentDictionary<string, byte> _unheard = new();
+
+    /// <summary>Host only: who is on which connection, in the order they joined. Also the lock for the two lists below.</summary>
+    private readonly List<(string Id, Peer Peer)> _seats = [];
+
+    /// <summary>Host only: commands for windows that have not come back yet.</summary>
+    private readonly List<(string To, string Line)> _held = [];
+
+    /// <summary>Commands given while there was no host.</summary>
+    private readonly List<(GroupCommand Command, DateTime At)> _outbox = [];
+
+    /// <summary>The host's line, as last heard.</summary>
+    private List<string> _line = [];
+
+    /// <summary>The line under the last host. Whoever takes over keeps to it.</summary>
+    private List<string> _lastLine = [];
+    private int _handovers;
+
+    /// <summary>The host needs every window's id for the line, even with nobody logged in.</summary>
+    public LocalGroup() => _known[_id] = Line(new GroupMember { Id = _id });
 
     /// <summary>This window's id, as the others know it.</summary>
     public string Id => _id;
@@ -65,8 +103,73 @@ public sealed class LocalGroup : IAsyncDisposable
         Broadcast(line, except: null);
     }
 
-    public void SendCommand(string from, IEnumerable<string> windows, string command) =>
-        Broadcast(JsonSerializer.Serialize(new GroupMessage(Command: new GroupCommand(from, windows.ToList(), command))), except: null);
+    public void SendCommand(string from, IEnumerable<string> windows, string command)
+    {
+        var message = new GroupCommand(from, windows.ToList(), command);
+        lock (_seats)
+        {
+            if (IsHost)
+            {
+                Deliver(message);
+            }
+            else if (_peers.IsEmpty)
+            {
+                _outbox.Add((message, DateTime.UtcNow));
+            }
+            else
+            {
+                Broadcast(Line(message), except: null);
+            }
+        }
+    }
+
+    /// <summary>Host only: straight to the windows it is for, or kept for the ones still on their way back.</summary>
+    private void Deliver(GroupCommand command)
+    {
+        lock (_seats)
+        {
+            foreach (var id in command.To.Distinct())
+            {
+                var line = Line(command with { To = [id] });
+                if (_seats.Find(seat => seat.Id == id).Peer is { } peer)
+                {
+                    peer.Send(line);
+                }
+                else if (_unheard.ContainsKey(id))
+                {
+                    _held.Add((id, line));
+                }
+            }
+        }
+    }
+
+    /// <summary>There is a host again, or this is it.</summary>
+    private void SendOutbox()
+    {
+        lock (_seats)
+        {
+            foreach (var (command, at) in _outbox)
+            {
+                if (DateTime.UtcNow - at > CommandLife)
+                {
+                    continue;
+                }
+
+                if (IsHost)
+                {
+                    Deliver(command);
+                }
+                else
+                {
+                    Broadcast(Line(command), except: null);
+                }
+            }
+
+            _outbox.Clear();
+        }
+    }
+
+    private static string Line(GroupCommand command) => JsonSerializer.Serialize(new GroupMessage(Command: command));
 
     private static string Line(GroupMember status) => JsonSerializer.Serialize(new GroupMessage(status));
 
@@ -138,32 +241,137 @@ public sealed class LocalGroup : IAsyncDisposable
         {
             try
             {
-                // Another program could own the first port, so there are a few to fall back on.
-                for (var port = FirstPort; port < FirstPort + 4; port++)
-                {
-                    if (TryListen(port) is { } listener)
-                    {
-                        await HostAsync(listener);
-                        break;
-                    }
+                await WaitForTurnAsync();
 
-                    if (await JoinAsync(port))
-                    {
-                        break;
-                    }
+                // Another program could own the first port, so there are a few to fall back on.
+                var linked = false;
+                for (var port = FirstPort; port < FirstPort + 4 && !linked; port++)
+                {
+                    linked = await UsePortAsync(port);
                 }
 
-                // Uneven waits, so the windows left behind do not all grab for the port at once.
-                await Task.Delay(Random.Shared.Next(50, 400), _stop.Token);
+                if (!linked)
+                {
+                    await Task.Delay(Random.Shared.Next(500, 1000), _stop.Token);
+                }
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException) when (_stop.IsCancellationRequested)
             {
                 return;
             }
-            catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException)
+            catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException or OperationCanceledException or TimeoutException)
             {
-                // The listener went away. Go round again.
+                // The host went away, or this one gave up its port. Go round again.
             }
+        }
+    }
+
+    /// <summary>After a host goes, the next in line acts at once and the rest give it time to start.</summary>
+    private async Task WaitForTurnAsync()
+    {
+        // The first in the line is the host that went.
+        var ahead = _line.IndexOf(_id) - 1;
+        if (_line.Count > 0)
+        {
+            _lastLine = _line;
+            _line = [];
+        }
+
+        var until = DateTime.UtcNow + TurnWait * Math.Max(0, ahead);
+        while (DateTime.UtcNow < until && !IsListening(FirstPort))
+        {
+            await Task.Delay(25, _stop.Token);
+        }
+    }
+
+    /// <summary>Hosts or joins on this port until that ends. False if the port is no use.</summary>
+    private async Task<bool> UsePortAsync(int port)
+    {
+        // Windows can keep a port busy for a moment after its owner goes. Moving on too soon would
+        // leave some windows on one port and some on another.
+        for (var attempt = 0; attempt < 10; attempt++)
+        {
+            if (TryListen(port) is { } listener)
+            {
+                await HostAsync(listener, port);
+                return true;
+            }
+
+            switch (await JoinAsync(port))
+            {
+                case JoinResult.Joined:
+                    return true;
+                case JoinResult.Stranger:
+                    return false;
+            }
+
+            await Task.Delay(Random.Shared.Next(50, 150), _stop.Token);
+        }
+
+        return false;
+    }
+
+    private static bool IsListening(int port)
+    {
+        try
+        {
+            return IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(endpoint => endpoint.Port == port);
+        }
+        catch (Exception ex) when (ex is NetworkInformationException or PlatformNotSupportedException)
+        {
+            return true;
+        }
+    }
+
+    /// <summary>Keeps everyone listed while the host changes.</summary>
+    private void ExpectReturns()
+    {
+        Interlocked.Increment(ref _handovers);
+        foreach (var id in _known.Keys.Where(id => id != _id))
+        {
+            _unheard[id] = 0;
+        }
+    }
+
+    /// <summary>There is a host again: whoever does not come back soon has gone too.</summary>
+    private async Task DropMissingAsync()
+    {
+        var handover = Volatile.Read(ref _handovers);
+        try
+        {
+            await Task.Delay(ReturnWait, _stop.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+
+        if (handover != Volatile.Read(ref _handovers))
+        {
+            return;
+        }
+
+        lock (_seats)
+        {
+            _held.Clear();
+        }
+
+        foreach (var id in _unheard.Keys)
+        {
+            if (_unheard.TryRemove(id, out _))
+            {
+                Leave(id);
+            }
+        }
+    }
+
+    private void Leave(string id)
+    {
+        var gone = Line(new GroupMember { Id = id, Gone = true });
+        Take(gone);
+        if (IsHost)
+        {
+            Broadcast(gone, except: null);
         }
     }
 
@@ -182,38 +390,94 @@ public sealed class LocalGroup : IAsyncDisposable
         }
     }
 
-    private async Task HostAsync(TcpListener listener)
+    private async Task HostAsync(TcpListener listener, int port)
     {
+        using var hosting = CancellationTokenSource.CreateLinkedTokenSource(_stop.Token);
         IsHost = true;
+        SendOutbox();
+        _ = DropMissingAsync();
+        var upkeep = LookAfterAsync(port, hosting);
         try
         {
             while (true)
             {
-                var client = await listener.AcceptTcpClientAsync(_stop.Token);
+                var client = await listener.AcceptTcpClientAsync(hosting.Token);
                 if (_peers.Count >= MaxPeers)
                 {
                     client.Dispose();
                     continue;
                 }
 
-                _ = ServeAsync(client);
+                _ = ServeAsync(client, hosting.Token);
             }
         }
         finally
         {
-            IsHost = false;
+            hosting.Cancel();
             listener.Stop();
             foreach (var peer in _peers.Keys)
             {
+                _peers.TryRemove(peer, out _);
                 peer.Dispose();
             }
+
+            lock (_seats)
+            {
+                IsHost = false;
+                _seats.Clear();
+                _held.Clear();
+            }
+
+            ExpectReturns();
+            await upkeep;
         }
     }
 
-    private async Task ServeAsync(TcpClient client)
+    /// <summary>
+    /// Tells the others this host is alive. One on a fallback port also goes back to an earlier port when
+    /// it can, so windows that were ever split up find each other again.
+    /// </summary>
+    private async Task LookAfterAsync(int port, CancellationTokenSource hosting)
     {
-        using var peer = new Peer(client, _stop.Token);
-        var ids = new HashSet<string>();
+        try
+        {
+            while (true)
+            {
+                await Task.Delay(PingEvery, hosting.Token);
+                Broadcast("{}", except: null);
+                for (var earlier = FirstPort; earlier < port; earlier++)
+                {
+                    if (await IsUsableAsync(earlier))
+                    {
+                        hosting.Cancel();
+                        return;
+                    }
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // No longer the host.
+        }
+    }
+
+    /// <summary>Free, or held by another Ironmantle that answers.</summary>
+    private async Task<bool> IsUsableAsync(int port)
+    {
+        if (TryListen(port) is { } listener)
+        {
+            listener.Stop();
+            return true;
+        }
+
+        var (host, _) = await ConnectAsync(port);
+        host?.Dispose();
+        return host is not null;
+    }
+
+    private async Task ServeAsync(TcpClient client, CancellationToken hosting)
+    {
+        using var peer = new Peer(client, hosting);
         try
         {
             if (!await ShakeHandsAsync(peer, asHost: true))
@@ -234,12 +498,17 @@ public sealed class LocalGroup : IAsyncDisposable
                     continue;
                 }
 
-                if (message.Status is { } status)
+                if (message.Command is { } command)
                 {
-                    ids.Add(status.Id);
+                    Deliver(command);
+                    continue;
                 }
 
                 Broadcast(line, except: peer);
+                if (message.Status is { } status)
+                {
+                    Seat(status.Id, peer, hosting);
+                }
             }
         }
         catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException or OperationCanceledException)
@@ -249,59 +518,142 @@ public sealed class LocalGroup : IAsyncDisposable
         finally
         {
             _peers.TryRemove(peer, out _);
-            foreach (var id in ids)
+            if (!hosting.IsCancellationRequested)
             {
-                var gone = Line(new GroupMember { Id = id, Gone = true });
-                Take(gone);
-                Broadcast(gone, except: null);
+                List<string> left;
+                lock (_seats)
+                {
+                    left = _seats.Where(seat => seat.Peer == peer).Select(seat => seat.Id).ToList();
+                    _seats.RemoveAll(seat => seat.Peer == peer);
+                }
+
+                left.ForEach(Leave);
+                ShareLine();
             }
         }
     }
 
-    /// <summary>False if whatever holds the port is not Ironmantle.</summary>
-    private async Task<bool> JoinAsync(int port)
+    /// <summary>Puts a window at the end of the line the first time it says who it is.</summary>
+    private void Seat(string id, Peer peer, CancellationToken hosting)
     {
+        lock (_seats)
+        {
+            var at = _seats.FindIndex(seat => seat.Id == id);
+            if (hosting.IsCancellationRequested || (at >= 0 && _seats[at].Peer == peer))
+            {
+                return;
+            }
+
+            if (at >= 0)
+            {
+                // It came back before its old connection was noticed to be dead.
+                _seats[at] = (id, peer);
+            }
+            else
+            {
+                _seats.Add((id, peer));
+            }
+
+            foreach (var held in _held.Where(held => held.To == id))
+            {
+                peer.Send(held.Line);
+            }
+
+            _held.RemoveAll(held => held.To == id);
+        }
+
+        ShareLine();
+    }
+
+    private void ShareLine()
+    {
+        lock (_seats)
+        {
+            var order = _seats.Select(seat => seat.Id).OrderBy(id => _lastLine.IndexOf(id) is >= 0 and var place ? place : int.MaxValue);
+            Broadcast(JsonSerializer.Serialize(new GroupMessage(Line: [_id, .. order])), except: null);
+        }
+    }
+
+    private enum JoinResult
+    {
+        Joined,
+
+        /// <summary>Nobody answered, or they hung up: a host that is just starting or just going.</summary>
+        Nobody,
+
+        /// <summary>Another program, or an Ironmantle that has frozen.</summary>
+        Stranger
+    }
+
+    /// <summary>A connection to the host on this port once both ends have proved themselves.</summary>
+    private async Task<(Peer? Host, JoinResult Result)> ConnectAsync(int port)
+    {
+        // Windows takes two seconds to refuse a connection, so look first.
+        if (!IsListening(port))
+        {
+            return (null, JoinResult.Nobody);
+        }
+
         var client = new TcpClient();
         try
         {
-            await client.ConnectAsync(IPAddress.Loopback, port, _stop.Token);
+            await client.ConnectAsync(IPAddress.Loopback, port, _stop.Token).AsTask().WaitAsync(GreetingWait, _stop.Token);
         }
-        catch (SocketException)
+        catch (Exception ex) when (ex is SocketException or TimeoutException)
         {
             client.Dispose();
-            return false;
+            return (null, ex is TimeoutException ? JoinResult.Stranger : JoinResult.Nobody);
         }
 
-        using var host = new Peer(client, _stop.Token);
-        if (!await ShakeHandsAsync(host, asHost: false))
+        var host = new Peer(client, _stop.Token);
+        if (await ShakeHandsAsync(host, asHost: false))
         {
-            return false;
+            return (host, JoinResult.Joined);
         }
 
-        _peers[host] = 0;
+        host.Dispose();
+        return (null, host.HungUp ? JoinResult.Nobody : JoinResult.Stranger);
+    }
+
+    /// <summary>Stays with the host on this port until it goes.</summary>
+    private async Task<JoinResult> JoinAsync(int port)
+    {
+        var (connected, result) = await ConnectAsync(port);
+        if (connected is null)
+        {
+            return result;
+        }
+
+        using var host = connected;
         try
         {
-            if (_known.TryGetValue(_id, out var mine))
+            lock (_seats)
             {
-                host.Send(mine);
+                _peers[host] = 0;
+                host.Send(_known[_id]);
+                SendOutbox();
             }
 
-            while (await host.ReadAsync() is { } line)
+            _ = DropMissingAsync();
+
+            // Versions before 1.0.5 neither keep a line nor say they are alive.
+            while (await host.ReadAsync().WaitAsync(_line.Count > 0 ? QuietLimit : Timeout.InfiniteTimeSpan, _stop.Token) is { } line)
             {
                 Take(line);
             }
 
-            return true;
+            return JoinResult.Joined;
         }
         finally
         {
             _peers.TryRemove(host, out _);
+            if (_line is [var last, ..])
+            {
+                Leave(last);
+            }
 
             // Everyone will introduce themselves again to whoever listens next.
-            foreach (var id in _known.Keys.Where(id => id != _id))
-            {
-                Take(Line(new GroupMember { Id = id, Gone = true }));
-            }
+            ExpectReturns();
         }
     }
 
@@ -327,11 +679,22 @@ public sealed class LocalGroup : IAsyncDisposable
             return message;
         }
 
+        if (message?.Line is { Count: > 0 and <= MaxPeers + 1 } order)
+        {
+            if (!IsHost)
+            {
+                _line = order;
+            }
+
+            return null;
+        }
+
         if (message?.Status is not { Id.Length: > 0 and < 64, Name.Length: < 64, Indicators: not null, Injuries: not null } member || member.Id == _id)
         {
             return null;
         }
 
+        _unheard.TryRemove(member.Id, out _);
         if (member.Gone)
         {
             _known.TryRemove(member.Id, out _);
@@ -385,15 +748,21 @@ public sealed class LocalGroup : IAsyncDisposable
 
         public void Send(string line) => _outgoing.Writer.TryWrite(line);
 
+        /// <summary>The other end closed the connection during the handshake.</summary>
+        public bool HungUp { get; private set; }
+
         /// <summary>For the handshake: null if nothing sensible comes back in time.</summary>
         public async Task<string?> ReadSoonAsync()
         {
             try
             {
-                return await ReadAsync().WaitAsync(GreetingWait, _token);
+                var line = await ReadAsync().WaitAsync(GreetingWait, _token);
+                HungUp = line is null;
+                return line;
             }
             catch (Exception ex) when (ex is TimeoutException or IOException)
             {
+                HungUp = ex is IOException;
                 return null;
             }
         }

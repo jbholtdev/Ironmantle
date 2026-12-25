@@ -61,6 +61,8 @@ public sealed class BattleScene : Control
         ("poisoned", "Poisoned"), ("diseased", "Diseased")
     ];
 
+    private static readonly IBrush CountBack = HudTheme.Solid("#C010141A");
+
     private readonly MainWindowViewModel _vm;
     private readonly GameState _game;
     private readonly Action<string> _send;
@@ -75,6 +77,7 @@ public sealed class BattleScene : Control
     private bool _placed;
     private RoomScene? _scene;
     private bool _fighting;
+    private int _hiddenDead;
     private DateTime _nextAct;
     private DateTime _hitAt;
     private Actor? _hover;
@@ -224,9 +227,25 @@ public sealed class BattleScene : Control
         }
 
         _hostile.UnionWith(_game.TargetIds);
+        _hiddenDead = 0;
         foreach (var foe in _game.Creatures)
         {
+            var known = _actors.Find(actor => actor.Id == foe.Id);
+            var leaving = known?.LeftAt;
             var actor = Creature(foe);
+            if (actor.Is("dead") && _vm.Hud.HideDead)
+            {
+                // One that dies in view fades away; the rest never appear.
+                _hiddenDead++;
+                actor.LeftAt = leaving ?? now;
+                if (known is null)
+                {
+                    _actors.Remove(actor);
+                }
+
+                continue;
+            }
+
             if (actor.Bystander && _vm.Hud.HideFriendlies)
             {
                 _actors.Remove(actor);
@@ -585,6 +604,14 @@ public sealed class BattleScene : Control
         foreach (var actor in _actors.Where(actor => actor.LeftAt is null).OrderByDescending(actor => actor.Current || actor.Ours).ThenByDescending(actor => actor.Place.Y))
         {
             DrawLabel(context, actor, crowded, taken);
+        }
+
+        if (_hiddenDead > 0)
+        {
+            var count = HudTheme.Label($"Dead: {_hiddenDead}", HudTheme.Bold, 15, HudTheme.Gold);
+            var box = new Rect(all.Width - count.Width - 18, 6, count.Width + 12, count.Height + 4);
+            context.DrawRectangle(CountBack, null, box, 3, 3);
+            context.DrawText(count, new Point(box.X + 6, box.Y + 2));
         }
 
         foreach (var floater in _floaters.Where(floater => now >= floater.At))
