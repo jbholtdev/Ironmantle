@@ -196,6 +196,9 @@ public sealed class HudSettings
     /// <summary>Leaves familiars, spirits, pets and shopkeepers out of the Battlefield panel.</summary>
     public bool HideFriendlies { get; set; } = true;
 
+    /// <summary>Leaves dead creatures out of the Battlefield panel and shows how many there are instead.</summary>
+    public bool HideDead { get; set; }
+
     /// <summary>Who the Group panel shows: empty for everyone, * for your in-game group, or a saved group's name.</summary>
     public string GroupFilter { get; set; } = string.Empty;
 

@@ -392,6 +392,30 @@ public static partial class AppUpdates
     public static bool CanInstall { get; internal set; } = OperatingSystem.IsWindows() &&
         Path.GetFullPath(AppContext.BaseDirectory).TrimEnd('\\').Equals(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Ironmantle"), StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>How many other windows of this same copy are open. The installer cannot replace files they are using.</summary>
+    public static int OthersOpen() => OthersOpen(Environment.ProcessPath!, Environment.ProcessId);
+
+    internal static int OthersOpen(string program, int self)
+    {
+        var count = 0;
+        foreach (var process in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(program)))
+        {
+            using (process)
+            {
+                try
+                {
+                    count += process.Id != self && program.Equals(process.MainModule?.FileName, StringComparison.OrdinalIgnoreCase) ? 1 : 0;
+                }
+                catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
+                {
+                    // It has just closed, or belongs to somebody else on this computer.
+                }
+            }
+        }
+
+        return count;
+    }
+
     /// <summary>
     /// Leaves a helper behind that waits until every Ironmantle here has been closed, installs, and opens
     /// Ironmantle again. It closes nothing itself: other characters may be in a fight.
