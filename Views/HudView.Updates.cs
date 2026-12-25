@@ -241,17 +241,15 @@ public sealed partial class HudView
             return;
         }
 
-        try
+        if (!File.Exists(_installer))
         {
-            AppUpdates.InstallAfterExit(_installer!);
-        }
-        catch (Exception ex) when (IsExpected(ex))
-        {
-            _updateNote = "Could not start the installer: " + ex.Message;
+            _installer = null;
+            _updateNote = "The downloaded installer is gone. A virus scanner may have removed it. Download it again, or get it from the download page.";
             FillUpdateCard();
             return;
         }
 
+        AppUpdates.InstallOnExit(_installer);
         _updateFlyout!.Hide();
         (TopLevel.GetTopLevel(this) as Window)?.Close();
     }

@@ -416,36 +416,71 @@ public static partial class AppUpdates
         return count;
     }
 
-    /// <summary>
-    /// Leaves a helper behind that waits until every Ironmantle here has been closed, installs, and opens
-    /// Ironmantle again. It closes nothing itself: other characters may be in a fight.
-    /// </summary>
-    public static void InstallAfterExit(string installer) => LeaveHelper(Environment.ProcessPath!, installer, "msiexec.exe");
+    private static string? _toInstall;
 
-    internal static void LeaveHelper(string program, string installer, string msiexec)
+    /// <summary>Installs once this window is closed and its program is done, see <see cref="StartInstaller"/>.</summary>
+    public static void InstallOnExit(string installer) => _toInstall = installer;
+
+    /// <summary>
+    /// The very last thing the program does. Windows' own installer replaces the files, and opens Ironmantle again
+    /// (REOPEN, see Ironmantle.wxs). Nothing of ours stays behind to wait for it: virus scanners take a hidden
+    /// script that runs an installer for malware.
+    /// </summary>
+    public static void StartInstaller()
     {
-        Directory.CreateDirectory(Home);
-        var start = new ProcessStartInfo("powershell.exe") { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Home };
-        foreach (var word in new[] { "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", HelperScript(program, installer, msiexec) })
+        if (_toInstall is not { } installer)
+        {
+            return;
+        }
+
+        try
+        {
+            using var started = Process.Start(InstallerStart(installer));
+        }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or IOException or InvalidOperationException)
+        {
+            // No window is left to say it in. The download is kept, so the next one offers it again.
+            File.WriteAllText(Path.Combine(Home, "install.log"), $"Could not start the installer: {ex.Message}");
+        }
+    }
+
+    internal static ProcessStartInfo InstallerStart(string installer)
+    {
+        var start = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "msiexec.exe")) { UseShellExecute = false, WorkingDirectory = Home };
+        foreach (var word in new[] { "/i", installer, "/passive", "/norestart", "REOPEN=1", "/l*", Path.Combine(Home, "install.log") })
         {
             start.ArgumentList.Add(word);
         }
 
-        using var helper = Process.Start(start);
+        return start;
     }
 
-    /// <summary>Only one helper gets the lock, so asking in two windows installs once.</summary>
-    private static string HelperScript(string program, string installer, string msiexec) =>
-        $$"""
-        $program = {{Quote(program)}}
-        try { $lock = [IO.File]::Open({{Quote(Path.Combine(Home, "install.lock"))}}, 'OpenOrCreate', 'ReadWrite', 'None') } catch { exit }
-        while (Get-Process -Name {{Quote(Path.GetFileNameWithoutExtension(program))}} -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $program }) { Start-Sleep -Milliseconds 500 }
-        $done = Start-Process -FilePath {{Quote(msiexec)}} -ArgumentList {{Quote($"/i \"{installer}\" /passive /norestart /l* \"{Path.Combine(Home, "install.log")}\"")}} -Wait -PassThru
-        if ($done.ExitCode -eq 0 -or $done.ExitCode -eq 3010) { Remove-Item -LiteralPath {{Quote(installer)}} -ErrorAction SilentlyContinue }
-        if (Test-Path -LiteralPath $program) { Start-Process -FilePath $program }
-        """;
+    /// <summary>Deletes downloaded installers of this version and older ones.</summary>
+    public static void RemoveUsedInstallers()
+    {
+        if (!Directory.Exists(Home))
+        {
+            return;
+        }
 
-    private static string Quote(string text) => $"'{text.Replace("'", "''")}'";
+        foreach (var file in Directory.GetFiles(Home, "Ironmantle-*.msi"))
+        {
+            var version = Path.GetFileNameWithoutExtension(file)["Ironmantle-".Length..];
+            if (!TagName().IsMatch("v" + version) || ScriptUpdates.Compare(version, Version) > 0)
+            {
+                continue;
+            }
+
+            try
+            {
+                File.Delete(file);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // Still in use. The next start tries again.
+            }
+        }
+    }
 
     // ---- odds and ends --------------------------------------------------------------------
 
