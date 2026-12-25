@@ -17,7 +17,7 @@
   "zones": [
     "The Citadel"
   ],
-  "terrain": ["castle", "tunnels"],
+  "terrain": ["castleyard", "castle", "tunnels"],
   "carries": [
     "a black steel twohanded sword",
     "a filthy loin cloth",

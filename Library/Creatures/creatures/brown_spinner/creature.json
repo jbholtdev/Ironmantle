@@ -17,7 +17,7 @@
   "zones": [
     "The Citadel"
   ],
-  "terrain": ["castle", "tunnels"],
+  "terrain": ["castleyard", "castle", "tunnels"],
   "carries": [],
   "look": "This servant of the huntress is both guardian and warrior for its mistress. Its brown coloring and smaller size makes it seem less dangerous than other, larger spiders. However, the fine brown hair on its body is probably used to seek out hidden spies, and its spinnaret to immobilize them.",
   "look_from": "Lich",

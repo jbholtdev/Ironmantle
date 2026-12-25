@@ -20,7 +20,7 @@
     "Upper Trollfang",
     "Sea Caverns"
   ],
-  "terrain": ["forest", "cave", "tunnels", "graveyard"],
+  "terrain": ["forest", "tunnels", "graveyard", "pinewood"],
   "carries": [
     "a flail",
     "a handaxe",

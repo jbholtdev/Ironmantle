@@ -17,7 +17,7 @@
   "zones": [
     "Emerald Forest"
   ],
-  "terrain": ["forest", "mountain"],
+  "terrain": ["pinewood", "mountain"],
   "carries": [
     "a bruised left eye",
     "a bruised right eye"

@@ -15,7 +15,7 @@
   "zones": [
     "Hinterwilds"
   ],
-  "terrain": ["snow", "forest", "cave"],
+  "terrain": ["snowforest", "icecave", "snow"],
   "carries": [
     "a gleaming golden aegis",
     "a shining metallic spear",

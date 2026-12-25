@@ -15,7 +15,7 @@
   "zones": [
     "Crawling Shore"
   ],
-  "terrain": ["coast", "cave"],
+  "terrain": ["coast", "seacave"],
   "carries": [
     "a woven twine necklace adorned with yellowed shark teeth"
   ],

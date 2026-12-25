@@ -15,7 +15,7 @@
   "zones": [
     "Crawling Shore"
   ],
-  "terrain": ["coast", "cave"],
+  "terrain": ["coast", "seacave"],
   "carries": [
     "a crooked bloodwood runestaff carved with sinuous lines",
     "some dark mauve robes threaded with blood red sigils"

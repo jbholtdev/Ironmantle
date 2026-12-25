@@ -19,7 +19,7 @@
     "Upper Trollfang",
     "Abandoned Farm"
   ],
-  "terrain": ["forest", "grassland", "mountain", "snow"],
+  "terrain": ["pinewood", "farmland", "mountain", "snow"],
   "carries": [
     "some tattered rags"
   ],

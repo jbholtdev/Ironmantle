@@ -20,7 +20,7 @@
     "The Graveyard",
     "Abbey"
   ],
-  "terrain": ["graveyard", "castle", "temple", "desert"],
+  "terrain": ["graveyard", "castleyard", "temple", "castle"],
   "carries": [
     "a blackened scimitar",
     "a corroded steel scimitar",

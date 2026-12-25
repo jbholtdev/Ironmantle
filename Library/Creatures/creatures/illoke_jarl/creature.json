@@ -17,7 +17,7 @@
   "zones": [
     "Bowels of Thanatoph"
   ],
-  "terrain": ["cave"],
+  "terrain": ["rockcave"],
   "carries": [
     "a grey stone crescent symbol",
     "a heavy black stone hammer",

@@ -17,7 +17,7 @@
   "zones": [
     "The Citadel"
   ],
-  "terrain": ["castle", "tunnels"],
+  "terrain": ["castleyard", "castle", "tunnels"],
   "carries": [
     "a polished red steel Hammer of Kai",
     "an elongated star-topped runestaff",

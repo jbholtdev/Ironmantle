@@ -21,7 +21,7 @@
     "Czeroth Caverns",
     "The Hive"
   ],
-  "terrain": ["cave", "castle", "coast", "tunnels"],
+  "terrain": ["castleyard", "cave", "castle", "coast"],
   "carries": [],
   "look": "This massive worm is probably over twenty to thirty feet long, making it an easy target to hit, but having incomparable force and strength. Dark red in color, it seems to have no eyes, but its keen sense of smell quickly finds targets.",
   "look_from": "Lich",

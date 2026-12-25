@@ -17,7 +17,7 @@
   "zones": [
     "Abandoned Farm"
   ],
-  "terrain": ["grassland", "snow"],
+  "terrain": ["farmland", "snow"],
   "carries": [
     "a ragged straw hat",
     "a rusted pitchfork",

@@ -17,7 +17,7 @@
   "zones": [
     "Moonsedge"
   ],
-  "terrain": ["castle"],
+  "terrain": ["castleyard", "castle"],
   "carries": [
     "a massive black ora sword adorned with a trio of blue-black diamonds",
     "some darkly blued steel half-plate"

@@ -1,4 +1,5 @@
 using System;
+using System.Buffers;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -40,7 +41,14 @@ public sealed record SpellEntry(
     [property: JsonPropertyName("id")] int Id,
     [property: JsonPropertyName("name")] string Name,
     [property: JsonPropertyName("type")] string Type,
-    [property: JsonPropertyName("effect")] string Effect);
+    [property: JsonPropertyName("effect")] string Effect,
+    [property: JsonPropertyName("scale")] double Scale = 1);
+
+public sealed record CombatTrigger(
+    [property: JsonPropertyName("effect")] string Effect,
+    [property: JsonPropertyName("recipient")] string Recipient,
+    [property: JsonPropertyName("patterns")] string[] Patterns,
+    [property: JsonPropertyName("hints")] string[] Hints);
 
 /// <summary>Something drawn into a room. Art is a picture or a folder of poses in the Library; X runs from 0 (left) to 1; Height 1 is as tall as a person.</summary>
 public sealed record RoomSprite(
@@ -110,6 +118,8 @@ public static partial class ArtLibrary
     private static Lazy<List<SharedScene>> Scenes = null!;
     private static Lazy<Dictionary<string, List<string>>> ZoneTerrain = null!;
     private static Lazy<Dictionary<string, SpellEntry>> Spells = null!;
+    private static Lazy<Dictionary<string, double>> EffectSizes = null!;
+    private static Lazy<(List<CombatTrigger> Rules, SearchValues<string> Hints)> Triggers = null!;
     private static List<RoomScene> _rooms = [];
     private static DateTime _roomsTime;
     private static long _uses;
@@ -143,6 +153,15 @@ public static partial class ArtLibrary
         Scenes = new(() => ReadList<SharedScene>("Backgrounds", "scenes.json").Where(scene => scene?.Scene is not null && scene.File is not null).ToList());
         ZoneTerrain = new(ReadZoneTerrain);
         Spells = new(ReadSpells);
+        EffectSizes = new(() => Spells.Value.Values.Where(x => x.Scale > 1)
+            .GroupBy(x => x.Id.ToString()).ToDictionary(g => g.Key, g => Math.Min(2, g.First().Scale)));
+        Triggers = new(() =>
+        {
+            var rules = ReadList<CombatTrigger>("Flares", "triggers.json");
+            var hints = rules.Where(r => r?.Hints != null).SelectMany(r => r.Hints)
+                .Where(h => !string.IsNullOrEmpty(h)).Distinct().ToArray();
+            return (rules, SearchValues.Create(hints, StringComparison.OrdinalIgnoreCase));
+        });
     }
 
     public static string? Root => FoundRoot.Value;
@@ -299,6 +318,10 @@ public static partial class ArtLibrary
 
     public static SpellEntry? FindSpell(string name) => Spells.Value.GetValueOrDefault(name.Trim());
 
+    public static double EffectScale(string effect) => EffectSizes.Value.GetValueOrDefault(effect, 1d);
+    public static IReadOnlyList<CombatTrigger> CombatTriggers => Triggers.Value.Rules;
+    public static bool MayFlare(string text) => text.AsSpan().ContainsAny(Triggers.Value.Hints);
+
     /// <summary>
     /// The spell named in a line such as "...in the prayer for Mantle of Faith..." or "...to aid you with
     /// the Fire Spirit spell...", which is how the game names one prepared and cast in a single step.
@@ -330,7 +353,8 @@ public static partial class ArtLibrary
             return new Sprite();
         }
 
-        var file = Path.Combine(Root, "Spells", effect + ".png");
+        var triggered = effect.StartsWith("flare", StringComparison.Ordinal) || effect.StartsWith("proc", StringComparison.Ordinal);
+        var file = Path.Combine(Root, triggered ? "Flares" : "Spells", effect + ".png");
         return Get(file, "biped", () => Single(file), ReadSheet);
     }
 

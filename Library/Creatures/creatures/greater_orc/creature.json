@@ -21,7 +21,7 @@
     "Vornavian Coast",
     "Cairnfang"
   ],
-  "terrain": ["forest", "mountain", "cave", "castle"],
+  "terrain": ["mountain", "forest", "cave", "castleyard"],
   "carries": [
     "a chain hauberk",
     "a mace",

@@ -20,7 +20,7 @@
     "Vornavian Coast",
     "Central Caravansary"
   ],
-  "terrain": ["forest", "castle", "coast", "desert"],
+  "terrain": ["castleyard", "pinewood", "coast", "desert"],
   "carries": [
     "a mace",
     "a spear",

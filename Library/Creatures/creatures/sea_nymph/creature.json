@@ -18,7 +18,7 @@
     "Coastal Cliffs",
     "Vornavian Coast"
   ],
-  "terrain": ["coast", "cave", "forest"],
+  "terrain": ["coast", "seacave", "forest", "cave"],
   "carries": [
     "a blue-tasseled white steel spear",
     "a dagger",

@@ -19,7 +19,7 @@
     "Vornavian Coast",
     "Plains of Vornavis"
   ],
-  "terrain": ["castle", "coast", "forest", "grassland"],
+  "terrain": ["castleyard", "coast", "forest", "farmland"],
   "carries": [
     "a handaxe",
     "a short sword",

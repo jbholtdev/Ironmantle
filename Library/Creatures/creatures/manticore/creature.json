@@ -20,7 +20,7 @@
     "Slope",
     "Liath Bheinn and Aillidh Brae"
   ],
-  "terrain": ["forest", "coast", "mountain", "tunnels"],
+  "terrain": ["forest", "coast", "pinewood", "mountain"],
   "carries": [
     "a bruised left eye",
     "a bruised right eye",

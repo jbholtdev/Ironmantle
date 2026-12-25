@@ -1,10 +1,8 @@
 # Reusable scenes
 
-Every fight gets its background from a short list of scene types, so 17 paintings cover all 130 hunting zones. Six are done: they reuse existing zone paintings. **11 are left to paint.**
+All 28 shared paintings are complete. They cover 130 hunting zones. Six use existing zone paintings and the other 22 live in `scenes/`.
 
-## To paint
-
-In this order, because the first ones are seen by the most creatures:
+## Original shared paintings by creature count at launch
 
 | Scene | Save as (in `Library/Backgrounds/`) | Creatures found there |
 |---|---|---|
@@ -20,7 +18,28 @@ In this order, because the first ones are seen by the most creatures:
 | volcano | `scenes/volcano.png` | 17 |
 | town | `scenes/town.png` | 16 |
 
-The full prompt for each is in [scene-prompts.json](scene-prompts.json). They use the same style wording as the seven finished paintings, so the set will match.
+The [generation prompts](scene-prompts.json) follow the style of the original seven zone paintings.
+
+## Additional paintings
+
+The prompts are the last twelve in [scene-prompts.json](scene-prompts.json), in this order. The Rift is a zone painting; the rest are new shared scenes.
+
+| Scene | Save as (in `Library/Backgrounds/`) | For |
+|---|---|---|
+| the_rift | `the_rift.png` | The Rift |
+| pinewood | `scenes/pinewood.png` | Upper Trollfang, Lysierian Hills, Slope, Emerald Forest, Teorainn Dale |
+| castleyard | `scenes/castleyard.png` | The Citadel, Darkstone Castle, Moonsedge and other castles, outdoors |
+| snowforest | `scenes/snowforest.png` | Pinefar Forests, Icemule Trail, Hinterwilds |
+| farmland | `scenes/farmland.png` | Yander's Farm, Abandoned Farm, Graendlor Pasture, Plains of Vornavis |
+| seacave | `scenes/seacave.png` | Sea Caves, Sea Caverns, Coastal Cliffs and Crawling Shore, indoors |
+| shipwreck | `scenes/shipwreck.png` | Sailor's Grief |
+| icecave | `scenes/icecave.png` | Glacier, Glatoph and Hinterwilds, indoors |
+| rockcave | `scenes/rockcave.png` | Wolves' Den, Hidden Vale, Bowels of Thanatoph and other plain caves |
+| darkruins | `scenes/darkruins.png` | Old Ta'Faendryl |
+| hive | `scenes/hive.png` | The Hive |
+| elemental | `scenes/elemental.png` | Elemental Confluence |
+
+The Rift has its own entry in `zones.json`. The shared scenes are registered in `scenes.json` and assigned through zone and creature terrain tags. Sailor's Grief defaults to the wreck. Use `rooms.json` for individual stretches of beach.
 
 ## The picture
 
@@ -31,9 +50,9 @@ The full prompt for each is in [scene-prompts.json](scene-prompts.json). They us
 - Paint a *kind* of place, not a famous one. The same swamp serves every swamp in the game.
 - It is often shown small. Check that it still reads at 400 px wide.
 
-Save the file under the name in the table and it is in use the next time a fight starts. Nothing else needs editing.
+A finished shared painting can be replaced by saving a new one under the same name.
 
-## Already covered
+## Reused zone paintings
 
 | Scene | Painting |
 |---|---|

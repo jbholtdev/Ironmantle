@@ -15,7 +15,7 @@
   "zones": [
     "Hinterwilds"
   ],
-  "terrain": ["snow", "forest", "cave"],
+  "terrain": ["snowforest", "icecave", "snow"],
   "carries": [],
   "look": "Squinty eyes the color of molten copper dart here and there as if the immense boar is always on the alert for predators, but given its tremendous mass, it likely has little cause for worry. The hinterboar's pelt is a glittering, metallic golden in hue, but is shot through with a hypnotic pattern of duskier bristles. The line of raised bristles down the center of the beast's spine seems to radiate faint luminescence, warm and honey-hued.",
   "look_from": "Lich",

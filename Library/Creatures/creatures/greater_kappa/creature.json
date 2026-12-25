@@ -17,7 +17,7 @@
   "zones": [
     "Coastal Cliffs"
   ],
-  "terrain": ["coast", "cave"],
+  "terrain": ["coast", "seacave"],
   "carries": [
     "a handaxe"
   ],

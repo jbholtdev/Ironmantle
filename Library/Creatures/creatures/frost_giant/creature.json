@@ -21,7 +21,7 @@
     "Sleeping Lady Mountains",
     "Ice Plains"
   ],
-  "terrain": ["snow", "cave"],
+  "terrain": ["snow", "snowforest", "icecave"],
   "carries": [
     "a frost-covered battle axe",
     "a frost-covered battle-axe",

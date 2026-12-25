@@ -19,7 +19,7 @@
     "Sea Caves",
     "Lysierian Hills"
   ],
-  "terrain": ["coast", "forest", "cave", "tunnels"],
+  "terrain": ["coast", "pinewood", "seacave", "tunnels"],
   "carries": [
     "a chain hauberk",
     "a cracked leather belt",

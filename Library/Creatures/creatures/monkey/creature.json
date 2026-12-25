@@ -19,7 +19,7 @@
     "Muddy Village",
     "Thurfel's Island"
   ],
-  "terrain": ["castle", "tunnels", "town", "swamp"],
+  "terrain": ["castle", "castleyard", "town", "tunnels"],
   "carries": [
     "a bright gold-buttoned coat",
     "a jaunty yellow bowtie",

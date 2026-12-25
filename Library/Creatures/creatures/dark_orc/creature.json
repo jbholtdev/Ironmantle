@@ -19,7 +19,7 @@
     "Smuggling Tunnels",
     "Vornavian Coast"
   ],
-  "terrain": ["grassland", "tunnels", "coast", "forest"],
+  "terrain": ["farmland", "tunnels", "coast", "forest"],
   "carries": [
     "a crudely forged iron halberd",
     "a dented iron helm",

@@ -17,7 +17,7 @@
   "zones": [
     "Abandoned Farm"
   ],
-  "terrain": ["grassland", "snow"],
+  "terrain": ["farmland", "snow"],
   "carries": [],
   "look": "This \"little\" vine seems to be a bit on the feeling poorly side but if it catches you, likely you'll feel pretty bad too.",
   "look_from": "Lich",

@@ -18,7 +18,7 @@
   "zones": [
     "Bowels of Thanatoph"
   ],
-  "terrain": ["cave"],
+  "terrain": ["rockcave"],
   "carries": [
     "a massive iron-banded greatshield",
     "a massive pitted iron pavis"

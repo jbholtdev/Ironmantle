@@ -28,9 +28,9 @@ $Library = (Resolve-Path -LiteralPath $Library).Path.TrimEnd('\')
 
 # Only what Ironmantle reads: no briefs, prompts or art tools, and nobody's own sprites.
 $names = Get-ChildItem -LiteralPath $Library -Recurse -File -Filter *.png | ForEach-Object { $_.FullName.Substring($Library.Length + 1).Replace('\', '/') } |
-    Where-Object { ($_ -match '^(Backgrounds|Characters|Creatures|Spells)/' -and $_ -notmatch '^Characters/custom/|^Creatures/(preview-|gallery)') -or $_ -like 'custom/Example/*' }
+    Where-Object { ($_ -match '^(Backgrounds|Characters|Creatures|Spells|Flares)/' -and $_ -notmatch '^Characters/custom/|^Creatures/(preview-|gallery)') -or $_ -like 'custom/Example/*' }
 $names = @($names) + @('Backgrounds/zones.json', 'Backgrounds/scenes.json', 'Backgrounds/zone-terrain.json', 'Backgrounds/rooms.json',
-    'Creatures/creatures.json', 'Spells/spells.json', 'custom/HOW-TO.md', 'custom/sprite.ps1') | Where-Object { Test-Path -LiteralPath (Join-Path $Library $_) }
+    'Creatures/creatures.json', 'Spells/spells.json', 'Flares/triggers.json', 'custom/HOW-TO.md', 'custom/sprite.ps1') | Where-Object { Test-Path -LiteralPath (Join-Path $Library $_) }
 [array]::Sort($names, [StringComparer]::Ordinal)
 $odd = $names | Where-Object { $_ -cnotmatch "^([A-Za-z0-9_-][A-Za-z0-9_' -]*/)+[A-Za-z0-9_-][A-Za-z0-9_' -]*\.(png|json|md|ps1)$" }
 if ($odd) { throw "Ironmantle would refuse these names: $($odd -join ', ')" }

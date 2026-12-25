@@ -19,7 +19,7 @@
     "The Citadel",
     "Upper Trollfang"
   ],
-  "terrain": ["graveyard", "castle", "forest", "desert"],
+  "terrain": ["graveyard", "castleyard", "pinewood", "desert"],
   "carries": [],
   "look": "Dried bones send sickening clacking sounds throughout the area at the barest movement of a bone golem. Its large skull capped with twin horns formed of sharply spiraled bone begins a long spine ending in a sharp tail that whips back and forth in a vicious swipe. Even longer than the snout of the bone golem are its sickly jointed claws which have been filed at the ends into terrifying weapons. Contrary to the empty feeling of its bones, it moves with the blocky movement of an enormous, fleshed creature.",
   "look_from": "Lich",

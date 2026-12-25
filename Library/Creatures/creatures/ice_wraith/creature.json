@@ -19,7 +19,7 @@
     "Great Mountain Aenatumgana",
     "Pinefar Forests"
   ],
-  "terrain": ["snow"],
+  "terrain": ["snow", "snowforest"],
   "carries": [
     "a bruised left eye",
     "a kaskara",

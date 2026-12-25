@@ -18,7 +18,7 @@
     "Darkstone Castle",
     "Fhorian Village"
   ],
-  "terrain": ["castle", "town", "jungle"],
+  "terrain": ["castleyard", "town", "castle", "jungle"],
   "carries": [],
   "look": "Speculated to have been a female wizard or sorcerer, this horrible creature has been bound to life after death by some horrible magic. Her rotting teeth, decaying flesh, and tattered robes leave little evidence left of her original appearance. Fading in and out of view, at times you can even see straight through her to the other side! Appraisal: The banshee is medium in size and about five feet high in her current state.",
   "look_from": "Lich",

@@ -18,7 +18,7 @@
     "Coastal Cliffs",
     "Catacombs"
   ],
-  "terrain": ["coast", "tunnels", "cave"],
+  "terrain": ["coast", "tunnels", "seacave"],
   "carries": [
     "a short sword",
     "an augmented breastplate"

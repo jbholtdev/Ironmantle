@@ -19,7 +19,7 @@
     "Glatoph",
     "Icemule Trail"
   ],
-  "terrain": ["snow", "cave"],
+  "terrain": ["snow", "snowforest", "icecave"],
   "carries": [
     "a handaxe",
     "a reinforced shield",

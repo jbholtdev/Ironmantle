@@ -17,7 +17,7 @@
   "zones": [
     "Teorainn Dale"
   ],
-  "terrain": ["forest", "mountain"],
+  "terrain": ["pinewood", "mountain"],
   "carries": [],
   "look": "Despite its lumbering appearance, this heavily plated creature can show surprising bursts of speed. Each of the three toes on the tegu's forelegs are incredibly sharp, capable of slicing through the toughest hide. The armored tail of this male tegu is tipped with pointy spikes.",
   "look_from": "Lich",

@@ -19,7 +19,7 @@
     "Lysierian Hills",
     "Liath Bheinn and Aillidh Brae"
   ],
-  "terrain": ["coast", "forest", "mountain", "cave"],
+  "terrain": ["coast", "pinewood", "mountain", "seacave"],
   "carries": [
     "a broadsword",
     "a handaxe",

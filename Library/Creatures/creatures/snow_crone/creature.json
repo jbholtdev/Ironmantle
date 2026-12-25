@@ -19,7 +19,7 @@
     "Glatoph",
     "Sleeping Lady Mountains"
   ],
-  "terrain": ["snow", "cave"],
+  "terrain": ["snow", "icecave"],
   "carries": [
     "a flowing white robe",
     "an ice-white palache",

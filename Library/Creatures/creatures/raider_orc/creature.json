@@ -17,7 +17,7 @@
   "zones": [
     "Yander's Farm"
   ],
-  "terrain": ["grassland"],
+  "terrain": ["farmland"],
   "carries": [
     "a metal breastplate",
     "a ragged sack",

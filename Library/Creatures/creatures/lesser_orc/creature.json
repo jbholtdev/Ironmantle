@@ -20,7 +20,7 @@
     "Upper Trollfang",
     "Southern Snowfields"
   ],
-  "terrain": ["forest", "grassland", "tunnels", "snow"],
+  "terrain": ["grassland", "tunnels", "forest", "pinewood"],
   "carries": [
     "a cudgel",
     "a flail",

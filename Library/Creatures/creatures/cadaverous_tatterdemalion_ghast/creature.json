@@ -17,7 +17,7 @@
   "zones": [
     "Moonsedge"
   ],
-  "terrain": ["castle"],
+  "terrain": ["castleyard", "castle"],
   "carries": [
     "some faded sackcloth garments"
   ],

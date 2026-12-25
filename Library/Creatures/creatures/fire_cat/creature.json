@@ -19,7 +19,7 @@
   "zones": [
     "Lysierian Hills"
   ],
-  "terrain": ["forest", "tunnels"],
+  "terrain": ["pinewood", "tunnels"],
   "carries": [],
   "look": "The fire cat is a sleek cat, a real beauty to behold. It is fairly large, standing roughly head-high to a halfling. Its fur ranges from red to orange in color and it has long claws that have a metallic glint.",
   "look_from": "Lich",

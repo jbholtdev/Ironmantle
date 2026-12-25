@@ -15,7 +15,7 @@
   "zones": [
     "Hinterwilds"
   ],
-  "terrain": ["snow", "forest", "cave"],
+  "terrain": ["snowforest", "icecave", "snow"],
   "carries": [
     "a twisted obsidian dagger",
     "some frayed armor scraps adorned with glinting blue-white scales"

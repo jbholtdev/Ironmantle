@@ -17,7 +17,7 @@
   "zones": [
     "Darkstone Castle"
   ],
-  "terrain": ["castle"],
+  "terrain": ["castleyard", "castle"],
   "carries": [
     "a blinded left eye",
     "a bruised right eye"

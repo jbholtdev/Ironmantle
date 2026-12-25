@@ -20,7 +20,7 @@
     "Glatoph",
     "Ice Plains"
   ],
-  "terrain": ["snow", "cave"],
+  "terrain": ["snow", "icecave"],
   "carries": [
     "a badly torn rusted chain hauberk",
     "a massive icicle",

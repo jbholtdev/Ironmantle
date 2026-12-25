@@ -17,7 +17,7 @@
   "zones": [
     "Hinterwilds"
   ],
-  "terrain": ["snow", "forest", "cave"],
+  "terrain": ["snowforest", "icecave", "snow"],
   "carries": [
     "a huge black alloy greatsword",
     "some dark decaying leathers"

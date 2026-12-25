@@ -18,7 +18,7 @@
   "zones": [
     "Old Ta'Faendryl"
   ],
-  "terrain": ["temple", "forest", "tunnels"],
+  "terrain": ["darkruins", "forest", "tunnels"],
   "carries": [
     "a charcoal grey shield",
     "a curved crystal-edged blade",

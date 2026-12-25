@@ -16,7 +16,7 @@
     "Darkstone Castle",
     "The Broken Lands"
   ],
-  "terrain": ["castle", "desert", "temple", "cave"],
+  "terrain": ["castleyard", "desert", "castle", "temple"],
   "carries": [
     "a black metal breastplate",
     "a black steel broadsword",

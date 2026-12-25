@@ -20,7 +20,7 @@
     "Lysierian Hills",
     "Luinne Bheinn"
   ],
-  "terrain": ["coast", "forest", "mountain", "cave"],
+  "terrain": ["coast", "pinewood", "mountain", "seacave"],
   "carries": [
     "a falchion",
     "a reinforced shield",
