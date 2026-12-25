@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
 using Avalonia.Media;
 using Ironmantle.Controls;
 using Ironmantle.Models;
@@ -18,6 +16,10 @@ public sealed class HighlightEngine
     private List<HighlightRule> _saved = [];
     private readonly List<HighlightRule> _temporary = [];
     private List<HighlightRule> _rules = [];
+    private readonly HashSet<string> _badSounds = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>A highlight's sound could not be played: the file, and why. Once for each file.</summary>
+    public event Action<string, string>? SoundFailed;
 
     /// <summary>Later rules win, so pass the shared list first and the character's own after it.</summary>
     public void Use(IEnumerable<HighlightRule> rules)
@@ -77,9 +79,10 @@ public sealed class HighlightEngine
             }
         }
 
-        if (sound is not null)
+        if (sound is not null && Sounds.PlayOnce(sound) is false && Sounds.CanPlay && !_badSounds.Contains(sound) && Sounds.Problem(sound) is { } problem)
         {
-            Play(sound);
+            _badSounds.Add(sound);
+            SoundFailed?.Invoke(sound, problem);
         }
 
         return paints is null ? line : new FeedLineViewModel(line.Prefix, Cut(line.Segments, paints), line.Foreground) { Mono = line.Mono };
@@ -138,17 +141,4 @@ public sealed class HighlightEngine
     }
 
     public static IBrush? Brush(string? color) => color is not null && Color.TryParse(color, out _) ? HudTheme.Solid(color) : null;
-
-    private static void Play(string path)
-    {
-        if (OperatingSystem.IsWindows() && File.Exists(path))
-        {
-            const uint async = 0x1, noDefault = 0x2, fromFile = 0x20000;
-            PlaySound(path, 0, async | noDefault | fromFile);
-        }
-    }
-
-    [DllImport("winmm.dll", CharSet = CharSet.Unicode, EntryPoint = "PlaySoundW")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool PlaySound(string name, nint module, uint flags);
 }

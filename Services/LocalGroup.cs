@@ -51,6 +51,9 @@ public sealed class LocalGroup : IAsyncDisposable
     private readonly CancellationTokenSource _stop = new();
     private readonly ConcurrentDictionary<string, string> _known = new();
     private readonly ConcurrentDictionary<Peer, byte> _peers = new();
+
+    /// <summary>Host only: scripts that want to hear of every change, and what wakes each one up.</summary>
+    private readonly ConcurrentDictionary<Peer, Channel<bool>> _watchers = new();
     private readonly byte[] _key = LoadKey();
     private readonly string _id = Guid.NewGuid().ToString("N");
 
@@ -101,7 +104,17 @@ public sealed class LocalGroup : IAsyncDisposable
 
         _known[_id] = line;
         Broadcast(line, except: null);
+        WakeWatchers();
     }
+
+    /// <summary>Everyone playing, this window's own character too, by name.</summary>
+    public List<GroupMember> Everyone() =>
+        _known.Values
+            .Select(line => JsonSerializer.Deserialize<GroupMessage>(line)?.Status)
+            .OfType<GroupMember>()
+            .Where(member => member.Name.Length > 0)
+            .OrderBy(member => member.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
 
     public void SendCommand(string from, IEnumerable<string> windows, string command)
     {
@@ -217,11 +230,12 @@ public sealed class LocalGroup : IAsyncDisposable
     /// Each end sends a random number and answers the other's with a hash only the key can make. The
     /// role is part of the hash, so an answer cannot be bounced back at the end it came from.
     /// </summary>
-    private async Task<bool> ShakeHandsAsync(Peer peer, bool asHost)
+    private async Task<bool> ShakeHandsAsync(Peer peer, bool asHost, string? hello = null)
     {
         var mine = Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
         peer.Send(Greeting + mine);
-        if (await peer.ReadSoonAsync() is not { } hello || !hello.StartsWith(Greeting, StringComparison.Ordinal))
+        hello ??= await peer.ReadSoonAsync();
+        if (hello?.StartsWith(Greeting, StringComparison.Ordinal) != true)
         {
             return false;
         }
@@ -480,7 +494,19 @@ public sealed class LocalGroup : IAsyncDisposable
         using var peer = new Peer(client, hosting);
         try
         {
-            if (!await ShakeHandsAsync(peer, asHost: true))
+            // Guests speak first, and so do scripts, which only ever get to read.
+            if (await peer.ReadSoonAsync() is not { } hello)
+            {
+                return;
+            }
+
+            if (hello.Trim().ToLowerInvariant() is ("state" or "watch") and var ask)
+            {
+                await AnswerScriptAsync(peer, stay: ask == "watch", hosting);
+                return;
+            }
+
+            if (!await ShakeHandsAsync(peer, asHost: true, hello))
             {
                 return;
             }
@@ -511,7 +537,7 @@ public sealed class LocalGroup : IAsyncDisposable
                 }
             }
         }
-        catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException or OperationCanceledException)
+        catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException or OperationCanceledException or TimeoutException)
         {
             // That window closed.
         }
@@ -530,6 +556,87 @@ public sealed class LocalGroup : IAsyncDisposable
                 left.ForEach(Leave);
                 ShareLine();
             }
+        }
+    }
+
+    /// <summary>
+    /// Sends a script everyone's state, one line each. One that stays then gets the line of whoever
+    /// changes, and "-Name" for whoever leaves.
+    /// </summary>
+    private async Task AnswerScriptAsync(Peer peer, bool stay, CancellationToken hosting)
+    {
+        if (!stay)
+        {
+            foreach (var member in Everyone())
+            {
+                peer.Send(GroupState.Encode(member, DateTime.UtcNow));
+            }
+
+            await peer.FinishAsync();
+            return;
+        }
+
+        if (_watchers.Count >= MaxPeers)
+        {
+            return;
+        }
+
+        var wake = Channel.CreateBounded<bool>(new BoundedChannelOptions(1) { FullMode = BoundedChannelFullMode.DropWrite });
+        _watchers[peer] = wake;
+        wake.Writer.TryWrite(true);
+        _ = EndWhenClosedAsync();
+        try
+        {
+            var told = new Dictionary<string, string>();
+            await foreach (var _ in wake.Reader.ReadAllAsync(hosting))
+            {
+                var now = Everyone();
+                foreach (var name in told.Keys.Except(now.Select(member => member.Name)).ToList())
+                {
+                    told.Remove(name);
+                    peer.Send("-" + name);
+                }
+
+                foreach (var member in now)
+                {
+                    // Against a fixed time, or the seconds ticking down would count as a change.
+                    var state = GroupState.Encode(member, DateTime.UnixEpoch);
+                    if (told.GetValueOrDefault(member.Name) != state)
+                    {
+                        told[member.Name] = state;
+                        peer.Send(GroupState.Encode(member, DateTime.UtcNow));
+                    }
+                }
+            }
+        }
+        finally
+        {
+            _watchers.TryRemove(peer, out _);
+        }
+
+        async Task EndWhenClosedAsync()
+        {
+            try
+            {
+                while (await peer.ReadAsync() is not null)
+                {
+                    // Nothing more to ask for.
+                }
+            }
+            catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException or OperationCanceledException)
+            {
+                // The script ended.
+            }
+
+            wake.Writer.TryComplete();
+        }
+    }
+
+    private void WakeWatchers()
+    {
+        foreach (var wake in _watchers.Values)
+        {
+            wake.Writer.TryWrite(true);
         }
     }
 
@@ -704,6 +811,7 @@ public sealed class LocalGroup : IAsyncDisposable
             _known[member.Id] = line;
         }
 
+        WakeWatchers();
         MemberChanged?.Invoke(member);
         return message;
     }
@@ -734,6 +842,7 @@ public sealed class LocalGroup : IAsyncDisposable
         private readonly CancellationToken _token;
         private readonly Channel<string> _outgoing = Channel.CreateBounded<string>(new BoundedChannelOptions(500) { FullMode = BoundedChannelFullMode.DropOldest });
         private readonly byte[] _buffer = new byte[MaxLine];
+        private readonly Task _writing;
         private int _filled;
 
         public Peer(TcpClient client, CancellationToken stop)
@@ -743,10 +852,17 @@ public sealed class LocalGroup : IAsyncDisposable
             _stream = client.GetStream();
             _stop = CancellationTokenSource.CreateLinkedTokenSource(stop);
             _token = _stop.Token;
-            _ = WriteAsync();
+            _writing = WriteAsync();
         }
 
         public void Send(string line) => _outgoing.Writer.TryWrite(line);
+
+        /// <summary>Waits until everything queued has gone out.</summary>
+        public Task FinishAsync()
+        {
+            _outgoing.Writer.TryComplete();
+            return _writing.WaitAsync(GreetingWait, _token);
+        }
 
         /// <summary>The other end closed the connection during the handshake.</summary>
         public bool HungUp { get; private set; }
