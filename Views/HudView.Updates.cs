@@ -1,0 +1,246 @@
+using System;
+using System.IO;
+using System.Net.Http;
+using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Threading;
+using Ironmantle.Controls;
+using Ironmantle.Services;
+
+namespace Ironmantle.Views;
+
+/// <summary>New versions of Ironmantle and its artwork: a button that shows up when there is one, and its window.</summary>
+public sealed partial class HudView
+{
+    private readonly Button _updateButton = HudTheme.FlatButton(string.Empty, () => { }, "hud-plate");
+    private readonly StackPanel _updateCard = new() { Width = 380, Spacing = 8, Margin = new Thickness(4) };
+    private Flyout? _updateFlyout;
+    private DispatcherTimer? _updateTimer;
+    private CancellationTokenSource? _fetching;
+    private UpdateOffer? _offer;
+    private string _updateNote = string.Empty;
+    private string? _installer;
+    private bool _checking;
+    private double _fetched;
+
+    private Control BuildUpdateButton()
+    {
+        _updateFlyout = new Flyout { Placement = PlacementMode.BottomEdgeAlignedRight, Content = _updateCard };
+        _updateFlyout.FlyoutPresenterClasses.Add("iron");
+        _updateButton.IsVisible = false;
+        _updateButton.Click += (_, _) => _updateFlyout.ShowAt(_updateButton);
+        return _updateButton;
+    }
+
+    /// <summary>Looks for updates now and every few hours, unless that is switched off.</summary>
+    public void WatchForUpdates()
+    {
+        void Look()
+        {
+            if (AppUpdates.Automatic && _fetching is null && _installer is null)
+            {
+                _ = CheckForUpdatesAsync(asked: false);
+            }
+        }
+
+        _updateTimer = new DispatcherTimer(TimeSpan.FromHours(6), DispatcherPriority.Background, (_, _) => Look());
+        _updateTimer.Start();
+        Look();
+    }
+
+    private void AskForUpdates(Control from)
+    {
+        _updateFlyout!.ShowAt(_updateButton.IsVisible ? _updateButton : from);
+        if (_fetching is null && _installer is null)
+        {
+            _ = CheckForUpdatesAsync(asked: true);
+        }
+        else
+        {
+            FillUpdateCard();
+        }
+    }
+
+    private async Task CheckForUpdatesAsync(bool asked)
+    {
+        if (_checking)
+        {
+            return;
+        }
+
+        _checking = true;
+        _updateNote = string.Empty;
+        FillUpdateCard();
+        try
+        {
+            _offer = await AppUpdates.CheckAsync(force: asked, CancellationToken.None);
+            _updateNote = _offer is null ? "Nothing has been released yet." : _offer.HasAnything ? string.Empty : "You have the newest version.";
+        }
+        catch (Exception ex) when (IsExpected(ex))
+        {
+            _updateNote = "Could not look for updates: " + ex.Message;
+        }
+
+        _checking = false;
+        FillUpdateCard();
+    }
+
+    private static bool IsExpected(Exception ex) =>
+        ex is HttpRequestException or IOException or InvalidDataException or UnauthorizedAccessException or JsonException or OperationCanceledException or TimeoutException
+            or System.Collections.Generic.KeyNotFoundException or InvalidOperationException or System.ComponentModel.Win32Exception;
+
+    private void FillUpdateCard()
+    {
+        ShowUpdateButton();
+        _updateCard.Children.Clear();
+        Say(_offer is { Installer: not null } newer ? $"Ironmantle {newer.Version} is out" : $"Ironmantle {AppUpdates.Version}", HudTheme.Gold, 16);
+        if (_checking)
+        {
+            Say("Looking for updates...");
+        }
+        else if (_fetching is not null)
+        {
+            _updateCard.Children.Add(new ProgressBar { Classes = { "iron" }, Maximum = 1, Value = _fetched, Height = 10 });
+            Say("You can close this and keep playing while it downloads.");
+            Press("Stop", () => _fetching?.Cancel());
+        }
+        else if (_installer is not null)
+        {
+            Say("It is ready to install. Close every Ironmantle window; it then installs and opens again.");
+            Press("Close this window and install", InstallUpdate, first: true);
+        }
+        else
+        {
+            if (_offer?.Installer is { } installer)
+            {
+                if (_offer.Notes.Trim() is { Length: > 0 } notes)
+                {
+                    _updateCard.Children.Add(new ScrollViewer { MaxHeight = 220, Content = new TextBlock { Text = notes, TextWrapping = TextWrapping.Wrap, FontSize = 13 } });
+                }
+
+                if (AppUpdates.CanInstall)
+                {
+                    Press($"Download the update ({AppUpdates.Size(installer.Size)})", () => _ = FetchAsync(installer.Size, async (progress, cancel) => _installer = await AppUpdates.FetchInstallerAsync(installer, progress, cancel)), first: true);
+                }
+                else
+                {
+                    Press("Open the download page", () => _vm.OpenBrowser(_offer.Page), first: true);
+                }
+            }
+
+            if (_offer?.Art is { } art)
+            {
+                Say(art.First ? "The artwork for the Battlefield has not been downloaded yet." : "There is new artwork.");
+                Press($"{(art.First ? "Download the artwork" : "Download the new artwork")} ({AppUpdates.Size(art.Size)})", () => _ = FetchAsync(art.Size, async (progress, cancel) =>
+                {
+                    await AppUpdates.InstallArtAsync(art, progress, cancel);
+                    _offer = _offer! with { Art = null };
+                    _updateNote = "The artwork is in place. Other open Ironmantle windows show it once they are opened again.";
+                    ArtLibrary.Reload();
+                }), first: _offer.Installer is null);
+            }
+        }
+
+        if (_updateNote.Length > 0)
+        {
+            Say(_updateNote);
+        }
+
+        var check = new CheckBox { Content = "Look for updates by itself", IsChecked = AppUpdates.Automatic };
+        check.IsCheckedChanged += (_, _) =>
+        {
+            try
+            {
+                AppUpdates.Automatic = check.IsChecked == true;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                _updateNote = "Could not save that: " + ex.Message;
+                FillUpdateCard();
+            }
+        };
+        _updateCard.Children.Add(check);
+
+        void Say(string text, IBrush? color = null, double size = 13) =>
+            _updateCard.Children.Add(new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, FontSize = size, Foreground = color ?? HudTheme.Ink });
+
+        void Press(string text, Action action, bool first = false)
+        {
+            var button = new Button { Content = text, Classes = { first ? "iron-primary" : "iron" }, HorizontalAlignment = HorizontalAlignment.Stretch };
+            button.Click += (_, _) => action();
+            _updateCard.Children.Add(button);
+        }
+    }
+
+    private void ShowUpdateButton()
+    {
+        _updateButton.IsVisible = _fetching is not null || _installer is not null || _offer is { HasAnything: true };
+        _updateButton.Content = _fetching is not null ? $"Downloading {_fetched:P0}"
+            : _installer is not null ? "Install update"
+            : _offer?.Installer is not null ? "Update"
+            : _offer?.Art is { First: true } ? "Get artwork" : "New artwork";
+    }
+
+    private async Task FetchAsync(long size, Func<Action<long>, CancellationToken, Task> fetch)
+    {
+        if (_fetching is not null)
+        {
+            return;
+        }
+
+        using var stop = _fetching = new CancellationTokenSource();
+        _fetched = 0;
+        _updateNote = string.Empty;
+        FillUpdateCard();
+        try
+        {
+            await fetch(done => Dispatcher.UIThread.Post(() =>
+            {
+                // Pieces arrive far more often than anyone can see.
+                var share = size > 0 ? Math.Min(1, (double)done / size) : 1;
+                if (_fetching == stop && share - _fetched >= 0.005)
+                {
+                    _fetched = share;
+                    ShowUpdateButton();
+                    if (_updateCard.Children.Count > 1 && _updateCard.Children[1] is ProgressBar bar)
+                    {
+                        bar.Value = share;
+                    }
+                }
+            }), stop.Token);
+        }
+        catch (OperationCanceledException) when (stop.IsCancellationRequested)
+        {
+            _updateNote = "Stopped. What was already finished is kept.";
+        }
+        catch (Exception ex) when (IsExpected(ex))
+        {
+            _updateNote = ex.Message;
+        }
+
+        _fetching = null;
+        FillUpdateCard();
+    }
+
+    private void InstallUpdate()
+    {
+        try
+        {
+            AppUpdates.InstallAfterExit(_installer!);
+        }
+        catch (Exception ex) when (IsExpected(ex))
+        {
+            _updateNote = "Could not start the installer: " + ex.Message;
+            FillUpdateCard();
+            return;
+        }
+
+        _updateFlyout!.Hide();
+        (TopLevel.GetTopLevel(this) as Window)?.Close();
+    }
+}

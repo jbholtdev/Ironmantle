@@ -104,12 +104,12 @@ public static partial class ArtLibrary
     internal static readonly string[] PoseNames = [Sprite.Idle, "attack", "cast", "hurt", "prone", "sit", "kneel", "dead"];
     private static readonly Dictionary<string, Sprite> Sprites = new(StringComparer.OrdinalIgnoreCase);
     private static readonly Dictionary<string, Bitmap?> Backdrops = new(StringComparer.OrdinalIgnoreCase);
-    private static readonly Lazy<string?> FoundRoot = new(FindRoot);
-    private static readonly Lazy<Dictionary<string, CreatureEntry>> Index = new(ReadIndex);
-    private static readonly Lazy<Dictionary<string, string>> Zones = new(ReadZones);
-    private static readonly Lazy<List<SharedScene>> Scenes = new(() => ReadList<SharedScene>("Backgrounds", "scenes.json").Where(scene => scene?.Scene is not null && scene.File is not null).ToList());
-    private static readonly Lazy<Dictionary<string, List<string>>> ZoneTerrain = new(ReadZoneTerrain);
-    private static readonly Lazy<Dictionary<string, SpellEntry>> Spells = new(ReadSpells);
+    private static Lazy<string?> FoundRoot = null!;
+    private static Lazy<Dictionary<string, CreatureEntry>> Index = null!;
+    private static Lazy<Dictionary<string, string>> Zones = null!;
+    private static Lazy<List<SharedScene>> Scenes = null!;
+    private static Lazy<Dictionary<string, List<string>>> ZoneTerrain = null!;
+    private static Lazy<Dictionary<string, SpellEntry>> Spells = null!;
     private static List<RoomScene> _rooms = [];
     private static DateTime _roomsTime;
     private static long _uses;
@@ -122,7 +122,70 @@ public static partial class ArtLibrary
 
     public static void AnnounceLooks() => LooksChanged?.Invoke();
 
+    static ArtLibrary() => Forget();
+
+    /// <summary>Reads everything again, after new artwork was put in place.</summary>
+    public static void Reload()
+    {
+        Forget();
+        Sprites.Clear();
+        Backdrops.Clear();
+        _roomsTime = default;
+        LooksChanged?.Invoke();
+        Loaded?.Invoke();
+    }
+
+    private static void Forget()
+    {
+        FoundRoot = new(FindRoot);
+        Index = new(ReadIndex);
+        Zones = new(ReadZones);
+        Scenes = new(() => ReadList<SharedScene>("Backgrounds", "scenes.json").Where(scene => scene?.Scene is not null && scene.File is not null).ToList());
+        ZoneTerrain = new(ReadZoneTerrain);
+        Spells = new(ReadSpells);
+    }
+
     public static string? Root => FoundRoot.Value;
+
+    /// <summary>Where downloaded artwork goes.</summary>
+    private static string OwnRoot => Path.Combine(AppPaths.Root, "Library");
+
+    /// <summary>True if the artwork is the downloaded kind, which updates may change. A Library beside the program is not.</summary>
+    public static bool IsOurs => Root == OwnRoot;
+
+    /// <summary>
+    /// Before 1.0.3 the Library was installed beside the program. Brings over what people put in it themselves:
+    /// their characters' pictures and the list of rooms. The old files stay where they are.
+    /// </summary>
+    public static void BringOwnFiles()
+    {
+        var old = Path.Combine(AppContext.BaseDirectory, "Library");
+        var done = Path.Combine(OwnRoot, "brought-over.txt");
+        if (!IsOurs || !Directory.Exists(old) || File.Exists(done))
+        {
+            return;
+        }
+
+        try
+        {
+            var looks = Path.Combine(old, OwnLooks);
+            var files = (Directory.Exists(looks) ? Directory.GetFiles(looks, "*", SearchOption.AllDirectories) : []).Append(Path.Combine(old, "Backgrounds", "rooms.json"));
+            foreach (var file in files.Where(File.Exists))
+            {
+                var place = Path.Combine(OwnRoot, Path.GetRelativePath(old, file));
+                if (!File.Exists(place))
+                {
+                    AppPaths.WriteWhole(place, File.ReadAllBytes(file));
+                }
+            }
+
+            AppPaths.WriteWhole(done, "Your own pictures and rooms.json were copied here from " + old);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Tried again the next time Ironmantle starts.
+        }
+    }
 
     // ---- creatures ------------------------------------------------------------------------
 
@@ -581,7 +644,7 @@ public static partial class ArtLibrary
             }
         }
 
-        return null;
+        return OwnRoot;
     }
 
     private static Dictionary<string, CreatureEntry> ReadIndex()

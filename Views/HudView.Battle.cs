@@ -57,7 +57,7 @@ public sealed partial class HudView
         body.Children.Add(picker);
         if (looks.Count == 0)
         {
-            picker.Children.Add(new TextBlock { Text = "No character pictures found in Library\\Characters.", TextWrapping = TextWrapping.Wrap });
+            picker.Children.Add(new TextBlock { Text = ArtLibrary.IsOurs ? "The artwork has not been downloaded yet. Use Menu, Check for updates." : "No character pictures found in Library\\Characters.", TextWrapping = TextWrapping.Wrap });
         }
         else
         {
