@@ -72,3 +72,7 @@ The second checks every pose and prints `OK` or `FAIL` with the reason. The tool
 A `NOTE` is a hint, not a failure.
 
 The work is finished when every line says `OK` and those three points hold. Restart Ironmantle to see new pictures. Do not change anything outside `Library/custom/<Name>/`.
+
+## Share it as a pack
+
+Zip the `<Name>` folder. In Ironmantle, open the Battlefield panel, then **My look > Import a sprite pack...**, choose the zip and check the name. The folders above the pictures do not matter, but the picture names and sizes do.

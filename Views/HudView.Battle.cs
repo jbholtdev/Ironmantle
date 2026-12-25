@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -50,10 +51,13 @@ public sealed partial class HudView
     {
         var looks = ArtLibrary.Looks();
         var body = new StackPanel { Width = 400, Spacing = 8, Margin = new Thickness(4) };
+        var picker = new StackPanel { Spacing = 8 };
         var flyout = new Flyout { Placement = place, Content = body };
+        flyout.FlyoutPresenterClasses.Add("iron");
+        body.Children.Add(picker);
         if (looks.Count == 0)
         {
-            body.Children.Add(new TextBlock { Text = "No character pictures found in Library\\Characters.", TextWrapping = TextWrapping.Wrap });
+            picker.Children.Add(new TextBlock { Text = "No character pictures found in Library\\Characters.", TextWrapping = TextWrapping.Wrap });
         }
         else
         {
@@ -65,6 +69,17 @@ public sealed partial class HudView
             body.Children.Insert(0, new TextBlock { Text = $"{_vm.CharacterName} has its own pictures in Library\\{own.Replace('/', '\\')}, so those are shown instead of a look picked here.", TextWrapping = TextWrapping.Wrap });
         }
 
+        var import = new Button { Content = "Import a sprite pack...", Classes = { "iron" }, HorizontalAlignment = HorizontalAlignment.Left };
+        ToolTip.SetTip(import, "A zip of pictures made for one character");
+        import.Click += async (_, _) =>
+        {
+            flyout.Hide();
+            if (await FilePick.OpenAsync(this, "Choose a sprite pack", "Sprite packs", "*.zip") is { } path)
+            {
+                await ShowPackAsync(from, path);
+            }
+        };
+        body.Children.Add(import);
         flyout.ShowAt(from);
 
         void Fill()
@@ -73,7 +88,7 @@ public sealed partial class HudView
             var chosen = groups.Contains(_lookGroup ?? string.Empty) ? _lookGroup!
                 : groups.Contains(_vm.Hud.Look.Split('/')[0]) ? _vm.Hud.Look.Split('/')[0]
                 : groups[0];
-            body.Children.Clear();
+            picker.Children.Clear();
             var classes = new WrapPanel();
             foreach (var group in groups)
             {
@@ -103,11 +118,104 @@ public sealed partial class HudView
                 pictures.Children.Add(button);
             }
 
-            body.Children.Add(classes);
-            body.Children.Add(new ScrollViewer { Content = pictures, MaxHeight = 300 });
+            picker.Children.Add(classes);
+            picker.Children.Add(new ScrollViewer { Content = pictures, MaxHeight = 300 });
         }
     }
 
+    /// <summary>What is in a pack, with a place to say whose pictures they are.</summary>
+    private async Task ShowPackAsync(Control from, string path)
+    {
+        var form = new StackPanel { Width = 400, Spacing = 8, Margin = new Thickness(4) };
+        var flyout = new Flyout { Placement = from is Button ? PlacementMode.BottomEdgeAlignedRight : PlacementMode.Center, Content = form };
+        flyout.FlyoutPresenterClasses.Add("iron");
+        TextBlock Say(string text, IBrush? brush = null) => new() { Text = text, Foreground = brush ?? HudTheme.Ink, TextWrapping = TextWrapping.Wrap };
+        form.Children.Add(Say(Path.GetFileName(path), HudTheme.Gold));
+
+        System.Collections.Generic.List<PackedLook> looks;
+        try
+        {
+            looks = await Task.Run(() => SpritePack.Read(path));
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or NotSupportedException)
+        {
+            form.Children.Add(Say(ex.Message));
+            form.Children.Add(Say("A pack is a zip of 768 by 768 PNG pictures named idle.png, attack.png, cast.png and so on. Library\\custom\\HOW-TO.md has all the rules.", HudTheme.Dim));
+            flyout.ShowAt(from);
+            return;
+        }
+
+        var rows = new StackPanel { Spacing = 10 };
+        var names = looks.Select(look =>
+        {
+            var name = new TextBox { Text = look.Name, Watermark = "Character name", MaxLength = 30 };
+            var poses = look.Pictures.Keys.Select(Path.GetFileNameWithoutExtension);
+            var words = new StackPanel { Spacing = 4, Margin = new Thickness(8, 0, 0, 0) };
+            words.Children.Add(new TextBlock { Text = "Pictures of", Classes = { "field-label" } });
+            words.Children.Add(name);
+            words.Children.Add(Say(string.Join(", ", poses), HudTheme.Dim));
+            foreach (var note in look.Notes)
+            {
+                words.Children.Add(Say(note, HudTheme.Brass));
+            }
+
+            using var idle = new MemoryStream(look.Pictures["idle.png"]);
+            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*") };
+            row.Children.Add(new Image { Source = Bitmap.DecodeToHeight(idle, 260), Width = 130, Height = 130, VerticalAlignment = VerticalAlignment.Top });
+            Grid.SetColumn(words, 1);
+            row.Children.Add(words);
+            rows.Children.Add(row);
+            return name;
+        }).ToList();
+        form.Children.Add(new ScrollViewer { Content = rows, MaxHeight = 420 });
+
+        var problem = Say(string.Empty);
+        var save = new Button { Classes = { "iron-primary" }, HorizontalAlignment = HorizontalAlignment.Stretch };
+        form.Children.Add(problem);
+        form.Children.Add(save);
+        foreach (var name in names)
+        {
+            name.TextChanged += (_, _) => Explain();
+        }
+
+        Explain();
+        save.Click += async (_, _) =>
+        {
+            save.IsEnabled = false;
+            var chosen = names.Select(name => SpritePack.CleanName(name.Text ?? string.Empty)!).ToList();
+            try
+            {
+                var kept = await Task.Run(() => looks.Zip(chosen, SpritePack.Save).Where(folder => folder is not null).ToList());
+                ArtLibrary.AnnounceLooks();
+                form.Children.Clear();
+                form.Children.Add(Say($"Saved for {string.Join(", ", chosen)}. The Battlefield uses the pictures for {(chosen.Count == 1 ? "that character" : "those characters")} from now on.", HudTheme.Gold));
+                if (kept.Count > 0)
+                {
+                    form.Children.Add(Say($"The earlier pictures are in {string.Join(" and ", kept)}.", HudTheme.Dim));
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                problem.Text = $"Could not save: {ex.Message}";
+                problem.IsVisible = save.IsEnabled = true;
+            }
+        };
+        flyout.ShowAt(from);
+
+        void Explain()
+        {
+            var chosen = names.Select(name => SpritePack.CleanName(name.Text ?? string.Empty)).ToList();
+            var taken = chosen.Where(name => name is not null && SpritePack.Exists(name)).ToList();
+            var twice = chosen.Count != chosen.Distinct().Count();
+            problem.Text = chosen.Contains(null) ? "Enter the character's name as in the game, letters only."
+                : twice ? "Two characters cannot have the same name."
+                : taken.Count > 0 ? $"{string.Join(", ", taken)} already has pictures. They are replaced, and a copy is kept."
+                : string.Empty;
+            problem.IsVisible = problem.Text.Length > 0;
+            save.IsEnabled = !twice && !chosen.Contains(null);
+            save.Content = taken.Count > 0 ? "Replace" : "Import";
+        }
+    }
     private static Bitmap? Thumbnail(string look)
     {
         try

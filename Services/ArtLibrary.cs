@@ -101,7 +101,7 @@ public static partial class ArtLibrary
 
     private static readonly JsonSerializerOptions Forgiving = new() { AllowTrailingCommas = true, ReadCommentHandling = JsonCommentHandling.Skip };
 
-    private static readonly string[] PoseNames = [Sprite.Idle, "attack", "cast", "hurt", "prone", "sit", "kneel", "dead"];
+    internal static readonly string[] PoseNames = [Sprite.Idle, "attack", "cast", "hurt", "prone", "sit", "kneel", "dead"];
     private static readonly Dictionary<string, Sprite> Sprites = new(StringComparer.OrdinalIgnoreCase);
     private static readonly Dictionary<string, Bitmap?> Backdrops = new(StringComparer.OrdinalIgnoreCase);
     private static readonly Lazy<string?> FoundRoot = new(FindRoot);
@@ -116,6 +116,11 @@ public static partial class ArtLibrary
 
     /// <summary>Pictures asked for earlier are ready to draw.</summary>
     public static event Action? Loaded;
+
+    /// <summary>A character got new pictures while playing.</summary>
+    public static event Action? LooksChanged;
+
+    public static void AnnounceLooks() => LooksChanged?.Invoke();
 
     public static string? Root => FoundRoot.Value;
 
@@ -185,6 +190,7 @@ public static partial class ArtLibrary
         return Folders(Path.Combine(Root, "Characters"))
             .Append(Path.Combine(Root, OwnLooks))
             .SelectMany(Folders)
+            .Where(folder => !Path.GetFileName(folder).Contains('.'))
             .Select(folder => $"{Path.GetFileName(Path.GetDirectoryName(folder))}/{Path.GetFileName(folder)}")
             .Where(look => File.Exists(Path.Combine(LookFolder(look), "idle.png")))
             .Order(StringComparer.OrdinalIgnoreCase)
@@ -524,7 +530,7 @@ public static partial class ArtLibrary
         }
     }
 
-    private static SpriteFrame Measure(Bitmap image, PixelRect area)
+    internal static SpriteFrame Measure(Bitmap image, PixelRect area)
     {
         var stride = area.Width * 4;
         var pixels = new byte[stride * area.Height];
