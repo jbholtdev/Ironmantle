@@ -394,6 +394,8 @@ public sealed class BattleScene : Control
 
     private void OnFlared(string id, string effect)
     {
+        // Better to leave one out than to show it long after the hit, or a pile of them at once.
+        if (_bursts.Count >= 30 || HitTime() - DateTime.UtcNow > TimeSpan.FromSeconds(1.5)) return;
         if (_actors.FirstOrDefault(actor => actor.Id == id) is not { } actor) return;
         var quick = effect.StartsWith("flare", StringComparison.Ordinal);
         _bursts.Add(new Burst(actor, ArtLibrary.EffectSprite(effect), HitTime(),

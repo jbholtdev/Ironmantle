@@ -1,13 +1,19 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 namespace Ironmantle.Services;
 
 public sealed partial class BattleReader
 {
-    private readonly Dictionary<string, Regex?> _flarePatterns = new(StringComparer.Ordinal);
+    /// <summary>Most a line of the story waits for each pattern. The effect is skipped after that.</summary>
+    private static readonly TimeSpan FlareLimit = TimeSpan.FromMilliseconds(10);
+
+    private static readonly ConcurrentDictionary<string, Regex?> FlarePatterns = new(StringComparer.Ordinal);
+    private static IReadOnlyList<CombatTrigger>? _prepared;
     private readonly List<string> _pendingFlares = [];
     private readonly Queue<string?> _holyFire = new();
     private readonly HashSet<string> _waveVictims = [];
@@ -21,22 +27,56 @@ public sealed partial class BattleReader
         _pendingFlares.Clear();
     }
 
-    private Regex? FlarePattern(string pattern)
+    /// <summary>
+    /// Building the patterns takes a while, so it is done off to the side. Effects are only decoration:
+    /// until a pattern is ready, the flares it finds are skipped and the story does not wait.
+    /// </summary>
+    private static void PrepareFlares() => _ = Task.Run(() =>
     {
-        if (_flarePatterns.TryGetValue(pattern, out var cached)) return cached;
+        var rules = ArtLibrary.CombatTriggers;
+        if (ReferenceEquals(rules, _prepared))
+        {
+            return;
+        }
+
+        _prepared = rules;
+        foreach (var pattern in rules.Where(rule => rule?.Patterns is not null).SelectMany(rule => rule.Patterns))
+        {
+            if (!string.IsNullOrEmpty(pattern) && !FlarePatterns.ContainsKey(pattern))
+            {
+                FlarePatterns[pattern] = BuildFlare(pattern);
+            }
+        }
+    });
+
+    private static Regex? BuildFlare(string pattern)
+    {
         try
         {
-            // NonBacktracking keeps the time in step with the line's length, so there is no time limit: the
-            // first use is slow on a busy computer, and giving up would lose the flare.
             // The game puts two spaces between sentences; a pattern may have been written with one.
-            return _flarePatterns[pattern] = new Regex(SentenceGapRegex().Replace(pattern, " +"),
-                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+            var regex = new Regex(SentenceGapRegex().Replace(pattern, " +"),
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.NonBacktracking, FlareLimit);
+
+            // The first search is the slow one, so have it here, on something close to the real line.
+            try
+            {
+                regex.IsMatch(NotLiteralRegex().Replace(pattern, "x"));
+            }
+            catch (RegexMatchTimeoutException)
+            {
+                // Busy already. It gets quicker with use.
+            }
+
+            return regex;
         }
         catch (Exception e) when (e is ArgumentException or NotSupportedException)
         {
-            return _flarePatterns[pattern] = null;
+            return null;
         }
     }
+
+    [GeneratedRegex(@"\\[a-z]\+?|\\|\(\?<\w+>|[()?|]|\.[+*]\??|\[[^\]]*\]\+?")]
+    private static partial Regex NotLiteralRegex();
 
     [GeneratedRegex(@"(?<=[.!?]) +(?=[A-Z])")]
     private static partial Regex SentenceGapRegex();
@@ -44,7 +84,13 @@ public sealed partial class BattleReader
     private bool TryFlare(string text, List<(string Id, int At)> sides)
     {
         if (text.Length < 10 || text.Length > 2048 || !ArtLibrary.MayFlare(text)) return false;
-        foreach (var rule in ArtLibrary.CombatTriggers)
+        var rules = ArtLibrary.CombatTriggers;
+        if (!ReferenceEquals(rules, _prepared))
+        {
+            PrepareFlares();
+        }
+
+        foreach (var rule in rules)
         {
             if (rule is not { Patterns: not null, Effect: { Length: > 0 }, Hints: not null }) continue;
             // Literal words from the patterns keep ordinary game lines cheap.
@@ -60,7 +106,10 @@ public sealed partial class BattleReader
             foreach (var pattern in rule.Patterns)
             {
                 if (string.IsNullOrEmpty(pattern)) continue;
-                if (FlarePattern(pattern)?.Match(text) is not { Success: true } match) continue;
+                Match? match;
+                try { match = FlarePatterns.GetValueOrDefault(pattern)?.Match(text); }
+                catch (RegexMatchTimeoutException) { continue; }
+                if (match is not { Success: true }) continue;
 
                 string? Resolve(Group group)
                 {

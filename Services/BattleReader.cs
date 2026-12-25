@@ -45,6 +45,7 @@ public sealed partial class BattleReader(GameState state)
 
     public void Reset()
     {
+        PrepareFlares();
         _explained.Clear();
         EndBlock();
     }
