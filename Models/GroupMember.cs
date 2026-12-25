@@ -42,6 +42,9 @@ public sealed record GroupMember
     /// <summary>The last spell they cast. A new time means a new cast.</summary>
     public GroupCast? Cast { get; init; }
 
+    /// <summary>Where this window takes panels and messages from scripts; 0 for nowhere.</summary>
+    public int ScriptPort { get; init; }
+
     /// <summary>The window closed.</summary>
     public bool Gone { get; init; }
 }

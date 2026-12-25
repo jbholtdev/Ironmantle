@@ -954,6 +954,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
         StopTypedScript();
         _lifetime.Cancel();
         _ = _group.DisposeAsync();
+        _ = _scriptDoor.DisposeAsync();
 
         // Give Lich time to take the "quit" before this process ends and drops the socket.
         Task.WaitAny([Task.WhenAll(Task.Run(ResetClientAsync), _lichStarting)], TimeSpan.FromSeconds(6));

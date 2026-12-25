@@ -54,7 +54,6 @@ public sealed class LocalGroup : IAsyncDisposable
 
     /// <summary>Host only: scripts that want to hear of every change, and what wakes each one up.</summary>
     private readonly ConcurrentDictionary<Peer, Channel<bool>> _watchers = new();
-    private readonly byte[] _key = LoadKey();
     private readonly string _id = Guid.NewGuid().ToString("N");
 
     /// <summary>Not heard from since the last host went.</summary>
@@ -75,6 +74,11 @@ public sealed class LocalGroup : IAsyncDisposable
     /// <summary>The line under the last host. Whoever takes over keeps to it.</summary>
     private List<string> _lastLine = [];
     private int _handovers;
+
+    /// <summary>What proves that somebody on this PC is this user, or a program of theirs.</summary>
+    internal static byte[] Key => SharedKey.Value;
+
+    private static readonly Lazy<byte[]> SharedKey = new(LoadKey);
 
     /// <summary>The host needs every window's id for the line, even with nobody logged in.</summary>
     public LocalGroup() => _known[_id] = Line(new GroupMember { Id = _id });
@@ -230,24 +234,24 @@ public sealed class LocalGroup : IAsyncDisposable
     /// Each end sends a random number and answers the other's with a hash only the key can make. The
     /// role is part of the hash, so an answer cannot be bounced back at the end it came from.
     /// </summary>
-    private async Task<bool> ShakeHandsAsync(Peer peer, bool asHost, string? hello = null)
+    internal static async Task<bool> ShakeHandsAsync(Peer peer, byte[] key, string greeting, string role, string otherRole, string? hello = null)
     {
         var mine = Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
-        peer.Send(Greeting + mine);
+        peer.Send(greeting + mine);
         hello ??= await peer.ReadSoonAsync();
-        if (hello?.StartsWith(Greeting, StringComparison.Ordinal) != true)
+        if (hello?.StartsWith(greeting, StringComparison.Ordinal) != true)
         {
             return false;
         }
 
-        var theirs = hello[Greeting.Length..];
-        peer.Send(Proof(asHost ? "host" : "guest", theirs, mine));
-        return await peer.ReadSoonAsync() is { } proof &&
-               CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(proof), Encoding.UTF8.GetBytes(Proof(asHost ? "guest" : "host", mine, theirs)));
+        var theirs = hello[greeting.Length..].TrimEnd();
+        peer.Send(Proof(key, role, theirs, mine));
+        return (await peer.ReadSoonAsync())?.TrimEnd() is { } proof &&
+               CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(proof), Encoding.UTF8.GetBytes(Proof(key, otherRole, mine, theirs)));
     }
 
-    private string Proof(string role, string challenge, string own) =>
-        Convert.ToHexString(HMACSHA256.HashData(_key, Encoding.UTF8.GetBytes($"{role}|{challenge}|{own}")));
+    private static string Proof(byte[] key, string role, string challenge, string own) =>
+        Convert.ToHexString(HMACSHA256.HashData(key, Encoding.UTF8.GetBytes($"{role}|{challenge}|{own}")));
 
     private async Task RunAsync()
     {
@@ -506,7 +510,16 @@ public sealed class LocalGroup : IAsyncDisposable
                 return;
             }
 
-            if (!await ShakeHandsAsync(peer, asHost: true, hello))
+            // Where a script finds the window of this character, for panels and messages.
+            if (hello.Trim() is var wanted && wanted.StartsWith("port ", StringComparison.OrdinalIgnoreCase))
+            {
+                var port = Everyone().Find(member => member.Name.Equals(wanted[5..].Trim(), StringComparison.OrdinalIgnoreCase))?.ScriptPort ?? 0;
+                peer.Send(port.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                await peer.FinishAsync();
+                return;
+            }
+
+            if (!await ShakeHandsAsync(peer, Key, Greeting, "host", "guest", hello))
             {
                 return;
             }
@@ -713,7 +726,7 @@ public sealed class LocalGroup : IAsyncDisposable
         }
 
         var host = new Peer(client, _stop.Token);
-        if (await ShakeHandsAsync(host, asHost: false))
+        if (await ShakeHandsAsync(host, Key, Greeting, "guest", "host"))
         {
             return (host, JoinResult.Joined);
         }
@@ -834,19 +847,20 @@ public sealed class LocalGroup : IAsyncDisposable
     }
 
     /// <summary>One connection. Writes are queued so a stuck window cannot hold up the others.</summary>
-    private sealed class Peer : IDisposable
+    internal sealed class Peer : IDisposable
     {
         private readonly TcpClient _client;
         private readonly NetworkStream _stream;
         private readonly CancellationTokenSource _stop;
         private readonly CancellationToken _token;
         private readonly Channel<string> _outgoing = Channel.CreateBounded<string>(new BoundedChannelOptions(500) { FullMode = BoundedChannelFullMode.DropOldest });
-        private readonly byte[] _buffer = new byte[MaxLine];
+        private readonly byte[] _buffer;
         private readonly Task _writing;
         private int _filled;
 
-        public Peer(TcpClient client, CancellationToken stop)
+        public Peer(TcpClient client, CancellationToken stop, int longest = MaxLine)
         {
+            _buffer = new byte[longest];
             _client = client;
             _client.NoDelay = true;
             _stream = client.GetStream();
