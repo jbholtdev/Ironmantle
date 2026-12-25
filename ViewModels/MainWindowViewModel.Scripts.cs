@@ -474,8 +474,17 @@ public sealed partial class MainWindowViewModel : IScriptHost
 
     // ---- .name scripts --------------------------------------------------------------------
 
-    /// <summary>Sends a command from the player: typed, on a key or on a button. ".name" starts a script here.</summary>
+    /// <summary>Sends a command from the player: typed, on a key or on a button. Aliases count here and nowhere else.</summary>
     public async Task SubmitAsync(string command)
+    {
+        foreach (var line in ExpandAlias(command))
+        {
+            await RunCommandAsync(line);
+        }
+    }
+
+    /// <summary>Sends a command as it is. ".name" starts a script here, and "!im" goes to your other characters.</summary>
+    private async Task RunCommandAsync(string command)
     {
         if (command.Length > 1 && command[0] == '.' && char.IsLetterOrDigit(command[1]))
         {
@@ -584,7 +593,7 @@ public sealed partial class MainWindowViewModel : IScriptHost
 
     DateTime IScriptHost.RoundtimeEnds => Game.RoundtimeEnds;
 
-    Task IScriptHost.SendAsync(string command) => SubmitAsync(command);
+    Task IScriptHost.SendAsync(string command) => RunCommandAsync(command);
 
     void IScriptHost.Echo(string text) => AppendLines(FeedLines, ScriptAccentBrush, text);
 

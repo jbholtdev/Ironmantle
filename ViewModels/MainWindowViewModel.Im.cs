@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Threading.Tasks;
 using Ironmantle.Models;
 using Ironmantle.Services;
 
@@ -26,6 +27,11 @@ public sealed partial class MainWindowViewModel
         "!im group who <group>",
         "!im group join <group> [name]",
         "!im group leave <group> [name]",
+        "!im alias add <name>=<command>   an alias for this character",
+        "!im alias remove <name>",
+        "!im alias list",
+        "  Put --global after add or remove for all characters. In a command,",
+        "  \\? is whatever you type after the name, and \\r starts another command.",
         "The command can be anything you could type there: look, ;go2 bank, .eg sword"
     ];
 
@@ -70,6 +76,10 @@ public sealed partial class MainWindowViewModel
                     RunImGroup(rest);
                     return;
 
+                case "alias":
+                    RunImAlias(rest);
+                    return;
+
                 case "send":
                     (word, rest) = Cut(rest);
                     break;
@@ -103,7 +113,7 @@ public sealed partial class MainWindowViewModel
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            Im($"could not use the saved groups: {ex.Message}");
+            Im($"that did not work: {ex.Message}");
         }
     }
 
@@ -198,14 +208,24 @@ public sealed partial class MainWindowViewModel
 
     private void RunFromIm(string command)
     {
-        if (command.StartsWith(ImPrefix, StringComparison.OrdinalIgnoreCase))
+        // Each character uses its own aliases, which may hide an !im.
+        var lines = ExpandAlias(command);
+        if (lines.Any(line => line.StartsWith(ImPrefix, StringComparison.OrdinalIgnoreCase)))
         {
             // Two characters could otherwise pass one back and forth forever.
             Im("a sent command cannot itself be an !im.");
             return;
         }
 
-        _ = SubmitAsync(command);
+        _ = RunAllAsync();
+
+        async Task RunAllAsync()
+        {
+            foreach (var line in lines)
+            {
+                await RunCommandAsync(line);
+            }
+        }
     }
 
     private void ImSendToParty(string command, bool self) => AskParty(names =>

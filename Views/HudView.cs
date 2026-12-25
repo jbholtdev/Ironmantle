@@ -160,7 +160,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         Add("stance", "Stance", "Character", "Current stance", PanelShape.Slim, () => Bar(HudTopic.Stance, new MeterRow("Stance", MeterStyle.Stance, game => game.Stance)));
         Add("enc", "Encumbrance", "Character", "Current load", PanelShape.Slim, () => Bar(HudTopic.Encumbrance, new MeterRow("Enc", MeterStyle.Encumbrance, game => game.Encumbrance)));
         Add("chips", "State", "Character", "Posture and active conditions", PanelShape.Whole, () => new StateStrip(_game));
-        Add("hands", "Hands", "Character", "What you hold and your prepared spell", PanelShape.Whole, () => new HandsList(_game, () => _vm.Hud, Send, _vm.QueueHudSave));
+        Add("hands", "Hands", "Character", "What you hold and your prepared spell", PanelShape.Whole, () => new HandsList(_game, () => _vm.Hud, SendOwn, _vm.QueueHudSave));
         Add("body", "Injuries", "Character", "Wounds and scars", PanelShape.Whole, () => _doll = new Paperdoll(_game, Send) { Female = _vm.Hud.Figure == "female" });
         Add("effects", "Effects", "Character", "Buffs and debuffs together", PanelShape.Fit, () => Scroll(_effects = new EffectList(_game, "No active effects")), EffectCounts);
         Add("spells", "Active spells", "Character", "Spells only", PanelShape.Fit, () => Scroll(new EffectList(_game, "No active spells", GameState.SpellGroup)));
@@ -217,11 +217,14 @@ public sealed partial class HudView : Grid, ILinkClicks
 
     private void Send(string command) => _ = _vm.SendFromHudAsync(command);
 
+    /// <summary>For commands people write themselves, which may be an alias.</summary>
+    private void SendOwn(string command) => _ = _vm.SubmitAsync(command);
+
     private Control BuildActions()
     {
         // Rebuilt in place when another character's buttons load.
-        var host = new Border { Child = new ActionPad(_vm.Hud, Send, _vm.QueueHudSave) };
-        _vm.HudLoaded += () => host.Child = new ActionPad(_vm.Hud, Send, _vm.QueueHudSave);
+        var host = new Border { Child = new ActionPad(_vm.Hud, SendOwn, _vm.QueueHudSave) };
+        _vm.HudLoaded += () => host.Child = new ActionPad(_vm.Hud, SendOwn, _vm.QueueHudSave);
         return host;
     }
 
@@ -371,6 +374,7 @@ public sealed partial class HudView : Grid, ILinkClicks
                 Item("Refresh room", _vm.RefreshSessionCommand),
                 new Separator(),
                 Item("Key bindings", _vm.OpenProfileKeyBindingsCommand),
+                Item("Aliases", _vm.OpenProfileAliasesCommand),
                 Item("Scripts", _vm.OpenProfileScriptsCommand),
                 Item("Highlights", _vm.OpenProfileHighlightsCommand),
                 Item("Game settings", _vm.OpenProfileGameCommand),
