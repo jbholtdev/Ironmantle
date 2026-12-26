@@ -118,6 +118,9 @@ public sealed partial class MainWindowViewModel
         set => ChangeBackups(backups => backups.Logins = value);
     }
 
+    /// <summary>Also when it is on but Lich has gone, so it can be switched off.</summary>
+    public bool ShowBackupLich => HasLich || BackupLich;
+
     public string BackupLichFolder => LichRoot ?? "No Lich folder found";
 
     internal static string SizeText(long bytes) => bytes switch
@@ -228,7 +231,7 @@ public sealed partial class MainWindowViewModel
         foreach (var name in new[]
         {
             nameof(BackupOn), nameof(BackupHourIndex), nameof(BackupKeepIndex), nameof(BackupFolder), nameof(HasOwnBackupFolder),
-            nameof(BackupIronmantle), nameof(BackupLich), nameof(BackupLogins), nameof(BackupLichFolder)
+            nameof(BackupIronmantle), nameof(BackupLich), nameof(ShowBackupLich), nameof(BackupLogins), nameof(BackupLichFolder)
         })
         {
             OnPropertyChanged(name);

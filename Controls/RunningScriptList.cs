@@ -51,7 +51,7 @@ public sealed class RunningScriptList : UserControl
     private void Fill()
     {
         _empty.IsVisible = _vm.RunningScripts.Count == 0;
-        _empty.Text = _vm.IsThroughLich ? "No scripts running." : "Log in through Lich to see its scripts here.";
+        _empty.Text = _vm.IsThroughLich || !_vm.HasLich ? "No scripts running." : "Log in through Lich to see its scripts here.";
 
         // Rebuilding under the pointer would swallow a click on Kill.
         var now = string.Join('|', _vm.RunningScripts);

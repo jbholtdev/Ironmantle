@@ -52,6 +52,24 @@ public sealed class MapView(GameState game) : HudWidget(game, HudTopic.Room)
     /// <summary>The map opened by hand, or null while it follows you.</summary>
     public MapPage? Opened { get; private set; }
 
+    /// <summary>Looked for maps and found none, from Lich or a picked folder.</summary>
+    public bool HasNoMaps { get; private set; }
+
+    public event Action? MapsRead;
+
+    /// <summary>Reads the maps again, after another folder was picked.</summary>
+    public void Reload()
+    {
+        _maps = null;
+        _spot = null;
+        if (Opened is not null)
+        {
+            StopBrowsing();
+        }
+
+        _ = LocateAsync(++_request);
+    }
+
     /// <summary>The picture on show.</summary>
     public string? ShownImage => Showing ? _imagePath : null;
 
@@ -144,6 +162,8 @@ public sealed class MapView(GameState game) : HudWidget(game, HudTopic.Room)
             if (_maps is not { IsCurrent: true })
             {
                 _maps = await LichMapStore.LoadAsync();
+                HasNoMaps = _maps.Rooms.Count == 0;
+                MapsRead?.Invoke();
             }
 
             var spot = Here();
@@ -188,7 +208,7 @@ public sealed class MapView(GameState game) : HudWidget(game, HudTopic.Room)
                 }
             }
 
-            _message = _maps.ByGameId.Count == 0 ? "Lich's map database was not found"
+            _message = _maps.ByGameId.Count == 0 ? "No maps found"
                 : Game.RoomId.Length == 0 ? "Waiting for a room"
                 : "No map for this room";
         }

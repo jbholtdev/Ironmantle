@@ -72,4 +72,41 @@ public class LoginTests
         Assert.Empty(SimuAuthClient.ParseCharacters("C\t0\t0\t0\t0\n"));
         Assert.Empty(SimuAuthClient.ParseCharacters("X\tPROBLEM\n"));
     }
+
+    [Fact]
+    public async Task A_character_split_between_two_reads_arrives_whole()
+    {
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        var text = new System.Text.StringBuilder();
+        var closed = new TaskCompletionSource();
+        await using var game = new SimuGameClient();
+        game.ChunkReceived += chunk => text.Append(chunk);
+        game.Disconnected += () => closed.TrySetResult();
+        var connecting = game.ConnectAsync("127.0.0.1", ((IPEndPoint)listener.LocalEndpoint).Port, "KEY", CancellationToken.None);
+        using (var server = await listener.AcceptTcpClientAsync())
+        {
+            server.NoDelay = true;
+            foreach (var part in System.Text.Encoding.UTF8.GetBytes("é—ü 😀 ok"))
+            {
+                server.GetStream().WriteByte(part);
+                await Task.Delay(15);
+            }
+
+            await connecting;
+        }
+
+        await closed.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.Equal("é—ü 😀 ok", text.ToString());
+    }
+
+    [Avalonia.Headless.XUnit.AvaloniaFact]
+    public void Through_Lich_is_never_on_without_a_Lich()
+    {
+        using var login = new Ironmantle.ViewModels.MainWindowViewModel([]);
+
+        Assert.True(login.NeedsLich);
+        Assert.False(login.ThroughLich);
+        Assert.False(login.HasLich);
+    }
 }

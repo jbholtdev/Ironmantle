@@ -4,7 +4,9 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Avalonia.Input;
 using Ironmantle.Services;
+using Ironmantle.ViewModels;
 
 namespace Ironmantle.Models;
 
@@ -172,12 +174,81 @@ public sealed class HotButton
     public string Name { get; set; } = string.Empty;
 
     public string Command { get; set; } = string.Empty;
+
+    /// <summary>The key that presses it, by the names key bindings use. Null for none.</summary>
+    public string? KeyName { get; set; }
+
+    public string? KeyHeld { get; set; }
+
+    [JsonIgnore]
+    public Key Key => Enum.TryParse<Key>(KeyName, ignoreCase: true, out var key) ? key : Key.None;
+
+    [JsonIgnore]
+    public KeyModifiers Modifiers => Enum.TryParse<KeyModifiers>(KeyHeld, ignoreCase: true, out var modifiers) ? modifiers : KeyModifiers.None;
+
+    [JsonIgnore]
+    public bool HasKey => Key != Key.None;
+
+    [JsonIgnore]
+    public string KeyText => HasKey ? HotkeyFormatter.Format(Key, Modifiers) : string.Empty;
+
+    /// <summary>For the corner of a small button: "C+F5" for Ctrl + F5.</summary>
+    [JsonIgnore]
+    public string ShortKey => KeyText.Replace("Ctrl + ", "C+").Replace("Alt + ", "A+").Replace("Shift + ", "S+").Replace("Numpad ", "Num ");
+
+    public void SetKey(Key key, KeyModifiers modifiers)
+    {
+        KeyName = key == Key.None ? null : key.ToString();
+        KeyHeld = key == Key.None ? null : modifiers.ToString();
+    }
+}
+
+/// <summary>How a bar of buttons looks. The buttons themselves are kept beside it.</summary>
+public sealed class HotBar
+{
+    public static readonly int[] Counts = [5, 10, 15, 20];
+
+    /// <summary>Squares from left to right instead of rows of wide buttons.</summary>
+    public bool Squares { get; set; }
+
+    public int Count { get; set; } = 10;
+
+    /// <summary>How wide and high a square is.</summary>
+    public int Side { get; set; } = 56;
+
+    public bool ShowKeys { get; set; } = true;
+
+    [JsonIgnore]
+    public List<HotButton> Buttons { get; private set; } = [];
+
+    /// <summary>Those past the count are kept, for when it goes up again.</summary>
+    [JsonIgnore]
+    public IEnumerable<HotButton> Shown => Buttons.Take(Count);
+
+    /// <summary>Gives it its buttons, with empty ones where some are missing.</summary>
+    internal void Hold(List<HotButton> buttons)
+    {
+        Count = Counts.Contains(Count) ? Count : 10;
+        Side = Math.Clamp(Side, 36, 96);
+        buttons.RemoveAll(button => button is null);
+        while (buttons.Count < Counts[^1])
+        {
+            buttons.Add(new HotButton());
+        }
+
+        foreach (var button in buttons)
+        {
+            button.Name ??= string.Empty;
+            button.Command ??= string.Empty;
+        }
+
+        Buttons = buttons;
+    }
 }
 
 /// <summary>Everything about the HUD that is remembered for one character.</summary>
 public sealed class HudSettings
 {
-    public const int ButtonCount = 10;
     public const string StowLeft = "stow left";
     public const string StowRight = "stow right";
     public const string ReadyLeft = "ready shield";
@@ -244,6 +315,9 @@ public sealed class HudSettings
     /// <summary>Percent of experience going to Ascension, as last shown by ASCENSION EXP. Null until then.</summary>
     public int? AscensionRate { get; set; }
 
+    /// <summary>Releases counted for this character's next Voln step.</summary>
+    public VolnPace Voln { get; set; } = new();
+
     /// <summary>The spells this character knows. The game lists them only at login, and a window may join later.</summary>
     public List<int> KnownSpells { get; set; } = [];
 
@@ -258,6 +332,13 @@ public sealed class HudSettings
         new() { Name = "Skin", Command = "skin" },
         new() { Name = "Loot", Command = "loot room" }
     ];
+
+    /// <summary>How the first bar, with the buttons above, looks.</summary>
+    public HotBar Bar { get; set; } = new();
+
+    public HotBar SecondBar { get; set; } = new() { Squares = true };
+
+    public List<HotButton> SecondButtons { get; set; } = [];
 
     internal static string PathFor(string? character)
     {
@@ -312,11 +393,10 @@ public sealed class HudSettings
     internal HudSettings Repair()
     {
         Buttons ??= [];
-        Buttons.RemoveAll(button => button is null);
-        while (Buttons.Count < ButtonCount)
-        {
-            Buttons.Add(new HotButton());
-        }
+        SecondButtons ??= [];
+        Voln ??= new VolnPace();
+        (Bar ??= new HotBar()).Hold(Buttons);
+        (SecondBar ??= new HotBar { Squares = true }).Hold(SecondButtons);
 
         LeftHandCommand = string.IsNullOrWhiteSpace(LeftHandCommand) ? StowLeft : LeftHandCommand;
         RightHandCommand = string.IsNullOrWhiteSpace(RightHandCommand) ? StowRight : RightHandCommand;

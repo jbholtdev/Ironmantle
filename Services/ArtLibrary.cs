@@ -25,7 +25,8 @@ public sealed record CreatureEntry(
     [property: JsonPropertyName("size")] string? Size,
     [property: JsonPropertyName("height_ft")] double? HeightFeet,
     [property: JsonPropertyName("zones")] List<string>? Zones,
-    [property: JsonPropertyName("terrain")] List<string>? Terrain = null);
+    [property: JsonPropertyName("terrain")] List<string>? Terrain = null,
+    [property: JsonPropertyName("level")] int? Level = null);
 
 /// <summary>A kind of place many zones share, from Backgrounds/scenes.json. Terrain and Climate are the game's numbers for rooms it suits; Until stands in while File is not painted.</summary>
 public sealed record SharedScene(

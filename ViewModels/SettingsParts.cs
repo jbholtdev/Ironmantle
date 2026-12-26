@@ -27,7 +27,7 @@ internal static partial class SettingsParts
         new("Highlights", "Colored text, names and sounds", "highlight"),
         new("Aliases", "Short commands", "alias"),
         new("Layout", "Panels, sizes and display choices", "layout"),
-        new("Buttons", "Action buttons and hand clicks", "buttons"),
+        new("Buttons", "Action buttons, their keys and hand clicks", "buttons"),
         new("Notes", "What is in each Notes panel", "notes"),
         new("Scripts", ".name scripts and their variables", "script", "variable"),
         new("Web panels", "Pages shown in panels", "web"),
@@ -47,7 +47,7 @@ internal static partial class SettingsParts
             nameof(HudSettings.HideSpirits), nameof(HudSettings.HideDead), nameof(HudSettings.GroupFilter), nameof(HudSettings.HideOfferedQuests), nameof(HudSettings.PopUpPanels),
             nameof(HudSettings.WrapWindows), nameof(HudSettings.LooseWindows), nameof(HudSettings.StorySize), nameof(HudSettings.HiddenHandRows)
         ],
-        ["buttons"] = [nameof(HudSettings.Buttons), nameof(HudSettings.LeftHandCommand), nameof(HudSettings.RightHandCommand), nameof(HudSettings.LeftEquipCommand), nameof(HudSettings.RightEquipCommand)],
+        ["buttons"] = [nameof(HudSettings.Buttons), nameof(HudSettings.Bar), nameof(HudSettings.SecondButtons), nameof(HudSettings.SecondBar), nameof(HudSettings.LeftHandCommand), nameof(HudSettings.RightHandCommand), nameof(HudSettings.LeftEquipCommand), nameof(HudSettings.RightEquipCommand)],
         ["notes"] = [nameof(HudSettings.Notes)]
     };
 
@@ -212,7 +212,7 @@ internal static partial class SettingsParts
             Alias alias => (alias.Trigger, $"{who}: {alias.Commands.ReplaceLineEndings("  |  ")}"),
             HudSettings hud => (who, entry.Kind switch
             {
-                "buttons" => string.Join(", ", hud.Buttons.Where(button => button?.Name is { Length: > 0 }).Select(button => button.Name)),
+                "buttons" => string.Join(", ", hud.Buttons.Concat(hud.SecondButtons).Where(button => button?.Name is { Length: > 0 }).Select(button => button.Name)),
                 "notes" => hud.Notes.ReplaceLineEndings(" ").Trim(),
                 _ => $"{hud.Layout.Zones.Sum(zone => zone.Sum(group => group.Tabs.Count)) + hud.Layout.Floating.Count} panels"
             }),

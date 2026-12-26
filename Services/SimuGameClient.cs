@@ -79,6 +79,9 @@ public sealed class SimuGameClient : IGameLink
     private async Task ReadLoopAsync(CancellationToken cancellationToken)
     {
         var buffer = new byte[4096];
+        var chars = new char[4096];
+        // Remembers half a character at the end of one read until the rest comes.
+        var decoder = Encoding.UTF8.GetDecoder();
 
         try
         {
@@ -90,7 +93,8 @@ public sealed class SimuGameClient : IGameLink
                     break;
                 }
 
-                ChunkReceived?.Invoke(Encoding.UTF8.GetString(buffer, 0, read));
+                var count = decoder.GetChars(buffer, 0, read, chars, 0);
+                ChunkReceived?.Invoke(new string(chars, 0, count));
             }
         }
         catch (OperationCanceledException)

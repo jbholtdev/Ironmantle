@@ -39,7 +39,7 @@ public sealed partial class HudView
         }
         catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
         {
-            note.Text = "Lich's map database could not be read.";
+            note.Text = "The maps could not be read.";
             return;
         }
 
@@ -79,7 +79,7 @@ public sealed partial class HudView
                 rows.Children.Add(Row(favorite));
             }
 
-            note.Text = maps.Rooms.Count == 0 ? "Lich's map database was not found."
+            note.Text = maps.Rooms.Count == 0 ? "No maps found. The Map panel lets you choose a folder."
                 : favorites.Count == 0 ? "No favorites yet. You can also right-click a room on the map, or use the star in Find."
                 : string.Empty;
             note.IsVisible = note.Text.Length > 0;
@@ -123,6 +123,8 @@ public sealed partial class HudView
                 }
             }, "hud-choice");
             go.Margin = new Thickness(6, 1, 0, 1);
+            // Walking is Lich's work. Without it a click on the name still shows the room.
+            go.IsVisible = favorite.Room is null || _vm.IsThroughLich;
             go.IsEnabled = favorite.Room is not null || page is not null;
             ToolTip.SetTip(go, favorite.Room is null ? "Open this map" : "Walk there");
             var remove = HudTheme.FlatButton("×", () => Toggle(favorite));

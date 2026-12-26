@@ -25,11 +25,16 @@ If you save your password, it's encrypted and stays on your computer. When there
 - **Group panel.** Health, mana, wounds, roundtime and location for every character you're running, and who else is in your group.
 - **Group Assist.** Your characters pull each other to their feet and cure stuns, webs, poison and disease with the spells they know. It's off until you turn it on, and you choose who takes part and what they do.
 - **Quick play.** Log in one character or a whole group with one click.
+- **Two action bars.** Fill them with your own commands and give each button a key. Show them as rows or as squares from left to right, up to 20 buttons each.
 - **Highlights, macros and aliases.** Set them for all characters or just one. Highlights can play sounds.
 - **Map.** Double-click a room to go there (uses Lich's `go2`). Save your favorite maps and rooms.
 - **Logs.** Save your story to a folder you pick.
 - **Automatic backups.** Keep dated copies of your Ironmantle settings and your Lich folder.
 - **Import and export.** Back up your settings or move them to another computer, all of them or just the parts you want.
+
+## Playing without Lich
+
+Lich is optional. Leave **Log in through Lich** unchecked and you connect straight to the game. You won't have `;` scripts or walking from the map. The map pictures are Lich's too: if you have a copy of its `data` and `maps` folders, click **Choose a map folder...** in the Map panel.
 
 ## Using it with Lich
 

@@ -51,7 +51,7 @@ public sealed partial class MainWindowViewModel
 
     public GameState Game { get; } = new();
 
-    public HudSettings Hud { get; private set; } = null!;
+    public HudSettings Hud { get; private set; } = new();
 
     /// <summary>Who hits whom, for the Battlefield panel.</summary>
     public BattleReader Battle { get; private set; } = null!;
@@ -217,6 +217,7 @@ public sealed partial class MainWindowViewModel
         _hudCharacter = _startupOptions.CharacterName;
         MarkHud();
         Hud = HudSettings.Load(_hudCharacter);
+        RefreshVisibleKeyBindings();
         _reader = new GameStreamReader(Game);
         _reader.LineReady += OnLine;
         _reader.PromptSeen += OnPrompt;
@@ -226,6 +227,7 @@ public sealed partial class MainWindowViewModel
         Battle = new BattleReader(Game) { FindMember = name => GroupMembers.FirstOrDefault(member => member.Name.Equals(name, StringComparison.OrdinalIgnoreCase))?.Id };
         _reader.CreatureRead += Battle.OnHealth;
         Game.Changed += OnExperience;
+        Game.Changed += OnObjectives;
         _reader.SpellReleased += Battle.OnSpellReleased;
         _reader.CastTimeStarted += Battle.OnCastTime;
         Battle.Acted += ShareCast;
@@ -265,6 +267,7 @@ public sealed partial class MainWindowViewModel
             WatchParty(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchPull(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchAscension(string.Concat(line.Segments.Select(segment => segment.Text)));
+            WatchRelease(string.Concat(line.Segments.Select(segment => segment.Text)));
         }
 
         if (_updating is not null)

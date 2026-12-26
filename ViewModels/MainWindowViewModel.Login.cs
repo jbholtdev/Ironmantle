@@ -19,10 +19,10 @@ public partial class MainWindowViewModel
 
     public bool HasQuickLogins => QuickLogins.Count > 0;
 
-    /// <summary>The login screen's tick box. Applies to the character cards; quick logins carry their own.</summary>
+    /// <summary>The login screen's tick box, never on without a Lich. Applies to the character cards; quick logins carry their own.</summary>
     public bool ThroughLich
     {
-        get => _throughLich;
+        get => _throughLich && !NeedsLich;
         set
         {
             if (SetProperty(ref _throughLich, value))
@@ -56,6 +56,8 @@ public partial class MainWindowViewModel
 
         LichMapStore.Forget();
         OnPropertyChanged(nameof(NeedsLich));
+        OnPropertyChanged(nameof(ThroughLich));
+        LoadScripts();
         StatusLine = "Lich found.";
     }
     public IAsyncRelayCommand<QuickLogin?> PlayQuickLoginCommand { get; private set; } = null!;

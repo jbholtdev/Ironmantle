@@ -51,6 +51,9 @@ public sealed class HudPanel(string id, string title, string shelf, string about
     /// <summary>First opens across the top of the middle at this height, instead of in a side dock.</summary>
     public double? TopHeight { get; init; }
 
+    /// <summary>First opens at the bottom of the middle, under the story.</summary>
+    public bool UnderStory { get; init; }
+
     /// <summary>How big it is when it pops up over the game. No height means as high as its contents.</summary>
     public Size? PopUpSize { get; init; }
 
@@ -199,6 +202,13 @@ public sealed class HudDock : Grid
         if (_panels.TryGetValue(id, out var wide) && wide.TopHeight is { } height)
         {
             _layout.Center.Insert(0, DockGroup.Sized(height, id));
+            Commit();
+            return;
+        }
+
+        if (wide?.UnderStory == true)
+        {
+            _layout.Center.Add(DockGroup.Of(id));
             Commit();
             return;
         }

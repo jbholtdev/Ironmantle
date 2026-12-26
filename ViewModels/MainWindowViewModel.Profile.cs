@@ -258,6 +258,13 @@ public sealed partial class MainWindowViewModel
 
     public async Task<HotkeyExecutionResult?> TryHandleHotkeyAsync(Key key, KeyModifiers modifiers, string currentText, int caretIndex)
     {
+        if (ButtonFor(key, modifiers) is { } button)
+        {
+            // Like a click on it: what you are typing stays.
+            await SubmitAsync(button.Command);
+            return new HotkeyExecutionResult(currentText, caretIndex);
+        }
+
         var binding = ResolveBinding(key, modifiers);
         if (binding is null)
         {
@@ -274,7 +281,7 @@ public sealed partial class MainWindowViewModel
         return await ApplyHotkeyActionAsync(execution, currentText, caretIndex);
     }
 
-    public bool HasHotkey(Key key, KeyModifiers modifiers) => ResolveBinding(key, modifiers) is not null;
+    public bool HasHotkey(Key key, KeyModifiers modifiers) => ButtonFor(key, modifiers) is not null || ResolveBinding(key, modifiers) is not null;
 
     /// <summary>Asks the view to scroll the story: lines up or down, or an end.</summary>
     public event Action<string>? ScrollRequested;

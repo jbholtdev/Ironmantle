@@ -15,7 +15,7 @@
             <ComboBox MinWidth="150" ItemsSource="{Binding AliasScopes}" SelectedItem="{Binding AliasScope}" />
             <TextBox Grid.Column="1" Watermark="Filter" Text="{Binding AliasFilter}" />
             <Button Grid.Column="2" Classes="login-secondary" Content="New" Command="{Binding NewAliasCommand}" />
-            <Button Grid.Column="3" Classes="login-secondary" Content="Copy from Lich" ToolTip.Tip="Copies the aliases of all your characters. Ones you already have here stay as they are, and nothing changes in Lich." Command="{Binding CopyLichAliasesCommand}" />
+            <Button Grid.Column="3" Classes="login-secondary" Content="Copy from Lich" IsVisible="{Binding HasLich}" ToolTip.Tip="Copies the aliases of all your characters. Ones you already have here stay as they are, and nothing changes in Lich." Command="{Binding CopyLichAliasesCommand}" />
         </Grid>
 
         <Panel Grid.Row="2">
