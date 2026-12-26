@@ -45,8 +45,8 @@
                         <CheckBox Content="Lich folder: Lich, scripts, their settings and maps" IsChecked="{Binding BackupLich}" />
                         <StackPanel Margin="28,0,0,0" Spacing="4" IsVisible="{Binding BackupLich}">
                             <TextBlock Text="{Binding BackupLichFolder}" Foreground="#A4A9B0" TextWrapping="Wrap" />
-                            <TextBlock Text="Leaves out temp, logs, Lich's own backups, old map files and Git projects." Foreground="#A4A9B0" TextWrapping="Wrap" />
-                            <CheckBox Content="Lich's saved logins too (they can hold passwords)" IsChecked="{Binding BackupLogins}" />
+                            <TextBlock Text="Leaves out temp, logs, Lich's own backups, old map files and Git projects. Scripts can keep private things in their settings, so be careful who you share a copy with." Foreground="#A4A9B0" TextWrapping="Wrap" />
+                            <CheckBox Content="Lich's saved logins and GitHub token too (they can hold passwords)" IsChecked="{Binding BackupLogins}" />
                         </StackPanel>
                     </StackPanel>
                 </Border>

@@ -35,6 +35,9 @@ public sealed class LogSettings
     /// <summary>Speech and whispers in a file of their own.</summary>
     public bool SpeechFile { get; set; }
 
+    /// <summary>Everything the game sends, for finding out what went wrong. Only for this computer, like the folder.</summary>
+    public bool Troubleshooting { get; set; }
+
     [JsonIgnore]
     public string Home => Folder is { } folder && Path.IsPathFullyQualified(folder) ? folder : UsualFolder;
 

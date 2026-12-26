@@ -25,7 +25,7 @@ public static partial class Backups
 
     // Made anew by Lich, or copies themselves.
     private static readonly string[] LeftOut = ["temp", "logs", "backup"];
-    private static readonly string[] LoginFiles = ["entry.yaml", "entry.yaml.bak", "entry.dat"];
+    private static readonly string[] LoginFiles = ["entry.yaml", "entry.yaml.bak", "entry.dat", "githubtoken.txt"];
 
     /// <summary>Every finished copy, newest first. Throws if the folder cannot be read; none if there is no folder yet.</summary>
     public static List<BackupCopy> List(string folder)
@@ -157,7 +157,8 @@ public static partial class Backups
         if (lich is not null)
         {
             text.Append($"Lich folder: a copy of {lich}\r\nTo get something back, close every character that uses Lich, then copy the file from here to the same place in your Lich folder.\r\n" +
-                "Left out: the temp, logs and backup folders, all but the newest map file, and projects under Git." + (logins ? "\r\n\r\n" : " Lich's saved logins are left out too.\r\n\r\n"));
+                "Left out: the temp, logs and backup folders, all but the newest map file, and projects under Git." + (logins ? "\r\n\r\n" : " Lich's saved logins and GitHub token are left out too.\r\n\r\n") +
+                "Scripts can keep private things in their own settings, so look before you share this file.\r\n\r\n");
         }
 
         if (missed.Count > 0)

@@ -99,6 +99,20 @@ public sealed partial class MainWindowViewModel
         set => ChangeLogs(logs => logs.SpeechFile = value);
     }
 
+    /// <summary>Everything the game sends, kept in a file of limited size for finding out what went wrong.</summary>
+    public bool LogTroubleshooting
+    {
+        get => _logs.Troubleshooting;
+        set
+        {
+            ChangeLogs(logs => logs.Troubleshooting = value);
+            if (!_logs.Troubleshooting)
+            {
+                GameLog.Close();
+            }
+        }
+    }
+
     /// <summary>Null goes back to the usual folder. Logs that are already written stay where they are.</summary>
     public void SetLogFolder(string? folder)
     {
@@ -178,7 +192,7 @@ public sealed partial class MainWindowViewModel
         foreach (var name in new[]
         {
             nameof(LogOn), nameof(LogFolder), nameof(HasOwnLogFolder), nameof(LogAsText), nameof(LogAsPage), nameof(LogTimes), nameof(LogCommands),
-            nameof(LogRoomNumbers), nameof(LogThoughts), nameof(LogArrivals), nameof(LogThoughtsFile), nameof(LogSpeechFile)
+            nameof(LogRoomNumbers), nameof(LogThoughts), nameof(LogArrivals), nameof(LogThoughtsFile), nameof(LogSpeechFile), nameof(LogTroubleshooting)
         })
         {
             OnPropertyChanged(name);
