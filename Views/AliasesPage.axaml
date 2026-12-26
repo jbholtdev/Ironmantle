@@ -6,7 +6,7 @@
     <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="12">
         <StackPanel Spacing="6">
             <TextBlock Text="Aliases" Classes="title" />
-            <TextBlock Text="Type something short and send something longer. A character's own alias is used before one for all characters."
+            <TextBlock Text="Short words that send longer commands. A character's own alias beats a shared one."
                        Foreground="#A4A9B0"
                        TextWrapping="Wrap" />
         </StackPanel>
@@ -45,7 +45,7 @@
                 </StackPanel>
                 <TextBlock Grid.Row="1"
                            Grid.ColumnSpan="2"
-                           Text="Anything you can type works, such as ;go2 bank, .myscript or !im all look. \? stands for whatever you type after the alias. Without it, a one-line alias gets that added to its end."
+                           Text="\? is replaced by whatever you type after the alias. Without it, that's added to the end of a one-line alias."
                            Foreground="#A4A9B0"
                            TextWrapping="Wrap" />
                 <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">

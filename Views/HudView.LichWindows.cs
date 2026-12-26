@@ -24,7 +24,9 @@ public sealed partial class HudView
                 // The strip with the buttons is on top of it.
                 PopUpSize = new Size(window.Size.Width / scale, (window.Size.Height / scale) + 24)
             };
-            _dock.AddPanel(panel, _vm.Hud.PopUpPanels);
+            var asked = _finder is not null && window.Title.StartsWith(_finder, System.StringComparison.Ordinal);
+            _finder = asked ? null : _finder;
+            _dock.AddPanel(panel, asked || _vm.Hud.PopUpPanels);
             RefreshPicker();
         };
         all.Closed += window =>

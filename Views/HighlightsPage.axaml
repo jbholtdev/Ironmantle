@@ -72,6 +72,7 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
+                    <Button x:Name="MoreColors" Classes="login-secondary" Content="More colors..." Margin="14,0,0,0" />
                 </WrapPanel>
 
                 <WrapPanel>

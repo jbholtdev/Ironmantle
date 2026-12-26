@@ -39,7 +39,7 @@ public sealed partial class MainWindowViewModel
             {
                 if (_formAskedAt == asked)
                 {
-                    AppendLines(FeedLines, WarningBrush, "The game has not sent a form. It may be your Dialogs flag, if that is off: see Menu > Flags.");
+                    AppendLines(FeedLines, WarningBrush, "The game has not sent a form. It may be your Dialogs flag, if that is off: see Menu > Game menu > Flags.");
                 }
             }, MenuWait);
         }

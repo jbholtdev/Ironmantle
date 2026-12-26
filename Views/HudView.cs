@@ -79,6 +79,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         vm.IsPanelOpen = _dock.IsOpen;
         vm.HudLoaded += OnHudLoaded;
         GameFonts.Changed += ApplyTextSize;
+        vm.RoomNumbers = RoomNumber;
         WatchScriptPanels();
         WatchLichWindows();
         AttachedToVisualTree += (_, _) =>
@@ -355,7 +356,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         Button lich = null!;
         lich = HudTheme.FlatButton("Lich", () =>
         {
-            FlyoutBase.SetAttachedFlyout(lich, BuildLichMenu());
+            FlyoutBase.SetAttachedFlyout(lich, BuildLichMenu(lich));
             FlyoutBase.ShowAttachedFlyout(lich);
         }, "hud-flat");
         lich.Bind(IsVisibleProperty, new Binding(nameof(MainWindowViewModel.IsThroughLich)) { Source = _vm });
@@ -392,13 +393,7 @@ public sealed partial class HudView : Grid, ILinkClicks
                 Item("Sign in...", _vm.ShowLoginCommand),
                 Item("Refresh room", _vm.RefreshSessionCommand),
                 new Separator(),
-                Item("Key bindings", _vm.OpenProfileKeyBindingsCommand),
-                Item("Aliases", _vm.OpenProfileAliasesCommand),
-                Item("Scripts", _vm.OpenProfileScriptsCommand),
-                Item("Highlights", _vm.OpenProfileHighlightsCommand),
-                Item("Game settings", _vm.OpenProfileGameCommand),
-                Item("Flags", _vm.OpenProfileFlagsCommand),
-                Item("Advanced", _vm.OpenProfileAdvancedCommand),
+                Item("Game menu...", _vm.OpenGameMenuCommand),
                 new Separator(),
                 new MenuItem { Header = "Import", Items = { Item("Wrayth...", _vm.OpenWraythImportCommand) } },
                 new Separator(),
@@ -453,27 +448,6 @@ public sealed partial class HudView : Grid, ILinkClicks
             MainWindowViewModel.MyGroup => "My group",
             var name => "@" + name
         };
-    }
-    /// <summary>Script controls and Lich's own commands.</summary>
-    private MenuFlyout BuildLichMenu()
-    {
-        var flyout = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedRight };
-        MenuItem Do(string header, Action action)
-        {
-            var item = new MenuItem { Header = header };
-            item.Click += (_, _) => action();
-            return item;
-        }
-
-        flyout.Items.Add(new MenuItem { Header = "Scripts...", Command = _vm.OpenProfileScriptsCommand });
-        flyout.Items.Add(new MenuItem { Header = "Running scripts", Command = _vm.ShowRunningScriptsCommand });
-        flyout.Items.Add(Do("Pause all scripts", () => Send(";pause all")));
-        flyout.Items.Add(Do("Unpause all scripts", () => Send(";unpause all")));
-        flyout.Items.Add(Do("Kill all scripts", () => Send(";kill all")));
-        flyout.Items.Add(new Separator());
-        flyout.Items.Add(Do("Check for a Lich update", () => Send(";lich5-update --announce")));
-        flyout.Items.Add(Do("Lich help", () => Send(";help")));
-        return flyout;
     }
 
     private Control BuildFooter()

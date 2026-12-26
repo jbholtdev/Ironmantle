@@ -1,5 +1,4 @@
 using System;
-using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using Avalonia;
@@ -121,7 +120,7 @@ public sealed class SpriteGuideWindow : Window
 
         if (ArtLibrary.Root is { } library && Path.Combine(library, ArtLibrary.OwnLooks) is var folder && Directory.Exists(folder))
         {
-            var open = HudTheme.FlatButton("Open the pictures folder", () => OpenFolder(folder), "login-secondary");
+            var open = HudTheme.FlatButton("Open the pictures folder", () => _note.Text = FilePick.Show(folder), "login-secondary");
             open.HorizontalAlignment = HorizontalAlignment.Left;
             _list.Children.Add(open);
             Say("It has an example character to compare with, and HOW-TO.md with every rule.");
@@ -204,17 +203,5 @@ public sealed class SpriteGuideWindow : Window
         }, "login-secondary");
         copy.HorizontalAlignment = HorizontalAlignment.Left;
         _list.Children.Add(copy);
-    }
-
-    private void OpenFolder(string folder)
-    {
-        try
-        {
-            Process.Start(new ProcessStartInfo(folder) { UseShellExecute = true });
-        }
-        catch (Exception ex) when (ex is Win32Exception or InvalidOperationException)
-        {
-            _note.Text = $"Could not open {folder}: {ex.Message}";
-        }
     }
 }

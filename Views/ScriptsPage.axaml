@@ -80,7 +80,7 @@
             <Button Classes="login-secondary" Content="Run" Command="{Binding RunTypedScriptCommand}" IsEnabled="{Binding CanRunTypedScript}" />
             <Button Classes="login-secondary" Content="Add script" Command="{Binding AddScriptCommand}" />
             <Button Classes="login-danger" Content="Delete" Command="{Binding DeleteTypedScriptCommand}" IsEnabled="{Binding CanEditScript}" />
-            <TextBlock Text="Typing .name in the game also starts one. Esc stops it." Foreground="#A4A9B0" VerticalAlignment="Center" Margin="8,0,0,0" />
+            <TextBlock Text="Type .name to start one. Esc stops it." Foreground="#A4A9B0" VerticalAlignment="Center" Margin="8,0,0,0" />
         </StackPanel>
 
         <Border x:Name="AddRow" Grid.Row="4" Classes="profile-card" Padding="10,8" IsVisible="{Binding IsAddingScript}">

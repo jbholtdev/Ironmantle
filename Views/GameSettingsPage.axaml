@@ -7,11 +7,11 @@
              x:DataType="vm:MainWindowViewModel">
     <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
         <TextBlock Text="Game settings" Classes="title" />
-        <TextBlock Grid.Row="1" Text="These apply to all your characters." Foreground="#A4A9B0" />
+        <TextBlock Grid.Row="1" Text="Shared by all your characters." Foreground="#A4A9B0" />
         <ScrollViewer Grid.Row="2">
             <StackPanel Spacing="8">
                 <TextBlock Text="Taskbar alerts" Classes="caps-title" />
-                <TextBlock Text="Flash the taskbar button when a window is behind others and" Foreground="#A4A9B0" TextWrapping="Wrap" />
+                <TextBlock Text="Flash Ironmantle on the taskbar when it's behind another window and:" Foreground="#A4A9B0" TextWrapping="Wrap" />
                 <WrapPanel>
                     <CheckBox Content="health drops under" IsChecked="{Binding AlertLowHealth}" />
                     <TextBox Width="48" MaxLength="2" Text="{Binding AlertHealthUnder}" VerticalAlignment="Center" Margin="6,0,4,0" />
@@ -22,7 +22,7 @@
                     <CheckBox Content="the connection drops" IsChecked="{Binding AlertDisconnected}" />
                 </WrapPanel>
                 <TextBlock Text="Fonts" Classes="caps-title" Margin="0,8,0,0" />
-                <TextBlock Text="To make all text bigger or smaller for one character only, use Text size in the Panels list. Tables from Lich scripts keep their own font so the columns line up."
+                <TextBlock Text="To change the size for one character only, use Text size in the Panels list. Lich tables always use a fixed-width font."
                            Foreground="#A4A9B0"
                            TextWrapping="Wrap"
                            Margin="0,0,30,0" />
@@ -51,10 +51,6 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <TextBlock Text="Story colors" Classes="caps-title" Margin="0,8,0,0" />
-                <TextBlock Text="Text already on screen changes too. Highlights still go on top."
-                           Foreground="#A4A9B0"
-                           TextWrapping="Wrap"
-                           Margin="0,0,30,0" />
                 <ItemsControl ItemsSource="{Binding GameColorRows}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:GameColorViewModel">
@@ -88,6 +84,7 @@
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>
                                         </ItemsControl>
+                                        <Button Classes="login-secondary" Content="More colors..." Click="MoreColors_OnClick" Margin="0,0,8,0" />
                                         <Button Classes="login-secondary" Content="Default" Command="{Binding ResetCommand}" />
                                     </WrapPanel>
                                 </StackPanel>

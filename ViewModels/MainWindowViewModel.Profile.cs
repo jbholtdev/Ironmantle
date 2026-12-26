@@ -19,7 +19,7 @@ public sealed partial class MainWindowViewModel
     private static readonly Regex BracketCommandRegex = new(@"\[(?<command>[^\[\]\r\n]+)\]", RegexOptions.Compiled);
 
     private readonly List<HotkeyBindingViewModel> _allKeyBindings = [];
-    private ProfileSection _profileSection = ProfileSection.KeyBindings;
+    private ProfileSection _profileSection = ProfileSection.Game;
     private string _advancedNote = string.Empty;
     private bool _isProfileOverlayVisible;
     private bool _isKeyBindingEditorVisible;
@@ -109,6 +109,8 @@ public sealed partial class MainWindowViewModel
         ProfileSection.KeyBindings => "Key Bindings",
         ProfileSection.Aliases => "Aliases",
         ProfileSection.Game => "Game settings",
+        ProfileSection.Logging => "Logging",
+        ProfileSection.Backups => "Backups",
         ProfileSection.Flags => "Flags",
         ProfileSection.Advanced => "Advanced",
         _ => "Profile"
@@ -172,6 +174,8 @@ public sealed partial class MainWindowViewModel
         InitializeHighlights();
         InitializeAliases();
         InitializeGameSettings();
+        InitializeLogs();
+        InitializeBackups();
         InitializeImport();
         InitializeSettingsFile();
     }
@@ -204,6 +208,14 @@ public sealed partial class MainWindowViewModel
         {
             ShowGameSettings();
         }
+        else if (section == ProfileSection.Logging)
+        {
+            ShowLogs();
+        }
+        else if (section == ProfileSection.Backups)
+        {
+            ShowBackups();
+        }
         else if (section == ProfileSection.Advanced)
         {
             StoryLinks.Check();
@@ -217,6 +229,8 @@ public sealed partial class MainWindowViewModel
         OnPropertyChanged(nameof(IsKeyBindingsSectionVisible));
         OnPropertyChanged(nameof(IsAliasesSectionVisible));
         OnPropertyChanged(nameof(IsGameSectionVisible));
+        OnPropertyChanged(nameof(IsLoggingSectionVisible));
+        OnPropertyChanged(nameof(IsBackupsSectionVisible));
         OnPropertyChanged(nameof(IsFlagsSectionVisible));
         OnPropertyChanged(nameof(IsAdvancedSectionVisible));
     }

@@ -10,6 +10,8 @@ public enum ProfileSection
     KeyBindings,
     Aliases,
     Game,
+    Logging,
+    Backups,
     Flags,
     Advanced
 }
