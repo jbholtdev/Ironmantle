@@ -315,6 +315,9 @@ public sealed class HudSettings
     /// <summary>Percent of experience going to Ascension, as last shown by ASCENSION EXP. Null until then.</summary>
     public int? AscensionRate { get; set; }
 
+    /// <summary>Releases counted for this character's next Voln step.</summary>
+    public VolnPace Voln { get; set; } = new();
+
     /// <summary>The spells this character knows. The game lists them only at login, and a window may join later.</summary>
     public List<int> KnownSpells { get; set; } = [];
 
@@ -391,6 +394,7 @@ public sealed class HudSettings
     {
         Buttons ??= [];
         SecondButtons ??= [];
+        Voln ??= new VolnPace();
         (Bar ??= new HotBar()).Hold(Buttons);
         (SecondBar ??= new HotBar { Squares = true }).Hold(SecondButtons);
 

@@ -26,6 +26,7 @@ public sealed class QuestCard : UserControl
     private readonly HashSet<string> _open = [];
     private string? _asking;
     private bool _waiting;
+    private int? _level;
 
     public QuestCard(MainWindowViewModel vm, Action<string> send)
     {
@@ -61,7 +62,7 @@ public sealed class QuestCard : UserControl
 
     private void OnGame(HudTopic topics)
     {
-        if (topics.HasFlag(HudTopic.Objectives))
+        if (topics.HasFlag(HudTopic.Objectives) || (topics.HasFlag(HudTopic.Experience) && _vm.Level != _level))
         {
             Fill();
         }
@@ -84,6 +85,7 @@ public sealed class QuestCard : UserControl
     private void Fill()
     {
         _rest.Children.Clear();
+        _level = _vm.Level;
         var all = _vm.Game.Objectives;
 
         var words = string.Join(' ', _society.Select(line => string.Concat(line.Segments.Select(segment => segment.Text)).Trim()).Where(line => line.Length > 0));
@@ -178,6 +180,10 @@ public sealed class QuestCard : UserControl
                 }
 
                 body.Children.Add(new CountMeter(task) { Margin = new Thickness(0, 1, 0, 2) });
+                if (task.Percent && task.Count < task.Max && item.IsSociety && Voln.RankIn(item.Name) is { } rank && _level is { } level)
+                {
+                    AddVoln(body, rank, level, task.Count);
+                }
             }
             else if (task.Text.Length > 0)
             {
@@ -238,6 +244,35 @@ public sealed class QuestCard : UserControl
         }
 
         _rest.Children.Add(row);
+    }
+
+    /// <summary>How much favor the step still takes, and about how many undead that is.</summary>
+    private void AddVoln(StackPanel body, int rank, int level, int percent)
+    {
+        var pace = _vm.Hud.Voln;
+        var cost = Voln.StepCost(rank, level);
+        var left = Voln.Left(cost, percent);
+        var undead = pace.Undead ?? level;
+        var alone = Voln.Kills(left, Voln.Alone(level, undead));
+        var watching = Voln.Kills(left, Voln.Watching(level, undead));
+        Line("Favor left, up to", $"{left:N0} of {cost:N0}", "The game moves the meter 10% at a time, so it can be up to a tenth of the step less.\nThe cost goes up when you gain a level. Using symbols does not take any of this away.");
+        Line($"Solo kills, level {undead}", $"{alone:N0}", $"A level {undead} undead you release by yourself gives {Voln.Alone(level, undead):N0} favor.");
+        Line("Group kills", $"{alone:N0} to {watching:N0}", $"Depends on how much of the damage you do.\nOnly watching gives about a fifth: {Voln.Watching(level, undead):N0} favor.");
+        if (pace.ToGo() is { } more)
+        {
+            Line("At your pace", $"{more:N0} more", $"You released or saw released {(double)pace.Releases / pace.Tenths:N0} for each 10% so far.");
+        }
+
+        void Line(string label, string value, string tip)
+        {
+            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Background = HudTheme.Clear };
+            var number = new TextBlock { Text = value, FontSize = 13, FontWeight = FontWeight.SemiBold, Foreground = HudTheme.White };
+            Grid.SetColumn(number, 1);
+            row.Children.Add(new TextBlock { Text = label, FontSize = 13, Foreground = HudTheme.Muted, TextTrimming = TextTrimming.CharacterEllipsis });
+            row.Children.Add(number);
+            ToolTip.SetTip(row, tip);
+            body.Children.Add(row);
+        }
     }
 
     // Progress would be lost, so it asks first.

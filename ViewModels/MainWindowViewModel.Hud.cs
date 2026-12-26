@@ -227,6 +227,7 @@ public sealed partial class MainWindowViewModel
         Battle = new BattleReader(Game) { FindMember = name => GroupMembers.FirstOrDefault(member => member.Name.Equals(name, StringComparison.OrdinalIgnoreCase))?.Id };
         _reader.CreatureRead += Battle.OnHealth;
         Game.Changed += OnExperience;
+        Game.Changed += OnObjectives;
         _reader.SpellReleased += Battle.OnSpellReleased;
         _reader.CastTimeStarted += Battle.OnCastTime;
         Battle.Acted += ShareCast;
@@ -266,6 +267,7 @@ public sealed partial class MainWindowViewModel
             WatchParty(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchPull(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchAscension(string.Concat(line.Segments.Select(segment => segment.Text)));
+            WatchRelease(string.Concat(line.Segments.Select(segment => segment.Text)));
         }
 
         if (_updating is not null)
