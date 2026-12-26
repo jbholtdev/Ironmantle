@@ -270,7 +270,7 @@ public sealed partial class MainWindowViewModel
             WatchWhispers(line);
         }
 
-        line = _highlighter.Apply(line);
+        line = _highlighter.Apply(WebLinks.Mark(line));
         if (stream.Length == 0)
         {
             AddLine(FeedLines, line);

@@ -9,6 +9,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia.Input;
 using CommunityToolkit.Mvvm.Input;
+using Ironmantle.Controls;
 using Ironmantle.Services;
 
 namespace Ironmantle.ViewModels;
@@ -20,6 +21,7 @@ public sealed partial class MainWindowViewModel
 
     private readonly List<HotkeyBindingViewModel> _allKeyBindings = [];
     private ProfileSection _profileSection = ProfileSection.KeyBindings;
+    private string _advancedNote = string.Empty;
     private bool _isProfileOverlayVisible;
     private bool _isKeyBindingEditorVisible;
     private string _selectedKeyBindingSet = "Global";
@@ -123,6 +125,32 @@ public sealed partial class MainWindowViewModel
 
     public bool IsAdvancedSectionVisible => _profileSection == ProfileSection.Advanced;
 
+    /// <summary>Links in game text, for every character.</summary>
+    public bool ClickableLinks
+    {
+        get => StoryLinks.On;
+        set
+        {
+            try
+            {
+                StoryLinks.Set(value);
+                AdvancedNote = string.Empty;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                AdvancedNote = $"Could not save: {ex.Message}";
+            }
+
+            OnPropertyChanged();
+        }
+    }
+
+    public string AdvancedNote
+    {
+        get => _advancedNote;
+        private set => SetProperty(ref _advancedNote, value);
+    }
+
     private void InitializeProfileShell()
     {
         OpenProfileScriptsCommand = new RelayCommand(() => OpenProfileSection(ProfileSection.Scripts));
@@ -175,6 +203,12 @@ public sealed partial class MainWindowViewModel
         else if (section == ProfileSection.Game)
         {
             ShowGameSettings();
+        }
+        else if (section == ProfileSection.Advanced)
+        {
+            StoryLinks.Check();
+            AdvancedNote = string.Empty;
+            OnPropertyChanged(nameof(ClickableLinks));
         }
 
         OnPropertyChanged(nameof(ProfileSectionTitle));

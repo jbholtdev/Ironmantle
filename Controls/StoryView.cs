@@ -269,6 +269,26 @@ public sealed partial class StoryPage(ILinkClicks clicks, double size) : Control
         InvalidateVisual();
     }
 
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        StoryLinks.Changed += Repaint;
+        Repaint();
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        StoryLinks.Changed -= Repaint;
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    // Only colours change, so every line keeps its height.
+    private void Repaint()
+    {
+        _entries.ForEach(entry => entry.Release());
+        InvalidateVisual();
+    }
+
     protected override Size MeasureOverride(Size availableSize)
     {
         if (availableSize.Width != _width)
@@ -363,7 +383,7 @@ public sealed partial class StoryPage(ILinkClicks clicks, double size) : Control
         {
             if (segment.Text.Length > 0)
             {
-                styles.Add(new ValueSpan<TextRunProperties>(at, segment.Text.Length, new GenericTextRunProperties(segment.Strong ? strong : face, _size, foregroundBrush: segment.Foreground, backgroundBrush: segment.Background)));
+                styles.Add(new ValueSpan<TextRunProperties>(at, segment.Text.Length, new GenericTextRunProperties(segment.Strong ? strong : face, _size, foregroundBrush: StoryLinks.Ink(segment, line), backgroundBrush: segment.Background)));
                 at += segment.Text.Length;
             }
         }
@@ -429,7 +449,7 @@ public sealed class StoryLine : TextBlock
         {
             Inlines!.Add(new Run(segment.Text)
             {
-                Foreground = segment.Foreground,
+                Foreground = StoryLinks.Ink(segment, line),
                 Background = segment.Background,
                 FontWeight = segment.Strong ? FontWeight.SemiBold : FontWeight.Normal
             });
@@ -446,6 +466,11 @@ public sealed class StoryLine : TextBlock
 
     internal static FeedLinkSegmentViewModel? LinkAt(FeedLineViewModel line, TextLayout layout, Point point)
     {
+        if (!StoryLinks.On)
+        {
+            return null;
+        }
+
         // By the space each link takes up. HitTestPoint only answers for the first row of a wrapped line.
         var start = 0;
         foreach (var segment in line.Segments)

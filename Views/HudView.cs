@@ -80,6 +80,13 @@ public sealed partial class HudView : Grid, ILinkClicks
         vm.HudLoaded += OnHudLoaded;
         WatchScriptPanels();
         WatchLichWindows();
+        AttachedToVisualTree += (_, _) =>
+        {
+            if (TopLevel.GetTopLevel(this) is Window window)
+            {
+                window.Activated += (_, _) => StoryLinks.Check();
+            }
+        };
         vm.FigureFound += () => SetFigure(_vm.Hud.Figure);
         vm.PanelRequested += id =>
         {
@@ -274,6 +281,7 @@ public sealed partial class HudView : Grid, ILinkClicks
             }
         };
         _vm.Highlighter.Changed += Fill;
+        StoryLinks.Changed += Fill;
         Fill();
         return Scroll(stack);
     }
