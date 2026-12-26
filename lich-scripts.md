@@ -11,7 +11,7 @@ All of this happens on your computer. Nothing is sent to the game, and it only s
 
 ## Setup
 
-1. Download `libironmantle.lic` from the [latest release](https://github.com/jbholtdev/IronmantlePublic/releases/latest).
+1. Download `libironmantle.lic` from the [latest release](https://github.com/jbholtdev/Ironmantle/releases/latest).
 2. Drop it in your Lich `scripts` folder.
 3. Add this to the top of your script:
 
