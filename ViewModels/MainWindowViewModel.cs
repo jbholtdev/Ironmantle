@@ -856,8 +856,13 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
             .Replace("&amp;", "&", StringComparison.Ordinal);
     }
 
-    private static void WriteGameChunkLog(string chunk)
+    private void WriteGameChunkLog(string chunk)
     {
+        if (!_logs.Troubleshooting)
+        {
+            return;
+        }
+
         var escaped = chunk
             .Replace("\r", "\\r", StringComparison.Ordinal)
             .Replace("\n", "\\n", StringComparison.Ordinal);

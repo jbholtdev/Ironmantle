@@ -402,7 +402,7 @@ internal static partial class SettingsParts
                     GameFonts.Save();
                     break;
                 case LogSettings logs:
-                    logs.Folder = LogSettings.Load().Folder;
+                    (logs.Folder, logs.Troubleshooting) = LogSettings.Load() is var mine ? (mine.Folder, mine.Troubleshooting) : default;
                     logs.Save();
                     break;
                 case BackupSettings backups:

@@ -1,6 +1,7 @@
 using System.IO;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Ironmantle.Services;
 using Ironmantle.ViewModels;
 
 namespace Ironmantle.Views;
@@ -29,6 +30,9 @@ public partial class LoggingPage : UserControl
             model.SayAboutLogs(Directory.Exists(model.LogFolder) ? FilePick.Show(model.LogFolder) : "There are no logs yet.");
         }
     }
+
+    private void OpenTroubleshooting_OnClick(object? sender, RoutedEventArgs e) =>
+        Model?.SayAboutLogs(Directory.Exists(DebugLog.Folder) ? FilePick.Show(DebugLog.Folder) : "There are no troubleshooting files yet.");
 
     private void OpenToday_OnClick(object? sender, RoutedEventArgs e)
     {

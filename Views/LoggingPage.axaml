@@ -51,6 +51,15 @@
                         <CheckBox Content="Speech and whispers" IsChecked="{Binding LogSpeechFile}" />
                     </StackPanel>
                 </Border>
+
+                <Border Classes="profile-card">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Troubleshooting" Foreground="#F6E3B4" FontWeight="SemiBold" />
+                        <CheckBox Content="Keep everything the game sends" IsChecked="{Binding LogTroubleshooting}" />
+                        <TextBlock Text="For tracking down a problem. It includes whispers, so look before you share it. At most 20 MB per window." Foreground="#A4A9B0" TextWrapping="Wrap" />
+                        <Button Classes="login-secondary" Content="Open folder" Click="OpenTroubleshooting_OnClick" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
             </StackPanel>
         </ScrollViewer>
         <TextBlock Grid.Row="3" Text="{Binding LogNote}" Foreground="#F6E3B4" TextWrapping="Wrap" MinHeight="19" />
