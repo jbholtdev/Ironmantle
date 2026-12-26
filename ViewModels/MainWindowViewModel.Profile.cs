@@ -9,6 +9,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia.Input;
 using CommunityToolkit.Mvvm.Input;
+using Ironmantle.Controls;
 using Ironmantle.Services;
 
 namespace Ironmantle.ViewModels;
@@ -16,10 +17,10 @@ namespace Ironmantle.ViewModels;
 public sealed partial class MainWindowViewModel
 {
     private static readonly Regex BracketCommandRegex = new(@"\[(?<command>[^\[\]\r\n]+)\]", RegexOptions.Compiled);
-    private static readonly JsonSerializerOptions HotkeyJsonOptions = new() { WriteIndented = true };
 
     private readonly List<HotkeyBindingViewModel> _allKeyBindings = [];
     private ProfileSection _profileSection = ProfileSection.KeyBindings;
+    private string _advancedNote = string.Empty;
     private bool _isProfileOverlayVisible;
     private bool _isKeyBindingEditorVisible;
     private string _selectedKeyBindingSet = "Global";
@@ -123,6 +124,32 @@ public sealed partial class MainWindowViewModel
 
     public bool IsAdvancedSectionVisible => _profileSection == ProfileSection.Advanced;
 
+    /// <summary>Links in game text, for every character.</summary>
+    public bool ClickableLinks
+    {
+        get => StoryLinks.On;
+        set
+        {
+            try
+            {
+                StoryLinks.Set(value);
+                AdvancedNote = string.Empty;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                AdvancedNote = $"Could not save: {ex.Message}";
+            }
+
+            OnPropertyChanged();
+        }
+    }
+
+    public string AdvancedNote
+    {
+        get => _advancedNote;
+        private set => SetProperty(ref _advancedNote, value);
+    }
+
     private void InitializeProfileShell()
     {
         OpenProfileScriptsCommand = new RelayCommand(() => OpenProfileSection(ProfileSection.Scripts));
@@ -146,6 +173,7 @@ public sealed partial class MainWindowViewModel
         InitializeAliases();
         InitializeGameSettings();
         InitializeImport();
+        InitializeSettingsFile();
     }
 
     public void OpenProfileSection(ProfileSection section)
@@ -175,6 +203,12 @@ public sealed partial class MainWindowViewModel
         else if (section == ProfileSection.Game)
         {
             ShowGameSettings();
+        }
+        else if (section == ProfileSection.Advanced)
+        {
+            StoryLinks.Check();
+            AdvancedNote = string.Empty;
+            OnPropertyChanged(nameof(ClickableLinks));
         }
 
         OnPropertyChanged(nameof(ProfileSectionTitle));
@@ -416,7 +450,7 @@ public sealed partial class MainWindowViewModel
         return new HotkeyExecutionResult(working, cursorIndex >= 0 ? cursorIndex : insertionIndex);
     }
 
-    private static List<HotkeyBindingViewModel> DefaultKeyBindings() =>
+    internal static List<HotkeyBindingViewModel> DefaultKeyBindings() =>
     [
         new HotkeyBindingViewModel(GlobalSet, Key.NumPad7, KeyModifiers.None, "[NW]", isBuiltIn: true),
         new HotkeyBindingViewModel(GlobalSet, Key.NumPad8, KeyModifiers.None, "[N]", isBuiltIn: true),
@@ -537,6 +571,4 @@ public sealed partial class MainWindowViewModel
                 : $"\\x{command}\\r";
         });
     }
-
-    private sealed record PersistedHotkeyBinding(string Key, string Modifiers, string ActionText, bool IsBuiltIn);
 }

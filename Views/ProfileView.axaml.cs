@@ -13,6 +13,16 @@ public partial class ProfileView : UserControl
         InitializeComponent();
     }
 
+    private void ExportButton_OnClick(object? sender, RoutedEventArgs e) => (DataContext as MainWindowViewModel)?.SettingsFile.StartExport();
+
+    private async void ImportButton_OnClick(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel && await SettingsFileView.ChooseAsync(this) is { } path)
+        {
+            viewModel.SettingsFile.StartImport(path);
+        }
+    }
+
     private void AddKeyBindingButton_OnClick(object? sender, RoutedEventArgs e)
     {
         if (DataContext is not MainWindowViewModel viewModel)

@@ -232,24 +232,45 @@
                         <views:FlagsPage IsVisible="{Binding IsFlagsSectionVisible}" />
 
                         <Grid IsVisible="{Binding IsAdvancedSectionVisible}"
-                              RowDefinitions="Auto,Auto,*"
+                              RowDefinitions="Auto,Auto,Auto,*"
                               RowSpacing="18">
                             <StackPanel Spacing="6">
                                 <TextBlock Text="Advanced"
                                            Classes="title" />
-                                <TextBlock Text="Not built yet: low-level settings and debugging controls."
+                                <TextBlock Text="These are the same for every character."
                                            Foreground="#A4A9B0"
                                            TextWrapping="Wrap" />
                             </StackPanel>
 
                             <Border Grid.Row="1" Classes="profile-card">
                                 <StackPanel Spacing="8">
-                                    <TextBlock Text="Planned"
+                                    <TextBlock Text="Game text"
                                                Foreground="#F6E3B4"
                                                FontWeight="SemiBold" />
-                                    <TextBlock Text="Profile export, low-level settings, and debugging controls will land here."
+                                    <CheckBox Content="Clickable links"
+                                              IsChecked="{Binding ClickableLinks}" />
+                                    <TextBlock Text="Things, exits, commands and web addresses in the text can be clicked. Turned off, they look like the text around them. Panels and buttons keep working."
                                                Foreground="#D9DFE7"
                                                TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding AdvancedNote}"
+                                               Foreground="#F2CF5B"
+                                               IsVisible="{Binding AdvancedNote, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="2" Classes="profile-card">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="Export and import"
+                                               Foreground="#F6E3B4"
+                                               FontWeight="SemiBold" />
+                                    <TextBlock Text="Save your hotkeys, highlights, aliases, layouts and the rest to one file, as a backup or for another computer. You choose what goes in, and what comes back out."
+                                               Foreground="#D9DFE7"
+                                               TextWrapping="Wrap" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Button Classes="login-primary" Content="Export all..." Click="ExportButton_OnClick" />
+                                        <Button Classes="login-secondary" Content="Import..." Click="ImportButton_OnClick" />
+                                    </StackPanel>
                                 </StackPanel>
                             </Border>
                         </Grid>

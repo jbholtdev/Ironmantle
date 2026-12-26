@@ -51,6 +51,9 @@ public sealed class HudPanel(string id, string title, string shelf, string about
     /// <summary>First opens across the top of the middle at this height, instead of in a side dock.</summary>
     public double? TopHeight { get; init; }
 
+    /// <summary>How big it is when it pops up over the game. No height means as high as its contents.</summary>
+    public Size? PopUpSize { get; init; }
+
     /// <summary>Lines that arrived while the panel was behind another tab.</summary>
     public int Unread { get; set; }
 }
@@ -206,8 +209,11 @@ public sealed class HudDock : Grid
         Commit();
     }
 
-    /// <summary>A panel that comes and goes. It returns to where it was last time, or opens like any other.</summary>
-    public void AddPanel(HudPanel panel)
+    /// <summary>
+    /// A panel that comes and goes. It returns to where it was last time, or opens like any other, or in the middle
+    /// over the game if it is to pop up.
+    /// </summary>
+    public void AddPanel(HudPanel panel, bool popUp = false)
     {
         _panels[panel.Id] = panel;
         if (_layout.Contains(panel.Id))
@@ -215,9 +221,70 @@ public sealed class HudDock : Grid
             Commit();
             RestoreWindows();
         }
-        else
+        else if (!popUp || !ShowPopUp(panel))
         {
             Open(panel.Id);
+        }
+    }
+
+    private bool ShowPopUp(HudPanel panel)
+    {
+        if (TopLevel.GetTopLevel(this) is not Window { IsVisible: true })
+        {
+            return false;
+        }
+
+        var now = panel.Content.Bounds.Size;
+        var size = panel.PopUpSize ?? (now.Width > 0 ? new Size(now.Width, Math.Max(80, now.Height) + 24) : new Size(380, 400));
+        var (width, height) = (Math.Clamp(size.Width, 220, 1000), Math.Clamp(size.Height, 0, 900));
+        var middle = this.PointToScreen(new Point((Bounds.Width - width) / 2, Math.Max(0, (Bounds.Height - Math.Max(height, 300)) / 2)));
+        _layout.Remove(panel.Id);
+        _layout.Floating[panel.Id] = new FloatBounds { X = middle.X, Y = middle.Y, Width = width, Height = height, PopUp = true };
+        Commit();
+        ShowWindow(panel, _layout.Floating[panel.Id]);
+        return true;
+    }
+
+    /// <summary>Takes a panel out of the dock, or opens it, over the middle of the game.</summary>
+    public void PopUp(string id)
+    {
+        if (_panels.TryGetValue(id, out var panel) && !_windows.ContainsKey(id))
+        {
+            ShowPopUp(panel);
+        }
+    }
+
+    /// <summary>Puts a panel in a dock, from wherever it is.</summary>
+    public void DockAgain(string id)
+    {
+        if (_layout.Floating.TryGetValue(id, out var bounds) && _windows.TryGetValue(id, out var window))
+        {
+            bounds.PopUp = false;
+            window.Close();
+        }
+        else
+        {
+            Open(id);
+        }
+    }
+
+    /// <summary>Its title may change all the time, so nothing is rebuilt for it.</summary>
+    public void Retitle(string id, string title)
+    {
+        if (!_panels.TryGetValue(id, out var panel))
+        {
+            return;
+        }
+
+        panel.Title = title;
+        if (_tabLabels.TryGetValue(id, out var label))
+        {
+            label.Text = TabText(panel);
+        }
+
+        if (_windows.TryGetValue(id, out var window))
+        {
+            window.Title = title;
         }
     }
 
@@ -776,7 +843,7 @@ public sealed class HudDock : Grid
     private void ShowMark(Rect? mark)
     {
         _dropMark.IsVisible = mark is not null;
-        foreach (var page in _panels.Values.Select(panel => panel.Content).OfType<WebPane>())
+        foreach (var page in _panels.Values.Select(panel => panel.Content).OfType<OverlayPane>())
         {
             page.Masked = mark is not null;
         }
@@ -1026,32 +1093,68 @@ public sealed class HudDock : Grid
         var window = new Window
         {
             Title = panel.Title,
-            Content = new Border { Child = panel.Content, Background = HudTheme.Dock },
             Width = bounds.Width,
-            Height = bounds.Height,
             MinWidth = 120,
             MinHeight = 24,
             Position = new PixelPoint(bounds.X, bounds.Y),
             WindowStartupLocation = WindowStartupLocation.Manual,
             ShowInTaskbar = false,
-            Icon = owner.Icon
+            Icon = owner.Icon,
+
+            // It must not take the typing away in the middle of a fight.
+            ShowActivated = !bounds.PopUp
         };
+        var frame = new Border { Child = panel.Content, Background = HudTheme.Dock };
+        window.Content = bounds.PopUp ? WithDockButton(panel, frame) : frame;
+        if (bounds.Height > 0)
+        {
+            window.Height = bounds.Height;
+        }
+        else
+        {
+            window.SizeToContent = SizeToContent.Height;
+            window.MaxHeight = 900;
+        }
+
         window.Closing += (_, e) =>
         {
             RememberBounds(panel.Id, window);
             using var moving = new Held([panel]);
-            ((Border)window.Content!).Child = null;
+            frame.Child = null;
             window.UpdateLayout();
 
             // Closing the panel's own window docks it again; closing the game keeps it floating for next time.
             if (e.CloseReason == WindowCloseReason.WindowClosing && _windows.Remove(panel.Id))
             {
                 _layout.Floating.Remove(panel.Id);
-                Open(panel.Id);
+                if (bounds.PopUp)
+                {
+                    Commit();
+                }
+                else
+                {
+                    Open(panel.Id);
+                }
             }
         };
         _windows[panel.Id] = window;
         window.Show(owner);
+    }
+
+    private DockPanel WithDockButton(HudPanel panel, Control body)
+    {
+        var dock = HudTheme.FlatButton("Dock", () => DockAgain(panel.Id), "hud-flat");
+        ToolTip.SetTip(dock, "Put this panel in the dock, and open it there from now on");
+        var tools = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
+        if (panel.HeaderTools is not null)
+        {
+            tools.Children.Add(panel.HeaderTools());
+        }
+
+        tools.Children.Add(dock);
+        var strip = new Border { Child = tools, Background = HudTheme.Header, BorderBrush = HudTheme.BrassDark, BorderThickness = new Thickness(0, 0, 0, 1), Height = 24 };
+        DockPanel.SetDock(strip, Avalonia.Controls.Dock.Top);
+        return new DockPanel { Children = { strip, body } };
     }
 
     private void RememberBounds(string id, Window window)

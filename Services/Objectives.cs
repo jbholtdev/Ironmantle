@@ -16,6 +16,9 @@ public sealed record Objective(string Id, string Type, bool Active, string Name,
     /// <summary>In words, such as "1,000 experience".</summary>
     public List<string> Rewards { get; } = [];
 
+    /// <summary>All done, only not handed in yet.</summary>
+    public bool Complete { get; init; }
+
     public string Accept { get; set; } = string.Empty;
 
     public string Abandon { get; set; } = string.Empty;
@@ -74,7 +77,10 @@ public sealed class ObjectiveReader
                         Attr("name").Trim(),
                         Attr("description").Trim(),
                         Attr("location").Trim(),
-                        Attr("cadence").Trim()));
+                        Attr("cadence").Trim())
+                    {
+                        Complete = Attr("state").Equals("complete", StringComparison.OrdinalIgnoreCase)
+                    });
                 }
 
                 break;

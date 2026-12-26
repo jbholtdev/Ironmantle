@@ -157,7 +157,15 @@ public sealed partial class MainWindowViewModel
         _savePending = false;
         try
         {
+            if (_hudCharacter is { Length: > 0 } && HasChanged(HudSettings.PathFor(_hudCharacter)))
+            {
+                // Settings were imported in another window; saving now would undo that.
+                ReadHud();
+                return;
+            }
+
             Hud.Save(_hudCharacter);
+            MarkHud();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -171,6 +179,7 @@ public sealed partial class MainWindowViewModel
         _hudCharacter = character;
         _requestedCharacterName = character;
         CharacterName = character;
+        MarkHud();
         Hud = HudSettings.Load(character);
         StopTypedScript();
         RefreshKeyBindings();
@@ -204,6 +213,7 @@ public sealed partial class MainWindowViewModel
     private void InitializeHud()
     {
         _hudCharacter = _startupOptions.CharacterName;
+        MarkHud();
         Hud = HudSettings.Load(_hudCharacter);
         _reader = new GameStreamReader(Game);
         _reader.LineReady += OnLine;
@@ -270,7 +280,7 @@ public sealed partial class MainWindowViewModel
             WatchWhispers(line);
         }
 
-        line = _highlighter.Apply(line);
+        line = _highlighter.Apply(WebLinks.Mark(line));
         if (stream.Length == 0)
         {
             AddLine(FeedLines, line);

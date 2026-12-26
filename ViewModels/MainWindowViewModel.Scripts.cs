@@ -43,6 +43,7 @@ public sealed partial class MainWindowViewModel : IScriptHost
     private TypedScriptFile? _selectedTypedScript;
     private bool _showTypedScripts;
     private string _scriptsNote = string.Empty;
+    private LichScriptFile? _deleting;
     private (string Name, DateTime At)? _updating;
     private TypedScriptRunner? _typedScript;
 
@@ -69,6 +70,13 @@ public sealed partial class MainWindowViewModel : IScriptHost
     public IRelayCommand RefreshScriptsCommand { get; private set; } = null!;
 
     public IRelayCommand DeleteTypedScriptCommand { get; private set; } = null!;
+
+    /// <summary>Asks first; the second command does it.</summary>
+    public IRelayCommand DeleteLichScriptCommand { get; private set; } = null!;
+
+    public IRelayCommand ConfirmDeleteLichScriptCommand { get; private set; } = null!;
+
+    public IRelayCommand CancelDeleteLichScriptCommand { get; private set; } = null!;
 
     public IRelayCommand ShowLichScriptsCommand { get; private set; } = null!;
 
@@ -101,6 +109,7 @@ public sealed partial class MainWindowViewModel : IScriptHost
         {
             if (SetProperty(ref _selectedLichScript, value))
             {
+                Deleting = null;
                 OnScriptButtonsChanged();
             }
         }
@@ -125,6 +134,7 @@ public sealed partial class MainWindowViewModel : IScriptHost
         {
             if (SetProperty(ref _showTypedScripts, value))
             {
+                Deleting = null;
                 OnPropertyChanged(nameof(ShowLichScripts));
                 OnScriptButtonsChanged();
             }
@@ -179,6 +189,13 @@ public sealed partial class MainWindowViewModel : IScriptHost
         });
         RefreshScriptsCommand = new RelayCommand(LoadScripts);
         DeleteTypedScriptCommand = new RelayCommand(DeleteTypedScript);
+        DeleteLichScriptCommand = new RelayCommand(() =>
+        {
+            IsAddingScript = false;
+            Deleting = SelectedLichScript;
+        });
+        ConfirmDeleteLichScriptCommand = new RelayCommand(DeleteLichScript);
+        CancelDeleteLichScriptCommand = new RelayCommand(() => Deleting = null);
         ShowLichScriptsCommand = new RelayCommand(() => ShowTypedScripts = false);
         ShowTypedScriptsCommand = new RelayCommand(() => ShowTypedScripts = true);
         ShowRunningScriptsCommand = new RelayCommand(() => PanelRequested?.Invoke("running"));
@@ -284,6 +301,48 @@ public sealed partial class MainWindowViewModel : IScriptHost
         {
             LoadScripts();
             ScriptsNote = text.Trim();
+        }
+    }
+
+    /// <summary>The Lich script that is about to be deleted, once you say yes.</summary>
+    private LichScriptFile? Deleting
+    {
+        get => _deleting;
+        set
+        {
+            _deleting = value;
+            OnPropertyChanged(nameof(IsDeletingLichScript));
+            OnPropertyChanged(nameof(DeleteQuestion));
+            OnPropertyChanged(nameof(DeleteDetails));
+        }
+    }
+
+    public bool IsDeletingLichScript => Deleting is not null;
+
+    public string DeleteQuestion => $"Delete {Deleting?.Name}.lic?";
+
+    public string DeleteDetails => Deleting is not { } script ? string.Empty
+        : $"{script.Path}\nA copy is kept in {Path.Combine(AppPaths.Root, "script-backups")}." +
+          (_lichRunning.Exists(running => running.Name.Equals(script.Name, StringComparison.OrdinalIgnoreCase)) ? " It is running now and goes on until it is stopped." : string.Empty);
+
+    private void DeleteLichScript()
+    {
+        if (Deleting is not { } script)
+        {
+            return;
+        }
+
+        Deleting = null;
+        try
+        {
+            var copy = LichScripts.BackUp(script.Path);
+            File.Delete(script.Path);
+            LoadScripts();
+            ScriptsNote = $"Deleted {script.Name}.lic. A copy is in {copy}";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            ScriptsNote = $"Could not delete {script.Name}.lic: {ex.Message}";
         }
     }
 

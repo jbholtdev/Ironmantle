@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
@@ -14,7 +15,8 @@ namespace Ironmantle.Services;
 /// Where Lich scripts connect to put panels in this window and to pass messages between characters. A
 /// script learns the port from the group's host. Loopback only, and a script has to prove that it can
 /// read this user's key, as the windows do with each other. Nothing here can run a game command.
-/// Each connection does one thing, named by its first line: open a panel, listen for messages or send one.
+/// Each connection does one thing, named by its first line: open a panel, ask about
+/// the panels there are, listen for messages or send one.
 /// </summary>
 public sealed class ScriptDoor : IAsyncDisposable
 {
@@ -34,6 +36,12 @@ public sealed class ScriptDoor : IAsyncDisposable
     public event Action<ScriptPanel>? PanelOpened;
 
     public event Action<ScriptPanel>? PanelClosed;
+
+    /// <summary>
+    /// Does something with a panel for a script (open, close, dock or popup) and returns how it is then, or with no
+    /// id lists them all. Called off the UI thread.
+    /// </summary>
+    public Func<string?, string?, Task<IReadOnlyList<PanelInfo>>>? PanelsAsked { get; set; }
 
     /// <summary>0 if there is none.</summary>
     public int Port { get; private set; }
@@ -106,6 +114,11 @@ public sealed class ScriptDoor : IAsyncDisposable
                     // Only here to be told things.
                 }
             }
+            else if (first.Panels is { } ask && PanelsAsked is { } answer)
+            {
+                peer.Send(JsonSerializer.Serialize(new { panels = await answer(ask.Id, ask.Act) }, Json));
+                await peer.FinishAsync();
+            }
             else if (first.Tell is { } tell)
             {
                 var line = JsonSerializer.Serialize(new { message = tell }, Json);
@@ -135,7 +148,7 @@ public sealed class ScriptDoor : IAsyncDisposable
     {
         var title = string.IsNullOrWhiteSpace(open.Title) ? open.Id : open.Title.Trim();
         var panel = new ScriptPanel(open.Id, title.Length > 40 ? title[..40] : title, open.Script ?? string.Empty,
-            (id, value) => peer.Send(JsonSerializer.Serialize(new { id, value }, Json)));
+            (id, value) => peer.Send(JsonSerializer.Serialize(new { id, value }, Json))) { PopUp = open.Popup };
         PanelOpened?.Invoke(panel);
         try
         {
@@ -176,9 +189,11 @@ public sealed class ScriptDoor : IAsyncDisposable
         await _running.ConfigureAwait(false);
     }
 
-    private sealed record ScriptMessage(OpenPanel? Open = null, ScriptControl? Set = null, string? Remove = null, bool Listen = false, Told? Tell = null);
+    private sealed record ScriptMessage(OpenPanel? Open = null, ScriptControl? Set = null, string? Remove = null, bool Listen = false, Told? Tell = null, PanelAsk? Panels = null);
 
-    private sealed record OpenPanel(string Id, string? Title, string? Script);
+    private sealed record PanelAsk(string? Id, string? Act);
+
+    private sealed record OpenPanel(string Id, string? Title, string? Script, bool Popup = false);
 
     private sealed record Told(string? From, string? Text);
 }

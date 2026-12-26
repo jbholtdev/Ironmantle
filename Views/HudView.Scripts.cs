@@ -1,4 +1,7 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
+using Avalonia;
 using Ironmantle.Controls;
 using Ironmantle.Models;
 
@@ -11,6 +14,7 @@ public sealed partial class HudView
 
     private void WatchScriptPanels()
     {
+        _vm.PanelsAsked = AnswerScript;
         _vm.ScriptPanelOpened += OnScriptPanelOpened;
         _vm.ScriptPanelClosed += OnScriptPanelClosed;
         foreach (var panel in _vm.ScriptPanels)
@@ -19,9 +23,52 @@ public sealed partial class HudView
         }
     }
 
+    /// <summary>Any panel, by its id, its title, or for a script's panel the id the script gave it.</summary>
+    private HudPanel? FindPanel(string name)
+    {
+        bool Is(string text) => text.Equals(name, StringComparison.OrdinalIgnoreCase);
+        return _panels.Values.FirstOrDefault(panel => Is(panel.Id))
+               ?? _panels.Values.FirstOrDefault(panel => Is(panel.Title))
+               ?? _panels.Values.FirstOrDefault(panel => panel.Id.StartsWith("script:", StringComparison.Ordinal) && (Is(panel.Id["script:".Length..]) || Is(panel.Id[(panel.Id.IndexOf('/') + 1)..])))
+               ?? _panels.Values.FirstOrDefault(panel => panel.Id.StartsWith("window:", StringComparison.Ordinal) && name.Length > 2 && panel.Title.StartsWith(name, StringComparison.OrdinalIgnoreCase));
+    }
+
+    private IReadOnlyList<PanelInfo> AnswerScript(string? name, string? act)
+    {
+        PanelInfo About(HudPanel panel) => new(panel.Id, panel.Title, panel.Shelf, _dock.IsOpen(panel.Id), _dock.IsShowing(panel.Id), _vm.Hud.Layout.Floating.ContainsKey(panel.Id));
+        if (name is null)
+        {
+            return _panels.Values.Select(About).ToList();
+        }
+
+        if (FindPanel(name) is not { } panel)
+        {
+            return [];
+        }
+
+        switch (act)
+        {
+            case "open":
+                _dock.Open(panel.Id);
+                break;
+            case "close":
+                _dock.Close(panel.Id);
+                break;
+            case "dock":
+                _dock.DockAgain(panel.Id);
+                break;
+            case "popup" when panel.Id != "story":
+                _dock.PopUp(panel.Id);
+                break;
+        }
+
+        RefreshPicker();
+        return [About(panel)];
+    }
+
     private void OnScriptPanelOpened(ScriptPanel panel)
     {
-        _dock.AddPanel(new HudPanel(panel.Id, panel.Title, ScriptShelf, panel.Script.Length > 0 ? $"From ;{panel.Script}" : "From a script", PanelShape.Fit, () => new ScriptPanelView(panel)));
+        _dock.AddPanel(new HudPanel(panel.Id, panel.Title, ScriptShelf, panel.Script.Length > 0 ? $"From ;{panel.Script}" : "From a script", PanelShape.Fit, () => new ScriptPanelView(panel)) { PopUpSize = new Size(380, 0) }, panel.PopUp || _vm.Hud.PopUpPanels);
         RefreshPicker();
     }
 
@@ -39,6 +86,8 @@ public sealed partial class HudView
         {
             _dock.Open(panel.Id);
         }
+
+        PlaceLichWindows();
     }
 
     private void RefreshPicker()

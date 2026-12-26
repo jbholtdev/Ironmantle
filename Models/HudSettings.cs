@@ -44,6 +44,9 @@ public sealed class FloatBounds
     public double Width { get; set; }
 
     public double Height { get; set; }
+
+    /// <summary>Came up by itself over the game: closing it closes the panel, where another floating panel docks again.</summary>
+    public bool PopUp { get; set; }
 }
 
 public sealed class DockLayout
@@ -208,6 +211,15 @@ public sealed class HudSettings
     /// <summary>Shuts the list of quests you could take, in the Quests panel.</summary>
     public bool HideOfferedQuests { get; set; }
 
+    /// <summary>Panels from scripts open over the game instead of in a dock.</summary>
+    public bool PopUpPanels { get; set; }
+
+    /// <summary>Puts the windows that Lich scripts open into panels.</summary>
+    public bool WrapWindows { get; set; } = true;
+
+    /// <summary>Windows of Lich scripts that were let go: they stay windows.</summary>
+    public HashSet<string> LooseWindows { get; set; } = [];
+
     public double StorySize { get; set; } = 14;
 
     /// <summary>What clicking the left hand in the Hands panel sends.</summary>
@@ -232,7 +244,7 @@ public sealed class HudSettings
         new() { Name = "Loot", Command = "loot room" }
     ];
 
-    private static string PathFor(string? character)
+    internal static string PathFor(string? character)
     {
         var name = string.IsNullOrWhiteSpace(character) ? "_default" : character.Trim().ToLowerInvariant();
         name = string.Concat(name.Where(ch => !Path.GetInvalidFileNameChars().Contains(ch)));
@@ -281,9 +293,11 @@ public sealed class HudSettings
         File.Move(temp, path, overwrite: true);
     }
 
-    private HudSettings Repair()
+    /// <summary>Fills in whatever a file from an older version, or an imported one, does not have.</summary>
+    internal HudSettings Repair()
     {
         Buttons ??= [];
+        Buttons.RemoveAll(button => button is null);
         while (Buttons.Count < ButtonCount)
         {
             Buttons.Add(new HotButton());
@@ -293,7 +307,21 @@ public sealed class HudSettings
         RightHandCommand = string.IsNullOrWhiteSpace(RightHandCommand) ? StowRight : RightHandCommand;
 
         HiddenHandRows ??= [];
+        LooseWindows ??= [];
+        Figure ??= "male";
+        Look ??= string.Empty;
+        GroupFilter ??= string.Empty;
+        Notes ??= string.Empty;
         Layout ??= DockLayout.Preset("leftdock");
+        Layout.Left ??= [];
+        Layout.Center ??= [];
+        Layout.Right ??= [];
+        Layout.Floating ??= [];
+        foreach (var gone in Layout.Floating.Where(panel => panel.Value is null).Select(panel => panel.Key).ToList())
+        {
+            Layout.Floating.Remove(gone);
+        }
+
         foreach (var zone in Layout.Zones)
         {
             DockLayout.DropEmpty(zone);

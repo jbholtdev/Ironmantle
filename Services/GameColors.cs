@@ -44,6 +44,12 @@ public static class GameColors
             return;
         }
 
+        Use(saved);
+    }
+
+    /// <summary>Takes these colours, and the default for any that is missing or makes no sense.</summary>
+    public static void Use(IReadOnlyDictionary<string, string>? saved)
+    {
         foreach (var color in All)
         {
             color.Brush.Color = Color.TryParse(saved?.GetValueOrDefault(color.Id), out var chosen) ? chosen : Color.Parse(color.Default);

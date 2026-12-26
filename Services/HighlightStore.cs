@@ -12,7 +12,7 @@ public static class HighlightStore
 {
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
 
-    private static string PathFor(string? character) => Path.Combine(
+    internal static string PathFor(string? character) => Path.Combine(
         AppPaths.Root,
         "highlights",
         character is null ? "_all.json" : AppPaths.SafeName(character).ToLowerInvariant() + ".json");

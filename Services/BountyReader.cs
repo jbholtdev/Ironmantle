@@ -95,6 +95,34 @@ public static class BountyReader
         return new Bounty(BountyState.Assigned, "Bounty", string.Empty, null, [], text);
     }
 
+    /// <summary>
+    /// The game does not repeat its sentence for every kill, mostly not when you help with somebody else's bounty,
+    /// but its list always follows. So the list wins where it is further along.
+    /// </summary>
+    public static Bounty CatchUp(Bounty said, Objective? listed)
+    {
+        if (listed is null || (said.State != BountyState.Active && said.Text.Length > 0))
+        {
+            return said;
+        }
+
+        if (listed.Complete)
+        {
+            var next = listed.Tasks.Find(step => step.Text.Length > 0)?.Text;
+            return new Bounty(BountyState.Done, "Bounty done", said.Target.Length > 0 ? said.Target : listed.Name, null, next is null ? [] : [("Next", next)], next ?? said.Text);
+        }
+
+        // Listed, but not described yet.
+        if (said.Text.Length == 0)
+        {
+            return new Bounty(BountyState.Active, "Bounty", listed.Name, null, [], string.Empty);
+        }
+
+        return said.Left is { } left && listed.Tasks.Find(step => step.Max > 0) is { } goal && left <= goal.Max && goal.Max - goal.Count < left
+            ? said with { Left = goal.Max - goal.Count }
+            : said;
+    }
+
     // With no area, the town is simply where to go; for an escort the area is the end of the trip.
     private static string Label(string label, string kind, Match match) => label switch
     {

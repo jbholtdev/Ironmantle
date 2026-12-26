@@ -232,6 +232,20 @@ public static class LichSessionLauncher
     }
 
     // Asking Windows beats trying to connect: a refused local connection takes two seconds to fail.
+    /// <summary>The process of the Lich we started that listens on a port, or null.</summary>
+    public static int? ProcessOn(int port)
+    {
+        try
+        {
+            return Directory.GetFiles(SessionFolder, "*.json").Select(file => JsonSerializer.Deserialize<Session>(File.ReadAllText(file)))
+                .FirstOrDefault(session => session?.Port == port && IsRunning(session))?.ProcessId;
+        }
+        catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
     private static bool IsListening(int port) =>
         IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(endpoint => endpoint.Port == port);
 

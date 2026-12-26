@@ -79,6 +79,14 @@ public sealed partial class HudView : Grid, ILinkClicks
         vm.IsPanelOpen = _dock.IsOpen;
         vm.HudLoaded += OnHudLoaded;
         WatchScriptPanels();
+        WatchLichWindows();
+        AttachedToVisualTree += (_, _) =>
+        {
+            if (TopLevel.GetTopLevel(this) is Window window)
+            {
+                window.Activated += (_, _) => StoryLinks.Check();
+            }
+        };
         vm.FigureFound += () => SetFigure(_vm.Hud.Figure);
         vm.PanelRequested += id =>
         {
@@ -252,14 +260,15 @@ public sealed partial class HudView : Grid, ILinkClicks
             stack.Children.Clear();
             if (_game.RoomTitle.Length > 0)
             {
-                stack.Children.Add(new StoryLine(new FeedLineViewModel(string.Empty, [new FeedTextSegmentViewModel(RoomName(), ViewModelColors.Room) { Strong = true }, new FeedTextSegmentViewModel("  " + RoomNumber(), HudTheme.Dim)], ViewModelColors.Room), 14, this));
+                var name = _vm.Highlighter.Apply(new FeedLineViewModel(string.Empty, [new FeedTextSegmentViewModel(RoomName(), ViewModelColors.Room) { Strong = true }], ViewModelColors.Room), quiet: true);
+                stack.Children.Add(new StoryLine(new FeedLineViewModel(string.Empty, [.. name.Segments, new FeedTextSegmentViewModel("  " + RoomNumber(), HudTheme.Dim)], ViewModelColors.Room), 14, this));
             }
 
             foreach (var part in new[] { "desc", "objs", "players", "exits" })
             {
                 if (_game.RoomParts.TryGetValue(part, out var line) && line.Segments.Any(segment => !string.IsNullOrWhiteSpace(segment.Text)))
                 {
-                    stack.Children.Add(new StoryLine(line, 13, this));
+                    stack.Children.Add(new StoryLine(_vm.Highlighter.Apply(line, quiet: true), 13, this));
                 }
             }
         }
@@ -271,6 +280,8 @@ public sealed partial class HudView : Grid, ILinkClicks
                 Fill();
             }
         };
+        _vm.Highlighter.Changed += Fill;
+        StoryLinks.Changed += Fill;
         Fill();
         return Scroll(stack);
     }
@@ -365,7 +376,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         var exit = new MenuItem { Header = "Exit" };
         exit.Click += (_, _) => (TopLevel.GetTopLevel(this) as Window)?.Close();
         var updates = new MenuItem { Header = "Check for updates..." };
-        updates.Click += (_, _) => AskForUpdates(from);
+        updates.Click += (_, _) => AskForUpdates(_updateButton.IsVisible ? _updateButton : from);
         return new MenuFlyout
         {
             Placement = PlacementMode.BottomEdgeAlignedRight,
@@ -530,6 +541,15 @@ public sealed partial class HudView : Grid, ILinkClicks
         Choice("Left dock", false, () => UsePreset("leftdock"));
         Choice("Two docks", false, () => UsePreset("twodocks"));
         Choice("Right dock", false, () => UsePreset("rightdock"), last: true);
+        Heading("New script panels");
+        Choice("Docked", !_vm.Hud.PopUpPanels, () => SetPopUp(false));
+        Choice("Pop up", _vm.Hud.PopUpPanels, () => SetPopUp(true), last: true);
+        if (OperatingSystem.IsWindows())
+        {
+            Heading("Lich script windows");
+            Choice("In panels", _vm.Hud.WrapWindows, () => SetWrap(true));
+            Choice("On their own", !_vm.Hud.WrapWindows, () => SetWrap(false), last: true);
+        }
 
         var width = Math.Min(900, Math.Max(420, Bounds.Width - 12));
         var columnCount = width > 760 ? 3 : 2;
@@ -544,7 +564,8 @@ public sealed partial class HudView : Grid, ILinkClicks
         foreach (var shelf in Shelves)
         {
             var items = _panels.Values.Where(panel => panel.Shelf == shelf).ToList();
-            if (items.Count == 0 && shelf != WebShelf)
+            var loose = shelf == ScriptShelf && _vm.Hud.WrapWindows ? _vm.Hud.LooseWindows.Order().ToList() : [];
+            if (items.Count + loose.Count == 0 && shelf != WebShelf)
             {
                 continue;
             }
@@ -561,6 +582,11 @@ public sealed partial class HudView : Grid, ILinkClicks
             foreach (var panel in items)
             {
                 stack.Children.Add(PickerRow(panel));
+            }
+
+            foreach (var id in loose)
+            {
+                stack.Children.Add(LooseRow(id));
             }
         }
 
@@ -647,6 +673,8 @@ public sealed partial class HudView : Grid, ILinkClicks
     {
         _panelsButton.Content = $"Panels {_panels.Keys.Count(_dock.IsOpen)} of {_panels.Count}";
 
+        CloseLichWindows();
+
         // The vitals row steps aside when the Vitals panel is showing the same bars.
         _vitals.IsVisible = !_dock.IsOpen("vitals");
         _vm.QueueHudSave();
@@ -654,6 +682,7 @@ public sealed partial class HudView : Grid, ILinkClicks
 
     private void OnHudLoaded()
     {
+        ReadWebPanels();
         SetFigure(_vm.Hud.Figure);
         ApplyTextSize();
         foreach (var id in _scriptHosts.Keys)

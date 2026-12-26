@@ -72,6 +72,9 @@ public sealed record ScriptControl
 
 public sealed record ScriptCell(string Text, string? Color);
 
+/// <summary>What a script is told about a panel: any panel, not only its own.</summary>
+public sealed record PanelInfo(string Id, string Title, string Shelf, bool Open, bool Showing, bool Floating);
+
 /// <summary>A panel a running script put in this window. It lasts as long as the script's connection.</summary>
 public sealed class ScriptPanel(string id, string title, string script, Action<string, object?> tell)
 {
@@ -85,6 +88,9 @@ public sealed class ScriptPanel(string id, string title, string script, Action<s
     public string Id { get; } = "script:" + id;
 
     public string Title { get; } = title;
+
+    /// <summary>The script wants it over the game instead of in a dock.</summary>
+    public bool PopUp { get; init; }
 
     public string Script { get; } = script;
 

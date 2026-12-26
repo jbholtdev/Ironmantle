@@ -40,6 +40,7 @@ public sealed partial class MainWindowViewModel
         AddScriptCommand = new RelayCommand(() =>
         {
             NewScriptName = string.Empty;
+            Deleting = null;
             IsAddingScript = true;
         });
         CancelAddScriptCommand = new RelayCommand(() => IsAddingScript = false);

@@ -94,13 +94,8 @@ public sealed class BountyCard : UserControl
 
     private void Fill()
     {
-        var bounty = BountyReader.Read(string.Join(' ', _lines.Select(line => string.Concat(line.Segments.Select(segment => segment.Text)))));
         var listed = _game.Objectives.Find(item => item.IsBounty && item.Active);
-        if (bounty.Text.Length == 0 && listed is not null)
-        {
-            // Listed, but not described yet.
-            bounty = new Bounty(BountyState.Active, "Bounty", listed.Name, null, [], string.Empty);
-        }
+        var bounty = BountyReader.CatchUp(BountyReader.Read(string.Join(' ', _lines.Select(line => string.Concat(line.Segments.Select(segment => segment.Text))))), listed);
 
         // The words only say how many are left. The game's list has the total; until it comes, use the most we have seen.
         var task = bounty.Left is null ? string.Empty : $"{bounty.Kind}|{bounty.Target}|{string.Join('|', bounty.Facts)}";

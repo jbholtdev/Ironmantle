@@ -25,7 +25,7 @@ public static class Aliases
     // Read again only when the file changes, which another Ironmantle window may do.
     private static readonly Dictionary<string, (DateTime Time, List<Alias> List)> Known = [];
 
-    private static string PathFor(string? character) => Path.Combine(
+    internal static string PathFor(string? character) => Path.Combine(
         AppPaths.Root,
         "aliases",
         character is null ? "_all.json" : AppPaths.SafeName(character).ToLowerInvariant() + ".json");
@@ -81,6 +81,16 @@ public static class Aliases
     {
         list.RemoveAll(old => old == editing || Same(old.Trigger, alias.Trigger));
         list.Add(alias);
+    });
+
+    /// <summary>Adds aliases to a list, each in place of one with the same trigger.</summary>
+    public static void Put(string? character, IEnumerable<Alias> aliases) => Change(character, list =>
+    {
+        foreach (var alias in aliases)
+        {
+            list.RemoveAll(old => Same(old.Trigger, alias.Trigger));
+            list.Add(alias);
+        }
     });
 
     public static void Remove(string? character, Alias alias) => Change(character, list => list.Remove(alias));

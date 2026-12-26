@@ -61,7 +61,7 @@ public static partial class AppUpdates
     private const int KnownFormat = 1;
 
     /// <summary>GitHub answers 60 questions an hour, shared by every Ironmantle on this computer.</summary>
-    private static readonly TimeSpan Fresh = TimeSpan.FromHours(6);
+    private static readonly TimeSpan Fresh = TimeSpan.FromHours(1);
 
     private static readonly TimeSpan Stall = TimeSpan.FromSeconds(60);
 

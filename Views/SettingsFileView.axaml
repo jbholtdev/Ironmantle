@@ -1,0 +1,100 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Ironmantle.ViewModels"
+             x:Class="Ironmantle.Views.SettingsFileView"
+             x:Name="Page"
+             x:DataType="vm:SettingsFileViewModel">
+    <Grid>
+        <Border Background="#E6080A0D" />
+        <Border Classes="login-surface" HorizontalAlignment="Stretch" VerticalAlignment="Center" MaxWidth="860" MaxHeight="1000" Margin="12">
+            <Panel>
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto" RowSpacing="10" Margin="22,18">
+                    <TextBlock Text="{Binding Title}" Classes="title" />
+
+                    <TextBlock Grid.Row="1" Text="{Binding About}" Foreground="#A4A9B0" TextWrapping="Wrap" />
+
+                    <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6" IsVisible="{Binding HasGroups}">
+                        <ItemsControl ItemsSource="{Binding Owners}" IsVisible="{Binding HasOwners}" VerticalAlignment="Center">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SettingsOwnerViewModel">
+                                    <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}" MinHeight="0" Margin="0,0,14,0" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Grid.Column="1" Classes="hud-choice" Content="All" VerticalAlignment="Top" Command="{Binding TickAllCommand}" />
+                        <Button Grid.Column="2" Classes="hud-choice" Content="None" VerticalAlignment="Top" Command="{Binding TickNoneCommand}" />
+                    </Grid>
+
+                    <ItemsControl Grid.Row="3" ItemsSource="{Binding Groups}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ImportGroupViewModel">
+                                <Border Classes="profile-card import-group" Classes.open="{Binding IsOpen}" Padding="10,1" Margin="0,0,0,3">
+                                    <Grid ColumnDefinitions="118,92,*,Auto" ColumnSpacing="8">
+                                        <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}" FontWeight="SemiBold" MinHeight="0" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Count}" Foreground="#F6E3B4" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding About}" Foreground="#95A0AF" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        <Button Grid.Column="3"
+                                                Classes="hud-choice"
+                                                Classes.on="{Binding IsOpen}"
+                                                Content="List"
+                                                VerticalAlignment="Center"
+                                                Command="{Binding #Page.((vm:SettingsFileViewModel)DataContext).OpenGroupCommand}"
+                                                CommandParameter="{Binding}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Panel Grid.Row="4" IsVisible="{Binding HasGroups}">
+                        <Grid RowDefinitions="Auto,*" RowSpacing="6" DataContext="{Binding OpenGroup}">
+                            <TextBox x:DataType="vm:ImportGroupViewModel" Watermark="Filter this list" Text="{Binding Filter}" />
+                            <ListBox Grid.Row="1" x:DataType="vm:ImportGroupViewModel" Classes="rows" ItemsSource="{Binding Shown}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ImportItemViewModel">
+                                        <CheckBox IsChecked="{Binding IsSelected}" IsEnabled="{Binding CanImport}" MinHeight="0" Padding="8,0,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                                <TextBlock Text="{Binding Title}"
+                                                           Foreground="{Binding Foreground}"
+                                                           Background="{Binding Background}"
+                                                           HorizontalAlignment="Left"
+                                                           TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Details}" Foreground="#95A0AF" MaxWidth="420" TextTrimming="CharacterEllipsis" />
+                                            </Grid>
+                                        </CheckBox>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+                    </Panel>
+
+                    <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasTargets}">
+                        <TextBlock Text="Give characters' settings to" Foreground="#D9DFE7" VerticalAlignment="Center" />
+                        <ComboBox MinWidth="190" ItemsSource="{Binding Targets}" SelectedItem="{Binding Target}" />
+                    </StackPanel>
+
+                    <Grid Grid.Row="6" ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="8">
+                        <SelectableTextBlock Text="{Binding Note}" Foreground="#F6E3B4" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" x:Name="ExportButton" Classes="login-primary" Content="{Binding ExportLabel}" IsVisible="{Binding IsExport}" IsEnabled="{Binding HasTicked}" />
+                        <Button Grid.Column="2" x:Name="ChooseButton" Classes="login-secondary" Content="Other file..." IsVisible="{Binding IsImport}" />
+                        <Button Grid.Column="3" Classes="login-primary" Content="Import ticked" IsVisible="{Binding IsImport}" IsEnabled="{Binding HasTicked}" Command="{Binding ImportCommand}" />
+                        <Button Grid.Column="4" Classes="login-secondary" Content="Close" Command="{Binding CloseCommand}" />
+                    </Grid>
+                </Grid>
+                <Button Classes="modal-close-button"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0,12,12,0"
+                        Content="×"
+                        FontSize="18"
+                        ToolTip.Tip="Close"
+                        Command="{Binding CloseCommand}" />
+            </Panel>
+        </Border>
+    </Grid>
+</UserControl>
