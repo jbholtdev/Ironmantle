@@ -1,0 +1,80 @@
+using Avalonia.Headless.XUnit;
+using Ironmantle.Services;
+using Ironmantle.ViewModels;
+
+namespace Ironmantle.Tests;
+
+public class GameStreamTests
+{
+    private const string Fight =
+        "<pushStream id=\"thoughts\"/>[General] Ann thinks, \"hi &amp; bye\"\n<popStream/>" +
+        "You also see <pushBold/>a <a exist=\"12\" noun=\"kobold\">kobold</a><popBold/>.\n" +
+        "<dialogData id='minivitals'><progressBar id='health' value='50' text='health 60/120' left='0%' top='0%' width='20%' height='100%'/></dialogData>\n" +
+        "<prompt time=\"1\">&gt;</prompt>\n";
+
+    private static List<string> Read(IEnumerable<string> chunks)
+    {
+        var lines = new List<string>();
+        var reader = new GameStreamReader(new GameState());
+        reader.LineReady += (stream, line) => lines.Add($"{stream}|{string.Concat(line.Segments.Select(segment => segment.Text))}");
+        foreach (var chunk in chunks)
+        {
+            reader.Feed(chunk);
+        }
+
+        return lines;
+    }
+
+    [AvaloniaFact]
+    public void Text_goes_to_its_own_window_without_the_tags()
+    {
+        var lines = Read([Fight]);
+
+        Assert.Contains("thoughts|[General] Ann thinks, \"hi & bye\"", lines);
+        Assert.Contains("|You also see a kobold.", lines);
+        Assert.DoesNotContain(lines, line => line.Contains("exist="));
+    }
+
+    [AvaloniaFact]
+    public void It_does_not_matter_where_the_network_splits_the_text()
+    {
+        var whole = Read([Fight]);
+        for (var size = 1; size < 40; size++)
+        {
+            Assert.Equal(whole, Read(Fight.Chunk(size).Select(chunk => new string(chunk))));
+        }
+    }
+
+    [AvaloniaFact]
+    public void Broken_input_never_throws()
+    {
+        var random = new Random(1);
+        for (var turn = 0; turn < 2000; turn++)
+        {
+            var text = Fight.ToCharArray();
+            for (var change = 0; change < 6; change++)
+            {
+                text[random.Next(text.Length)] = "<>/'\"& \n="[random.Next(9)];
+            }
+
+            Read([new string(text) + "\n"]);
+        }
+    }
+
+    [AvaloniaFact]
+    public void Another_players_words_cannot_become_a_tag()
+    {
+        var lines = Read(["Bob says, \"&lt;clearStream id=\"main\"/&gt;\"\n"]);
+        Assert.Contains("|Bob says, \"<clearStream id=\"main\"/>\"", lines);
+    }
+
+    [AvaloniaFact]
+    public void The_script_list_from_Lich_is_passed_on()
+    {
+        string? list = null;
+        var reader = new GameStreamReader(new GameState());
+        reader.ScriptListRead += text => list = text;
+        reader.Feed("<lichScripts v=\"1\" char=\"%3B\" list=\"bigshot:0,go2:1\"/>\n");
+        Assert.Equal("bigshot:0,go2:1", list);
+    }
+}

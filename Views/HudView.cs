@@ -692,7 +692,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         _roomTitle.Text = RoomName();
         _roomNumber.Text = RoomNumber();
         ToolTip.SetTip(_roomNumber, _game.RoomId.Length > 0 ? "Lich's room number, and the game's own with a u in front" : null);
-        if (_game.RoomId.Length > 0 && _maps is not { Rooms.Count: > 0 })
+        if (_game.RoomId.Length > 0 && _maps is not { IsCurrent: true })
         {
             _ = LearnRoomNumbersAsync();
         }

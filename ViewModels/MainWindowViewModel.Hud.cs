@@ -222,6 +222,7 @@ public sealed partial class MainWindowViewModel
         _reader.PromptSeen += OnPrompt;
         _reader.PageRequested += OpenPage;
         _reader.ScriptListRead += OnScriptList;
+        _reader.GameNamed += LichMapStore.Use;
         Battle = new BattleReader(Game) { FindMember = name => GroupMembers.FirstOrDefault(member => member.Name.Equals(name, StringComparison.OrdinalIgnoreCase))?.Id };
         _reader.CreatureRead += Battle.OnHealth;
         Game.Changed += OnExperience;

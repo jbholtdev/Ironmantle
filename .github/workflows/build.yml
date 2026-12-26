@@ -1,0 +1,50 @@
+# Tests every change and builds the installer, to download from the run's page.
+# The installer is for trying out. Releases are still made by hand with installer/release.ps1.
+name: Build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      # Without the artwork: it is 1.6 GB, and neither the tests nor the installer need it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test
+        run: dotnet test tests/Ironmantle.Tests -c Release --nologo
+
+      - name: Look for packages with known security holes
+        shell: pwsh
+        run: |
+          $found = dotnet list Ironmantle.csproj package --vulnerable --include-transitive --format json | ConvertFrom-Json
+          $bad = $found.projects.frameworks | ForEach-Object { @($_.topLevelPackages) + @($_.transitivePackages) } | Where-Object { $_.vulnerabilities }
+          $bad | ForEach-Object { Write-Host "::error::$($_.id) $($_.resolvedVersion): $($_.vulnerabilities.advisoryurl -join ', ')" }
+          if ($bad) { exit 1 }
+
+      - name: Build the installer
+        run: dotnet build installer -c Release -v quiet --nologo
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer
+          path: installer/bin/Release/*.msi
+          if-no-files-found: error
+          retention-days: 14
