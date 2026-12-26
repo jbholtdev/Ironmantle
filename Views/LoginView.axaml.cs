@@ -1,11 +1,9 @@
 using System;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Ironmantle.Controls;
@@ -28,15 +26,6 @@ public partial class LoginView : UserControl
         if (await FilePick.OpenAsync(this, "Find Lich", "Lich", "lich.rbw") is { } file && DataContext is MainWindowViewModel viewModel)
         {
             viewModel.UseLich(file);
-        }
-    }
-
-    private void Groups_OnKeyDown(object? sender, KeyEventArgs e)
-    {
-        if (e.Key == Key.Enter && sender is TextBox box)
-        {
-            box.FindLogicalAncestorOfType<Popup>()?.Close();
-            e.Handled = true;
         }
     }
 
