@@ -90,6 +90,7 @@ public sealed class HudDock : Grid
     private Point _dragStart;
     private bool _dragMoved;
     private Drop? _drop;
+    private Control? _typing;
 
     public HudDock(Dictionary<string, HudPanel> panels, DockLayout layout, Control footer, Action changed)
     {
@@ -99,6 +100,12 @@ public sealed class HudDock : Grid
         _changed = changed;
         _overlay.Children.Add(_dropMark);
         Background = HudTheme.Ground;
+
+        // The command box is in the footer. It never leaves the window, so building docks can't disturb the typing.
+        RowDefinitions = new RowDefinitions("*,Auto");
+        Grid.SetRow(_footer, 1);
+        Children.Add(_footer);
+        AddHandler(GotFocusEvent, (_, e) => _typing = e.Source as Control, handledEventsToo: true);
         AttachedToVisualTree += (_, _) => RestoreWindows();
         Rebuild();
     }
@@ -107,6 +114,22 @@ public sealed class HudDock : Grid
     private sealed record Drop(string Zone, int At, bool Join, Rect Mark, int Side = 0);
 
     public DockLayout Layout => _layout;
+
+    /// <summary>A panel in its own window was moved or resized.</summary>
+    public Action? WindowMoved { get; set; }
+
+    /// <summary>
+    /// Docks built while another window was in front lose the place you were typing. Puts you back there, unless
+    /// something else has the keyboard.
+    /// </summary>
+    public void TypeAgain()
+    {
+        if (TopLevel.GetTopLevel(this) is { } window && window.FocusManager?.GetFocusedElement() is null or TopLevel &&
+            _typing is not null && ReferenceEquals(TopLevel.GetTopLevel(_typing), window))
+        {
+            _typing.Focus();
+        }
+    }
 
     public void SetLayout(DockLayout layout)
     {
@@ -373,6 +396,7 @@ public sealed class HudDock : Grid
 
     public void Rebuild()
     {
+        using var focus = new KeptFocus(this);
         using var hold = new Held(_panels.Values);
         foreach (var panel in _panels.Values)
         {
@@ -382,12 +406,7 @@ public sealed class HudDock : Grid
             }
         }
 
-        if (_footer.Parent is Panel old)
-        {
-            old.Children.Remove(_footer);
-        }
-
-        Children.Clear();
+        Children.RemoveAll(Children.Where(child => child != _footer).ToList());
         ColumnDefinitions.Clear();
         _zones.Clear();
         _tabLabels.Clear();
@@ -400,11 +419,8 @@ public sealed class HudDock : Grid
             AddColumn(SideSplitter(left: true), new GridLength(Splitter));
         }
 
-        var center = new Grid { RowDefinitions = new RowDefinitions("*,Auto") };
-        center.Children.Add(BuildZone("center", _layout.Center));
-        Grid.SetRow(_footer, 1);
-        center.Children.Add(_footer);
-        AddColumn(center, GridLength.Star);
+        AddColumn(BuildZone("center", _layout.Center), GridLength.Star, rows: 1);
+        Grid.SetColumn(_footer, ColumnDefinitions.Count - 1);
         if (right)
         {
             AddColumn(SideSplitter(left: false), new GridLength(Splitter));
@@ -423,11 +439,13 @@ public sealed class HudDock : Grid
 
         Children.Add(_parked);
         Grid.SetColumnSpan(_overlay, ColumnDefinitions.Count);
+        Grid.SetRowSpan(_overlay, 2);
         Children.Add(_overlay);
     }
 
-    private void AddColumn(Control view, GridLength width)
+    private void AddColumn(Control view, GridLength width, int rows = 2)
     {
+        Grid.SetRowSpan(view, rows);
         ColumnDefinitions.Add(new ColumnDefinition(width));
         Grid.SetColumn(view, ColumnDefinitions.Count - 1);
         Children.Add(view);
@@ -1147,6 +1165,22 @@ public sealed class HudDock : Grid
         };
         _windows[panel.Id] = window;
         window.Show(owner);
+        window.PositionChanged += (_, _) => Moved();
+        window.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == TopLevel.ClientSizeProperty)
+            {
+                Moved();
+            }
+        };
+
+        void Moved()
+        {
+            if (_windows.GetValueOrDefault(panel.Id) == window && RememberBounds(panel.Id, window))
+            {
+                WindowMoved?.Invoke();
+            }
+        }
     }
 
     private DockPanel WithDockButton(HudPanel panel, Control body)
@@ -1165,12 +1199,17 @@ public sealed class HudDock : Grid
         return new DockPanel { Children = { strip, body } };
     }
 
-    private void RememberBounds(string id, Window window)
+    /// <summary>False if it is where it was, or minimized to nowhere.</summary>
+    private bool RememberBounds(string id, Window window)
     {
-        if (_layout.Floating.TryGetValue(id, out var bounds))
+        var now = (window.Position.X, window.Position.Y, window.ClientSize.Width, window.ClientSize.Height);
+        if (window.WindowState != WindowState.Normal || !_layout.Floating.TryGetValue(id, out var bounds) || (bounds.X, bounds.Y, bounds.Width, bounds.Height) == now)
         {
-            (bounds.X, bounds.Y, bounds.Width, bounds.Height) = (window.Position.X, window.Position.Y, window.ClientSize.Width, window.ClientSize.Height);
+            return false;
         }
+
+        (bounds.X, bounds.Y, bounds.Width, bounds.Height) = now;
+        return true;
     }
 }
 

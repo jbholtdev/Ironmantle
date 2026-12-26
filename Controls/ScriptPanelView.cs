@@ -102,6 +102,7 @@ public sealed class ScriptPanelView : UserControl
     /// <summary>Puts controls of the same line side by side, in equal widths.</summary>
     private void Arrange()
     {
+        using var focus = new KeptFocus(this);
         foreach (var row in _stack.Children.OfType<Grid>())
         {
             row.Children.Clear();
@@ -177,8 +178,20 @@ public sealed class ScriptPanelView : UserControl
             case "field":
                 var field = new TextBox { Classes = { "form-field" }, MaxLength = 1000 };
                 var last = string.Empty;
-                field.GotFocus += (_, _) => last = field.Text ?? string.Empty;
-                field.LostFocus += (_, _) => Finish(always: false);
+                field.GotFocus += (_, _) =>
+                {
+                    if (!KeptFocus.IsMoving)
+                    {
+                        last = field.Text ?? string.Empty;
+                    }
+                };
+                field.LostFocus += (_, _) =>
+                {
+                    if (!KeptFocus.IsMoving)
+                    {
+                        Finish(always: false);
+                    }
+                };
                 field.KeyDown += (_, e) =>
                 {
                     if (e.Key == Key.Enter)

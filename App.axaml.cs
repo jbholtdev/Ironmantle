@@ -26,11 +26,11 @@ public partial class App : Application
             DisableAvaloniaDataAnnotationValidation();
             ArtLibrary.BringOwnFiles();
             AppUpdates.RemoveUsedInstallers();
-            var window = new MainWindow
-            {
-                DataContext = new MainWindowViewModel(Program.StartupArguments),
-            };
+            var viewModel = new MainWindowViewModel(Program.StartupArguments);
+            var window = new MainWindow { DataContext = viewModel };
             desktop.MainWindow = window;
+            ErrorLog.Reported += viewModel.NoteError;
+            ErrorLog.Start();
             window.Opened += (_, _) => window.Hud?.WatchForUpdates();
         }
 

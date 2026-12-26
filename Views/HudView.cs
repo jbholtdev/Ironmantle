@@ -64,7 +64,7 @@ public sealed partial class HudView : Grid, ILinkClicks
             TextTrimming = TextTrimming.CharacterEllipsis
         };
         _panelsButton = HudTheme.FlatButton(string.Empty, TogglePicker, "hud-plate");
-        _dock = new HudDock(_panels, vm.Hud.Layout, BuildFooter(), OnLayoutChanged);
+        _dock = new HudDock(_panels, vm.Hud.Layout, BuildFooter(), OnLayoutChanged) { WindowMoved = vm.QueueHudSave };
         Grid.SetRow(_dock, 1);
         Children.Add(BuildHeader());
         Children.Add(_dock);

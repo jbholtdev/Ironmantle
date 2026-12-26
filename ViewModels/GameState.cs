@@ -239,8 +239,9 @@ public sealed class GameState
         Touch(HudTopic.Foes);
     }
 
+    // A day either way is plenty, and a nonsense time must not be an error.
     private DateTime ToLocal(long serverSeconds) =>
-        DateTime.UtcNow.AddSeconds(serverSeconds - (UnixNow() + (_serverOffset ?? 0)));
+        DateTime.UtcNow.AddSeconds(Math.Clamp(serverSeconds - (UnixNow() + (_serverOffset ?? 0)), -86400, 86400));
 
     private static double UnixNow() => (DateTime.UtcNow - DateTime.UnixEpoch).TotalSeconds;
 }

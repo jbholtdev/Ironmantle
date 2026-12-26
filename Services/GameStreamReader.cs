@@ -366,6 +366,7 @@ public sealed partial class GameStreamReader(GameState state)
                 else
                 {
                     EmitLine();
+                    CloseEverything();
                     if (long.TryParse(Attr("time"), out var time))
                     {
                         state.SyncClock(time);
@@ -676,6 +677,15 @@ public sealed partial class GameStreamReader(GameState state)
         _captured.Clear();
     }
 
+    // Nothing the game sends goes on past a prompt. Something never closed, as Cry For Help leaves its window,
+    // would swallow all that follows.
+    private void CloseEverything()
+    {
+        _streams.Clear();
+        _component = _dialog = _boxText = null;
+        _openDialog = string.Empty;
+    }
+
     private void EndPrompt()
     {
         var text = _captured.ToString().Trim();
@@ -969,7 +979,7 @@ public sealed partial class GameStreamReader(GameState state)
         var seconds = 0d;
         if (TimeRegex().Match(time) is { Success: true } match)
         {
-            seconds = (int.Parse(match.Groups[1].Value) * 3600) + (int.Parse(match.Groups[2].Value) * 60) + int.Parse(match.Groups[3].Value);
+            seconds = (int.Parse(match.Groups[1].Value) * 3600d) + (int.Parse(match.Groups[2].Value) * 60d) + int.Parse(match.Groups[3].Value);
             ends = DateTime.UtcNow.AddSeconds(seconds);
         }
 
@@ -1049,7 +1059,7 @@ public sealed partial class GameStreamReader(GameState state)
     [GeneratedRegex(@"\s*\(\d+%\)")]
     private static partial Regex PercentRegex();
 
-    [GeneratedRegex(@"^(\d+):(\d+):(\d+)$")]
+    [GeneratedRegex(@"^(\d{1,6}):(\d{1,6}):(\d{1,6})$")]
     private static partial Regex TimeRegex();
 
     [GeneratedRegex("obvious signs of someone hiding", RegexOptions.IgnoreCase)]
