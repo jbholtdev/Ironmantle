@@ -19,12 +19,17 @@
                                    FontSize="12" />
                     </StackPanel>
 
-                    <TextBlock Grid.Column="1"
-                               Text="{Binding ActionText}"
-                               Classes="mono"
-                               Foreground="#D9DFE7"
-                               TextWrapping="Wrap"
-                               VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding ActionText}"
+                                   Classes="mono"
+                                   Foreground="#D9DFE7"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding Note}"
+                                   IsVisible="{Binding HasNote}"
+                                   Foreground="#D3AB58"
+                                   FontSize="12"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
 
                     <Border Grid.Column="2"
                             Classes="login-badge"
@@ -139,12 +144,12 @@
                         <views:AliasesPage IsVisible="{Binding IsAliasesSectionVisible}" />
 
                         <Grid IsVisible="{Binding IsKeyBindingsSectionVisible}"
-                              RowDefinitions="Auto,Auto,*,Auto"
+                              RowDefinitions="Auto,Auto,Auto,*,Auto"
                               RowSpacing="18">
                             <StackPanel Spacing="6">
                                 <TextBlock Text="Key Bindings"
                                            Classes="title" />
-                                <TextBlock Text="Choose a binding set, review active mappings, and add new hotkeys by pressing the actual combo you want."
+                                <TextBlock Text="Global keys work for every character. A character's own key is used instead of a Global one. Ctrl or Shift and a click picks several, Ctrl+A picks all."
                                            Foreground="#A4A9B0"
                                            TextWrapping="Wrap" />
                             </StackPanel>
@@ -168,10 +173,25 @@
                                         Classes="login-danger"
                                         VerticalAlignment="Bottom"
                                         Content="Remove selected"
-                                        Command="{Binding RemoveSelectedKeyBindingCommand}" />
+                                        Command="{Binding RemoveSelectedKeyBindingCommand}"
+                                        CommandParameter="{Binding #KeyList.SelectedItems}" />
                             </Grid>
 
-                            <Grid Grid.Row="2" RowDefinitions="Auto,*" RowSpacing="10">
+                            <WrapPanel Grid.Row="2" Orientation="Horizontal">
+                                <Button Classes="login-secondary" Margin="0,0,8,0"
+                                        IsEnabled="{Binding CanMoveKeyBindings}"
+                                        Content="{Binding OtherKeyBindingSet, StringFormat='Move to {0}'}"
+                                        Command="{Binding MoveKeyBindingsCommand}"
+                                        CommandParameter="{Binding #KeyList.SelectedItems}" />
+                                <Button Classes="login-secondary" Margin="0,0,12,0"
+                                        IsEnabled="{Binding CanMoveKeyBindings}"
+                                        Content="{Binding OtherKeyBindingSet, StringFormat='Copy to {0}'}"
+                                        Command="{Binding CopyKeyBindingsCommand}"
+                                        CommandParameter="{Binding #KeyList.SelectedItems}" />
+                                <TextBlock Text="{Binding KeyBindingNote}" Foreground="#F6E3B4" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            </WrapPanel>
+
+                            <Grid Grid.Row="3" RowDefinitions="Auto,*" RowSpacing="10">
                                 <Grid ColumnDefinitions="190,*,Auto" ColumnSpacing="14" Margin="20,0,24,0">
                                     <TextBlock Text="Key"
                                                Classes="metric-label" />
@@ -185,12 +205,14 @@
                                 </Grid>
 
                                 <ListBox Grid.Row="1"
+                                         x:Name="KeyList"
                                          Classes="login-list"
+                                         SelectionMode="Multiple"
                                          ItemsSource="{Binding VisibleKeyBindings}"
                                          SelectedItem="{Binding SelectedHotkeyBinding, Mode=TwoWay}" />
                             </Grid>
 
-                            <Border Grid.Row="3" Classes="profile-card" Background="#0D1116">
+                            <Border Grid.Row="4" Classes="profile-card" Background="#0D1116">
                                 <StackPanel Spacing="8">
                                     <TextBlock Text="Macro example"
                                                Foreground="#F6E3B4"

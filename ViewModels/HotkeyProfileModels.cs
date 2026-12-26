@@ -43,6 +43,11 @@ public sealed class HotkeyBindingViewModel : ViewModelBase
         set => SetProperty(ref _actionText, value);
     }
 
+    /// <summary>Set when the list is drawn: what the other set does with this key, if anything.</summary>
+    public string Note { get; set; } = string.Empty;
+
+    public bool HasNote => Note.Length > 0;
+
     public bool Matches(Key key, KeyModifiers modifiers)
     {
         return Key == key &&
