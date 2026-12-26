@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -48,7 +49,7 @@ public sealed partial class MainWindowViewModel
 
     public IRelayCommand ShowLoginCommand { get; private set; } = null!;
 
-    public IRelayCommand RemoveSelectedKeyBindingCommand { get; private set; } = null!;
+    public IRelayCommand<IList?> RemoveSelectedKeyBindingCommand { get; private set; } = null!;
 
     public IRelayCommand SavePendingKeyBindingCommand { get; private set; } = null!;
 
@@ -75,6 +76,8 @@ public sealed partial class MainWindowViewModel
         {
             if (SetProperty(ref _selectedKeyBindingSet, value))
             {
+                KeyBindingNote = string.Empty;
+                OnPropertyChanged(nameof(OtherKeyBindingSet));
                 RefreshVisibleKeyBindings();
             }
         }
@@ -130,14 +133,13 @@ public sealed partial class MainWindowViewModel
         CloseProfileOverlayCommand = new RelayCommand(CloseProfileOverlay);
         CloseLoginOverlayCommand = new RelayCommand(CloseLoginOverlay);
         ShowLoginCommand = new RelayCommand(() => IsLoginOverlayVisible = true);
-        RemoveSelectedKeyBindingCommand = new RelayCommand(RemoveSelectedKeyBinding);
+        RemoveSelectedKeyBindingCommand = new RelayCommand<IList?>(RemoveSelectedKeyBinding);
         SavePendingKeyBindingCommand = new RelayCommand(SavePendingKeyBinding);
         CancelPendingKeyBindingCommand = new RelayCommand(CancelPendingKeyBinding);
         ShowHelpPlaceholderCommand = new RelayCommand(ShowHelpPlaceholder);
 
-        AddDefaultKeyBindings();
-        LoadPersistedHotkeyBindings();
-        RefreshVisibleKeyBindings();
+        InitializeKeyBindingSets();
+        RefreshKeyBindings();
         InitializeScripts();
         InitializeNewScript();
         InitializeHighlights();
@@ -155,6 +157,12 @@ public sealed partial class MainWindowViewModel
         {
             IsAddingScript = false;
             LoadScripts();
+        }
+        else if (section == ProfileSection.KeyBindings)
+        {
+            KeyBindingNote = string.Empty;
+            RefreshKeyBindings();
+            RefreshVisibleKeyBindings();
         }
         else if (section == ProfileSection.Aliases)
         {
@@ -298,25 +306,21 @@ public sealed partial class MainWindowViewModel
             return;
         }
 
-        _allKeyBindings.RemoveAll(binding =>
-            binding.BindingSet.Equals(SelectedKeyBindingSet, StringComparison.OrdinalIgnoreCase) &&
-            binding.Matches(_pendingHotkeyKey, _pendingHotkeyModifiers));
-
         var binding = new HotkeyBindingViewModel(
             SelectedKeyBindingSet,
             _pendingHotkeyKey,
             _pendingHotkeyModifiers,
-            PendingHotkeyActionText.Trim());
+            // A space at the end is kept: "second " is there to be typed after.
+            PendingHotkeyActionText.TrimStart().TrimEnd('\r', '\n'));
 
-        _allKeyBindings.Add(binding);
-        PersistHotkeyBindings();
-        RefreshVisibleKeyBindings();
-        SelectedHotkeyBinding = VisibleKeyBindings.FirstOrDefault(item => ReferenceEquals(item, binding));
+        if (!TryChangeBindings(() => PutBindings(SelectedKeyBindingSet, [binding])))
+        {
+            return;
+        }
+
+        SelectedHotkeyBinding = VisibleKeyBindings.FirstOrDefault(item => item.Matches(binding.Key, binding.Modifiers));
         IsKeyBindingEditorVisible = false;
-
-        var message = $"Saved {binding.GestureDisplay} for {SelectedKeyBindingSet.ToLowerInvariant()} bindings.";
-        AppendLines(StatusLines, PositiveBrush, message);
-        StatusLine = message;
+        SayKeys(PositiveBrush, $"Saved {binding.GestureDisplay} for {SelectedKeyBindingSet.ToLowerInvariant()} bindings.");
     }
 
     private void CancelPendingKeyBinding()
@@ -324,27 +328,25 @@ public sealed partial class MainWindowViewModel
         IsKeyBindingEditorVisible = false;
     }
 
-    private void RemoveSelectedKeyBinding()
+    private void RemoveSelectedKeyBinding(IList? rows)
     {
-        if (SelectedHotkeyBinding is null)
+        var picked = Picked(rows, SelectedHotkeyBinding);
+        if (picked.Count == 0)
         {
-            AppendLines(StatusLines, WarningBrush, "Select a keybinding to remove.");
-            StatusLine = "Select a keybinding to remove.";
+            SayKeys(WarningBrush, "Select a keybinding to remove.");
             return;
         }
 
-        _allKeyBindings.Remove(SelectedHotkeyBinding);
-        PersistHotkeyBindings();
-        var removedGesture = SelectedHotkeyBinding.GestureDisplay;
-        RefreshVisibleKeyBindings();
-
-        var message = $"Removed {removedGesture} from {SelectedKeyBindingSet.ToLowerInvariant()} bindings.";
-        AppendLines(StatusLines, PositiveBrush, message);
-        StatusLine = message;
+        if (TryChangeBindings(() => ChangeBindingSet(SelectedKeyBindingSet, bindings => bindings.RemoveAll(binding => picked.Exists(gone => gone.Matches(binding.Key, binding.Modifiers))))))
+        {
+            SayKeys(PositiveBrush, $"Removed {(picked.Count == 1 ? picked[0].GestureDisplay : Keys(picked.Count))} from {SelectedKeyBindingSet.ToLowerInvariant()} bindings.");
+        }
     }
 
     private HotkeyBindingViewModel? ResolveBinding(Key key, KeyModifiers modifiers)
     {
+        // Another window may have changed them.
+        RefreshKeyBindings();
         return _allKeyBindings
             .Where(binding =>
                 binding.BindingSet.Equals("Character", StringComparison.OrdinalIgnoreCase) ||
@@ -372,6 +374,7 @@ public sealed partial class MainWindowViewModel
                         working = string.Empty;
                         insertionIndex = 0;
                         cursorIndex = -1;
+                        _historyAt = 0;
                         break;
 
                     case 'r':
@@ -413,127 +416,30 @@ public sealed partial class MainWindowViewModel
         return new HotkeyExecutionResult(working, cursorIndex >= 0 ? cursorIndex : insertionIndex);
     }
 
-    private void AddDefaultKeyBindings()
-    {
-        _allKeyBindings.Add(new HotkeyBindingViewModel("Global", Key.NumPad7, KeyModifiers.None, "[NW]", isBuiltIn: true));
-        _allKeyBindings.Add(new HotkeyBindingViewModel("Global", Key.NumPad8, KeyModifiers.None, "[N]", isBuiltIn: true));
-        _allKeyBindings.Add(new HotkeyBindingViewModel("Global", Key.NumPad9, KeyModifiers.None, "[NE]", isBuiltIn: true));
-        _allKeyBindings.Add(new HotkeyBindingViewModel("Global", Key.NumPad4, KeyModifiers.None, "[W]", isBuiltIn: true));
-        _allKeyBindings.Add(new HotkeyBindingViewModel("Global", Key.NumPad5, KeyModifiers.None, "[OUT]", isBuiltIn: true));
-        _allKeyBindings.Add(new HotkeyBindingViewModel("Global", Key.NumPad6, KeyModifiers.None, "[E]", isBuiltIn: true));
-        _allKeyBindings.Add(new HotkeyBindingViewModel("Global", Key.NumPad1, KeyModifiers.None, "[SW]", isBuiltIn: true));
-        _allKeyBindings.Add(new HotkeyBindingViewModel("Global", Key.NumPad2, KeyModifiers.None, "[S]", isBuiltIn: true));
-        _allKeyBindings.Add(new HotkeyBindingViewModel("Global", Key.NumPad3, KeyModifiers.None, "[SE]", isBuiltIn: true));
-        _allKeyBindings.Add(new HotkeyBindingViewModel("Global", Key.NumPad0, KeyModifiers.None, "[DOWN]", isBuiltIn: true));
-        _allKeyBindings.Add(new HotkeyBindingViewModel("Global", Key.Decimal, KeyModifiers.None, "[UP]", isBuiltIn: true));
-    }
+    private static List<HotkeyBindingViewModel> DefaultKeyBindings() =>
+    [
+        new HotkeyBindingViewModel(GlobalSet, Key.NumPad7, KeyModifiers.None, "[NW]", isBuiltIn: true),
+        new HotkeyBindingViewModel(GlobalSet, Key.NumPad8, KeyModifiers.None, "[N]", isBuiltIn: true),
+        new HotkeyBindingViewModel(GlobalSet, Key.NumPad9, KeyModifiers.None, "[NE]", isBuiltIn: true),
+        new HotkeyBindingViewModel(GlobalSet, Key.NumPad4, KeyModifiers.None, "[W]", isBuiltIn: true),
+        new HotkeyBindingViewModel(GlobalSet, Key.NumPad5, KeyModifiers.None, "[OUT]", isBuiltIn: true),
+        new HotkeyBindingViewModel(GlobalSet, Key.NumPad6, KeyModifiers.None, "[E]", isBuiltIn: true),
+        new HotkeyBindingViewModel(GlobalSet, Key.NumPad1, KeyModifiers.None, "[SW]", isBuiltIn: true),
+        new HotkeyBindingViewModel(GlobalSet, Key.NumPad2, KeyModifiers.None, "[S]", isBuiltIn: true),
+        new HotkeyBindingViewModel(GlobalSet, Key.NumPad3, KeyModifiers.None, "[SE]", isBuiltIn: true),
+        new HotkeyBindingViewModel(GlobalSet, Key.NumPad0, KeyModifiers.None, "[DOWN]", isBuiltIn: true),
+        new HotkeyBindingViewModel(GlobalSet, Key.Decimal, KeyModifiers.None, "[UP]", isBuiltIn: true)
+    ];
 
     /// <summary>Adds bindings to a set. A key that is already bound there takes the new action.</summary>
-    private void PutBindings(string bindingSet, IReadOnlyCollection<HotkeyBindingViewModel> bindings)
+    private void PutBindings(string bindingSet, IReadOnlyCollection<HotkeyBindingViewModel> added) => ChangeBindingSet(bindingSet, bindings =>
     {
-        foreach (var binding in bindings)
+        foreach (var binding in added)
         {
-            _allKeyBindings.RemoveAll(old => old.BindingSet == bindingSet && old.Matches(binding.Key, binding.Modifiers));
-            _allKeyBindings.Add(new HotkeyBindingViewModel(bindingSet, binding.Key, binding.Modifiers, binding.ActionText));
+            bindings.RemoveAll(old => old.Matches(binding.Key, binding.Modifiers));
+            bindings.Add(new HotkeyBindingViewModel(bindingSet, binding.Key, binding.Modifiers, binding.ActionText));
         }
-
-        PersistHotkeyBindings();
-        RefreshVisibleKeyBindings();
-    }
-
-    private void LoadPersistedHotkeyBindings()
-    {
-        LoadPersistedBindingSet("Global", GetGlobalHotkeyProfilePath());
-
-        // Or the last character's keys would follow you to one with none saved.
-        _allKeyBindings.RemoveAll(binding => binding.BindingSet == "Character");
-        var characterPath = GetCharacterHotkeyProfilePath();
-        if (!string.IsNullOrWhiteSpace(characterPath))
-        {
-            LoadPersistedBindingSet("Character", characterPath);
-        }
-    }
-
-    private void LoadPersistedBindingSet(string bindingSet, string path)
-    {
-        if (!File.Exists(path))
-        {
-            return;
-        }
-
-        try
-        {
-            var json = File.ReadAllText(path);
-            var persisted = JsonSerializer.Deserialize<List<PersistedHotkeyBinding>>(json, HotkeyJsonOptions);
-            if (persisted is null)
-            {
-                return;
-            }
-
-            _allKeyBindings.RemoveAll(binding => binding.BindingSet.Equals(bindingSet, StringComparison.OrdinalIgnoreCase));
-            foreach (var binding in persisted)
-            {
-                if (!Enum.TryParse<Key>(binding.Key, ignoreCase: true, out var key))
-                {
-                    continue;
-                }
-
-                if (!Enum.TryParse<KeyModifiers>(binding.Modifiers, ignoreCase: true, out var modifiers))
-                {
-                    modifiers = KeyModifiers.None;
-                }
-
-                _allKeyBindings.Add(new HotkeyBindingViewModel(bindingSet, key, modifiers, binding.ActionText, binding.IsBuiltIn));
-            }
-        }
-        catch (Exception ex)
-        {
-            AppendLines(StatusLines, WarningBrush, $"Unable to load {bindingSet.ToLowerInvariant()} hotkeys: {ex.Message}");
-        }
-    }
-
-    private void PersistHotkeyBindings()
-    {
-        PersistBindingSet("Global", GetGlobalHotkeyProfilePath());
-
-        var characterPath = GetCharacterHotkeyProfilePath();
-        if (!string.IsNullOrWhiteSpace(characterPath))
-        {
-            PersistBindingSet("Character", characterPath);
-        }
-    }
-
-    private void PersistBindingSet(string bindingSet, string path)
-    {
-        var bindings = _allKeyBindings
-            .Where(binding => binding.BindingSet.Equals(bindingSet, StringComparison.OrdinalIgnoreCase))
-            .OrderBy(binding => binding.GestureDisplay, StringComparer.OrdinalIgnoreCase)
-            .Select(binding => new PersistedHotkeyBinding(
-                binding.Key.ToString(),
-                binding.Modifiers.ToString(),
-                binding.ActionText,
-                binding.IsBuiltIn))
-            .ToList();
-
-        var directory = Path.GetDirectoryName(path);
-        if (!string.IsNullOrWhiteSpace(directory))
-        {
-            Directory.CreateDirectory(directory);
-        }
-
-        if (bindings.Count == 0)
-        {
-            if (File.Exists(path))
-            {
-                File.Delete(path);
-            }
-
-            return;
-        }
-
-        var json = JsonSerializer.Serialize(bindings, HotkeyJsonOptions);
-        File.WriteAllText(path, json);
-    }
+    });
 
     private string GetGlobalHotkeyProfilePath()
     {
@@ -609,6 +515,7 @@ public sealed partial class MainWindowViewModel
                      .Where(item => item.BindingSet.Equals(SelectedKeyBindingSet, StringComparison.OrdinalIgnoreCase))
                      .OrderBy(item => item.GestureDisplay, StringComparer.OrdinalIgnoreCase))
         {
+            binding.Note = NoteFor(binding);
             VisibleKeyBindings.Add(binding);
         }
 

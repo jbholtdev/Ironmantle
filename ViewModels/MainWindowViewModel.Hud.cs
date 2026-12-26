@@ -173,8 +173,9 @@ public sealed partial class MainWindowViewModel
         CharacterName = character;
         Hud = HudSettings.Load(character);
         StopTypedScript();
-        LoadPersistedHotkeyBindings();
-        RefreshVisibleKeyBindings();
+        RefreshKeyBindings();
+        OnPropertyChanged(nameof(CanMoveKeyBindings));
+        OnPropertyChanged(nameof(OtherKeyBindingSet));
         ReloadHighlights();
         ReloadAliases();
         _listPending = false;

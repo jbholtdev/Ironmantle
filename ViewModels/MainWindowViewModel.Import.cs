@@ -123,9 +123,10 @@ public sealed partial class MainWindowViewModel
         ImportGroups.Add(new ImportGroupViewModel(
             "Hotkeys",
             "Keys that are already set are replaced",
-            _import.Macros.OrderByDescending(macro => macro.SetId == _import.ActiveMacroSet).Select(HotkeyItem),
+            _import.Macros.OrderByDescending(macro => macro.SetId == _import.ActiveMacroSet).Select(macro => HotkeyItem(macro, character)),
             character,
-            hasScopes: true));
+            hasScopes: false,
+            hasTargets: true));
         ShowImportGroup(ImportGroups[0]);
         OnPropertyChanged(nameof(HasImport));
         ImportNote = "Tick what you want. Your current settings stay unless something here replaces them.";
@@ -152,7 +153,7 @@ public sealed partial class MainWindowViewModel
         });
     }
 
-    private ImportItemViewModel HotkeyItem(WraythMacro macro)
+    private ImportItemViewModel HotkeyItem(WraythMacro macro, string? character)
     {
         var otherSet = macro.SetId != _import!.ActiveMacroSet;
         var title = otherSet ? $"{macro.Key}  (set {macro.SetId})" : macro.Key;
@@ -166,7 +167,12 @@ public sealed partial class MainWindowViewModel
             return new ImportItemViewModel(title, string.Empty, macro, macro.Action.Trim().Length == 0 ? "does nothing" : $"{macro.Action} is Wrayth only");
         }
 
-        return new ImportItemViewModel(title, action, new HotkeyBindingViewModel("Global", key, modifiers, action)) { IsSelected = !otherSet };
+        return new ImportItemViewModel(title, action, new HotkeyBindingViewModel(GlobalSet, key, modifiers, action))
+        {
+            IsSelected = !otherSet,
+            HasTargets = true,
+            Character = character
+        };
     }
 
     private void RunImport()
@@ -177,13 +183,24 @@ public sealed partial class MainWindowViewModel
         }
 
         var (highlights, scripts, hotkeys) = (ImportGroups[0], ImportGroups[1], ImportGroups[2]);
-        foreach (var group in new[] { highlights, hotkeys })
+        if (highlights.Selected.Any() && !highlights.ToAll && !highlights.ToCharacter)
         {
-            if (group.Selected.Any() && !group.ToAll && !group.ToCharacter)
-            {
-                ImportNote = $"{group.Name}: tick \"All characters\" or \"{group.CharacterLabel}\" first.";
-                return;
-            }
+            ImportNote = $"{highlights.Name}: tick \"All characters\" or \"{highlights.CharacterLabel}\" first.";
+            return;
+        }
+
+        // The file does not say which keys are for everybody, so nothing is guessed.
+        if (hotkeys.Undecided > 0)
+        {
+            ShowImportGroup(hotkeys);
+            ImportNote = $"Hotkeys: {hotkeys.About}. Use the buttons beside each key, or filter the list and use the ones above it.";
+            return;
+        }
+
+        if (hotkeys.Selected.Any(item => item.IsForCharacter) && hotkeys.Character != GetHotkeyCharacterScope())
+        {
+            ImportNote = "The character has changed since this file was read. Read it again.";
+            return;
         }
 
         try
@@ -207,11 +224,13 @@ public sealed partial class MainWindowViewModel
 
             ImportVariables(texts);
 
-            var keys = hotkeys.Selected.Select(item => (HotkeyBindingViewModel)item.Payload).ToList();
-            foreach (var character in Scopes(hotkeys))
+            var keys = hotkeys.Selected.ToList();
+            foreach (var set in keys.GroupBy(item => item.Target!))
             {
-                PutBindings(character is null ? "Global" : "Character", keys);
+                PutBindings(set.Key, set.Select(item => (HotkeyBindingViewModel)item.Payload).ToList());
             }
+
+            RefreshVisibleKeyBindings();
 
             ReloadHighlights();
             LoadScripts();

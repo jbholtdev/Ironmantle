@@ -739,9 +739,18 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
     private int _historyAt;
     private string _draft = string.Empty;
 
-    /// <summary>Puts an earlier (-1) or later (1) typed command back in the command box.</summary>
+    /// <summary>
+    /// Puts an earlier (-1) or later (1) typed command back in the command box. Going later than the line you were
+    /// typing clears the box.
+    /// </summary>
     public void RecallCommand(int direction)
     {
+        if (_historyAt == 0 && direction > 0)
+        {
+            CommandText = string.Empty;
+            return;
+        }
+
         if (_historyAt == 0)
         {
             _draft = CommandText;

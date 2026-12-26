@@ -18,6 +18,9 @@ public partial class MainWindow : Window
         DataContextChanged += (_, _) => AttachHud();
         AddHandler(KeyDownEvent, Window_OnKeyDown, RoutingStrategies.Tunnel);
 
+        // Another window may have changed the shared keys since you were last here.
+        Activated += (_, _) => (DataContext as MainWindowViewModel)?.RefreshKeyBindings();
+
         // Typing anywhere in the game goes to the command line.
         AddHandler(TextInputEvent, Window_OnTextInput, RoutingStrategies.Tunnel);
     }

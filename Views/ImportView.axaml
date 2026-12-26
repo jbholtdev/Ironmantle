@@ -42,12 +42,17 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
-                    <Panel Grid.Row="3" IsVisible="{Binding HasImport}"><Grid RowDefinitions="Auto,*" RowSpacing="6" DataContext="{Binding OpenImportGroup}">
+                    <Panel Grid.Row="3" IsVisible="{Binding HasImport}"><Grid RowDefinitions="Auto,Auto,*" RowSpacing="6" DataContext="{Binding OpenImportGroup}">
                         <TextBox x:DataType="vm:ImportGroupViewModel" Watermark="Filter this list" Text="{Binding Filter}" />
-                        <ListBox Grid.Row="1" x:DataType="vm:ImportGroupViewModel" Classes="rows" ItemsSource="{Binding Shown}">
+                        <StackPanel Grid.Row="1" x:DataType="vm:ImportGroupViewModel" Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasTargets}">
+                            <TextBlock Text="{Binding ShownLabel}" Foreground="#F6E3B4" VerticalAlignment="Center" />
+                            <Button Classes="hud-choice" Content="Global" Command="{Binding SendShownToCommand}" CommandParameter="Global" />
+                            <Button Classes="hud-choice" Content="{Binding Character}" IsVisible="{Binding HasCharacterTarget}" Command="{Binding SendShownToCommand}" CommandParameter="Character" />
+                        </StackPanel>
+                        <ListBox Grid.Row="2" x:DataType="vm:ImportGroupViewModel" Classes="rows" ItemsSource="{Binding Shown}">
                             <ListBox.ItemTemplate>
                                 <DataTemplate x:DataType="vm:ImportItemViewModel">
-                                    <CheckBox IsChecked="{Binding IsSelected}" IsEnabled="{Binding CanImport}" MinHeight="0" Padding="8,0,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10"><CheckBox IsChecked="{Binding IsSelected}" IsEnabled="{Binding CanImport}" MinHeight="0" Padding="8,0,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                             <TextBlock Text="{Binding Title}"
                                                        Foreground="{Binding Foreground}"
@@ -57,6 +62,11 @@
                                             <TextBlock Grid.Column="1" Text="{Binding Details}" Foreground="#95A0AF" MaxWidth="380" TextTrimming="CharacterEllipsis" />
                                         </Grid>
                                     </CheckBox>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" IsVisible="{Binding HasTargets}">
+                                            <Button Classes="hud-choice" Classes.on="{Binding IsForGlobal}" Height="22" Content="Global" Command="{Binding SendToCommand}" CommandParameter="Global" />
+                                            <Button Classes="hud-choice" Classes.on="{Binding IsForCharacter}" Height="22" Content="{Binding Character}" IsVisible="{Binding HasCharacterTarget}" Command="{Binding SendToCommand}" CommandParameter="Character" />
+                                        </StackPanel>
+                                    </Grid>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
