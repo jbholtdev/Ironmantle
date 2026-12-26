@@ -1,6 +1,6 @@
 # Creature art library
 
-Each of the 628 GemStone IV creature folders contains a brief and idle, attack and prone sprites.
+Each GemStone IV creature folder contains a brief and idle, attack and prone sprites.
 Ironmantle's Battlefield panel draws from this folder.
 
 ## Making art for a creature
@@ -56,6 +56,15 @@ The client checks `creatures/<id>/idle.png`, then any available family picture. 
 
 `name` is the full name without its article. The game may put a word in front ("a glittering barghest"), so match the
 end of the name. `noun` alone is not enough: many creatures share one.
+
+Battlefield uses a specific picture first, including for a seasoned or battle-scarred foe.
+For bandits it recognises the ten names in `BanditPatrol.lic` and the races in Lich's `gameobj-data.xml`.
+Halflings, half-elves and half-krolvin share pictures by race. Other bandits share the thief,
+brigand or original bandit picture by job.
+
+Grimswarm keep their own pictures even when their job is also a bandit name. When the exact
+job is missing, Battlefield looks for a caster, archer or fighter of the same race, then a
+skirmisher of that race, then the general Grimswarm picture.
 
 ## Files
 

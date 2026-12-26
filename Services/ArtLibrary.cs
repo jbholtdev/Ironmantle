@@ -214,7 +214,8 @@ public static partial class ArtLibrary
     /// </summary>
     public static CreatureEntry? FindCreature(string name)
     {
-        var rest = name.Trim().ToLowerInvariant();
+        name = name.Trim().ToLowerInvariant();
+        var rest = name;
         while (rest.Length > 0)
         {
             if (Index.Value.TryGetValue(rest, out var entry))
@@ -222,11 +223,71 @@ public static partial class ArtLibrary
                 return entry;
             }
 
+            // Keep the faction even when the job is shared with bandits, as in "Grimswarm orc marauder".
+            if (rest.StartsWith("grimswarm ", StringComparison.Ordinal))
+            {
+                return Grimswarm(rest);
+            }
+
             var space = rest.IndexOf(' ');
-            rest = space < 0 ? string.Empty : rest[(space + 1)..];
+            if (space < 0)
+            {
+                return rest == name ? Bandit("", rest) : null;
+            }
+
+            if (space == rest.LastIndexOf(' ') && Bandit(rest[..space], rest[(space + 1)..]) is { } bandit)
+            {
+                return bandit;
+            }
+
+            rest = rest[(space + 1)..];
         }
 
         return null;
+    }
+
+    // BanditPatrol's ten nouns, paired with Lich's bandit races so unrelated thieves and rogues keep their art.
+    private static CreatureEntry? Bandit(string race, string job)
+    {
+        var picture = job switch
+        {
+            "thief" or "rogue" or "mugger" or "robber" => "human thief",
+            "marauder" or "brigand" or "thug" => "human brigand",
+            "bandit" or "outlaw" or "highwayman" => "bandit",
+            _ => null
+        };
+        if (picture is null)
+        {
+            return null;
+        }
+
+        var look = race switch
+        {
+            "halfling" => "halfling highwayman",
+            "half-elven" => "half-elven highwayman",
+            "half-krolvin" => "half-krolvin marauder",
+            "" or "dwarven" or "elven" or "erithian" or "human" or "giantman" or "gnomish" => picture,
+            _ => null
+        };
+        return look is null ? null : Index.Value.GetValueOrDefault(look) ?? Index.Value.GetValueOrDefault("bandit");
+    }
+
+    private static CreatureEntry? Grimswarm(string name)
+    {
+        var words = name.Split(' ');
+        var race = words[1];
+        var job = words[^1] switch
+        {
+            "spellbinder" or "healer" or "empath" or "warlock" or "sorcerer" or "sorceress" or "elementalist"
+                or "mage" or "wizard" or "acolyte" or "battlemage" or "shaman" or "cleric" or "initiate"
+                or "dissembler" or "warmage" or "witch" or "adept" => race == "orc" ? "sorceress" : "shaman",
+            "sniper" or "archer" or "ranger" or "scout" or "hunter" or "huntmaster" or "huntmistress" =>
+                race == "orc" ? "archer" : "ranger",
+            _ => race switch { "troll" => "soldier", "orc" => "raider", _ => "skirmisher" }
+        };
+        return Index.Value.GetValueOrDefault($"grimswarm {race} {job}")
+            ?? Index.Value.GetValueOrDefault($"grimswarm {race} skirmisher")
+            ?? Index.Value.GetValueOrDefault("grimswarm");
     }
 
     public static Sprite CreatureSprite(string name, CreatureEntry? entry)

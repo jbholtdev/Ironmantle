@@ -21,5 +21,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Ironmantle.csproj" />
+    <None Include="..\..\Library\Creatures\creatures.json" Link="creatures.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

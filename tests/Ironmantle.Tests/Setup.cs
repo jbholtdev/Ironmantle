@@ -28,7 +28,10 @@ internal static class Setup
     {
         Environment.SetEnvironmentVariable("IRONMANTLE_DATA", Path.Combine(Home, "data"));
         Environment.SetEnvironmentVariable("IRONMANTLE_LICH", Folder("no-lich"));
-        Environment.SetEnvironmentVariable("IRONMANTLE_LIBRARY", Folder("library"));
+        // Only the name index is needed. The pictures themselves can stay in Git LFS.
+        var library = Folder("library");
+        Write(library, "Creatures/creatures.json", File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "creatures.json")));
+        Environment.SetEnvironmentVariable("IRONMANTLE_LIBRARY", library);
         Environment.SetEnvironmentVariable("IRONMANTLE_UPDATES", $"http://127.0.0.1:{UpdatePort}");
         Environment.SetEnvironmentVariable("IRONMANTLE_GROUP_PORT", FreePort().ToString());
         AppDomain.CurrentDomain.ProcessExit += (_, _) =>

@@ -1,0 +1,27 @@
+{
+  "id": "grimswarm_giant_shaman",
+  "name": "Grimswarm giant shaman",
+  "noun": "shaman",
+  "level": null,
+  "family": "Giant",
+  "body": "biped",
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "zones": [],
+  "terrain": [],
+  "body_is_a_guess": false,
+  "kinds": [
+    "living",
+    "grimswarm"
+  ],
+  "carries": [
+    "an amber-tipped staff",
+    "a fur mantle"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/Grimswarm"
+}
