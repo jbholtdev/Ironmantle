@@ -8,7 +8,7 @@ A Windows front end for GemStone IV, built to work with Lich and to make playing
 
 ## Build it
 
-You need Windows, the [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) and [Git LFS](https://git-lfs.com).
+You need Windows, the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and [Git LFS](https://git-lfs.com).
 
 The artwork is about 1.6 GB. To get the code without it:
 
