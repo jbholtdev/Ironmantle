@@ -7,10 +7,9 @@ Makes everything one release needs, in installer\bin\release-<version>:
 
   powershell -ExecutionPolicy Bypass -File installer\release.ps1
 
-1. Raise <Version> in Ironmantle.csproj first.
-2. Run this, then commit installer\art.json with the release: the next one is compared with it.
-3. Make a release at https://github.com/jbholtdev/IronmantlePublic/releases/new with the tag v<version> and
-   attach every file in the folder. Never delete an old release that still has packs: art.json points to them.
+GitHub runs this for every version tag (.github\workflows\build.yml) and compares with the art.json of the newest
+release. By hand it compares with installer\art.json. Never delete an old release that still has packs: art.json
+points to them.
 #>
 param(
     [string]$Library = (Join-Path $PSScriptRoot '..\Library'),
@@ -50,6 +49,21 @@ if (Test-Path -LiteralPath $Out) { Get-ChildItem -LiteralPath $Out -File | Where
 $sha = [Security.Cryptography.SHA256]::Create()
 function Get-Sum([IO.Stream]$stream) { [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '').ToLowerInvariant() }
 
+# Without the artwork downloaded, Git leaves a small note in place of each picture, with its checksum and size.
+function Read-Note([string]$path) {
+    if ($path -notlike '*.png' -or (Get-Item -LiteralPath $path).Length -gt 1KB) { return $null }
+    $note = [regex]::Match([IO.File]::ReadAllText($path), '^version https://git-lfs\S*\noid sha256:([0-9a-f]{64})\nsize (\d+)')
+    if ($note.Success) { $note.Groups[1].Value }
+}
+
+# Only new and changed pictures are needed for the packs.
+$fetch = @($names | Where-Object { $note = Read-Note (Join-Path $Library $_); $note -and (-not $known[$_] -or $known[$_].sha256 -ne $note) })
+for ($i = 0; $i -lt $fetch.Count; $i += 100) {
+    $some = $fetch[$i..([Math]::Min($i + 99, $fetch.Count - 1))] | ForEach-Object { "Library/$_" }
+    & git -C (Split-Path $PSScriptRoot) lfs pull --include ($some -join ',')
+    if ($LASTEXITCODE -ne 0) { throw 'The new artwork could not be downloaded.' }
+}
+
 $files = [ordered]@{}
 $zip = $null
 $count = 0
@@ -57,6 +71,13 @@ $filled = 0
 $made = @()
 try {
     foreach ($name in $names) {
+        $note = Read-Note (Join-Path $Library $name)
+        if ($note) {
+            if (-not $known[$name] -or $known[$name].sha256 -ne $note) { throw "$name was not downloaded." }
+            $files[$name] = $known[$name]
+            continue
+        }
+
         $bytes = [IO.File]::ReadAllBytes((Join-Path $Library $name))
         $sum = [BitConverter]::ToString($sha.ComputeHash($bytes)).Replace('-', '').ToLowerInvariant()
         $entry = $known[$name]

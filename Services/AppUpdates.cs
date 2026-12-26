@@ -56,7 +56,7 @@ public sealed record ArtOffer(ArtList List, byte[] Raw, List<ArtPack> Packs, Has
 /// </summary>
 public static partial class AppUpdates
 {
-    public const string Page = "https://github.com/jbholtdev/IronmantlePublic/releases";
+    public const string Page = "https://github.com/jbholtdev/Ironmantle/releases";
     private const string ArtListName = "art.json";
     private const int KnownFormat = 1;
 
@@ -68,7 +68,7 @@ public static partial class AppUpdates
     /// <summary>IRONMANTLE_UPDATES names another server, for tests.</summary>
     private static readonly string? TestServer = Environment.GetEnvironmentVariable("IRONMANTLE_UPDATES") is { Length: > 0 } other ? other.TrimEnd('/') : null;
 
-    private static readonly string Latest = TestServer is null ? "https://api.github.com/repos/jbholtdev/IronmantlePublic/releases/latest" : TestServer + "/latest";
+    private static readonly string Latest = TestServer is null ? "https://api.github.com/repos/jbholtdev/Ironmantle/releases/latest" : TestServer + "/latest";
     private static readonly string Downloads = TestServer is null ? Page + "/download/" : TestServer + "/download/";
     private static readonly HttpClient Web = MakeWeb();
 
