@@ -5,6 +5,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
 using System.IO;
+using System.Net.Sockets;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -792,8 +793,25 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
             Echo(command);
         }
 
-        await _client.SendCommandAsync(command, _lifetime.Token);
+        try
+        {
+            await _client.SendCommandAsync(command, _lifetime.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            // Closing.
+        }
+        catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException or InvalidOperationException)
+        {
+            // The connection broke just now. Reading from it notices too, and ends the session as usual.
+            AppendLines(FeedLines, WarningBrush, $"'{command}' was not sent: the connection to the game is gone.");
+            StatusLine = "The connection to the game is gone.";
+        }
     }
+
+    /// <summary>Tells the player about an error that would otherwise have closed the program.</summary>
+    public void NoteError(string file) =>
+        AppendLines(FeedLines, WarningBrush, $"Something went wrong in Ironmantle, and it kept going. The details are in {file}");
 
     private void UpdateProfileLine()
     {

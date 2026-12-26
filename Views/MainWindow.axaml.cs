@@ -5,6 +5,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using Ironmantle.Services;
 using Ironmantle.ViewModels;
 
@@ -18,7 +19,17 @@ public partial class MainWindow : Window
         DataContextChanged += (_, _) => AttachHud();
         AddHandler(KeyDownEvent, Window_OnKeyDown, RoutingStrategies.Tunnel);
 
-        Activated += (_, _) => (DataContext as MainWindowViewModel)?.ReadChangedSettings();
+        Activated += (_, _) =>
+        {
+            (DataContext as MainWindowViewModel)?.ReadChangedSettings();
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (IsActive && PlayingNow)
+                {
+                    Hud?.Dock.TypeAgain();
+                }
+            });
+        };
 
         // Typing anywhere in the game goes to the command line.
         AddHandler(TextInputEvent, Window_OnTextInput, RoutingStrategies.Tunnel);

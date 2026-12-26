@@ -45,6 +45,33 @@ public class GameStreamTests
         }
     }
 
+    [AvaloniaTheory]
+    [InlineData("<pushStream id=\"familiar\"/>")]
+    [InlineData("<stream id=\"thoughts\">")]
+    [InlineData("<component id='room objs'>")]
+    [InlineData("<dialogData id='minivitals'>")]
+    [InlineData("<dialogData id='from a script'>")]
+    [InlineData("<inv id='stow'>")]
+    [InlineData("<openDialog id='x'><dialogData id='expr'><dynaStream id='y'>")]
+    public void Something_left_open_ends_at_the_next_prompt(string open)
+    {
+        var lines = Read([$"{open}cut short\n<prompt time=\"1\">&gt;</prompt>\nA kobold swings at you!\n<prompt time=\"2\">&gt;</prompt>\n"]);
+
+        Assert.Contains("|A kobold swings at you!", lines);
+        Assert.Equal("|>", lines[^1]);
+    }
+
+    [AvaloniaFact]
+    public void Nonsense_times_do_not_stop_the_rest_from_being_read()
+    {
+        var lines = Read([
+            $"<prompt time=\"1\">&gt;</prompt>\n<roundTime value='{long.MaxValue}'/><castTime value='{long.MinValue}'/>" +
+            "<dialogData id='Buffs'><progressBar id='1' value='1' text='Haste' time='99999999999:99999999999:1'/>" +
+            "<progressBar id='2' value='1' text='Haste' time='999999:999999:999999'/></dialogData>\nStill here.\n"]);
+
+        Assert.Contains("|Still here.", lines);
+    }
+
     [AvaloniaFact]
     public void Broken_input_never_throws()
     {
