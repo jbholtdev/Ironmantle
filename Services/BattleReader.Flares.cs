@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -81,6 +82,34 @@ public sealed partial class BattleReader
     [GeneratedRegex(@"(?<=[.!?]) +(?=[A-Z])")]
     private static partial Regex SentenceGapRegex();
 
+    /// <summary>
+    /// Null when it takes too long. The clock .NET uses for that moves in steps of about 16 ms, so a step
+    /// in the middle of a quick search looks like the limit. That search gets a second try.
+    /// </summary>
+    private static Match? Find(Regex regex, string text)
+    {
+        var start = Stopwatch.GetTimestamp();
+        try
+        {
+            return regex.Match(text);
+        }
+        catch (RegexMatchTimeoutException) when (Stopwatch.GetElapsedTime(start) < FlareLimit)
+        {
+            try
+            {
+                return regex.Match(text);
+            }
+            catch (RegexMatchTimeoutException)
+            {
+                return null;
+            }
+        }
+        catch (RegexMatchTimeoutException)
+        {
+            return null;
+        }
+    }
+
     private bool TryFlare(string text, List<(string Id, int At)> sides)
     {
         if (text.Length < 10 || text.Length > 2048 || !ArtLibrary.MayFlare(text)) return false;
@@ -106,10 +135,7 @@ public sealed partial class BattleReader
             foreach (var pattern in rule.Patterns)
             {
                 if (string.IsNullOrEmpty(pattern)) continue;
-                Match? match;
-                try { match = FlarePatterns.GetValueOrDefault(pattern)?.Match(text); }
-                catch (RegexMatchTimeoutException) { continue; }
-                if (match is not { Success: true }) continue;
+                if (FlarePatterns.GetValueOrDefault(pattern) is not { } regex || Find(regex, text) is not { Success: true } match) continue;
 
                 string? Resolve(Group group)
                 {
