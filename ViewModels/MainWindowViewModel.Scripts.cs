@@ -84,7 +84,10 @@ public sealed partial class MainWindowViewModel : IScriptHost
 
     public IRelayCommand ShowRunningScriptsCommand { get; private set; } = null!;
 
-    public bool IsThroughLich => _client is LichDetachableClient { IsConnected: true };
+    public bool IsThroughLich => _client is { IsConnected: true, IsLich: true };
+
+    /// <summary>Lich is on this computer. Without it, what only Lich can do is left out.</summary>
+    public bool HasLich => LichScriptsFolder is not null;
 
     public string? LichScriptsFolder => LichSessionLauncher.ScriptsOption ?? (LichSessionLauncher.FindLich(_startupOptions.LichPath) is { } lich
         ? Path.Combine(Path.GetDirectoryName(lich)!, "scripts")
@@ -208,6 +211,7 @@ public sealed partial class MainWindowViewModel : IScriptHost
         OnPropertyChanged(nameof(CanRunTypedScript));
         OnPropertyChanged(nameof(CanUpdateLichScript));
         OnPropertyChanged(nameof(IsThroughLich));
+        OnPropertyChanged(nameof(HasLich));
     }
 
     // ---- the lists ------------------------------------------------------------------------
@@ -222,9 +226,14 @@ public sealed partial class MainWindowViewModel : IScriptHost
             {
                 _lichScripts.AddRange(LichScripts.List(folder));
             }
-            else
+            else if (HasLich)
             {
                 ScriptsNote = "Could not find Lich's scripts folder.";
+            }
+            else
+            {
+                ScriptsNote = string.Empty;
+                ShowTypedScripts = true;
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

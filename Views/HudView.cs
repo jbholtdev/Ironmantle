@@ -185,10 +185,11 @@ public sealed partial class HudView : Grid, ILinkClicks
         Add("group", "Group", "Combat", "Your other characters on this PC, and the rest of your group", PanelShape.Fit, () => Scroll(GroupList()), BuildGroupTools);
         Add("board", "Room", "Combat", "People, hazards and creatures here; click one to target it", PanelShape.Grow, () => Scroll(new RoomList(_vm, Send, (foe, click) => ShowMenu(foe.Id, foe.Name.Split(' ')[^1], foe.Name, click))), BuildSpiritsButton);
         _panels["battle"] = new HudPanel("battle", "Battlefield", "Combat", "The fight drawn out; click a creature to target it", PanelShape.Grow, BuildBattle) { HeaderTools = BuildLookButton, TopHeight = 340 };
-        Add("actions", "Action buttons", "Combat", "Ten buttons you name and set yourself", PanelShape.Whole, BuildActions);
+        Add(MainWindowViewModel.FirstBar, "Action buttons", "Combat", "Buttons and keys you set yourself", PanelShape.Whole, () => BuildActions(MainWindowViewModel.FirstBar, hud => hud.Bar));
+        _panels[MainWindowViewModel.SecondBar] = new HudPanel(MainWindowViewModel.SecondBar, "Action buttons 2", "Combat", "A second bar, under the story at first", PanelShape.Whole, () => BuildActions(MainWindowViewModel.SecondBar, hud => hud.SecondBar)) { UnderStory = true };
 
         Add("room", "Room text", "World", "Room description and exits", PanelShape.Grow, BuildRoom);
-        Add("map", "Map", "World", "Lich's area map, centred on you; double-click a room to walk there", PanelShape.Grow, BuildMap, BuildMapTools);
+        Add("map", "Map", "World", "The map around you; double-click a room to walk there with Lich", PanelShape.Grow, BuildMap, BuildMapTools);
         Add("bounty", "Quests", "World", "Bounty, society task and quests, with progress", PanelShape.Fit, () => Scroll(new QuestCard(_vm, Send)));
         CountUnread("bounty", _vm.StreamLines("bounty"));
         Stream("loot", "Loot", "World", "Loot messages", "Nothing yet.");
@@ -234,11 +235,36 @@ public sealed partial class HudView : Grid, ILinkClicks
     /// <summary>For commands people write themselves, which may be an alias.</summary>
     private void SendOwn(string command) => _ = _vm.SubmitAsync(command);
 
-    private Control BuildActions()
+    private Control BuildActions(string id, Func<HudSettings, HotBar> bar)
     {
-        // Rebuilt in place when another character's buttons load.
-        var host = new Border { Child = new ActionPad(_vm.Hud, SendOwn, _vm.QueueHudSave) };
-        _vm.HudLoaded += () => host.Child = new ActionPad(_vm.Hud, SendOwn, _vm.QueueHudSave);
+        // Rebuilt in place when a button changes or another character's load.
+        var host = new Border();
+        (bool, int, int) look = default;
+        void Build()
+        {
+            var now = bar(_vm.Hud);
+            look = (now.Squares, now.Count, now.Side);
+            host.Child = new ActionPad(_vm, now, SendOwn);
+            // The dock gave the panel its height, so it has to be told that another may be needed.
+            foreach (var above in host.GetVisualAncestors().OfType<Layoutable>())
+            {
+                above.InvalidateMeasure();
+            }
+        }
+
+        _vm.HudLoaded += Build;
+        _vm.ButtonsChanged += () =>
+        {
+            // A height dragged for the old look does not suit the new one.
+            var now = bar(_vm.Hud);
+            if (look != (now.Squares, now.Count, now.Side) && _vm.Hud.Layout.Zones.SelectMany(zone => zone).FirstOrDefault(group => group.Tabs.Contains(id)) is { Tabs.Count: 1 } group)
+            {
+                group.Height = null;
+            }
+
+            Build();
+        };
+        Build();
         return host;
     }
 

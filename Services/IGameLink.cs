@@ -15,5 +15,8 @@ public interface IGameLink : IAsyncDisposable
 
     bool IsConnected { get; }
 
+    /// <summary>Lich is in between, so commands that start with ; work.</summary>
+    bool IsLich => false;
+
     Task SendCommandAsync(string command, CancellationToken cancellationToken = default);
 }

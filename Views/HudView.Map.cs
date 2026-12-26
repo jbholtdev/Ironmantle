@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
@@ -37,10 +38,16 @@ public sealed partial class HudView
         map.MenuRequested += (room, click) =>
         {
             var at = click.GetPosition(this);
+            var walks = _vm.IsThroughLich;
             var toggle = Item("Double-click walks there", () => _vm.SetMapTravel(!_vm.Hud.MapTravel));
             toggle.ToggleType = MenuItemToggleType.CheckBox;
             toggle.IsChecked = _vm.Hud.MapTravel;
-            List<Control> items = room is null ? [] : [Note(room.Title.Length > 0 ? room.Title : $"Room {room.Id}"), Item("Walk here", () => _vm.TravelTo(room.Id, room.Title))];
+            List<Control> items = room is null ? [] : [Note(room.Title.Length > 0 ? room.Title : $"Room {room.Id}")];
+            if (room is not null && walks)
+            {
+                items.Add(Item("Walk here", () => _vm.TravelTo(room.Id, room.Title)));
+            }
+
             if (room is not null)
             {
                 items.Add(FavoriteItem(MapFavorite.Of(room), "this room"));
@@ -51,7 +58,7 @@ public sealed partial class HudView
                 items.Add(FavoriteItem(MapFavorite.Of(page), "this map"));
             }
 
-            if (_vm.IsThroughLich)
+            if (walks)
             {
                 items.Add(Item("Stop walking", () => Send(";kill go2")));
             }
@@ -62,7 +69,16 @@ public sealed partial class HudView
                 items.Add(Item("Back to my map", map.Follow));
             }
 
-            OpenMenu(at, [.. items, new Separator(), toggle]);
+            if (LichMapStore.PickedFolder is not null)
+            {
+                items.Add(Item("Stop using the map folder I picked", () => UnpickMaps(map)));
+            }
+            else if (map.HasNoMaps)
+            {
+                items.Add(Item("Choose a map folder...", () => _ = PickMapsAsync(map)));
+            }
+
+            OpenMenu(at, walks ? [.. items, new Separator(), toggle] : items);
         };
 
         var back = HudTheme.FlatButton("Back to my map", map.Follow, "hud-choice");
@@ -75,7 +91,53 @@ public sealed partial class HudView
             back.IsVisible = map.Opened is not null;
             ToolTip.SetTip(back, map.Opened is { } page ? $"Showing {page.Name}" : null);
         };
-        return new Panel { Children = { map, back } };
+        var pick = HudTheme.FlatButton("Choose a map folder...", () => _ = PickMapsAsync(map), "hud-choice");
+        pick.HorizontalAlignment = HorizontalAlignment.Left;
+        pick.VerticalAlignment = VerticalAlignment.Top;
+        pick.Margin = new Thickness(6, 24, 6, 0);
+        pick.IsVisible = map.HasNoMaps;
+        ToolTip.SetTip(pick, "The maps are Lich's. Without Lich, pick a copy of its folder, or one with its data and maps folders in it.");
+        map.MapsRead += () => pick.IsVisible = map.HasNoMaps;
+        return new Panel { Children = { map, back, pick } };
+    }
+
+    private async Task PickMapsAsync(MapView map)
+    {
+        if (await FilePick.FolderAsync(this, "Choose a folder with Lich's maps") is { } folder)
+        {
+            await UseMapsAsync(map, folder);
+        }
+    }
+
+    private async Task UseMapsAsync(MapView map, string folder)
+    {
+        try
+        {
+            if (!await LichMapStore.PickAsync(folder))
+            {
+                Notice(map, $"No maps for this game in {folder}. It needs Lich's map file (map- and a number, .json) in data\\{LichMapStore.Game}, and the pictures in a folder named maps.");
+                return;
+            }
+
+            map.Reload();
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or System.Text.Json.JsonException or UnauthorizedAccessException)
+        {
+            Notice(map, $"Those maps could not be used: {ex.Message}");
+        }
+    }
+
+    private static void UnpickMaps(MapView map)
+    {
+        try
+        {
+            LichMapStore.Unpick();
+            map.Reload();
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
+        {
+            Notice(map, $"That did not work: {ex.Message}");
+        }
     }
 
     private Control BuildMapTools()
@@ -152,7 +214,7 @@ public sealed partial class HudView
         }
         catch (Exception ex) when (ex is System.IO.IOException or System.Text.Json.JsonException or UnauthorizedAccessException)
         {
-            count.Text = "Lich's map database could not be read.";
+            count.Text = "The maps could not be read.";
             return;
         }
 
@@ -176,7 +238,7 @@ public sealed partial class HudView
                 list.ScrollIntoView(0);
             }
 
-            count.Text = maps.Rooms.Count == 0 ? "Lich's map database was not found."
+            count.Text = maps.Rooms.Count == 0 ? "No maps found. The Map panel lets you choose a folder."
                 : rows.Count == 0 ? "Nothing found."
                 : _mapSearch.Trim().Length == 0 ? $"{pages.Count} maps. Type to search rooms too."
                 : $"{pages.Count} maps, {rooms.Count:N0} rooms{(rooms.Count > MostRooms ? $", showing the first {MostRooms}" : string.Empty)}";
@@ -187,7 +249,7 @@ public sealed partial class HudView
             var page = found.Page ?? maps?.PageOf(found.Room?.Spot?.ImagePath);
             if (page is null)
             {
-                count.Text = "No map shows that room, but Walk can still take you there.";
+                count.Text = _vm.IsThroughLich ? "No map shows that room, but Walk can still take you there." : "No map shows that room.";
                 return;
             }
 
@@ -224,7 +286,7 @@ public sealed partial class HudView
                 ToolTip.SetTip(star, on ? "Remove from favorites" : "Add to favorites");
             }
 
-            if (found.Room is { } room)
+            if (found.Room is { } room && _vm.IsThroughLich)
             {
                 var walk = HudTheme.FlatButton("Walk", () =>
                 {

@@ -216,6 +216,11 @@ public sealed partial class MainWindowViewModel
     /// <summary>What the list says beside a key that the other set has too.</summary>
     private string NoteFor(HotkeyBindingViewModel binding)
     {
+        if (ButtonFor(binding.Key, binding.Modifiers) is { } button)
+        {
+            return $"an action button uses it: {(button.Name.Length > 0 ? button.Name : button.Command)}";
+        }
+
         var other = _allKeyBindings.Find(item => item.BindingSet != binding.BindingSet && item.Matches(binding.Key, binding.Modifiers));
         return other is null ? string.Empty
             : binding.BindingSet == GlobalSet ? $"{GetHotkeyCharacterScope()} uses their own: {other.ActionText}"

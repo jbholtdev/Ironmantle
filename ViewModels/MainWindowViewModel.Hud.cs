@@ -51,7 +51,7 @@ public sealed partial class MainWindowViewModel
 
     public GameState Game { get; } = new();
 
-    public HudSettings Hud { get; private set; } = null!;
+    public HudSettings Hud { get; private set; } = new();
 
     /// <summary>Who hits whom, for the Battlefield panel.</summary>
     public BattleReader Battle { get; private set; } = null!;
@@ -217,6 +217,7 @@ public sealed partial class MainWindowViewModel
         _hudCharacter = _startupOptions.CharacterName;
         MarkHud();
         Hud = HudSettings.Load(_hudCharacter);
+        RefreshVisibleKeyBindings();
         _reader = new GameStreamReader(Game);
         _reader.LineReady += OnLine;
         _reader.PromptSeen += OnPrompt;

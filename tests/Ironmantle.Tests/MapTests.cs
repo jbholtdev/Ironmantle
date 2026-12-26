@@ -80,4 +80,40 @@ public class MapTests
         Assert.False(new MapFavorite("GSIV", "A", Room: 1).IsSameAs(new MapFavorite("GSIV", "A", Room: 2)));
         Assert.Single(MapFavorites.Clean([map, null, new MapFavorite("GSIV", "Neither"), new MapFavorite(null!, "x", Room: 3)]));
     }
+
+    [AvaloniaTheory]
+    [InlineData("data/GSIV/map-1000000001.json", "maps/town.png", "")]
+    [InlineData("data/GSIV/map-1000000001.json", "maps/town.png", "maps")]
+    [InlineData("data/GSIV/map-1000000001.json", "maps/town.png", "data/GSIV")]
+    [InlineData("GSIV/map-1000000001.json", "maps/town.png", "")]
+    [InlineData("map-1000000001.json", "town.png", "")]
+    public async Task A_map_folder_can_be_picked_without_Lich(string file, string picture, string pick)
+    {
+        var folder = Setup.Folder("maps");
+        Setup.Write(folder, file, """[{"id":1,"title":["[Picked]"],"location":false,"uid":[7001],"image":"town.png","image_coords":[1,2,3,4]}]""");
+        Setup.Write(folder, picture, string.Empty);
+        try
+        {
+            Assert.True(await LichMapStore.PickAsync(Path.Combine(folder, pick)));
+            Assert.Equal("Picked", (await LichMapStore.LoadAsync()).Rooms.Single().Title);
+        }
+        finally
+        {
+            LichMapStore.Unpick();
+        }
+
+        Assert.Null(LichMapStore.PickedFolder);
+        Assert.Empty((await LichMapStore.LoadAsync()).Rooms);
+    }
+
+    [AvaloniaFact]
+    public async Task A_folder_without_maps_or_their_pictures_changes_nothing()
+    {
+        var noPictures = Setup.Folder("no-pictures");
+        Setup.Write(noPictures, "data/GSIV/map-1000000001.json", Database("Blind"));
+
+        Assert.False(await LichMapStore.PickAsync(Setup.Folder("empty")));
+        Assert.False(await LichMapStore.PickAsync(noPictures));
+        Assert.Null(LichMapStore.PickedFolder);
+    }
 }

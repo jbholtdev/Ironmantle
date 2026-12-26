@@ -150,9 +150,67 @@ public static partial class LichMapStore
     };
 
     /// <summary>Reads the database once, on a background thread, the first time a map is shown.</summary>
-    public static Task<LichMaps> LoadAsync() => _loading ??= Load(AppPaths.FindLichRoot(), Game);
+    public static Task<LichMaps> LoadAsync() => _loading ??= Load(PickedFolder, AppPaths.FindLichRoot(), Game);
 
-    private static Task<LichMaps> Load(string? root, string game) => Task.Run(() => ReadAsync(root, game));
+    /// <summary>A folder picked by hand goes before Lich's, unless it has nothing for this game.</summary>
+    private static Task<LichMaps> Load(string? picked, string? lich, string game) => Task.Run(async () =>
+        picked is not null && await ReadAsync(picked, game) is { Rooms.Count: > 0 } maps ? maps : await ReadAsync(lich, game));
+
+    private static string PickedFile => Path.Combine(AppPaths.Root, "map-folder.txt");
+
+    /// <summary>A folder with Lich's map files, for playing without Lich. Null if none was picked or it is gone.</summary>
+    public static string? PickedFolder
+    {
+        get
+        {
+            try
+            {
+                return File.Exists(PickedFile) && File.ReadAllText(PickedFile).Trim() is { Length: > 0 } folder && Directory.Exists(folder) ? folder : null;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                return null;
+            }
+        }
+    }
+
+    /// <summary>Uses the maps in this folder, or in one of the two it sits in. False, with nothing changed, if there are none for this game.</summary>
+    public static async Task<bool> PickAsync(string folder)
+    {
+        var from = new DirectoryInfo(folder);
+        for (var tries = 0; from is not null && tries < 3; tries++, from = from.Parent)
+        {
+            var root = from.FullName;
+            var game = Game;
+            var maps = await Task.Run(() => ReadAsync(root, game));
+            // The file alone is not enough: in data\GSIV it lies apart from its pictures, which are further up.
+            if (maps.Pages.Count > 0)
+            {
+                AppPaths.WriteWhole(PickedFile, root);
+                _loading = game == Game ? Task.FromResult(maps) : null;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>Back to Lich's own maps.</summary>
+    public static void Unpick()
+    {
+        File.Delete(PickedFile);
+        Forget();
+    }
+
+    private static readonly EnumerationOptions Quietly = new() { IgnoreInaccessible = true };
+
+    // Lich keeps it in data/GSIV. A copy may have the game's folder alone, or the file by itself, which can only be the main game's.
+    private static FileInfo? DatabaseIn(string root, string game) =>
+        new[] { Path.Combine(root, "data", game), Path.Combine(root, game), game == "GSIV" ? root : null }
+            .Where(Directory.Exists)
+            // The number in the name decides, as it does for Lich. A copied or restored file has a new date.
+            .Select(folder => new DirectoryInfo(folder!).GetFiles("map-*.json", Quietly).Where(info => DatabaseRegex().IsMatch(info.Name)).MaxBy(info => info.Name, StringComparer.OrdinalIgnoreCase))
+            .FirstOrDefault(file => file is not null);
 
     /// <summary>Has the next look read the database again, after Lich's folder changed.</summary>
     public static void Forget() => _loading = null;
@@ -160,15 +218,7 @@ public static partial class LichMapStore
     internal static async Task<LichMaps> ReadAsync(string? root, string game)
     {
         var maps = new LichMaps { Game = game };
-        var data = root is null ? null : Path.Combine(root, "data", game);
-        if (!Directory.Exists(data))
-        {
-            return maps;
-        }
-
-        // The number in the name decides, as it does for Lich. A copied or restored file has a new date.
-        var file = new DirectoryInfo(data).GetFiles("map-*.json").Where(info => DatabaseRegex().IsMatch(info.Name)).MaxBy(info => info.Name, StringComparer.OrdinalIgnoreCase);
-        if (file is null)
+        if (root is null || DatabaseIn(root, game) is not { } file)
         {
             return maps;
         }
@@ -230,8 +280,8 @@ public static partial class LichMapStore
         {
             if (!images.TryGetValue(image, out var path))
             {
-                images[image] = path = new[] { "maps-dark", "maps" }
-                    .Select(folder => Path.Combine(root!, folder, Path.GetFileName(image)))
+                images[image] = path = new[] { "maps-dark", "maps", string.Empty }
+                    .Select(folder => Path.Combine(root, folder, Path.GetFileName(image)))
                     .FirstOrDefault(File.Exists);
             }
 

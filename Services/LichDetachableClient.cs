@@ -26,6 +26,8 @@ public sealed class LichDetachableClient : IGameLink
 
     public bool IsConnected { get; private set; }
 
+    public bool IsLich => true;
+
     public async Task ConnectAsync(string host, int port, CancellationToken cancellationToken)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);

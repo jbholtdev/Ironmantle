@@ -130,6 +130,12 @@ internal static class HotkeyFormatter
         return string.Join(" + ", parts);
     }
 
+    /// <summary>A key you type or edit with, so it cannot also press a button.</summary>
+    public static bool IsTyping(Key key, KeyModifiers modifiers) =>
+        (modifiers & (KeyModifiers.Control | KeyModifiers.Alt | KeyModifiers.Meta)) == 0 &&
+        (key is >= Key.A and <= Key.Z or >= Key.D0 and <= Key.D9 or Key.Space or Key.Back or Key.Delete or Key.Enter or Key.Left or Key.Right or Key.Home or Key.End ||
+         key.ToString().StartsWith("Oem", StringComparison.Ordinal));
+
     public static bool IsModifierOnly(Key key)
     {
         var keyName = key.ToString();

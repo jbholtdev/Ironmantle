@@ -42,7 +42,7 @@
                     <StackPanel Spacing="4">
                         <TextBlock Text="What to back up" Foreground="#F6E3B4" FontWeight="SemiBold" />
                         <CheckBox Content="Ironmantle settings and your own character pictures" IsChecked="{Binding BackupIronmantle}" />
-                        <CheckBox Content="Lich folder: Lich, scripts, their settings and maps" IsChecked="{Binding BackupLich}" />
+                        <CheckBox Content="Lich folder: Lich, scripts, their settings and maps" IsVisible="{Binding ShowBackupLich}" IsChecked="{Binding BackupLich}" />
                         <StackPanel Margin="28,0,0,0" Spacing="4" IsVisible="{Binding BackupLich}">
                             <TextBlock Text="{Binding BackupLichFolder}" Foreground="#A4A9B0" TextWrapping="Wrap" />
                             <TextBlock Text="Leaves out temp, logs, Lich's own backups, old map files and Git projects. Scripts can keep private things in their settings, so be careful who you share a copy with." Foreground="#A4A9B0" TextWrapping="Wrap" />
