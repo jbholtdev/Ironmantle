@@ -128,6 +128,9 @@ public sealed class SpriteGuideWindow : Window
 
         _list.Children.Add(_note);
         Content = new ScrollViewer { Content = _list };
+        // Nothing in it takes the keyboard by itself, and without it Escape would go to the game.
+        Focusable = true;
+        Opened += (_, _) => Focus();
         KeyDown += (_, e) =>
         {
             if (e.Key == Key.Escape)
