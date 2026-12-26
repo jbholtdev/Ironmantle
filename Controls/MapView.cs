@@ -55,6 +55,8 @@ public sealed class MapView(GameState game) : HudWidget(game, HudTopic.Room)
     /// <summary>The picture on show.</summary>
     public string? ShownImage => Showing ? _imagePath : null;
 
+    public MapPage? ShownPage => _maps?.PageOf(ShownImage);
+
     /// <summary>A map was opened, or it follows you again.</summary>
     public event Action? OpenedChanged;
 

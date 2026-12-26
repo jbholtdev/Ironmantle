@@ -381,6 +381,13 @@
             <Setter Property="Background" Value="{StaticResource BadBrush}" />
             <Setter Property="Foreground" Value="#FFFFFF" />
         </Style>
+        <Style Selector="ToggleButton.hud-count.wait">
+            <Setter Property="Background" Value="#4A3F26" />
+        </Style>
+        <Style Selector="ToggleButton.hud-count.wait:pointerover /template/ ContentPresenter, ToggleButton.hud-count.wait:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="#4A3F26" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
         <Style Selector="ToggleButton.hud-count:checked /template/ ContentPresenter">
             <Setter Property="BorderBrush" Value="#F6E3B4" />
             <Setter Property="BorderThickness" Value="0,0,0,2" />

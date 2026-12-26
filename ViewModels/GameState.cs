@@ -100,6 +100,9 @@ public sealed class GameState
     /// <summary>How often the room shows "obvious signs of someone hiding". The game does not say who, or how many each stands for.</summary>
     public int HiddenPeople { get; set; }
 
+    /// <summary>The spells this character knows, by number. The game lists them at login.</summary>
+    public HashSet<int> KnownSpells { get; } = [];
+
     public Dictionary<string, CreatureVitals> CreatureStates { get; } = [];
 
     public HashSet<string> TargetIds { get; } = [];
@@ -178,6 +181,7 @@ public sealed class GameState
         Creatures.Clear();
         Hazards.Clear();
         HiddenPeople = 0;
+        KnownSpells.Clear();
         CreatureStates.Clear();
         _friends.Clear();
         TargetIds.Clear();
@@ -227,6 +231,10 @@ public sealed class GameState
             .Select(group => group.MaxBy(effect => effect.Remaining(now))!)
             .OrderBy(effect => effect.Remaining(now))
             .ToList();
+
+    /// <summary>The same with cooldowns, for the Effects panel.</summary>
+    public List<ActiveEffect> CombinedWithCooldowns(DateTime now) =>
+        [.. Combined(now).Concat(EffectsIn(CooldownGroup)).OrderBy(effect => effect.Remaining(now))];
 
     public void RefreshTargets()
     {

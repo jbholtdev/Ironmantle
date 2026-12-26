@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace Ironmantle.Models;
 
@@ -39,6 +40,25 @@ public sealed record GroupMember
     /// <summary>UTC. Every window is on the same clock.</summary>
     public DateTime RoundtimeEnds { get; init; }
 
+    /// <summary>UTC, like the roundtime.</summary>
+    public DateTime CastEnds { get; init; }
+
+    /// <summary>The spells they know that help others, by number.</summary>
+    public List<int> Spells { get; init; } = [];
+
+    /// <summary>The spell they have ready, if any.</summary>
+    public string Preparing { get; init; } = string.Empty;
+
+    /// <summary>Takes part in Group Assist: it is on, and they are not on the list of those who never help.</summary>
+    public bool Assists { get; init; }
+
+    /// <summary>The last help they gave.</summary>
+    public GroupHelp? Help { get; init; }
+
+    /// <summary>In your group without an Ironmantle here, known only from what the game says. Never sent.</summary>
+    [JsonIgnore]
+    public bool Guest { get; init; }
+
     /// <summary>The last spell they cast. A new time means a new cast.</summary>
     public GroupCast? Cast { get; init; }
 
@@ -51,6 +71,9 @@ public sealed record GroupMember
 
 /// <summary>A spell's picture, and the creature or window id it went to: empty for the caster.</summary>
 public sealed record GroupCast(string Effect, string Target, DateTime At);
+
+/// <summary>Help given to somebody, and when others may try the same. Kind is an AssistKind; for a whole group Patient is empty.</summary>
+public sealed record GroupHelp(string Patient, string Kind, DateTime At, DateTime Until);
 
 public sealed record GroupInjury(string Area, int Rank, bool Scar);
 

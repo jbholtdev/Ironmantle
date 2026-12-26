@@ -31,7 +31,7 @@ internal static partial class SettingsParts
         new("Notes", "What is in each Notes panel", "notes"),
         new("Scripts", ".name scripts and their variables", "script", "variable"),
         new("Web panels", "Pages shown in panels", "web"),
-        new("Game", "Colors, fonts, alerts, logging, backups, links, mute", "game"),
+        new("Game", "Colors, fonts, alerts, logging, backups, map favorites, Group Assist", "game"),
         new("Quick play", "Has account names, no passwords", "quick", "group")
     ];
 
@@ -145,6 +145,12 @@ internal static partial class SettingsParts
         var backups = BackupSettings.Load();
         backups.Folder = null;
         Add("game", null, "Backups", backups);
+        Add("game", null, "Group Assist", AssistSettings.Load());
+        if (MapFavorites.Load() is { Count: > 0 } favorites)
+        {
+            Add("game", null, "Map favorites", favorites);
+        }
+
         StoryLinks.Check();
         Add("game", null, "Clickable links", StoryLinks.On);
         Add("game", null, "Highlight sounds", !Sounds.Muted);
@@ -261,6 +267,10 @@ internal static partial class SettingsParts
                 return data.Deserialize<AlertSettings>();
             case "game" when entry.Name == "Logging":
                 return data.Deserialize<LogSettings>()?.Repair();
+            case "game" when entry.Name == "Group Assist":
+                return data.Deserialize<AssistSettings>()?.Repair();
+            case "game" when entry.Name == "Map favorites":
+                return MapFavorites.Clean(data.Deserialize<List<MapFavorite?>>());
             case "game" when entry.Name == "Backups":
                 return data.Deserialize<BackupSettings>()?.Repair();
             case "game" when entry.Name is "Clickable links" or "Highlight sounds":
@@ -408,6 +418,12 @@ internal static partial class SettingsParts
                 case BackupSettings backups:
                     backups.Folder = BackupSettings.Load().Folder;
                     backups.Save();
+                    break;
+                case AssistSettings assist:
+                    assist.Save();
+                    break;
+                case List<MapFavorite> favorites:
+                    MapFavorites.Add(favorites);
                     break;
                 case AlertSettings alerts:
                     alerts.Save();

@@ -405,6 +405,11 @@ public sealed partial class GameStreamReader(GameState state)
                 return;
 
             case "clearStream":
+                if (Attr("id") == "Spells")
+                {
+                    state.KnownSpells.Clear();
+                }
+
                 StreamCleared?.Invoke(Attr("id"));
                 return;
 
@@ -427,6 +432,12 @@ public sealed partial class GameStreamReader(GameState state)
 
             case "style":
                 _style = Attr("id");
+                if (_style == "roomName" && Stream.Length == 0)
+                {
+                    // The room is about to be shown again. A line further on says whether somebody hides there.
+                    ForgetHiding();
+                }
+
                 return;
 
             case "preset":
@@ -434,6 +445,11 @@ public sealed partial class GameStreamReader(GameState state)
                 return;
 
             case "a":
+                if (!closing && Stream == "Spells" && int.TryParse(Attr("noun"), out var spell))
+                {
+                    state.KnownSpells.Add(spell);
+                }
+
                 _link = closing ? null : (Attr("exist"), Attr("noun"), LinkCommands.ForCode(Attr("coord"), Attr("exist"), Attr("noun")), false, attrs.GetValueOrDefault("href"));
                 return;
 
@@ -530,6 +546,7 @@ public sealed partial class GameStreamReader(GameState state)
                 state.RoomId = Attr("rm");
                 state.Setting = null;
                 state.CreatureStates.Clear();
+                ForgetHiding();
                 state.Touch(HudTopic.Room);
                 RoomChanged?.Invoke();
                 return;
@@ -784,6 +801,16 @@ public sealed partial class GameStreamReader(GameState state)
         CreatureRead?.Invoke(id, before, now);
     }
 
+    // Only the story tells of signs of hiding. The room's own list, sent again at every change, never does.
+    private void ForgetHiding()
+    {
+        if (state.HiddenPeople > 0)
+        {
+            state.HiddenPeople = 0;
+            state.Touch(HudTopic.Room);
+        }
+    }
+
     public static int SignsOfHiding(string text) => HidingRegex().Count(text);
 
     // The list is from hazardwindow.lic. Scenery, such as a vine-covered wall, has a negative number.
@@ -797,7 +824,6 @@ public sealed partial class GameStreamReader(GameState state)
     {
         state.Creatures.Clear();
         state.Hazards.Clear();
-        state.HiddenPeople = SignsOfHiding(string.Concat(segments.Select(segment => segment.Text)));
         state.Hazards.AddRange(segments.OfType<FeedLinkSegmentViewModel>()
             .Where(IsHazard)
             .Select(link => new Foe(link.ObjectId!, ArticleRegex().Replace(link.Text, string.Empty), string.Empty, false, false)));

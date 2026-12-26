@@ -41,6 +41,16 @@ public sealed partial class HudView
             toggle.ToggleType = MenuItemToggleType.CheckBox;
             toggle.IsChecked = _vm.Hud.MapTravel;
             List<Control> items = room is null ? [] : [Note(room.Title.Length > 0 ? room.Title : $"Room {room.Id}"), Item("Walk here", () => _vm.TravelTo(room.Id, room.Title))];
+            if (room is not null)
+            {
+                items.Add(FavoriteItem(MapFavorite.Of(room), "this room"));
+            }
+
+            if (map.ShownPage is { } page)
+            {
+                items.Add(FavoriteItem(MapFavorite.Of(page), "this map"));
+            }
+
             if (_vm.IsThroughLich)
             {
                 items.Add(Item("Stop walking", () => Send(";kill go2")));
@@ -73,7 +83,10 @@ public sealed partial class HudView
         Button find = null!;
         find = HudTheme.FlatButton("Find", () => ShowFinder(find, PlacementMode.BottomEdgeAlignedRight));
         ToolTip.SetTip(find, "Open another map, or search for a room");
-        return find;
+        Button favorites = null!;
+        favorites = HudTheme.FlatButton("Favorites", () => ShowFavorites(favorites));
+        ToolTip.SetTip(favorites, "Maps and rooms you come back to");
+        return new StackPanel { Orientation = Orientation.Horizontal, Children = { favorites, find } };
     }
 
     private async void ShowFinder(Control from, PlacementMode place)
@@ -84,6 +97,7 @@ public sealed partial class HudView
         }
 
         Flyout flyout = null!;
+        var starred = MapFavorites.Load();
         var search = new TextBox { Text = _mapSearch, Watermark = "Map, room, number or tag, such as bank", Margin = new Thickness(0, 0, 0, 6) };
         var list = new ListBox { Classes = { "rows" }, Height = 420, ItemTemplate = new FuncDataTemplate<Found>((found, _) => found is null ? null : FoundRow(found)) };
         var count = new TextBlock { Text = "Loading maps...", Foreground = HudTheme.Muted, FontSize = 13, Margin = new Thickness(0, 6, 0, 0) };
@@ -183,13 +197,33 @@ public sealed partial class HudView
 
         Control FoundRow(Found found)
         {
-            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), Height = 24, Background = Brushes.Transparent };
+            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto,Auto"), Height = 24, Background = Brushes.Transparent };
             var name = new TextBlock { Text = found.Name, Foreground = found.Page is not null ? HudTheme.Gold : HudTheme.White, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
             var detail = new TextBlock { Text = found.Detail, Foreground = HudTheme.Muted, FontSize = 13, MaxWidth = 135, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
             ToolTip.SetTip(row, found.Room is { Spot: null } ? $"{found.Name}\nNot on a map" : found.Page is { Place.Length: > 0 } page ? $"{found.Name}\n{page.Place}, {page.Rooms.Count} rooms" : found.Name);
             Grid.SetColumn(detail, 1);
             row.Children.Add(name);
             row.Children.Add(detail);
+            var favorite = found.Page is { } own ? MapFavorite.Of(own) : MapFavorite.Of(found.Room!);
+            Button star = null!;
+            star = HudTheme.FlatButton(string.Empty, () =>
+            {
+                if (ToggleFavorite(star, favorite) is { } added)
+                {
+                    Mark(added);
+                    starred = MapFavorites.Load();
+                }
+            });
+            Mark(starred.Exists(favorite.IsSameAs));
+            Grid.SetColumn(star, 3);
+            row.Children.Add(star);
+            void Mark(bool on)
+            {
+                star.Content = on ? "★" : "☆";
+                star.Foreground = on ? HudTheme.Gold : HudTheme.Muted;
+                ToolTip.SetTip(star, on ? "Remove from favorites" : "Add to favorites");
+            }
+
             if (found.Room is { } room)
             {
                 var walk = HudTheme.FlatButton("Walk", () =>

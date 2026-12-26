@@ -19,10 +19,16 @@ public sealed partial class MainWindowViewModel
     /// <summary>The Group panel's filter for your in-game group. Anything else is a saved group's name.</summary>
     public const string MyGroup = "*";
 
+    /// <summary>How long somebody without an Ironmantle still shows after the game dropped them from the group.</summary>
+    private static readonly TimeSpan GuestWait = TimeSpan.FromMinutes(2);
+
     private static readonly TimeSpan PartyWait = TimeSpan.FromSeconds(10);
 
     // The group, and those who fell behind: the game drops them, but they are the ones to look for.
     private readonly HashSet<string> _party = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, DateTime> _leftBehind = new(StringComparer.OrdinalIgnoreCase);
+    private FeedLineViewModel? _playersRead;
+    private List<RoomPerson> _peopleHere = [];
     private readonly List<Action<List<string>?>> _partyWaiting = [];
     private DateTime? _partyAskedAt;
     private bool _readingParty;
@@ -31,13 +37,48 @@ public sealed partial class MainWindowViewModel
     private bool _joined;
     private HashSet<string> _savedNames = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>The other characters the Group panel's filter lets through.</summary>
+    /// <summary>The other characters the Group panel's filter lets through; last those of your group without an Ironmantle here.</summary>
     public IReadOnlyList<GroupMember> ShownMembers => Hud.GroupFilter switch
     {
-        "" => GroupMembers,
-        MyGroup => GroupMembers.Where(member => _party.Contains(member.Name)).ToList(),
-        _ => GroupMembers.Where(member => _savedNames.Contains(member.Name)).ToList()
+        "" => [.. GroupMembers, .. Guests()],
+        MyGroup => [.. GroupMembers.Where(member => _party.Contains(member.Name)), .. Guests()],
+        _ => [.. GroupMembers.Concat(Guests()).Where(member => _savedNames.Contains(member.Name))]
     };
+
+    /// <summary>
+    /// Those in your group without an Ironmantle on this PC. The game tells only what the room shows of them,
+    /// so there is no health or mana, and no room number for one who is not here.
+    /// </summary>
+    private List<GroupMember> Guests()
+    {
+        var now = DateTime.UtcNow;
+        return _party
+            .Where(name => !IsMe(name) && !GroupMembers.Any(member => member.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+            .Where(name => !_leftBehind.TryGetValue(name, out var since) || now - since < GuestWait)
+            .Order(StringComparer.OrdinalIgnoreCase)
+            .Select(name => (Name: name, Seen: PeopleHere().Find(person => person.Name.Equals(name, StringComparison.OrdinalIgnoreCase))))
+            .Select(guest => new GroupMember
+            {
+                Id = "guest " + guest.Name,
+                Name = guest.Name,
+                Guest = true,
+                RoomId = guest.Seen is null ? string.Empty : Game.RoomId,
+                Indicators = guest.Seen?.States.ToList() ?? []
+            })
+            .ToList();
+    }
+
+    private List<RoomPerson> PeopleHere()
+    {
+        var players = Game.RoomParts.GetValueOrDefault("players");
+        if (!ReferenceEquals(players, _playersRead))
+        {
+            _playersRead = players;
+            _peopleHere = RoomPeople.Read(players);
+        }
+
+        return _peopleHere;
+    }
 
     public void SetGroupFilter(string filter)
     {
@@ -81,6 +122,8 @@ public sealed partial class MainWindowViewModel
     private void ForgetParty()
     {
         _party.Clear();
+        _leftBehind.Clear();
+        ForgetAssist();
         _joined = _readingParty = _hidingParty = false;
         AnswerParty(null);
     }
@@ -200,6 +243,15 @@ public sealed partial class MainWindowViewModel
     {
         // Someone still beside you left on purpose; someone elsewhere was left behind.
         _party.RemoveWhere(name => !names.Contains(name, StringComparer.OrdinalIgnoreCase) && IsHere(name));
+        foreach (var name in _party.Except(names, StringComparer.OrdinalIgnoreCase))
+        {
+            if (_leftBehind.TryAdd(name, DateTime.UtcNow))
+            {
+                DispatcherTimer.RunOnce(() => GroupChanged?.Invoke(), GuestWait + TimeSpan.FromSeconds(1));
+            }
+        }
+
+        names.ForEach(name => _leftBehind.Remove(name));
         _party.UnionWith(names);
         GroupChanged?.Invoke();
     }
@@ -225,7 +277,8 @@ public sealed partial class MainWindowViewModel
     }
 
     private bool IsHere(string name) =>
-        GroupMembers.Any(member => member.Name.Equals(name, StringComparison.OrdinalIgnoreCase) && member.RoomId == Game.RoomId);
+        GroupMembers.Any(member => member.Name.Equals(name, StringComparison.OrdinalIgnoreCase) && member.RoomId == Game.RoomId) ||
+        PeopleHere().Exists(person => person.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>"Renowned Lord Someone who is leading, Another and Third" as bare names.</summary>
     private static List<string> NamesIn(string list) =>

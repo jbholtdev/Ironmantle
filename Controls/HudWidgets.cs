@@ -417,6 +417,34 @@ public sealed class Paperdoll : HudWidget
         : $"{name}: healthy";
 }
 
+public enum EffectKind
+{
+    Good,
+    Bad,
+    Cooldown
+}
+
+/// <summary>A small stopwatch, for cooldowns.</summary>
+public sealed class StopwatchIcon : Control
+{
+    private const double Side = 13;
+
+    private static readonly IPen Line = new Pen(HudTheme.Gold, 1.4, lineCap: PenLineCap.Round);
+    private static readonly Geometry Shape = Geometry.Parse("M2,7.6 A4.5,4.5 0 1 1 11,7.6 A4.5,4.5 0 1 1 2,7.6 M6.5,7.6 V5 M6.5,3 V1 M5,1 H8 M10.2,3.4 L11,2.6");
+
+    protected override Size MeasureOverride(Size availableSize) => new(Side, Side);
+
+    public override void Render(DrawingContext context) => Draw(context, 0, Bounds.Height / 2);
+
+    /// <summary>Draws one at x, centred on midY, and returns its width.</summary>
+    public static double Draw(DrawingContext context, double x, double midY)
+    {
+        using var move = context.PushTransform(Matrix.CreateTranslation(x, midY - (Side / 2)));
+        context.DrawGeometry(null, Line, Shape);
+        return Side;
+    }
+}
+
 /// <summary>Timed effects, soonest to expire first. Blue helps you, red hurts you, brass is a cooldown.</summary>
 public sealed class EffectList : HudWidget
 {
@@ -429,7 +457,7 @@ public sealed class EffectList : HudWidget
     private readonly string[] _groups;
     private readonly string _emptyText;
     private List<ActiveEffect> _shown = [];
-    private bool? _onlyHarmful;
+    private EffectKind? _only;
 
     public EffectList(GameState game, string emptyText, params string[] groups)
         : base(game, HudTopic.Effects, timed: true)
@@ -438,13 +466,15 @@ public sealed class EffectList : HudWidget
         _emptyText = emptyText;
     }
 
-    /// <summary>Null shows everything, true only debuffs, false only buffs.</summary>
-    public bool? OnlyHarmful
+    public static EffectKind KindOf(ActiveEffect effect) => effect.Cooldown ? EffectKind.Cooldown : effect.Harmful ? EffectKind.Bad : EffectKind.Good;
+
+    /// <summary>Null shows everything.</summary>
+    public EffectKind? Only
     {
-        get => _onlyHarmful;
+        get => _only;
         set
         {
-            _onlyHarmful = value;
+            _only = value;
             OnGameChanged();
             Redraw();
         }
@@ -457,9 +487,9 @@ public sealed class EffectList : HudWidget
     {
         var now = DateTime.UtcNow;
         var all = _groups.Length == 0
-            ? Game.Combined(now)
+            ? Game.CombinedWithCooldowns(now)
             : Game.EffectsIn(_groups).OrderBy(effect => effect.Remaining(now)).ToList();
-        _shown = all.Where(effect => (_onlyHarmful is null || effect.Harmful == _onlyHarmful) && effect.Remaining(now) > 0).ToList();
+        _shown = all.Where(effect => (_only is null || KindOf(effect) == _only) && effect.Remaining(now) > 0).ToList();
     }
 
     protected override string TimeKey() => _shown.Count == 0 ? string.Empty : (DateTime.UtcNow.Ticks / TimeSpan.TicksPerSecond).ToString();
@@ -491,7 +521,8 @@ public sealed class EffectList : HudWidget
             }
 
             var time = HudTheme.Text(context, ShortTime(effect.Remaining(now)), HudTheme.Semi, 13, HudTheme.White, box.Right - 4, box.Center.Y, alignRight: true);
-            HudTheme.Text(context, effect.Name, HudTheme.Regular, 13, HudTheme.White, 4, box.Center.Y, box.Width - time - 12);
+            var left = effect.Cooldown ? 4 + StopwatchIcon.Draw(context, 3, box.Center.Y) + 3 : 4;
+            HudTheme.Text(context, effect.Name, HudTheme.Regular, 13, HudTheme.White, left, box.Center.Y, box.Width - time - left - 8);
         }
     }
 

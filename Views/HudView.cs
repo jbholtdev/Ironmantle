@@ -182,7 +182,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         Stream("inventory", "Worn items", "Character", "What you are wearing", "No inventory sent yet.");
         Stream("spellbook", "Spells", "Character", "Spells you know", "No spells sent yet.");
 
-        Add("group", "Group", "Combat", "Your other characters on this PC", PanelShape.Fit, () => Scroll(new GroupBanner(_vm)), BuildGroupFilter);
+        Add("group", "Group", "Combat", "Your other characters on this PC, and the rest of your group", PanelShape.Fit, () => Scroll(GroupList()), BuildGroupTools);
         Add("board", "Room", "Combat", "People, hazards and creatures here; click one to target it", PanelShape.Grow, () => Scroll(new RoomList(_vm, Send, (foe, click) => ShowMenu(foe.Id, foe.Name.Split(' ')[^1], foe.Name, click))), BuildSpiritsButton);
         _panels["battle"] = new HudPanel("battle", "Battlefield", "Combat", "The fight drawn out; click a creature to target it", PanelShape.Grow, BuildBattle) { HeaderTools = BuildLookButton, TopHeight = 340 };
         Add("actions", "Action buttons", "Combat", "Ten buttons you name and set yourself", PanelShape.Whole, BuildActions);
@@ -297,14 +297,29 @@ public sealed partial class HudView : Grid, ILinkClicks
     private Control EffectCounts()
     {
         var row = new StackPanel { Orientation = Orientation.Horizontal };
-        ToggleButton Count(string mark, string tip, bool harmful, string style)
+        ToggleButton Count(string mark, string tip, EffectKind kind, string style)
         {
-            var button = new ToggleButton { Focusable = false, IsChecked = _effects?.OnlyHarmful == harmful, Classes = { "hud-count", style } };
+            var button = new ToggleButton { Focusable = false, IsChecked = _effects?.Only == kind, Classes = { "hud-count", style } };
             ToolTip.SetTip(button, tip);
+            TextBlock? number = null;
+            if (kind == EffectKind.Cooldown)
+            {
+                number = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
+                button.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, Children = { new StopwatchIcon(), number } };
+            }
+
             void Show()
             {
                 var now = DateTime.UtcNow;
-                button.Content = $"{mark} {_game.Combined(now).Count(effect => effect.Harmful == harmful && effect.Remaining(now) > 0)}";
+                var count = _game.CombinedWithCooldowns(now).Count(effect => EffectList.KindOf(effect) == kind && effect.Remaining(now) > 0);
+                if (number is null)
+                {
+                    button.Content = $"{mark} {count}";
+                }
+                else
+                {
+                    number.Text = count.ToString();
+                }
             }
 
             void OnChanged(HudTopic topics)
@@ -329,7 +344,7 @@ public sealed partial class HudView : Grid, ILinkClicks
             };
             button.Click += (_, _) =>
             {
-                _effects!.OnlyHarmful = button.IsChecked == true ? harmful : null;
+                _effects!.Only = button.IsChecked == true ? kind : null;
                 foreach (var other in row.Children.OfType<ToggleButton>().Where(other => other != button))
                 {
                     other.IsChecked = false;
@@ -338,8 +353,9 @@ public sealed partial class HudView : Grid, ILinkClicks
             return button;
         }
 
-        row.Children.Add(Count("▲", "Show buffs only", false, "good"));
-        row.Children.Add(Count("▼", "Show debuffs only", true, "bad"));
+        row.Children.Add(Count("▲", "Show buffs only", EffectKind.Good, "good"));
+        row.Children.Add(Count("▼", "Show debuffs only", EffectKind.Bad, "bad"));
+        row.Children.Add(Count(string.Empty, "Show cooldowns only", EffectKind.Cooldown, "wait"));
         return row;
     }
 
@@ -393,6 +409,9 @@ public sealed partial class HudView : Grid, ILinkClicks
                 Item("Sign in...", _vm.ShowLoginCommand),
                 Item("Refresh room", _vm.RefreshSessionCommand),
                 new Separator(),
+                Item("Scripts...", _vm.OpenProfileScriptsCommand),
+                Item("Key bindings...", _vm.OpenProfileKeyBindingsCommand),
+                Item("Aliases...", _vm.OpenProfileAliasesCommand),
                 Item("Game menu...", _vm.OpenGameMenuCommand),
                 new Separator(),
                 new MenuItem { Header = "Import", Items = { Item("Wrayth...", _vm.OpenWraythImportCommand) } },
@@ -401,6 +420,13 @@ public sealed partial class HudView : Grid, ILinkClicks
                 exit
             }
         };
+    }
+
+    private GroupBanner GroupList()
+    {
+        var list = new GroupBanner(_vm);
+        list.MenuRequested += ShowMemberMenu;
+        return list;
     }
 
     /// <summary>Who the Group panel shows: everyone, your in-game group, or a group saved with !im.</summary>

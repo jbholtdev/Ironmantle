@@ -104,4 +104,18 @@ public class GameStreamTests
         reader.Feed("<lichScripts v=\"1\" char=\"%3B\" list=\"bigshot:0,go2:1\"/>\n");
         Assert.Equal("bigshot:0,go2:1", list);
     }
+
+    [AvaloniaFact]
+    public void Signs_of_hiding_stay_until_the_room_is_shown_again()
+    {
+        var state = new GameState { HiddenPeople = 2 };
+        var reader = new GameStreamReader(state);
+        reader.Feed("<component id='room objs'>You also see a <a exist=\"1\" noun=\"rock\">rock</a>.</component>\n");
+        Assert.Equal(2, state.HiddenPeople);
+        reader.Feed("<style id=\"roomName\" />[A Path]\n<style id=\"\"/>\n");
+        Assert.Equal(0, state.HiddenPeople);
+        state.HiddenPeople = 1;
+        reader.Feed("<nav rm='5'/>\n");
+        Assert.Equal(0, state.HiddenPeople);
+    }
 }
