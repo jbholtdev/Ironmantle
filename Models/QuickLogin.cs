@@ -38,10 +38,13 @@ public sealed class QuickLogin
             if (value is not null && value != GroupText)
             {
                 _groupText = value;
-                Groups = value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                Groups = ReadGroups(value);
             }
         }
     }
+
+    public static List<string> ReadGroups(string? text) =>
+        (text ?? string.Empty).Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
     [JsonIgnore]
     public bool GroupsEdited => _groupText is not null;

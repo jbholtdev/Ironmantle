@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Ironmantle.ViewModels"
              xmlns:model="using:Ironmantle.Models"
+             xmlns:hud="using:Ironmantle.Controls"
              xmlns:views="using:Ironmantle.Views"
              x:Class="Ironmantle.Views.LoginView"
              x:Name="Root"
@@ -100,17 +101,15 @@
                                                 <TextBlock Text="⋮" FontSize="18" Foreground="#A4A9B0" />
                                                 <Button.Flyout>
                                                     <Flyout Placement="Bottom" FlyoutPresenterClasses="iron" Closed="QuickOptions_OnClosed">
-                                                        <StackPanel Spacing="10" Width="230">
+                                                        <StackPanel Spacing="10" Width="300">
                                                             <CheckBox Content="Log in through Lich"
                                                                       IsChecked="{Binding ThroughLich, Mode=OneWay}"
                                                                       Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).SwitchQuickLoginRouteCommand}"
                                                                       CommandParameter="{Binding}" />
                                                             <StackPanel Spacing="4">
                                                                 <TextBlock Text="Groups" Classes="field-label" />
-                                                                <TextBox Text="{Binding GroupText, Mode=TwoWay}"
-                                                                         Watermark="Hunters, Town"
-                                                                         ToolTip.Tip="Characters with the same group name can be started together. Put commas between several."
-                                                                         KeyDown="Groups_OnKeyDown" />
+                                                                <hud:GroupPicker Groups="{Binding #Root.((vm:MainWindowViewModel)DataContext).LaunchGroups}"
+                                                                                 ToolTip.Tip="Characters in the same group can be started together." />
                                                             </StackPanel>
                                                             <Button Classes="iron-danger"
                                                                     Content="Remove from Quick play"
