@@ -23,6 +23,8 @@
                     <views:Crest Width="84" Height="94" HorizontalAlignment="Center" />
                     <TextBlock Text="Ironmantle" Classes="wordmark" HorizontalAlignment="Center" />
                     <TextBlock Text="A front end for GemStone IV" Foreground="#A4A9B0" FontSize="16" HorizontalAlignment="Center" />
+                    <!-- Always this high, so nothing moves under the mouse when an update turns up. -->
+                    <ContentControl x:Name="UpdateHost" Height="36" Margin="0,6,0,-10" HorizontalAlignment="Center" />
                 </StackPanel>
 
                 <Border Classes="iron-frame" IsVisible="{Binding CanReconnect}">

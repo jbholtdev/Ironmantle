@@ -15,11 +15,13 @@ using Ironmantle.Services;
 
 namespace Ironmantle.Views;
 
-/// <summary>New versions of Ironmantle and its artwork: a button that shows up when there is one, and its window.</summary>
+/// <summary>New versions of Ironmantle and its artwork: a button that shows up when there is one (on the login screen too), and its window.</summary>
 public sealed partial class HudView
 {
     private readonly Button _updateButton = HudTheme.FlatButton(string.Empty, () => { }, "hud-plate");
     private readonly StackPanel _updateCard = new() { Width = 380, Spacing = 8, Margin = new Thickness(4) };
+    private readonly TextBlock _loginUpdateText = new() { Foreground = HudTheme.Gold, FontSize = 16, VerticalAlignment = VerticalAlignment.Center };
+    private readonly Button _loginUpdateButton = new() { Classes = { "iron-primary" }, VerticalAlignment = VerticalAlignment.Center };
     private Flyout? _updateFlyout;
     private DispatcherTimer? _updateTimer;
     private CancellationTokenSource? _fetching;
@@ -29,12 +31,24 @@ public sealed partial class HudView
     private bool _checking;
     private double _fetched;
 
+    /// <summary>The same offer for the login screen, which covers the top bar.</summary>
+    public Control LoginUpdateNotice { get; private set; } = new Panel();
+
     private Control BuildUpdateButton()
     {
         _updateFlyout = new Flyout { Placement = PlacementMode.BottomEdgeAlignedRight, Content = _updateCard };
         _updateFlyout.FlyoutPresenterClasses.Add("iron");
         _updateButton.IsVisible = false;
         _updateButton.Click += (_, _) => _updateFlyout.ShowAt(_updateButton);
+        _loginUpdateButton.Click += (_, _) => _updateFlyout.ShowAt(_loginUpdateButton);
+        LoginUpdateNotice = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Spacing = 12,
+            IsVisible = false,
+            Children = { _loginUpdateText, _loginUpdateButton }
+        };
         return _updateButton;
     }
 
@@ -185,6 +199,16 @@ public sealed partial class HudView
             : _installer is not null ? "Install update"
             : _offer?.Installer is not null ? "Update"
             : _offer?.Art is { First: true } ? "Get artwork" : "New artwork";
+
+        LoginUpdateNotice.IsVisible = _updateButton.IsVisible;
+        _loginUpdateButton.Content = _updateButton.Content;
+        _loginUpdateText.Text = _offer switch
+        {
+            { Installer: not null } when _installer is not null => $"Ironmantle {_offer.Version} is ready to install",
+            { Installer: not null } => $"Ironmantle {_offer.Version} is out",
+            { Art.First: true } => "The Battlefield needs its artwork",
+            _ => "There is new artwork"
+        };
     }
 
     private async Task FetchAsync(long size, Func<Action<long>, CancellationToken, Task> fetch)
