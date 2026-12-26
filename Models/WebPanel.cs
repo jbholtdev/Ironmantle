@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Ironmantle.Services;
 
 namespace Ironmantle.Models;
@@ -20,6 +21,10 @@ public sealed class WebPanel
 
     public string Address { get; set; } = string.Empty;
 
+    /// <summary>Has everything a panel needs, and an address that is allowed.</summary>
+    [JsonIgnore]
+    public bool IsWhole => Id is { Length: > 4 } && Id.StartsWith("web:", StringComparison.Ordinal) && Title is { Length: > 0 } && Parse(Address) is not null;
+
     private static string FilePath => Path.Combine(AppPaths.Root, "web-panels.json");
 
     public static List<WebPanel> Load()
@@ -28,7 +33,7 @@ public sealed class WebPanel
         {
             if (File.Exists(FilePath) && JsonSerializer.Deserialize<List<WebPanel>>(File.ReadAllText(FilePath)) is { } read)
             {
-                return read.Where(panel => panel is { Id: { Length: > 4 } id, Title.Length: > 0 } && id.StartsWith("web:", StringComparison.Ordinal) && Parse(panel.Address) is not null)
+                return read.Where(panel => panel is { IsWhole: true })
                     .DistinctBy(panel => panel.Id)
                     .ToList();
             }

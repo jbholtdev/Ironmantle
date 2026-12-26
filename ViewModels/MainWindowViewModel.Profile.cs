@@ -17,7 +17,6 @@ namespace Ironmantle.ViewModels;
 public sealed partial class MainWindowViewModel
 {
     private static readonly Regex BracketCommandRegex = new(@"\[(?<command>[^\[\]\r\n]+)\]", RegexOptions.Compiled);
-    private static readonly JsonSerializerOptions HotkeyJsonOptions = new() { WriteIndented = true };
 
     private readonly List<HotkeyBindingViewModel> _allKeyBindings = [];
     private ProfileSection _profileSection = ProfileSection.KeyBindings;
@@ -174,6 +173,7 @@ public sealed partial class MainWindowViewModel
         InitializeAliases();
         InitializeGameSettings();
         InitializeImport();
+        InitializeSettingsFile();
     }
 
     public void OpenProfileSection(ProfileSection section)
@@ -450,7 +450,7 @@ public sealed partial class MainWindowViewModel
         return new HotkeyExecutionResult(working, cursorIndex >= 0 ? cursorIndex : insertionIndex);
     }
 
-    private static List<HotkeyBindingViewModel> DefaultKeyBindings() =>
+    internal static List<HotkeyBindingViewModel> DefaultKeyBindings() =>
     [
         new HotkeyBindingViewModel(GlobalSet, Key.NumPad7, KeyModifiers.None, "[NW]", isBuiltIn: true),
         new HotkeyBindingViewModel(GlobalSet, Key.NumPad8, KeyModifiers.None, "[N]", isBuiltIn: true),
@@ -571,6 +571,4 @@ public sealed partial class MainWindowViewModel
                 : $"\\x{command}\\r";
         });
     }
-
-    private sealed record PersistedHotkeyBinding(string Key, string Modifiers, string ActionText, bool IsBuiltIn);
 }

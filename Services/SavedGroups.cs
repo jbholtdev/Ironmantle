@@ -23,6 +23,21 @@ public static class SavedGroups
         return new SortedDictionary<string, List<string>>(groups, StringComparer.OrdinalIgnoreCase);
     }
 
+    /// <summary>Adds whole groups, each in place of one with the same name.</summary>
+    public static void Put(string? lichScripts, IEnumerable<KeyValuePair<string, List<string>>> added)
+    {
+        var groups = Load(lichScripts);
+        foreach (var (name, members) in added)
+        {
+            groups[name] = members;
+        }
+
+        Save(groups);
+    }
+
+    private static void Save(SortedDictionary<string, List<string>> groups) =>
+        AppPaths.WriteWhole(FilePath, JsonSerializer.Serialize(groups, new JsonSerializerOptions { WriteIndented = true }));
+
     public static List<string> Change(string? lichScripts, string group, string member, bool join)
     {
         var groups = Load(lichScripts);
@@ -43,7 +58,7 @@ public static class SavedGroups
             groups.Remove(group);
         }
 
-        AppPaths.WriteWhole(FilePath, JsonSerializer.Serialize(groups, new JsonSerializerOptions { WriteIndented = true }));
+        Save(groups);
         return members;
     }
 }

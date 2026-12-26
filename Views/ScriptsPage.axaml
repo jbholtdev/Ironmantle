@@ -73,6 +73,7 @@
                     ToolTip.Tip="Updates every script that has a newer version, keeping a copy of each old one. The custom folder is left alone." />
             <Button Classes="login-secondary" Content="Run" Command="{Binding RunLichScriptCommand}" IsEnabled="{Binding CanRunLichScript}" />
             <Button Classes="login-secondary" Content="Add script" Command="{Binding AddScriptCommand}" />
+            <Button Classes="login-danger" Content="Delete..." Command="{Binding DeleteLichScriptCommand}" IsEnabled="{Binding CanEditScript}" />
         </StackPanel>
         <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8" IsVisible="{Binding ShowTypedScripts}">
             <Button Classes="login-primary" Content="Edit" Command="{Binding EditScriptCommand}" IsEnabled="{Binding CanEditScript}" />
@@ -94,6 +95,17 @@
                 <Button Grid.Column="2" Classes="login-primary" Content="Create" Command="{Binding CreateScriptCommand}" />
                 <Button Grid.Column="3" x:Name="FromFile" Classes="login-secondary" Content="From a file..." ToolTip.Tip="Copies in a script you already have" />
                 <Button Grid.Column="4" Classes="login-secondary" Content="Cancel" Command="{Binding CancelAddScriptCommand}" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="4" Classes="profile-card" Padding="10,8" IsVisible="{Binding IsDeletingLichScript}">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <StackPanel Spacing="2" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding DeleteQuestion}" Foreground="#F6E3B4" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding DeleteDetails}" Foreground="#D9DFE7" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1" Classes="login-danger" Content="Yes, delete it" VerticalAlignment="Center" Command="{Binding ConfirmDeleteLichScriptCommand}" />
+                <Button Grid.Column="2" Classes="login-secondary" Content="Keep it" VerticalAlignment="Center" Command="{Binding CancelDeleteLichScriptCommand}" />
             </Grid>
         </Border>
 

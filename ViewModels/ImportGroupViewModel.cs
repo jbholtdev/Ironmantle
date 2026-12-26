@@ -200,6 +200,19 @@ public sealed class ImportGroupViewModel : ViewModelBase
         }
     }
 
+    /// <summary>Ticks or unticks many and tells the page once.</summary>
+    public void Tick(IEnumerable<ImportItemViewModel> items, bool on)
+    {
+        _bulk = true;
+        foreach (var item in items)
+        {
+            item.IsSelected = on;
+        }
+
+        _bulk = false;
+        OnItemChanged();
+    }
+
     private void ShowItems()
     {
         Shown.Clear();

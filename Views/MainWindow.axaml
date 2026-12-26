@@ -14,6 +14,7 @@
     <Panel>
         <ContentControl x:Name="HudHost" />
         <views:ProfileView IsVisible="{Binding IsProfileOverlayVisible}" />
+        <views:SettingsFileView DataContext="{Binding SettingsFile}" IsVisible="{Binding IsOpen}" />
         <views:ImportView IsVisible="{Binding IsImportOverlayVisible}" />
         <views:LoginView x:Name="Login" IsVisible="{Binding IsLoginOverlayVisible}" />
     </Panel>

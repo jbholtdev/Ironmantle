@@ -296,6 +296,7 @@ public sealed partial class MainWindowViewModel
     private void ReloadHighlights()
     {
         var character = GetHotkeyCharacterScope();
+        MarkHighlights(character);
         _highlighter.Use(ReadHighlights(null).Concat(character is null ? [] : ReadHighlights(character)));
 
         var wanted = HighlightScope == AllCharacters || HighlightScope == character ? HighlightScope : AllCharacters;

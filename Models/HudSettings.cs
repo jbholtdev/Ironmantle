@@ -244,7 +244,7 @@ public sealed class HudSettings
         new() { Name = "Loot", Command = "loot room" }
     ];
 
-    private static string PathFor(string? character)
+    internal static string PathFor(string? character)
     {
         var name = string.IsNullOrWhiteSpace(character) ? "_default" : character.Trim().ToLowerInvariant();
         name = string.Concat(name.Where(ch => !Path.GetInvalidFileNameChars().Contains(ch)));
@@ -293,9 +293,11 @@ public sealed class HudSettings
         File.Move(temp, path, overwrite: true);
     }
 
-    private HudSettings Repair()
+    /// <summary>Fills in whatever a file from an older version, or an imported one, does not have.</summary>
+    internal HudSettings Repair()
     {
         Buttons ??= [];
+        Buttons.RemoveAll(button => button is null);
         while (Buttons.Count < ButtonCount)
         {
             Buttons.Add(new HotButton());
@@ -305,7 +307,21 @@ public sealed class HudSettings
         RightHandCommand = string.IsNullOrWhiteSpace(RightHandCommand) ? StowRight : RightHandCommand;
 
         HiddenHandRows ??= [];
+        LooseWindows ??= [];
+        Figure ??= "male";
+        Look ??= string.Empty;
+        GroupFilter ??= string.Empty;
+        Notes ??= string.Empty;
         Layout ??= DockLayout.Preset("leftdock");
+        Layout.Left ??= [];
+        Layout.Center ??= [];
+        Layout.Right ??= [];
+        Layout.Floating ??= [];
+        foreach (var gone in Layout.Floating.Where(panel => panel.Value is null).Select(panel => panel.Key).ToList())
+        {
+            Layout.Floating.Remove(gone);
+        }
+
         foreach (var zone in Layout.Zones)
         {
             DockLayout.DropEmpty(zone);

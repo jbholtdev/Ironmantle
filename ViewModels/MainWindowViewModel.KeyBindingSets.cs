@@ -80,7 +80,7 @@ public sealed partial class MainWindowViewModel
         var mark = MarkOf(path);
         try
         {
-            var bindings = ReadBindingSet(bindingSet, path);
+            var bindings = KeyFile.Read(path, bindingSet);
             _allKeyBindings.RemoveAll(binding => binding.BindingSet == bindingSet);
             _allKeyBindings.AddRange(bindings);
             _bindingMarks[bindingSet] = mark;
@@ -105,57 +105,13 @@ public sealed partial class MainWindowViewModel
         }
     }
 
-    private static List<HotkeyBindingViewModel> ReadBindingSet(string bindingSet, string? path)
-    {
-        if (path is null || !File.Exists(path))
-        {
-            return bindingSet == GlobalSet ? DefaultKeyBindings() : [];
-        }
-
-        var bindings = new List<HotkeyBindingViewModel>();
-        foreach (var saved in JsonSerializer.Deserialize<List<PersistedHotkeyBinding>>(File.ReadAllText(path), HotkeyJsonOptions) ?? [])
-        {
-            if (Enum.TryParse<Key>(saved.Key, ignoreCase: true, out var key))
-            {
-                Enum.TryParse<KeyModifiers>(saved.Modifiers, ignoreCase: true, out var modifiers);
-                bindings.Add(new HotkeyBindingViewModel(bindingSet, key, modifiers, saved.ActionText, saved.IsBuiltIn));
-            }
-        }
-
-        return bindings;
-    }
-
     /// <summary>
     /// Changes one set: reads its file, makes the change and writes it back. Throws rather than writing over a file
     /// it cannot read.
     /// </summary>
     private void ChangeBindingSet(string bindingSet, Action<List<HotkeyBindingViewModel>> change)
     {
-        var path = PathOfSet(bindingSet) ?? throw new IOException("log a character in first");
-        List<HotkeyBindingViewModel> bindings;
-        try
-        {
-            bindings = ReadBindingSet(bindingSet, path);
-        }
-        catch (JsonException ex)
-        {
-            throw new IOException($"{path} is damaged ({ex.Message})", ex);
-        }
-
-        change(bindings);
-        if (bindings.Count == 0)
-        {
-            // With no file, Global goes back to the standard keypad directions.
-            File.Delete(path);
-        }
-        else
-        {
-            var saved = bindings
-                .OrderBy(binding => binding.GestureDisplay, StringComparer.OrdinalIgnoreCase)
-                .Select(binding => new PersistedHotkeyBinding(binding.Key.ToString(), binding.Modifiers.ToString(), binding.ActionText, binding.IsBuiltIn));
-            AppPaths.WriteWhole(path, JsonSerializer.Serialize(saved.ToList(), HotkeyJsonOptions));
-        }
-
+        KeyFile.Change(PathOfSet(bindingSet) ?? throw new IOException("log a character in first"), change);
         LoadBindingSet(bindingSet);
     }
 

@@ -232,7 +232,7 @@
                         <views:FlagsPage IsVisible="{Binding IsFlagsSectionVisible}" />
 
                         <Grid IsVisible="{Binding IsAdvancedSectionVisible}"
-                              RowDefinitions="Auto,Auto,*"
+                              RowDefinitions="Auto,Auto,Auto,*"
                               RowSpacing="18">
                             <StackPanel Spacing="6">
                                 <TextBlock Text="Advanced"
@@ -256,6 +256,21 @@
                                                Foreground="#F2CF5B"
                                                IsVisible="{Binding AdvancedNote, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                                TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="2" Classes="profile-card">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="Export and import"
+                                               Foreground="#F6E3B4"
+                                               FontWeight="SemiBold" />
+                                    <TextBlock Text="Save your hotkeys, highlights, aliases, layouts and the rest to one file, as a backup or for another computer. You choose what goes in, and what comes back out."
+                                               Foreground="#D9DFE7"
+                                               TextWrapping="Wrap" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Button Classes="login-primary" Content="Export all..." Click="ExportButton_OnClick" />
+                                        <Button Classes="login-secondary" Content="Import..." Click="ImportButton_OnClick" />
+                                    </StackPanel>
                                 </StackPanel>
                             </Border>
                         </Grid>

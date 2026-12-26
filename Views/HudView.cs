@@ -682,6 +682,7 @@ public sealed partial class HudView : Grid, ILinkClicks
 
     private void OnHudLoaded()
     {
+        ReadWebPanels();
         SetFigure(_vm.Hud.Figure);
         ApplyTextSize();
         foreach (var id in _scriptHosts.Keys)

@@ -21,4 +21,23 @@ internal static class FilePick
         });
         return files.FirstOrDefault()?.TryGetLocalPath();
     }
+
+    /// <summary>Asks where to save a file, and before replacing one.</summary>
+    public static async Task<string?> SaveAsync(Control from, string title, string kind, string extension, string name)
+    {
+        if (TopLevel.GetTopLevel(from) is not { } top)
+        {
+            return null;
+        }
+
+        var file = await top.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            Title = title,
+            SuggestedFileName = name,
+            DefaultExtension = extension,
+            ShowOverwritePrompt = true,
+            FileTypeChoices = [new FilePickerFileType(kind) { Patterns = ["*." + extension] }]
+        });
+        return file?.TryGetLocalPath();
+    }
 }
