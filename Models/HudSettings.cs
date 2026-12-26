@@ -44,6 +44,9 @@ public sealed class FloatBounds
     public double Width { get; set; }
 
     public double Height { get; set; }
+
+    /// <summary>Came up by itself over the game: closing it closes the panel, where another floating panel docks again.</summary>
+    public bool PopUp { get; set; }
 }
 
 public sealed class DockLayout
@@ -207,6 +210,15 @@ public sealed class HudSettings
 
     /// <summary>Shuts the list of quests you could take, in the Quests panel.</summary>
     public bool HideOfferedQuests { get; set; }
+
+    /// <summary>Panels from scripts open over the game instead of in a dock.</summary>
+    public bool PopUpPanels { get; set; }
+
+    /// <summary>Puts the windows that Lich scripts open into panels.</summary>
+    public bool WrapWindows { get; set; } = true;
+
+    /// <summary>Windows of Lich scripts that were let go: they stay windows.</summary>
+    public HashSet<string> LooseWindows { get; set; } = [];
 
     public double StorySize { get; set; } = 14;
 

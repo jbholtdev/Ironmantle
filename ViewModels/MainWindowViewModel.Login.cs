@@ -228,7 +228,11 @@ public partial class MainWindowViewModel
         var client = new LichDetachableClient();
         await UseLinkAsync(client, character, LichSessionLauncher.Host, port);
         await client.ConnectAsync(LichSessionLauncher.Host, port, _lifetime.Token);
-        await RunOnUiAsync(OnScriptButtonsChanged);
+        await RunOnUiAsync(() =>
+        {
+            OnScriptButtonsChanged();
+            LichWindows.Watch(LichSessionLauncher.ProcessOn(port) ?? 0);
+        });
     }
 
     private async Task UseLinkAsync(IGameLink link, string character, string host, int port)

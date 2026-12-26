@@ -79,6 +79,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         vm.IsPanelOpen = _dock.IsOpen;
         vm.HudLoaded += OnHudLoaded;
         WatchScriptPanels();
+        WatchLichWindows();
         vm.FigureFound += () => SetFigure(_vm.Hud.Figure);
         vm.PanelRequested += id =>
         {
@@ -532,6 +533,15 @@ public sealed partial class HudView : Grid, ILinkClicks
         Choice("Left dock", false, () => UsePreset("leftdock"));
         Choice("Two docks", false, () => UsePreset("twodocks"));
         Choice("Right dock", false, () => UsePreset("rightdock"), last: true);
+        Heading("New script panels");
+        Choice("Docked", !_vm.Hud.PopUpPanels, () => SetPopUp(false));
+        Choice("Pop up", _vm.Hud.PopUpPanels, () => SetPopUp(true), last: true);
+        if (OperatingSystem.IsWindows())
+        {
+            Heading("Lich script windows");
+            Choice("In panels", _vm.Hud.WrapWindows, () => SetWrap(true));
+            Choice("On their own", !_vm.Hud.WrapWindows, () => SetWrap(false), last: true);
+        }
 
         var width = Math.Min(900, Math.Max(420, Bounds.Width - 12));
         var columnCount = width > 760 ? 3 : 2;
@@ -546,7 +556,8 @@ public sealed partial class HudView : Grid, ILinkClicks
         foreach (var shelf in Shelves)
         {
             var items = _panels.Values.Where(panel => panel.Shelf == shelf).ToList();
-            if (items.Count == 0 && shelf != WebShelf)
+            var loose = shelf == ScriptShelf && _vm.Hud.WrapWindows ? _vm.Hud.LooseWindows.Order().ToList() : [];
+            if (items.Count + loose.Count == 0 && shelf != WebShelf)
             {
                 continue;
             }
@@ -563,6 +574,11 @@ public sealed partial class HudView : Grid, ILinkClicks
             foreach (var panel in items)
             {
                 stack.Children.Add(PickerRow(panel));
+            }
+
+            foreach (var id in loose)
+            {
+                stack.Children.Add(LooseRow(id));
             }
         }
 
@@ -648,6 +664,8 @@ public sealed partial class HudView : Grid, ILinkClicks
     private void OnLayoutChanged()
     {
         _panelsButton.Content = $"Panels {_panels.Keys.Count(_dock.IsOpen)} of {_panels.Count}";
+
+        CloseLichWindows();
 
         // The vitals row steps aside when the Vitals panel is showing the same bars.
         _vitals.IsVisible = !_dock.IsOpen("vitals");
