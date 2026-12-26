@@ -207,7 +207,7 @@ public sealed class SimuAuthClient
         }
     }
 
-    private static IEnumerable<(string CharacterCode, string CharacterName)> ParseCharacters(string response)
+    internal static IEnumerable<(string CharacterCode, string CharacterName)> ParseCharacters(string response)
     {
         // "C", four numbers, then a code and a name for every character, all on one line.
         // An account with no characters in a game sends only the first five fields.
@@ -288,7 +288,7 @@ public sealed class SimuAuthClient
         return (gameHost, gamePort);
     }
 
-    private static byte[] ObfuscatePassword(string password, string hashKey)
+    internal static byte[] ObfuscatePassword(string password, string hashKey)
     {
         var passwordBytes = Encoding.Latin1.GetBytes(password);
         var hashBytes = Encoding.Latin1.GetBytes(hashKey);
@@ -339,7 +339,7 @@ public sealed class SimuAuthClient
         }
     }
 
-    private static async Task<SslStream> SecureAsync(Stream stream, CancellationToken cancellationToken)
+    internal static async Task<SslStream> SecureAsync(Stream stream, CancellationToken cancellationToken)
     {
         var wrongServer = false;
 
@@ -440,7 +440,7 @@ public sealed class SimuAuthClient
     /// People send this log along with a problem. It must not hold the account, the owner's name that
     /// follows the session key, or a key that lets someone in.
     /// </summary>
-    private static string SanitizeResponse(string response, string account)
+    internal static string SanitizeResponse(string response, string account)
     {
         var safe = Regex.Replace(response, @"\bKEY\t.*", "KEY\t<redacted>", RegexOptions.IgnoreCase | RegexOptions.Singleline);
         safe = Regex.Replace(safe, @"\bKEY=[^\t\r\n]*", "KEY=<redacted>", RegexOptions.IgnoreCase);

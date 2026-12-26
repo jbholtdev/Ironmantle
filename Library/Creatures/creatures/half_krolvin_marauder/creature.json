@@ -1,0 +1,27 @@
+{
+  "id": "half_krolvin_marauder",
+  "name": "half-krolvin marauder",
+  "noun": "marauder",
+  "level": null,
+  "family": "Humanoid",
+  "body": "biped",
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "zones": [],
+  "terrain": [],
+  "body_is_a_guess": false,
+  "kinds": [
+    "living",
+    "bandit"
+  ],
+  "carries": [
+    "a handaxe",
+    "a reinforced shield"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/bandit"
+}

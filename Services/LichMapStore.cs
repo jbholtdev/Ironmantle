@@ -21,6 +21,12 @@ public sealed record MapRoom(long Id, string Title, string Place, string[] Tags,
 
 public sealed class LichMaps
 {
+    /// <summary>The game these are for.</summary>
+    public string Game { get; init; } = string.Empty;
+
+    /// <summary>Read, and for the game being played now.</summary>
+    public bool IsCurrent => Rooms.Count > 0 && Game == LichMapStore.Game;
+
     /// <summary>Rooms with a place on a map, by the game's own room number.</summary>
     public Dictionary<long, MapSpot> ByGameId { get; } = [];
 
@@ -119,23 +125,49 @@ public static partial class LichMapStore
 
     private static Task<LichMaps>? _loading;
 
+    /// <summary>
+    /// The folder in Lich's data for the game being played. Room numbers mean something else in the other
+    /// games (Platinum, Shattered, Test), so their maps must not be mixed up.
+    /// </summary>
+    public static string Game { get; private set; } = "GSIV";
+
+    /// <summary>Takes the game's code, as the login or the game itself gives it.</summary>
+    public static void Use(string instance)
+    {
+        if (FolderFor(instance) is { } game && game != Game)
+        {
+            Game = game;
+            Forget();
+        }
+    }
+
+    /// <summary>Named as Lich names them. Null for what cannot be a game's code: this ends up in a path.</summary>
+    internal static string? FolderFor(string instance) => instance.ToUpperInvariant() switch
+    {
+        "GS3" or "GS4" => "GSIV",
+        "GSX" or "GS4X" => "GSPlat",
+        var other => CodeRegex().IsMatch(other) ? other : null
+    };
+
     /// <summary>Reads the database once, on a background thread, the first time a map is shown.</summary>
-    public static Task<LichMaps> LoadAsync() => _loading ??= Task.Run(ReadAsync);
+    public static Task<LichMaps> LoadAsync() => _loading ??= Load(AppPaths.FindLichRoot(), Game);
+
+    private static Task<LichMaps> Load(string? root, string game) => Task.Run(() => ReadAsync(root, game));
 
     /// <summary>Has the next look read the database again, after Lich's folder changed.</summary>
     public static void Forget() => _loading = null;
 
-    private static async Task<LichMaps> ReadAsync()
+    internal static async Task<LichMaps> ReadAsync(string? root, string game)
     {
-        var maps = new LichMaps();
-        var root = AppPaths.FindLichRoot();
-        var data = root is null ? null : Path.Combine(root, "data", "GSIV");
+        var maps = new LichMaps { Game = game };
+        var data = root is null ? null : Path.Combine(root, "data", game);
         if (!Directory.Exists(data))
         {
             return maps;
         }
 
-        var file = new DirectoryInfo(data).GetFiles("map-*.json").MaxBy(info => info.LastWriteTimeUtc);
+        // The number in the name decides, as it does for Lich. A copied or restored file has a new date.
+        var file = new DirectoryInfo(data).GetFiles("map-*.json").Where(info => DatabaseRegex().IsMatch(info.Name)).MaxBy(info => info.Name, StringComparer.OrdinalIgnoreCase);
         if (file is null)
         {
             return maps;
@@ -248,6 +280,12 @@ public static partial class LichMapStore
         [JsonPropertyName("uid")]
         public long[]? Uids { get; set; }
     }
+
+    [GeneratedRegex(@"^map-\d+\.json\z", RegexOptions.IgnoreCase)]
+    private static partial Regex DatabaseRegex();
+
+    [GeneratedRegex(@"^[A-Z0-9]{2,8}\z")]
+    private static partial Regex CodeRegex();
 
     [GeneratedRegex(@"-\d{6,}$")]
     private static partial Regex StampRegex();

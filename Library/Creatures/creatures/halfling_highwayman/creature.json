@@ -1,0 +1,27 @@
+{
+  "id": "halfling_highwayman",
+  "name": "halfling highwayman",
+  "noun": "highwayman",
+  "level": null,
+  "family": "Humanoid",
+  "body": "biped",
+  "size": "small",
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "zones": [],
+  "terrain": [],
+  "body_is_a_guess": false,
+  "kinds": [
+    "living",
+    "bandit"
+  ],
+  "carries": [
+    "a short bow",
+    "a quiver of arrows"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/bandit"
+}

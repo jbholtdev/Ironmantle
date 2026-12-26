@@ -47,7 +47,7 @@ internal static partial class SettingsParts
             nameof(HudSettings.HideSpirits), nameof(HudSettings.HideDead), nameof(HudSettings.GroupFilter), nameof(HudSettings.HideOfferedQuests), nameof(HudSettings.PopUpPanels),
             nameof(HudSettings.WrapWindows), nameof(HudSettings.LooseWindows), nameof(HudSettings.StorySize), nameof(HudSettings.HiddenHandRows)
         ],
-        ["buttons"] = [nameof(HudSettings.Buttons), nameof(HudSettings.LeftHandCommand), nameof(HudSettings.RightHandCommand)],
+        ["buttons"] = [nameof(HudSettings.Buttons), nameof(HudSettings.LeftHandCommand), nameof(HudSettings.RightHandCommand), nameof(HudSettings.LeftEquipCommand), nameof(HudSettings.RightEquipCommand)],
         ["notes"] = [nameof(HudSettings.Notes)]
     };
 

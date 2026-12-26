@@ -185,6 +185,7 @@ public partial class MainWindowViewModel
     /// <summary>Logs a character in and attaches the window to it.</summary>
     private async Task ConnectAsync(string character, string gameCode, string password, bool throughLich)
     {
+        LichMapStore.Use(gameCode);
         if (throughLich)
         {
             // Fail before using up a login ticket.

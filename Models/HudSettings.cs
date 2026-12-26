@@ -180,6 +180,8 @@ public sealed class HudSettings
     public const int ButtonCount = 10;
     public const string StowLeft = "stow left";
     public const string StowRight = "stow right";
+    public const string ReadyLeft = "ready shield";
+    public const string ReadyRight = "ready weapon";
 
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
 
@@ -226,10 +228,16 @@ public sealed class HudSettings
     /// <summary>Above or below the usual size makes all of this character's game text that much bigger or smaller.</summary>
     public double StorySize { get; set; } = UsualTextSize;
 
-    /// <summary>What clicking the left hand in the Hands panel sends.</summary>
+    /// <summary>What clicking the left hand in the Hands panel sends while it holds something.</summary>
     public string LeftHandCommand { get; set; } = StowLeft;
 
     public string RightHandCommand { get; set; } = StowRight;
+
+    /// <summary>The same for an empty hand. Null in a file from before there were two.</summary>
+    public string? LeftEquipCommand { get; set; }
+
+    public string? RightEquipCommand { get; set; }
+
     /// <summary>Rows left out of the Hands panel: "spell", "reserve1", "reserve2" and so on.</summary>
     public HashSet<string> HiddenHandRows { get; set; } = [];
 
@@ -309,6 +317,10 @@ public sealed class HudSettings
 
         LeftHandCommand = string.IsNullOrWhiteSpace(LeftHandCommand) ? StowLeft : LeftHandCommand;
         RightHandCommand = string.IsNullOrWhiteSpace(RightHandCommand) ? StowRight : RightHandCommand;
+
+        // A command of their own used to be sent for an empty hand too, and may be a script that does both.
+        LeftEquipCommand = !string.IsNullOrWhiteSpace(LeftEquipCommand) ? LeftEquipCommand : LeftHandCommand == StowLeft ? ReadyLeft : LeftHandCommand;
+        RightEquipCommand = !string.IsNullOrWhiteSpace(RightEquipCommand) ? RightEquipCommand : RightHandCommand == StowRight ? ReadyRight : RightHandCommand;
 
         HiddenHandRows ??= [];
         LooseWindows ??= [];

@@ -97,6 +97,9 @@ public sealed partial class GameStreamReader(GameState state)
     /// <summary>The game wants to bring the named command list up to date.</summary>
     public event Action<string>? CommandListWanted;
 
+    /// <summary>Which game this is, by its code: GS4, GSF, GST and so on.</summary>
+    public event Action<string>? GameNamed;
+
     /// <summary>Lich's list of running scripts, sent whenever it changes.</summary>
     public event Action<string>? ScriptListRead;
 
@@ -485,6 +488,14 @@ public sealed partial class GameStreamReader(GameState state)
                 if (Attr("data").Length > 0)
                 {
                     LinkCommands.Save(Attr("data"));
+                }
+
+                return;
+
+            case "settingsInfo":
+                if (Attr("instance") is { Length: > 0 } instance)
+                {
+                    GameNamed?.Invoke(instance);
                 }
 
                 return;

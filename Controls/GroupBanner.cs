@@ -83,7 +83,7 @@ public sealed class GroupBanner : HudWidget
 
     private void Refresh()
     {
-        if (_vm.GroupMembers.Count > 0 && _maps is not { Rooms.Count: > 0 })
+        if (_vm.GroupMembers.Count > 0 && _maps is not { IsCurrent: true })
         {
             _ = LearnRoomNumbersAsync();
         }

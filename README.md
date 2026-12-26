@@ -16,10 +16,18 @@ The artwork is about 1.6 GB. To get the code without it:
 $env:GIT_LFS_SKIP_SMUDGE = 1
 git clone https://github.com/jbholtdev/Ironmantle
 cd Ironmantle
-dotnet run
+dotnet run --project Ironmantle.csproj
 ```
 
 For the artwork too, run `git lfs pull`.
+
+## Test it
+
+```powershell
+dotnet test tests/Ironmantle.Tests
+```
+
+The tests need no game account, Lich or artwork, and never touch your own settings. GitHub runs them on every change.
 
 ## Find your way around
 
@@ -31,6 +39,7 @@ For the artwork too, run `git lfs pull`.
 | `Lich` | `libironmantle.lic`, for Lich scripts that work with Ironmantle ([guide](docs/public/lich-scripts.md)) |
 | `Library` | Battlefield artwork, and the lists that say what each picture is for |
 | `installer` | Builds the installer and the artwork downloads |
+| `tests` | Unit tests |
 
 ## License
 

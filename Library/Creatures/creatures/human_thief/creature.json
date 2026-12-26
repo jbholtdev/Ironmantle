@@ -1,0 +1,27 @@
+{
+  "id": "human_thief",
+  "name": "human thief",
+  "noun": "thief",
+  "level": null,
+  "family": "Humanoid",
+  "body": "biped",
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "zones": [],
+  "terrain": [],
+  "body_is_a_guess": false,
+  "kinds": [
+    "living",
+    "bandit"
+  ],
+  "carries": [
+    "a dagger",
+    "a hooded cloak"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/bandit"
+}

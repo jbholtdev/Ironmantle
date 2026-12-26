@@ -1,0 +1,27 @@
+{
+  "id": "grimswarm_troll_shaman",
+  "name": "Grimswarm troll shaman",
+  "noun": "shaman",
+  "level": null,
+  "family": "Troll",
+  "body": "biped",
+  "size": null,
+  "height_ft": null,
+  "undead": false,
+  "see_through": false,
+  "boss": null,
+  "zones": [],
+  "terrain": [],
+  "body_is_a_guess": false,
+  "kinds": [
+    "living",
+    "grimswarm"
+  ],
+  "carries": [
+    "a turquoise-tipped staff",
+    "a tooth necklace"
+  ],
+  "look": "",
+  "look_from": null,
+  "wiki": "https://gswiki.play.net/Grimswarm"
+}

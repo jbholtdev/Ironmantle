@@ -5,14 +5,15 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Threading;
 using Ironmantle.Models;
 using Ironmantle.ViewModels;
 
 namespace Ironmantle.Controls;
 
 /// <summary>
-/// What you hold, the spell you have ready and your RESERVE slots. Click a hand's icon to send its command,
-/// STOW LEFT and STOW RIGHT to begin with; right-click it to change the command. Right-click anywhere else
+/// What you hold, the spell you have ready and your RESERVE slots. Click a hand's icon to put away what it
+/// holds, or to ready something when it is empty; right-click it to change the two commands. Right-click anywhere else
 /// to choose the rows. A panel made too small cuts the last rows off.
 /// </summary>
 public sealed class HandsList(GameState game, Func<HudSettings> settings, Action<string> send, Action save) : HudWidget(game, HudTopic.Hands)
@@ -87,7 +88,15 @@ public sealed class HandsList(GameState game, Func<HudSettings> settings, Action
         at.X is < 0 or >= IconWidth ? null
         : (int)Math.Floor((at.Y - 2) / Row) switch { 0 => Hand.Left, 1 => Hand.Right, _ => null };
 
-    private string CommandOf(Hand hand) => hand == Hand.Left ? settings().LeftHandCommand : settings().RightHandCommand;
+    private bool IsEmpty(Hand hand) => (hand == Hand.Left ? Game.LeftHand : Game.RightHand).Length == 0;
+
+    private string CommandOf(Hand hand) => (hand, IsEmpty(hand)) switch
+    {
+        (Hand.Left, false) => settings().LeftHandCommand,
+        (Hand.Left, true) => settings().LeftEquipCommand ?? HudSettings.ReadyLeft,
+        (_, false) => settings().RightHandCommand,
+        _ => settings().RightEquipCommand ?? HudSettings.ReadyRight
+    };
 
     private void Hover(Hand? hand)
     {
@@ -95,8 +104,14 @@ public sealed class HandsList(GameState game, Func<HudSettings> settings, Action
         {
             _hover = hand;
             Cursor = hand is null ? Cursor.Default : HudTheme.Hand;
-            ToolTip.SetTip(this, hand is { } over ? $"{CommandOf(over)}\nRight-click to change" : "Right-click to choose rows");
             InvalidateVisual();
+        }
+
+        // What the hand holds can change under the pointer.
+        var tip = hand is { } over ? $"{(IsEmpty(over) ? "Equip" : "Unequip")}: {CommandOf(over)}\nRight-click to change" : "Right-click to choose rows";
+        if (!Equals(ToolTip.GetTip(this), tip))
+        {
+            ToolTip.SetTip(this, tip);
         }
     }
 
@@ -171,34 +186,41 @@ public sealed class HandsList(GameState game, Func<HudSettings> settings, Action
 
         menu.ShowAt(this, showAtPointer: true);
     }
+
     private void Edit(Hand hand)
     {
         // The settings of the character it was opened for, should another log in meanwhile.
         var mine = settings();
-        var usual = hand == Hand.Left ? HudSettings.StowLeft : HudSettings.StowRight;
-        var command = new TextBox { Text = CommandOf(hand), Watermark = usual, MaxLength = 400 };
+        var left = hand == Hand.Left;
+        var (usualUnequip, usualEquip) = left ? (HudSettings.StowLeft, HudSettings.ReadyLeft) : (HudSettings.StowRight, HudSettings.ReadyRight);
+        var unequip = new TextBox { Text = left ? mine.LeftHandCommand : mine.RightHandCommand, Watermark = usualUnequip, MaxLength = 400 };
+        var equip = new TextBox { Text = left ? mine.LeftEquipCommand : mine.RightEquipCommand, Watermark = usualEquip, MaxLength = 400 };
+        ToolTip.SetTip(unequip, "Sent when this hand is holding something");
+        ToolTip.SetTip(equip, "Sent when this hand is empty");
         var ok = new Button { Content = "Save", Classes = { "iron-primary" }, HorizontalAlignment = HorizontalAlignment.Stretch };
         var reset = new Button { Content = "Reset", Classes = { "iron" } };
-        ToolTip.SetTip(reset, $"Back to {usual}");
+        ToolTip.SetTip(reset, $"Back to {usualUnequip} and {usualEquip}");
         var actions = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Margin = new Thickness(0, 6, 0, 0) };
         Grid.SetColumn(reset, 1);
         actions.Children.AddRange([ok, reset]);
 
+        TextBlock Label(string text) => new() { Text = text, Classes = { "field-label" } };
         var form = new StackPanel { Width = 270, Spacing = 4 };
-        form.Children.AddRange([new TextBlock { Text = $"Clicking the {(hand == Hand.Left ? "left" : "right")} hand sends", Classes = { "field-label" } }, command, actions]);
+        form.Children.AddRange([Label("Unequip"), unequip, Label("Equip"), equip, actions]);
         var flyout = new Flyout { Content = form, Placement = PlacementMode.BottomEdgeAlignedLeft };
         flyout.FlyoutPresenterClasses.Add("iron");
 
-        void Commit(string? text)
+        void Commit(string? unequipText, string? equipText)
         {
-            text = string.IsNullOrWhiteSpace(text) ? usual : text.Trim();
-            if (hand == Hand.Left)
+            unequipText = string.IsNullOrWhiteSpace(unequipText) ? usualUnequip : unequipText.Trim();
+            equipText = string.IsNullOrWhiteSpace(equipText) ? usualEquip : equipText.Trim();
+            if (left)
             {
-                mine.LeftHandCommand = text;
+                (mine.LeftHandCommand, mine.LeftEquipCommand) = (unequipText, equipText);
             }
             else
             {
-                mine.RightHandCommand = text;
+                (mine.RightHandCommand, mine.RightEquipCommand) = (unequipText, equipText);
             }
 
             if (mine == settings())
@@ -209,20 +231,25 @@ public sealed class HandsList(GameState game, Func<HudSettings> settings, Action
             flyout.Hide();
         }
 
-        ok.Click += (_, _) => Commit(command.Text);
-        reset.Click += (_, _) => Commit(null);
-        command.KeyDown += (_, e) =>
+        ok.Click += (_, _) => Commit(unequip.Text, equip.Text);
+        reset.Click += (_, _) => Commit(null, null);
+        form.KeyDown += (_, e) =>
         {
-            if (e.Key == Key.Enter)
+            if (e.Key == Key.Enter && e.Source is TextBox)
             {
-                Commit(command.Text);
+                Commit(unequip.Text, equip.Text);
                 e.Handled = true;
             }
         };
         flyout.Opened += (_, _) =>
         {
-            command.Focus();
-            command.SelectAll();
+            // The one a click would send now. The flyout picks the top one itself, so go after it.
+            var first = IsEmpty(hand) ? equip : unequip;
+            Dispatcher.UIThread.Post(() =>
+            {
+                first.Focus();
+                first.SelectAll();
+            });
         };
         flyout.ShowAt(this);
     }

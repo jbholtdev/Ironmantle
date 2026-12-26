@@ -1,0 +1,61 @@
+using System.Net;
+using System.Net.Sockets;
+using System.Security.Cryptography;
+using Ironmantle.Models;
+using Ironmantle.Services;
+
+namespace Ironmantle.Tests;
+
+public class GroupTests
+{
+    private static async Task UntilAsync(Func<bool> done)
+    {
+        for (var turn = 0; turn < 300 && !done(); turn++)
+        {
+            await Task.Delay(50);
+        }
+
+        Assert.True(done());
+    }
+
+    [Fact]
+    public async Task Windows_see_each_other_and_pass_on_commands()
+    {
+        await using var first = new LocalGroup();
+        await using var second = new LocalGroup();
+        var received = new TaskCompletionSource<string>();
+        second.CommandReceived += command => received.TrySetResult(command.Text);
+        first.Start();
+        await UntilAsync(() => first.IsHost);
+        second.Start();
+        first.Publish(new GroupMember { Name = "Ann", Health = 50 });
+        second.Publish(new GroupMember { Name = "Bob" });
+
+        await UntilAsync(() => first.Everyone().Count == 2 && second.Everyone().Count == 2);
+        Assert.Equal(50, second.Everyone().Single(member => member.Name == "Ann").Health);
+
+        first.SendCommand("Ann", [second.Id], "stand");
+        Assert.Equal("stand", await received.Task.WaitAsync(TimeSpan.FromSeconds(10)));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Only_a_program_with_the_key_is_let_in(bool sameKey)
+    {
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        using var one = new TcpClient();
+        await one.ConnectAsync((IPEndPoint)listener.LocalEndpoint);
+        using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+        using var host = new LocalGroup.Peer(await listener.AcceptTcpClientAsync(), stop.Token);
+        using var guest = new LocalGroup.Peer(one, stop.Token);
+        var key = RandomNumberGenerator.GetBytes(32);
+
+        var results = await Task.WhenAll(
+            LocalGroup.ShakeHandsAsync(host, key, "hello ", "host", "guest"),
+            LocalGroup.ShakeHandsAsync(guest, sameKey ? key : RandomNumberGenerator.GetBytes(32), "hello ", "guest", "host"));
+
+        Assert.All(results, let => Assert.Equal(sameKey, let));
+    }
+}

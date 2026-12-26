@@ -190,7 +190,7 @@ public static partial class AppUpdates
     }
 
     /// <summary>The list says where files go, so nothing in it may lead out of the Library or be a program.</summary>
-    private static void CheckList(ArtList list)
+    internal static void CheckList(ArtList list)
     {
         var packs = list.Packs.Select(pack => pack.Name).ToHashSet();
         if (list.Packs.Any(pack => !PackName().IsMatch(pack.Name) || !TagName().IsMatch(pack.Tag))
