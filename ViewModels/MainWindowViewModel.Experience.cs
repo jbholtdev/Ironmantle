@@ -1,5 +1,7 @@
+using System;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Ironmantle.Services;
 
 namespace Ironmantle.ViewModels;
 
@@ -10,6 +12,8 @@ namespace Ironmantle.ViewModels;
 public sealed partial class MainWindowViewModel
 {
     private (long Regular, long Ascension)? _experience;
+
+    public ExperienceRate ExperienceRate { get; } = new();
 
     private void WatchAscension(string text)
     {
@@ -29,11 +33,13 @@ public sealed partial class MainWindowViewModel
         if (!long.TryParse(Total("exp"), out var regular) || !long.TryParse(Total("ascension_exp"), out var ascension))
         {
             _experience = null;
+            ExperienceRate.Clear();
             return;
         }
 
         var before = _experience;
         _experience = (regular, ascension);
+        ExperienceRate.Note(regular + ascension, DateTime.UtcNow);
         if (before is { } last && ((Hud.AscensionRate == 0 && ascension > last.Ascension) || (Hud.AscensionRate == 100 && regular > last.Regular)))
         {
             SetAscensionRate(null);

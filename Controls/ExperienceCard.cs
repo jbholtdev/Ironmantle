@@ -6,6 +6,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
+using Ironmantle.Services;
 using Ironmantle.ViewModels;
 
 namespace Ironmantle.Controls;
@@ -32,24 +33,31 @@ public sealed class ExperienceCard : HudWidget
     private static readonly HashSet<string> Placed = ["yourLvl", "nextLvlPB", "PTPs", "MTPs", "ATPs"];
     private static readonly (string Id, string Label)[] Totals =
     [
-        ("p2m", "Physical turned to mental"),
-        ("m2p", "Mental turned to physical"),
+        ("p2m", "P2M"),
+        ("m2p", "M2P"),
         ("exp", "Experience"),
         ("ascension_exp", "Ascension")
     ];
 
     private readonly Action _goals;
     private readonly Func<int?> _rate;
+    private readonly ExperienceRate _perMinute;
     private Rect _link;
     private bool _over;
 
     /// <param name="rate">Percent of experience going to Ascension, or null if not known.</param>
-    public ExperienceCard(GameState game, Action goals, Func<int?> rate) : base(game, HudTopic.Experience)
+    public ExperienceCard(GameState game, Action goals, Func<int?> rate, ExperienceRate perMinute) : base(game, HudTopic.Experience, timed: true)
     {
+        _perMinute = perMinute;
         _rate = rate;
         _goals = goals;
         ToolTip.SetShowDelay(this, 300);
     }
+
+    // It falls while nothing is earned, without the game sending anything.
+    protected override string TimeKey() => PerMinute();
+
+    private string PerMinute() => _perMinute.Now(DateTime.UtcNow) is { } rate ? rate.ToString("N0", CultureInfo.InvariantCulture) : "–";
 
     protected override Size MeasureOverride(Size available) =>
         new(Finite(available.Width, 200), Game.Experience.Count == 0 ? Head + 20 : Head + BarsHeight() + 5 + Cells + 4 + (Rows().Count * Row) + 3);
@@ -115,6 +123,7 @@ public sealed class ExperienceCard : HudWidget
             .Select(total => (total.Label, Value: Grouped(FirstWord(Text(total.Id)))))
             .Where(row => row.Value is not ("" or "0"))
             .ToList();
+        rows.Insert(0, ("Exp/Min", PerMinute()));
         rows.AddRange(Game.Experience
             .Where(row => !Placed.Contains(row.Id) && Totals.All(total => total.Id != row.Id))
             .Select(row => (row.Text, string.Empty)));
@@ -189,8 +198,13 @@ public sealed class ExperienceCard : HudWidget
             : at.Y > Head && at.Y <= Head + BarsHeight() ? _rate() is { } rate
                 ? $"{rate}% of your experience goes to Ascension. ASCENSION SET changes it; type ASCENSION EXP afterwards to update this."
                 : "Type ASCENSION EXP once, and this shows only the bars your experience goes to."
-            : at.Y > Head + BarsHeight() && at.Y < Head + BarsHeight() + 5 + Cells ? "Training points you have not spent" : null);
+            : at.Y > Head + BarsHeight() && at.Y < Head + BarsHeight() + 5 + Cells ? "Training points you have not spent"
+            : at.Y > Head + BarsHeight() + 5 + Cells && at.Y <= Head + BarsHeight() + 9 + Cells + Row ? RateTip() : null);
     }
+
+    private string RateTip() => _perMinute.Session(DateTime.UtcNow) is { } session
+        ? string.Create(CultureInfo.InvariantCulture, $"Absorbed per minute over the last 10 minutes, Ascension included.\nSince login: {session.Gained:N0}, or {session.PerMinute:N0} per minute.")
+        : "Absorbed per minute, Ascension included. Shows after the first minute.";
 
     protected override void OnPointerExited(PointerEventArgs e)
     {
