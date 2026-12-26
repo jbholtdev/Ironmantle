@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Ironmantle.ViewModels"
+             x:Class="Ironmantle.Views.LoggingPage"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+        <TextBlock Text="Logging" Classes="title" />
+        <TextBlock Grid.Row="1" Text="Shared by all your characters." Foreground="#A4A9B0" TextWrapping="Wrap" />
+        <ScrollViewer Grid.Row="2">
+            <StackPanel Spacing="10" Margin="0,0,14,0">
+                <CheckBox Content="Keep a log of the game" IsChecked="{Binding LogOn}" FontWeight="SemiBold" />
+
+                <Border Classes="profile-card">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Folder" Foreground="#F6E3B4" FontWeight="SemiBold" />
+                        <SelectableTextBlock Text="{Binding LogFolder}" Foreground="#FFFFFF" TextWrapping="Wrap" />
+                        <TextBlock Text="Each character gets a folder inside, with one file per day." Foreground="#A4A9B0" TextWrapping="Wrap" />
+                        <WrapPanel>
+                            <Button Classes="login-primary" Content="Choose folder..." Click="ChooseFolder_OnClick" Margin="0,0,8,0" />
+                            <Button Classes="login-secondary" Content="Open folder" Click="OpenFolder_OnClick" Margin="0,0,8,0" />
+                            <Button Classes="login-secondary" Content="Open today's log" Click="OpenToday_OnClick" Margin="0,0,8,0" />
+                            <Button Classes="login-secondary" Content="Default" Click="UsualFolder_OnClick" IsVisible="{Binding HasOwnLogFolder}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="profile-card">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Save as" Foreground="#F6E3B4" FontWeight="SemiBold" />
+                        <CheckBox Content="Plain text (.txt)" IsChecked="{Binding LogAsText}" />
+                        <CheckBox Content="Web page in full color (.html), with your colors and highlights" IsChecked="{Binding LogAsPage}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="profile-card">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Put in the log" Foreground="#F6E3B4" FontWeight="SemiBold" />
+                        <TextBlock Text="Everything in the Story window, plus:" Foreground="#A4A9B0" />
+                        <CheckBox Content="the time in front of every line" IsChecked="{Binding LogTimes}" />
+                        <CheckBox Content="the commands you send" IsChecked="{Binding LogCommands}" />
+                        <CheckBox Content="room numbers after room names" IsChecked="{Binding LogRoomNumbers}" />
+                        <CheckBox Content="thoughts" IsChecked="{Binding LogThoughts}" />
+                        <CheckBox Content="arrivals and deaths" IsChecked="{Binding LogArrivals}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="profile-card">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Also keep in files of their own" Foreground="#F6E3B4" FontWeight="SemiBold" />
+                        <CheckBox Content="Thoughts" IsChecked="{Binding LogThoughtsFile}" />
+                        <CheckBox Content="Speech and whispers" IsChecked="{Binding LogSpeechFile}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        <TextBlock Grid.Row="3" Text="{Binding LogNote}" Foreground="#F6E3B4" TextWrapping="Wrap" MinHeight="19" />
+    </Grid>
+</UserControl>

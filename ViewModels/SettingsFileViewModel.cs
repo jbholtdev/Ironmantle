@@ -153,7 +153,7 @@ public sealed class SettingsFileViewModel : ViewModelBase
         _saveFirst();
         var problems = new List<string>();
         Show(SettingsParts.Gather(_lichScripts(), problems));
-        About = "Everything is ticked. Untick what you do not want in the file. Passwords are never in it. Your own pictures and sound files are not either.";
+        About = "Untick anything you don't want in the file. Passwords, character pictures and sound files are never included.";
         Note = problems.Count > 0 ? $"Could not read, so not in the list: {string.Join(", ", problems)}." : string.Empty;
         IsOpen = true;
     }
@@ -191,7 +191,7 @@ public sealed class SettingsFileViewModel : ViewModelBase
             var known = SettingsParts.Groups.SelectMany(group => group.Kinds).ToHashSet();
             var strange = file.Entries.Count(entry => !known.Contains(entry.Kind));
             Show(file.Entries);
-            About = $"{Path.GetFileName(path)}, saved {file.Saved:yyyy-MM-dd HH:mm} by Ironmantle {file.Version}. What you tick replaces the same thing here. Everything else you have stays.";
+            About = $"{Path.GetFileName(path)}, saved {file.Saved:yyyy-MM-dd HH:mm} by Ironmantle {file.Version}. Ticked items replace the same ones here. Everything else stays.";
             Note = HasGroups
                 ? strange > 0 ? $"{Things(strange)} in the file are of a kind this version does not know." : string.Empty
                 : "There are no settings in that file.";

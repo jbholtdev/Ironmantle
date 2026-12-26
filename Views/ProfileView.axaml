@@ -66,12 +66,7 @@
                         Command="{Binding CloseProfileOverlayCommand}" />
                 <Border Classes="login-rail" Padding="24">
                     <Grid RowDefinitions="Auto,Auto,*" RowSpacing="18">
-                        <StackPanel Spacing="8">
-                            <TextBlock Text="Profile" Classes="title" />
-                            <TextBlock Text="Hotkeys and settings for your characters."
-                                       Foreground="#A4A9B0"
-                                       TextWrapping="Wrap" />
-                        </StackPanel>
+                        <TextBlock Text="Game Menu" Classes="title" />
 
                         <StackPanel Grid.Row="1" Spacing="8">
                             <ToggleButton Classes="window-chip"
@@ -95,6 +90,10 @@
                                           IsChecked="{Binding IsGameSectionVisible}"
                                           Command="{Binding OpenProfileGameCommand}" />
                             <ToggleButton Classes="window-chip"
+                                          Content="Logging"
+                                          IsChecked="{Binding IsLoggingSectionVisible}"
+                                          Command="{Binding OpenProfileLoggingCommand}" />
+                            <ToggleButton Classes="window-chip"
                                           Content="Flags"
                                           IsChecked="{Binding IsFlagsSectionVisible}"
                                           Command="{Binding OpenProfileFlagsCommand}" />
@@ -113,7 +112,7 @@
                                 <TextBlock Text="Keybinding syntax"
                                            Foreground="#F6E3B4"
                                            FontWeight="SemiBold" />
-                                <TextBlock Text="\x clears the main input field."
+                                <TextBlock Text="\x clears the command line."
                                            TextWrapping="Wrap"
                                            Classes="mono"
                                            Foreground="#D9DFE7" />
@@ -149,7 +148,7 @@
                             <StackPanel Spacing="6">
                                 <TextBlock Text="Key Bindings"
                                            Classes="title" />
-                                <TextBlock Text="Global keys work for every character. A character's own key is used instead of a Global one. Ctrl or Shift and a click picks several, Ctrl+A picks all."
+                                <TextBlock Text="Global keys work for every character. A character's own key beats a Global one."
                                            Foreground="#A4A9B0"
                                            TextWrapping="Wrap" />
                             </StackPanel>
@@ -220,7 +219,7 @@
                                     <TextBlock Text="\xstow right\rget @\rstow right"
                                                Classes="mono"
                                                Foreground="#FFFFFF" />
-                                    <TextBlock Text="This clears the input, sends stow right, leaves the cursor after get, then sends stow right once you finish the target."
+                                    <TextBlock Text="Sends stow right, waits for you to finish the get, then sends stow right again."
                                                Foreground="#A4A9B0"
                                                TextWrapping="Wrap" />
                                 </StackPanel>
@@ -228,6 +227,8 @@
                         </Grid>
 
                         <views:GameSettingsPage IsVisible="{Binding IsGameSectionVisible}" />
+
+                        <views:LoggingPage IsVisible="{Binding IsLoggingSectionVisible}" />
 
                         <views:FlagsPage IsVisible="{Binding IsFlagsSectionVisible}" />
 
@@ -237,7 +238,7 @@
                             <StackPanel Spacing="6">
                                 <TextBlock Text="Advanced"
                                            Classes="title" />
-                                <TextBlock Text="These are the same for every character."
+                                <TextBlock Text="Shared by all your characters."
                                            Foreground="#A4A9B0"
                                            TextWrapping="Wrap" />
                             </StackPanel>
@@ -249,7 +250,7 @@
                                                FontWeight="SemiBold" />
                                     <CheckBox Content="Clickable links"
                                               IsChecked="{Binding ClickableLinks}" />
-                                    <TextBlock Text="Things, exits, commands and web addresses in the text can be clicked. Turned off, they look like the text around them. Panels and buttons keep working."
+                                    <TextBlock Text="Click things, exits, commands and web addresses in the game text."
                                                Foreground="#D9DFE7"
                                                TextWrapping="Wrap" />
                                     <TextBlock Text="{Binding AdvancedNote}"
@@ -264,7 +265,7 @@
                                     <TextBlock Text="Export and import"
                                                Foreground="#F6E3B4"
                                                FontWeight="SemiBold" />
-                                    <TextBlock Text="Save your hotkeys, highlights, aliases, layouts and the rest to one file, as a backup or for another computer. You choose what goes in, and what comes back out."
+                                    <TextBlock Text="Save your settings to one file, as a backup or for another computer. You pick what goes in and what comes back."
                                                Foreground="#D9DFE7"
                                                TextWrapping="Wrap" />
                                     <StackPanel Orientation="Horizontal" Spacing="8">
@@ -288,7 +289,7 @@
                                     <StackPanel Spacing="6">
                                         <TextBlock Text="Add Key Binding"
                                                    Classes="title" />
-                                        <TextBlock Text="Press the combo you want, then enter what it should do. This binding will be saved into the selected set."
+                                        <TextBlock Text="Press the keys, then enter what they should send."
                                                    Foreground="#A4A9B0"
                                                    TextWrapping="Wrap" />
                                     </StackPanel>

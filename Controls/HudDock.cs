@@ -229,15 +229,23 @@ public sealed class HudDock : Grid
 
     private bool ShowPopUp(HudPanel panel)
     {
-        if (TopLevel.GetTopLevel(this) is not Window { IsVisible: true })
+        if (TopLevel.GetTopLevel(this) is not Window { IsVisible: true } game)
         {
             return false;
         }
 
         var now = panel.Content.Bounds.Size;
         var size = panel.PopUpSize ?? (now.Width > 0 ? new Size(now.Width, Math.Max(80, now.Height) + 24) : new Size(380, 400));
-        var (width, height) = (Math.Clamp(size.Width, 220, 1000), Math.Clamp(size.Height, 0, 900));
+        var screen = game.Screens.ScreenFromWindow(game)?.WorkingArea;
+        var most = screen is { } area ? area.Width / game.RenderScaling : 1400;
+        var (width, height) = (Math.Clamp(size.Width, 220, Math.Max(220, Math.Min(1400, most))), Math.Clamp(size.Height, 0, 900));
         var middle = this.PointToScreen(new Point((Bounds.Width - width) / 2, Math.Max(0, (Bounds.Height - Math.Max(height, 300)) / 2)));
+        if (screen is { } room)
+        {
+            // Wider than the game, it could start off the side of the screen.
+            middle = middle.WithX(Math.Max(room.X, Math.Min(middle.X, room.Right - (int)(width * game.RenderScaling))));
+        }
+
         _layout.Remove(panel.Id);
         _layout.Floating[panel.Id] = new FloatBounds { X = middle.X, Y = middle.Y, Width = width, Height = height, PopUp = true };
         Commit();

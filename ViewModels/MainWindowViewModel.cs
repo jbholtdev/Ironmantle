@@ -789,7 +789,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
 
         if (appendLocalEcho)
         {
-            AppendLines(FeedLines, LinkBrush, $"> {command}");
+            Echo(command);
         }
 
         await _client.SendCommandAsync(command, _lifetime.Token);
@@ -804,6 +804,16 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
         }
 
         ProfileLine = $"Connected to {_connectedHost}:{port}";
+    }
+
+    /// <summary>Shows a command in the story as it is sent.</summary>
+    private void Echo(string command)
+    {
+        FeedLines.Add(new FeedLineViewModel(string.Empty, $"> {command}", LinkBrush) { IsCommand = true });
+        while (FeedLines.Count > MaxFeedLines)
+        {
+            FeedLines.RemoveAt(0);
+        }
     }
 
     private static void AppendLines(ObservableCollection<FeedLineViewModel> target, IBrush brush, string text)
@@ -975,6 +985,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
         _ = _group.DisposeAsync();
         _ = _scriptDoor.DisposeAsync();
         LichWindows.Dispose();
+        _storyLog.Dispose();
 
         // Give Lich time to take the "quit" before this process ends and drops the socket.
         Task.WaitAny([Task.WhenAll(Task.Run(ResetClientAsync), _lichStarting)], TimeSpan.FromSeconds(6));
@@ -1011,6 +1022,9 @@ public sealed class FeedLineViewModel
 
     /// <summary>Drawn in a fixed-width font so columns line up.</summary>
     public bool Mono { get; init; }
+
+    /// <summary>A command you sent, not something the game said.</summary>
+    public bool IsCommand { get; init; }
 
     public bool HasPrefix => !string.IsNullOrWhiteSpace(Prefix);
 

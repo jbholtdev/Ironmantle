@@ -176,6 +176,7 @@ public sealed partial class MainWindowViewModel
     public void ActivateCharacter(string character)
     {
         SaveHud();
+        _storyLog.Begin();
         _hudCharacter = character;
         _requestedCharacterName = character;
         CharacterName = character;
@@ -190,6 +191,7 @@ public sealed partial class MainWindowViewModel
         _listPending = false;
         _lichRunning = [];
         _scriptFeed = null;
+        ForgetLichVersions();
         _menuAsked = null;
         ShowRunning();
 
@@ -311,10 +313,13 @@ public sealed partial class MainWindowViewModel
             return;
         }
 
+        LogTab(panel, line);
         AddLine(StreamLines(panel), Timed.Contains(panel) ? WithTime(line) : line);
         if (!PanelOnly.Contains(panel) && !IsPanelOpen(panel))
         {
+            _alreadyLogged = true;
             AddLine(FeedLines, line);
+            _alreadyLogged = false;
         }
     }
 

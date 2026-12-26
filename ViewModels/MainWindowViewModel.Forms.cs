@@ -170,7 +170,7 @@ public sealed partial class MainWindowViewModel
         {
             if (echo.Length > 0)
             {
-                AppendLines(FeedLines, LinkBrush, $"> {echo}");
+                Echo(echo);
             }
 
             _ = SendRawCommandAsync(command, appendLocalEcho: false);

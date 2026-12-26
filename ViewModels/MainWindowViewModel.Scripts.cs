@@ -429,6 +429,11 @@ public sealed partial class MainWindowViewModel : IScriptHost
         }
 
         var rest = text[LichPrefix.Length..].Trim();
+        if (TakeLichVersion(rest))
+        {
+            return true;
+        }
+
         if (_listPending && ReadScriptNames(rest) is { } names)
         {
             _listPending = false;
@@ -493,7 +498,7 @@ public sealed partial class MainWindowViewModel : IScriptHost
             return;
         }
 
-        AppendLines(FeedLines, LinkBrush, $"> ;go2 {room}" + (title.Length > 0 ? $" ({title})" : string.Empty));
+        Echo($";go2 {room}" + (title.Length > 0 ? $" ({title})" : string.Empty));
         _ = SendRawCommandAsync(LichScripts.TravelCommand(room), appendLocalEcho: false);
     }
 

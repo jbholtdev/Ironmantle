@@ -30,7 +30,7 @@ If you save your password, it's encrypted and stays on your computer. When there
 
 ## Using it with Lich
 
-Your Lich scripts run the way they always have: type `;scriptname`. You can also run, edit, update and delete them under **Menu > Scripts**. If a script opens its own window, Ironmantle turns it into a panel for you.
+Your Lich scripts run the way they always have: type `;scriptname`. You can also run, edit, update and delete them under **Menu > Game menu > Scripts**. If a script opens its own window, Ironmantle turns it into a panel for you.
 
 If you write scripts, `libironmantle.lic` lets them work with Ironmantle directly. A few examples:
 

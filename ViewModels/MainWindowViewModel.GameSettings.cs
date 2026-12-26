@@ -117,6 +117,9 @@ public sealed partial class MainWindowViewModel
 {
     private string _gameSettingsNote = string.Empty;
 
+    /// <summary>Opens on the page you used last.</summary>
+    public IRelayCommand OpenGameMenuCommand { get; private set; } = null!;
+
     public IRelayCommand OpenProfileGameCommand { get; private set; } = null!;
 
     public IReadOnlyList<GameColorViewModel> GameColorRows { get; private set; } = [];
@@ -136,6 +139,7 @@ public sealed partial class MainWindowViewModel
         GameColors.Load();
         GameFonts.Load();
         GameFontRows = GameFonts.All.Select(font => new GameFontViewModel(font, () => SaveGameSettings(GameFonts.Save))).ToList();
+        OpenGameMenuCommand = new RelayCommand(() => OpenProfileSection(_profileSection));
         OpenProfileGameCommand = new RelayCommand(() => OpenProfileSection(ProfileSection.Game));
         GameColorRows = GameColors.All.Select(color => new GameColorViewModel(color, Hex, () => SaveGameSettings(GameColors.Save))).ToList();
     }

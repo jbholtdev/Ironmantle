@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Media;
 using Ironmantle.Services;
 using Ironmantle.ViewModels;
 
@@ -18,6 +19,14 @@ public partial class HighlightsPage : UserControl
         BackBoxColor.GotFocus += (_, _) => PickFor(background: true);
         TextLabel.PointerPressed += (_, _) => TextBoxColor.Focus();
         BackLabel.PointerPressed += (_, _) => BackBoxColor.Focus();
+        MoreColors.Click += (_, _) =>
+        {
+            if (DataContext is MainWindowViewModel viewModel)
+            {
+                var start = viewModel.HighlightPicksBackground ? viewModel.HighlightSampleBack : viewModel.HighlightSampleBrush;
+                ColorFlyout.Show(MoreColors, start is ISolidColorBrush { Color: { A: > 0 } color } ? color : Colors.Black, picked => viewModel.PickHighlightColorCommand.Execute(picked));
+            }
+        };
         BrowseButton.Click += async (_, _) =>
         {
             if (DataContext is MainWindowViewModel viewModel && await FilePick.OpenAsync(this, "Choose a sound", "Sounds", "*.wav") is { } path)

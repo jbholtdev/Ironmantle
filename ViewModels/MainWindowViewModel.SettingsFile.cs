@@ -15,7 +15,7 @@ public sealed partial class MainWindowViewModel
 
     public SettingsFileViewModel SettingsFile { get; private set; } = null!;
 
-    private static string[] SharedFiles => [Path.Combine(AppPaths.Root, "colors.json"), Path.Combine(AppPaths.Root, "fonts.json"), Path.Combine(AppPaths.Root, "alerts.json")];
+    private static string[] SharedFiles => [Path.Combine(AppPaths.Root, "colors.json"), Path.Combine(AppPaths.Root, "fonts.json"), Path.Combine(AppPaths.Root, "alerts.json"), LogSettings.FilePath];
 
     private void InitializeSettingsFile()
     {
@@ -48,6 +48,7 @@ public sealed partial class MainWindowViewModel
         if (SharedFiles.Count(HasChanged) > 0)
         {
             ShowGameSettings();
+            ShowLogs();
         }
 
         // Windows that nobody has signed in to share one file, and each keeps its own layout until then.
