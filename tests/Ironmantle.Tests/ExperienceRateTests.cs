@@ -13,7 +13,9 @@ public class ExperienceRateTests
     {
         var rate = new ExperienceRate();
         Assert.Null(rate.Now(At(0)));
+        Assert.Null(rate.Gained);
         rate.Note(1_000_000, At(0));
+        Assert.Equal(0, rate.Gained);
         rate.Note(1_000_050, At(0.5));
 
         Assert.Null(rate.Now(At(0.9)));
@@ -43,18 +45,21 @@ public class ExperienceRateTests
 
         Assert.Equal(100, rate.Now(At(25)));
         Assert.Equal(0, rate.Now(At(31)));
-        Assert.Equal((1_000, 25), rate.Session(At(40)));
+        Assert.Equal(1_000, rate.Gained);
+        Assert.Equal(25, rate.Session(At(40)));
     }
 
     [Fact]
-    public void A_lower_total_starts_over()
+    public void A_lower_total_takes_nothing_from_the_session()
     {
         var rate = new ExperienceRate();
         rate.Note(9_000, At(0));
+        rate.Note(9_300, At(2));
         rate.Note(500, At(5));
+        Assert.Equal(300, rate.Gained);
 
-        Assert.Null(rate.Now(At(5.5)));
-        rate.Note(600, At(7));
-        Assert.Equal(50, rate.Now(At(7)));
+        rate.Note(900, At(7));
+        Assert.Equal(700, rate.Gained);
+        Assert.Equal(100, rate.Now(At(7)));
     }
 }

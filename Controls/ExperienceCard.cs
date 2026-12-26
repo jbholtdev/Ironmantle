@@ -123,7 +123,7 @@ public sealed class ExperienceCard : HudWidget
             .Select(total => (total.Label, Value: Grouped(FirstWord(Text(total.Id)))))
             .Where(row => row.Value is not ("" or "0"))
             .ToList();
-        rows.Insert(0, ("Exp/Min", PerMinute()));
+        rows.InsertRange(0, [("Exp/Min", PerMinute()), ("Exp This Session", _perMinute.Gained is { } gained ? gained.ToString("N0", CultureInfo.InvariantCulture) : "–")]);
         rows.AddRange(Game.Experience
             .Where(row => !Placed.Contains(row.Id) && Totals.All(total => total.Id != row.Id))
             .Select(row => (row.Text, string.Empty)));
@@ -199,12 +199,11 @@ public sealed class ExperienceCard : HudWidget
                 ? $"{rate}% of your experience goes to Ascension. ASCENSION SET changes it; type ASCENSION EXP afterwards to update this."
                 : "Type ASCENSION EXP once, and this shows only the bars your experience goes to."
             : at.Y > Head + BarsHeight() && at.Y < Head + BarsHeight() + 5 + Cells ? "Training points you have not spent"
-            : at.Y > Head + BarsHeight() + 5 + Cells && at.Y <= Head + BarsHeight() + 9 + Cells + Row ? RateTip() : null);
+            : at.Y > Head + BarsHeight() + 5 + Cells && at.Y <= Head + BarsHeight() + 9 + Cells + (2 * Row) ? RateTip() : null);
     }
 
-    private string RateTip() => _perMinute.Session(DateTime.UtcNow) is { } session
-        ? string.Create(CultureInfo.InvariantCulture, $"Absorbed per minute over the last 10 minutes, Ascension included.\nSince login: {session.Gained:N0}, or {session.PerMinute:N0} per minute.")
-        : "Absorbed per minute, Ascension included. Shows after the first minute.";
+    private string RateTip() => "Experience you have absorbed, Ascension included. Exp/Min covers the last 10 minutes; the session began at login."
+        + (_perMinute.Session(DateTime.UtcNow) is { } rate ? string.Create(CultureInfo.InvariantCulture, $"\nThis session: {rate:N0} per minute.") : string.Empty);
 
     protected override void OnPointerExited(PointerEventArgs e)
     {
