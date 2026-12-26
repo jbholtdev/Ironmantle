@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>Ironmantle</AssemblyName>
     <RootNamespace>Ironmantle</RootNamespace>
-    <Version>1.1.4</Version>
+    <Version>1.1.5</Version>
     <ApplicationIcon>Assets\ironmantle.ico</ApplicationIcon>
     <RollForward>Major</RollForward>
     <Nullable>enable</Nullable>
@@ -32,5 +32,7 @@
     <PackageReference Include="Avalonia.AvaloniaEdit" Version="11.3.0" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.1" />
+    <!-- Avalonia asks for 0.21.2, which has a known security hole (GHSA-xrw6-gwf8-vvr9). Only used on Linux. -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
   </ItemGroup>
 </Project>
