@@ -10,7 +10,7 @@ namespace Ironmantle.ViewModels;
 /// <summary>Your other characters on this PC, one Ironmantle window each.</summary>
 public sealed partial class MainWindowViewModel
 {
-    private const HudTopic SharedTopics = HudTopic.Vitals | HudTopic.Status | HudTopic.Injuries | HudTopic.Room | HudTopic.Timers | HudTopic.Effects | HudTopic.Encumbrance;
+    private const HudTopic SharedTopics = HudTopic.Vitals | HudTopic.Status | HudTopic.Injuries | HudTopic.Room | HudTopic.Timers | HudTopic.Effects | HudTopic.Encumbrance | HudTopic.Hands;
 
     private readonly LocalGroup _group = new();
     private readonly Dictionary<string, GroupMember> _members = [];
@@ -158,9 +158,15 @@ public sealed partial class MainWindowViewModel
             return;
         }
 
+        _group.Publish(OwnStatus());
+    }
+
+    /// <summary>This window's character as the others see it.</summary>
+    private GroupMember OwnStatus()
+    {
         var health = Game.Vitals.GetValueOrDefault("health", Gauge.Empty);
         var mana = Game.Vitals.GetValueOrDefault("mana", Gauge.Empty);
-        _group.Publish(new GroupMember
+        return new GroupMember
         {
             Name = CharacterName,
             Health = health.Percent,
@@ -175,7 +181,12 @@ public sealed partial class MainWindowViewModel
             BurdenText = Game.Encumbrance == Gauge.Empty ? string.Empty : Game.Encumbrance.Text,
             RoundtimeEnds = Game.RoundtimeEnds,
             Cast = _lastCast,
-            ScriptPort = _scriptDoor.Port
-        });
+            ScriptPort = _scriptDoor.Port,
+            CastEnds = Game.CastEnds,
+            Spells = HelpfulSpells(),
+            Preparing = Game.PreparedSpell,
+            Assists = _assist.On && !_assist.Excludes(CharacterName),
+            Help = _help
+        };
     }
 }

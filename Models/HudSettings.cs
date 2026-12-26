@@ -244,6 +244,9 @@ public sealed class HudSettings
     /// <summary>Percent of experience going to Ascension, as last shown by ASCENSION EXP. Null until then.</summary>
     public int? AscensionRate { get; set; }
 
+    /// <summary>The spells this character knows. The game lists them only at login, and a window may join later.</summary>
+    public List<int> KnownSpells { get; set; } = [];
+
     public string Notes { get; set; } = string.Empty;
 
     public List<HotButton> Buttons { get; set; } =
@@ -324,6 +327,7 @@ public sealed class HudSettings
 
         HiddenHandRows ??= [];
         LooseWindows ??= [];
+        KnownSpells ??= [];
         Figure ??= "male";
         Look ??= string.Empty;
         GroupFilter ??= string.Empty;

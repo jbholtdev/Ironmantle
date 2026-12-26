@@ -69,4 +69,15 @@ public class MapTests
             LichMapStore.Use("GS4");
         }
     }
+
+    [Fact]
+    public void A_favorite_map_is_still_found_after_it_was_redrawn()
+    {
+        var map = new MapFavorite("GSIV", "Moot Hall", "wl-moot_hall-1486755929.png");
+        Assert.True(map.IsSameAs(map with { Picture = "wl-moot_hall-1999999999.png" }));
+        Assert.False(map.IsSameAs(map with { Picture = "wl-gates-1486755929.png" }));
+        Assert.False(map.IsSameAs(map with { Game = "GSPlat" }));
+        Assert.False(new MapFavorite("GSIV", "A", Room: 1).IsSameAs(new MapFavorite("GSIV", "A", Room: 2)));
+        Assert.Single(MapFavorites.Clean([map, null, new MapFavorite("GSIV", "Neither"), new MapFavorite(null!, "x", Room: 3)]));
+    }
 }

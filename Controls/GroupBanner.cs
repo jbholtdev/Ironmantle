@@ -44,6 +44,9 @@ public sealed class GroupBanner : HudWidget
     private readonly List<(Rect Box, long Room, string Name)> _rooms = [];
     private LichMaps? _maps;
 
+    /// <summary>A right-click on somebody, by name.</summary>
+    public event Action<string, PointerEventArgs>? MenuRequested;
+
     public GroupBanner(MainWindowViewModel vm)
         : base(vm.Game, HudTopic.Room, timed: true)
     {
@@ -163,6 +166,12 @@ public sealed class GroupBanner : HudWidget
             DrawBurden(context, member.Burden, x + 2, mid);
         }
 
+        if (member.Guest)
+        {
+            HudTheme.Text(context, WhereIs(member), HudTheme.Regular, 13, HudTheme.Dim, 10, box.Y + 33, box.Width - 16);
+            return;
+        }
+
         // Second line: health and mana, the worst injuries that fit, and the room at the far right.
         // Narrow docks drop the labels: red is health, blue is mana.
         var bar = Math.Round(Math.Clamp(box.Width * 0.2, 44, 96));
@@ -238,7 +247,11 @@ public sealed class GroupBanner : HudWidget
 
     /// <summary>In a different room from this window's character.</summary>
     private bool IsApart(GroupMember member) =>
-        member.RoomId.Length > 0 && Game.RoomId.Length > 0 && member.RoomId != Game.RoomId;
+        member.Guest ? member.RoomId.Length == 0 && Game.HiddenPeople == 0 : member.RoomId.Length > 0 && Game.RoomId.Length > 0 && member.RoomId != Game.RoomId;
+
+    /// <summary>The game does not say where a guest is, only who is in this room and that somebody hides.</summary>
+    private string WhereIs(GroupMember member) =>
+        (member.RoomId.Length > 0 ? "Here" : Game.HiddenPeople > 0 ? "Hiding, or not here" : "Not here") + " - no Ironmantle on this PC";
 
     /// <summary>Lich's number for the room, or null if it is not in Lich's map.</summary>
     private long? RoomOf(GroupMember member) =>
@@ -248,6 +261,14 @@ public sealed class GroupBanner : HudWidget
     {
         base.OnPointerPressed(e);
         var at = e.GetPosition(this);
+        var index = (int)(at.Y / (Banner + 1));
+        if (e.GetCurrentPoint(this).Properties.IsRightButtonPressed && index >= 0 && index < _vm.ShownMembers.Count)
+        {
+            MenuRequested?.Invoke(_vm.ShownMembers[index].Name, e);
+            e.Handled = true;
+            return;
+        }
+
         if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && _rooms.FirstOrDefault(room => room.Box.Contains(at)) is { Name: not null } spot)
         {
             _vm.TravelTo(spot.Room, $"to {spot.Name}");
@@ -281,9 +302,9 @@ public sealed class GroupBanner : HudWidget
         }
 
         var member = shown[index];
-        var lines = new List<string> { $"{member.Name}: health {member.HealthText}, mana {member.ManaText}" };
+        var lines = new List<string> { member.Guest ? $"{member.Name}: {WhereIs(member)}" : $"{member.Name}: health {member.HealthText}, mana {member.ManaText}" };
         lines.AddRange(StateStrip.InEffect(member.Indicators).Select(state => state.Name));
-        if (IsApart(member))
+        if (IsApart(member) && !member.Guest)
         {
             lines.Add("In another room");
         }

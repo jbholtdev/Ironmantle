@@ -22,17 +22,18 @@ If you save your password, it's encrypted and stays on your computer. When there
 - **Customizable layout.** Drag panels around, tab them together, pop them out, or dock them on either side. Every character has their own layout.
 - **Battlefield.** See the fight as it happens: your group, the creatures, damage, and who is stunned, webbed, prone or dead.
 - **Injuries, buffs, debuffs and cooldowns.** All on screen, all the time. Click a wound to `CURE` it.
-- **Group panel.** Health, mana, wounds, roundtime and location for every character you're running.
+- **Group panel.** Health, mana, wounds, roundtime and location for every character you're running, and who else is in your group.
+- **Group Assist.** Your characters pull each other to their feet and cure stuns, webs, poison and disease with the spells they know. It's off until you turn it on, and you choose who takes part and what they do.
 - **Quick play.** Log in one character or a whole group with one click.
 - **Highlights, macros and aliases.** Set them for all characters or just one. Highlights can play sounds.
-- **Map.** Double-click a room to go there (uses Lich's `go2`).
+- **Map.** Double-click a room to go there (uses Lich's `go2`). Save your favorite maps and rooms.
 - **Logs.** Save your story to a folder you pick.
 - **Automatic backups.** Keep dated copies of your Ironmantle settings and your Lich folder.
 - **Import and export.** Back up your settings or move them to another computer, all of them or just the parts you want.
 
 ## Using it with Lich
 
-Your Lich scripts run the way they always have: type `;scriptname`. You can also run, edit, update and delete them under **Menu > Game menu > Scripts**. If a script opens its own window, Ironmantle turns it into a panel for you.
+Your Lich scripts run the way they always have: type `;scriptname`. You can also run, edit, update and delete them under **Menu > Scripts**. If a script opens its own window, Ironmantle turns it into a panel for you.
 
 If you write scripts, `libironmantle.lic` lets them work with Ironmantle directly. A few examples:
 

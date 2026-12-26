@@ -1,0 +1,147 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Ironmantle.Controls;
+using Ironmantle.Services;
+
+namespace Ironmantle.Views;
+
+/// <summary>The Assist button of the Group panel, and its settings.</summary>
+public sealed partial class HudView
+{
+    private Control BuildGroupTools()
+    {
+        Button assist = null!;
+        assist = HudTheme.FlatButton("Assist", () => ShowAssist(assist));
+        void Show()
+        {
+            assist.Foreground = _vm.Assist.On ? HudTheme.Gold : HudTheme.Muted;
+            ToolTip.SetTip(assist, _vm.Assist.On ? "Group Assist is on: your characters pull each other up and cure each other" : "Group Assist is off");
+        }
+
+        assist.AttachedToVisualTree += (_, _) =>
+        {
+            _vm.AssistChanged += Show;
+            Show();
+        };
+        assist.DetachedFromVisualTree += (_, _) => _vm.AssistChanged -= Show;
+        return new StackPanel { Orientation = Orientation.Horizontal, Children = { assist, BuildGroupFilter() } };
+    }
+
+    private void ShowAssist(Control from)
+    {
+        var settings = _vm.Assist;
+        var body = new StackPanel { Width = 320, Spacing = 1, Margin = new Thickness(2, 0, 16, 0) };
+        void Title(string text) => body.Children.Add(new TextBlock { Text = text, Classes = { "caps-title" }, Margin = new Thickness(0, body.Children.Count == 0 ? 0 : 8, 0, 2) });
+        void Note(string text) => body.Children.Add(new TextBlock { Text = text, Foreground = HudTheme.Muted, FontSize = 13, TextWrapping = TextWrapping.Wrap });
+        void Check(string text, string tip, bool on, Action<AssistSettings, bool> set)
+        {
+            var check = new CheckBox { Content = text, IsChecked = on, MinHeight = 26, Padding = new Thickness(6, 0, 0, 0) };
+            ToolTip.SetTip(check, tip);
+            check.IsCheckedChanged += (_, _) => _vm.ChangeAssist(now => set(now, check.IsChecked == true));
+            body.Children.Add(check);
+        }
+
+        Title("Group Assist");
+        Check("Help my group", "Your characters help everyone in their in-game group who is in the same room. For all your windows.", settings.On, (now, on) => now.On = on);
+        Title("Pull up");
+        Check("Lying down or asleep", "PULL, from somebody standing and out of roundtime", settings.Pull, (now, on) => now.Pull = on);
+        Check("Sitting", "PULL", settings.PullSitting, (now, on) => now.PullSitting = on);
+        Check("Kneeling", "Leave this off if somebody in the group kneels to use a crossbow", settings.PullKneeling, (now, on) => now.PullKneeling = on);
+        Title("Effects");
+        Check("Stunned: Stun Relief (108)", "3 mana", settings.Unstun, (now, on) => now.Unstun = on);
+        Check("Webbed: Untrammel (209)", "9 mana", settings.Unweb, (now, on) => now.Unweb = on);
+        Check("Poisoned: Unpoison (114)", "14 mana. The game shows this only for characters with an Ironmantle here.", settings.Unpoison, (now, on) => now.Unpoison = on);
+        Check("Diseased: Undisease (113)", "13 mana. The game shows this only for characters with an Ironmantle here.", settings.Undisease, (now, on) => now.Undisease = on);
+        Check("Overexerted, or still down: Adrenal Surge (1107)", "7 mana. Also for somebody who is still lying down after two pulls.", settings.Surge, (now, on) => now.Surge = on);
+        Title("Optional");
+        Check("Stunned or webbed: Troubadour's Rally (1040)", "40 mana. Only when two or more are stunned or webbed, or nobody knows the smaller spell, and at most every 30 seconds.", settings.Rally, (now, on) => now.Rally = on);
+
+        var wait = new NumericUpDown { Value = settings.Wait, Minimum = AssistSettings.ShortestWait, Maximum = AssistSettings.LongestWait, Increment = 5, FormatString = "0", Width = 110, VerticalAlignment = VerticalAlignment.Center };
+        wait.ValueChanged += (_, e) =>
+        {
+            if (e.NewValue is { } seconds)
+            {
+                _vm.ChangeAssist(now => now.Wait = (int)seconds);
+            }
+        };
+        body.Children.Add(new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Spacing = 8,
+            Margin = new Thickness(0, 8, 0, 0),
+            Children = { new TextBlock { Text = "Seconds before trying again", VerticalAlignment = VerticalAlignment.Center }, wait }
+        });
+
+        Title("Exclude");
+        Note("These characters never help, but still get help.");
+        var names = new WrapPanel { Orientation = Orientation.Horizontal };
+        var name = new TextBox { Watermark = "Character's name", Width = 200 };
+        void Add()
+        {
+            if (name.Text?.Trim() is { Length: > 0 } added)
+            {
+                _vm.SetExcluded(added, true);
+                name.Text = string.Empty;
+                Fill();
+            }
+        }
+
+        name.KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Enter)
+            {
+                Add();
+                e.Handled = true;
+            }
+        };
+        body.Children.Add(names);
+        body.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(0, 4, 0, 0), Children = { name, HudTheme.FlatButton("Add", Add, "hud-choice") } });
+        Fill();
+
+        Title("Who can cure");
+        var team = _vm.AssistTeam();
+        if (team.Count == 0)
+        {
+            Note("Nobody is logged in here.");
+        }
+
+        foreach (var member in team)
+        {
+            var known = AssistPlanner.Spells.Where(spell => member.Spells.Contains(spell.Number)).Select(spell => spell.Number).ToList();
+            Note($"{member.Name}: {(known.Count == 0 ? "none of these spells" : string.Join(", ", known))}{(settings.Excludes(member.Name) ? " (excluded)" : string.Empty)}");
+        }
+
+        Note("The game lists a character's spells when they log in.");
+        IronFlyout(new ScrollViewer { MaxHeight = 700, Width = 338, Content = body }).ShowAt(from);
+
+        void Fill()
+        {
+            names.Children.Clear();
+            foreach (var excluded in _vm.Assist.Excluded.ToList())
+            {
+                var chip = HudTheme.FlatButton(excluded + "  ×", () =>
+                {
+                    _vm.SetExcluded(excluded, false);
+                    Fill();
+                }, "hud-choice");
+                chip.Margin = new Thickness(0, 2, 6, 2);
+                ToolTip.SetTip(chip, $"Let {excluded} help again");
+                names.Children.Add(chip);
+            }
+        }
+    }
+
+    private void ShowMemberMenu(string name, PointerEventArgs click)
+    {
+        var item = Item("Exclude from helping", () => _vm.SetExcluded(name, !_vm.Assist.Excludes(name)));
+        item.ToggleType = MenuItemToggleType.CheckBox;
+        item.IsChecked = _vm.Assist.Excludes(name);
+        OpenMenu(click.GetPosition(this), new List<Control> { Note(name), item });
+    }
+}

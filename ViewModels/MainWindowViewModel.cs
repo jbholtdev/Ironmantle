@@ -107,6 +107,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
         InitializeProfileShell();
         InitializeHud();
         InitializeGroup();
+        InitializeAssist();
         InitializeLogin();
         InitializeAlerts();
         LoadSavedAccounts();

@@ -239,6 +239,10 @@ public static partial class LichMapStore
         }
     }
 
+    /// <summary>The number at the end of a picture's name changes when the map is redrawn.</summary>
+    public static bool IsSamePicture(string? one, string? other) =>
+        string.Equals(StampRegex().Replace(Path.GetFileNameWithoutExtension(one) ?? string.Empty, string.Empty), StampRegex().Replace(Path.GetFileNameWithoutExtension(other) ?? string.Empty, string.Empty), StringComparison.OrdinalIgnoreCase);
+
     /// <summary>"wl-moot_hall-1486755929.png" is Moot Hall, in Wehnimer's Landing.</summary>
     private static MapPage Describe(string path, List<MapSpot> rooms, List<string> places)
     {
