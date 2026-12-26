@@ -13,6 +13,7 @@ using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
 using Avalonia.Threading;
 using Avalonia.Utilities;
+using Ironmantle.Services;
 using Ironmantle.ViewModels;
 
 namespace Ironmantle.Controls;
@@ -37,16 +38,17 @@ public sealed class StoryView : UserControl
     private readonly StoryPage _page;
     private readonly ScrollViewer _scroll;
     private readonly TextBlock? _empty;
-    private double _size;
+    private readonly GameFont _font;
     private readonly DispatcherTimer _drag;
     private bool _pinned = true;
     private Point _dragAt;
 
-    public StoryView(ObservableCollection<FeedLineViewModel> lines, ILinkClicks clicks, double size, string? emptyText = null)
+    /// <summary>The steps make the text bigger or smaller than the font's own size.</summary>
+    public StoryView(ObservableCollection<FeedLineViewModel> lines, ILinkClicks clicks, GameFont font, double steps, string? emptyText = null)
     {
         _lines = lines;
-        _size = size;
-        _page = new StoryPage(clicks, size) { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(6, 1) };
+        _font = font;
+        _page = new StoryPage(clicks, font.Family, font.SizeWith(steps)) { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(6, 1) };
         _scroll = new ScrollViewer
         {
             Content = _page,
@@ -82,21 +84,19 @@ public sealed class StoryView : UserControl
         lines.CollectionChanged += OnLinesChanged;
     }
 
-    public double TextSize
+    public double TextSize => _page.TextSize;
+
+    /// <summary>Call this when the font has changed, too.</summary>
+    public void SetSteps(double steps)
     {
-        get => _size;
-        set
-        {
-            _size = value;
-            _page.SetSize(value);
-        }
+        _page.SetFont(_font.Family, _font.SizeWith(steps));
     }
 
     /// <summary>Scrolls by most of a page, for the Page Up and Page Down keys.</summary>
     public void PageBy(int pages) =>
         _scroll.Offset = _scroll.Offset.WithY(Math.Clamp(_scroll.Offset.Y + (pages * _scroll.Viewport.Height * 0.85), 0, Math.Max(0, _scroll.Extent.Height - _scroll.Viewport.Height)));
 
-    public void LineBy(int lines) => _scroll.Offset = _scroll.Offset.WithY(Math.Clamp(_scroll.Offset.Y + (lines * Math.Round(_size * 1.34)), 0, Math.Max(0, _scroll.Extent.Height - _scroll.Viewport.Height)));
+    public void LineBy(int lines) => _scroll.Offset = _scroll.Offset.WithY(Math.Clamp(_scroll.Offset.Y + (lines * _page.LineHeight), 0, Math.Max(0, _scroll.Extent.Height - _scroll.Viewport.Height)));
 
     public void ToEnd(bool top)
     {
@@ -212,20 +212,24 @@ public sealed class StoryView : UserControl
 /// The lines themselves, as one control. Only the rows on screen are drawn, and a new line measures
 /// just itself, so a full history costs no more than a short one.
 /// </summary>
-public sealed partial class StoryPage(ILinkClicks clicks, double size) : Control
+public sealed partial class StoryPage(ILinkClicks clicks, FontFamily family, double size) : Control
 {
-    private static readonly Typeface StoryFace = new(HudTheme.Story);
-    private static readonly Typeface StoryStrong = new(HudTheme.Story, weight: FontWeight.SemiBold);
     private static readonly Typeface MonoFace = new(HudTheme.Mono);
     private static readonly Typeface MonoStrong = new(HudTheme.Mono, weight: FontWeight.SemiBold);
 
     private readonly List<Entry> _entries = [];
+    private Typeface _face = new(family);
+    private Typeface _strong = new(family, weight: FontWeight.SemiBold);
     private double _size = size;
     private double _width = double.NaN;
     private double _top;
     private double _viewport;
 
     public int Count => _entries.Count;
+
+    public double TextSize => _size;
+
+    public double LineHeight { get; private set; } = GameFonts.LineHeight(new Typeface(family), size);
 
     public void Add(IEnumerable<FeedLineViewModel> lines)
     {
@@ -253,10 +257,23 @@ public sealed partial class StoryPage(ILinkClicks clicks, double size) : Control
 
     public void Clear() => DropFirst(_entries.Count);
 
-    public void SetSize(double value)
+    public void SetFont(FontFamily value, double size)
     {
-        _size = value;
-        Remeasure();
+        if (size == _size && value.Equals(_face.FontFamily))
+        {
+            return;
+        }
+
+        _size = size;
+        _face = new Typeface(value);
+        _strong = new Typeface(value, weight: FontWeight.SemiBold);
+        LineHeight = GameFonts.LineHeight(_face, size);
+        foreach (var entry in _entries)
+        {
+            entry.Release();
+            entry.Height = 0;
+        }
+
         InvalidateMeasure();
         InvalidateVisual();
     }
@@ -361,7 +378,7 @@ public sealed partial class StoryPage(ILinkClicks clicks, double size) : Control
             entry.Release();
 
             // A line that took one row and still fits keeps its height, which spares most of the work.
-            if (entry.NaturalWidth is not { } natural || natural > _width || entry.Size != _size)
+            if (entry.NaturalWidth is not { } natural || natural > _width)
             {
                 entry.Height = 0;
             }
@@ -376,7 +393,7 @@ public sealed partial class StoryPage(ILinkClicks clicks, double size) : Control
         }
 
         var line = entry.Line;
-        var (face, strong) = line.Mono ? (MonoFace, MonoStrong) : (StoryFace, StoryStrong);
+        var (face, strong) = line.Mono ? (MonoFace, MonoStrong) : (_face, _strong);
         var styles = new List<ValueSpan<TextRunProperties>>(line.Segments.Count);
         var at = 0;
         foreach (var segment in line.Segments)
@@ -395,10 +412,9 @@ public sealed partial class StoryPage(ILinkClicks clicks, double size) : Control
             line.Foreground,
             textWrapping: TextWrapping.Wrap,
             maxWidth: double.IsFinite(_width) ? _width : double.PositiveInfinity,
-            lineHeight: Math.Round(_size * 1.34),
+            lineHeight: LineHeight,
             textStyleOverrides: styles);
         entry.Text = layout;
-        entry.Size = _size;
         entry.Height = layout.Height;
         entry.NaturalWidth = layout.TextLines.Count == 1 ? layout.WidthIncludingTrailingWhitespace : null;
         return layout;
@@ -416,8 +432,6 @@ public sealed partial class StoryPage(ILinkClicks clicks, double size) : Control
         /// <summary>Set only for a line that fits on one row.</summary>
         public double? NaturalWidth { get; set; }
 
-        public double Size { get; set; }
-
         public void Release()
         {
             Text?.Dispose();
@@ -434,17 +448,18 @@ public sealed class StoryLine : TextBlock
 
     protected override Type StyleKeyOverride => typeof(TextBlock);
 
-    public StoryLine(FeedLineViewModel line, double size, ILinkClicks clicks)
+    public StoryLine(FeedLineViewModel line, FontFamily family, double size, ILinkClicks clicks)
     {
         _line = line;
         _clicks = clicks;
-        FontFamily = line.Mono ? HudTheme.Mono : HudTheme.Story;
+        FontFamily = line.Mono ? HudTheme.Mono : family;
         TextWrapping = TextWrapping.Wrap;
         Foreground = line.Foreground;
 
         // Without a background only the ink of the letters would notice the mouse.
         Background = Brushes.Transparent;
-        SetSize(size);
+        FontSize = size;
+        LineHeight = GameFonts.LineHeight(new Typeface(FontFamily), size);
         foreach (var segment in line.Segments)
         {
             Inlines!.Add(new Run(segment.Text)
@@ -454,12 +469,6 @@ public sealed class StoryLine : TextBlock
                 FontWeight = segment.Strong ? FontWeight.SemiBold : FontWeight.Normal
             });
         }
-    }
-
-    public void SetSize(double size)
-    {
-        FontSize = size;
-        LineHeight = Math.Round(size * 1.34);
     }
 
     private FeedLinkSegmentViewModel? LinkAt(Point point) => LinkAt(_line, TextLayout, point);

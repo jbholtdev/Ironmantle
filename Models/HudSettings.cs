@@ -220,7 +220,11 @@ public sealed class HudSettings
     /// <summary>Windows of Lich scripts that were let go: they stay windows.</summary>
     public HashSet<string> LooseWindows { get; set; } = [];
 
-    public double StorySize { get; set; } = 14;
+    /// <summary>Game text at the size chosen in Game settings.</summary>
+    public const double UsualTextSize = 14;
+
+    /// <summary>Above or below the usual size makes all of this character's game text that much bigger or smaller.</summary>
+    public double StorySize { get; set; } = UsualTextSize;
 
     /// <summary>What clicking the left hand in the Hands panel sends.</summary>
     public string LeftHandCommand { get; set; } = StowLeft;

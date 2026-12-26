@@ -15,7 +15,7 @@ public sealed partial class MainWindowViewModel
 
     public SettingsFileViewModel SettingsFile { get; private set; } = null!;
 
-    private static string[] SharedFiles => [Path.Combine(AppPaths.Root, "colors.json"), Path.Combine(AppPaths.Root, "alerts.json")];
+    private static string[] SharedFiles => [Path.Combine(AppPaths.Root, "colors.json"), Path.Combine(AppPaths.Root, "fonts.json"), Path.Combine(AppPaths.Root, "alerts.json")];
 
     private void InitializeSettingsFile()
     {

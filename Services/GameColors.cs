@@ -19,6 +19,7 @@ public static class GameColors
         Make("friendly", "Familiars and friendlies", "a weepy snow spirit", "#C9A6FF"),
         Make("room", "Room names", "[Town Square, Central]", "#FF7AA6"),
         Make("speech", "Speech and exits", "Hello there!", "#7FD694"),
+        Make("whisper", "Whispers and Lich script messages", "Someone whispers,", "#3FC8C8"),
         Make("link", "Links", "a granite crypt", "#7DB4FF")
     ];
 

@@ -78,6 +78,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         AddHandler(PointerPressedEvent, OnAnyPress, RoutingStrategies.Tunnel);
         vm.IsPanelOpen = _dock.IsOpen;
         vm.HudLoaded += OnHudLoaded;
+        GameFonts.Changed += ApplyTextSize;
         WatchScriptPanels();
         WatchLichWindows();
         AttachedToVisualTree += (_, _) =>
@@ -208,9 +209,12 @@ public sealed partial class HudView : Grid, ILinkClicks
         VerticalScrollBarVisibility = ScrollBarVisibility.Auto
     };
 
+    /// <summary>How much bigger or smaller this character has all game text than the fonts in Game settings.</summary>
+    private double TextSteps => _vm.Hud.StorySize - HudSettings.UsualTextSize;
+
     private StoryView Text(ObservableCollection<FeedLineViewModel> lines, string? empty, bool isStory = false)
     {
-        var view = new StoryView(lines, this, _vm.Hud.StorySize - (isStory ? 0 : 1), empty);
+        var view = new StoryView(lines, this, isStory ? GameFonts.Story : GameFonts.Tabs, TextSteps, empty);
         _texts.Add(view);
         return view;
     }
@@ -252,6 +256,8 @@ public sealed partial class HudView : Grid, ILinkClicks
         return box;
     }
 
+    private Action? _fillRoomText;
+
     private Control BuildRoom()
     {
         var stack = new StackPanel { Margin = new Thickness(6, 2), Spacing = 3 };
@@ -261,14 +267,14 @@ public sealed partial class HudView : Grid, ILinkClicks
             if (_game.RoomTitle.Length > 0)
             {
                 var name = _vm.Highlighter.Apply(new FeedLineViewModel(string.Empty, [new FeedTextSegmentViewModel(RoomName(), ViewModelColors.Room) { Strong = true }], ViewModelColors.Room), quiet: true);
-                stack.Children.Add(new StoryLine(new FeedLineViewModel(string.Empty, [.. name.Segments, new FeedTextSegmentViewModel("  " + RoomNumber(), HudTheme.Dim)], ViewModelColors.Room), 14, this));
+                stack.Children.Add(new StoryLine(new FeedLineViewModel(string.Empty, [.. name.Segments, new FeedTextSegmentViewModel("  " + RoomNumber(), HudTheme.Dim)], ViewModelColors.Room), GameFonts.Room.Family, GameFonts.Room.SizeWith(TextSteps + 1), this));
             }
 
             foreach (var part in new[] { "desc", "objs", "players", "exits" })
             {
                 if (_game.RoomParts.TryGetValue(part, out var line) && line.Segments.Any(segment => !string.IsNullOrWhiteSpace(segment.Text)))
                 {
-                    stack.Children.Add(new StoryLine(_vm.Highlighter.Apply(line, quiet: true), 13, this));
+                    stack.Children.Add(new StoryLine(_vm.Highlighter.Apply(line, quiet: true), GameFonts.Room.Family, GameFonts.Room.SizeWith(TextSteps), this));
                 }
             }
         }
@@ -282,6 +288,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         };
         _vm.Highlighter.Changed += Fill;
         StoryLinks.Changed += Fill;
+        _fillRoomText = Fill;
         Fill();
         return Scroll(stack);
     }
@@ -535,7 +542,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         Choice("Female", _vm.Hud.Figure == "female", () => SetFigure("female"), last: true);
         Heading("Text size");
         Choice("–", false, () => SetTextSize(_vm.Hud.StorySize - 1));
-        options.Children.Add(new TextBlock { Text = _vm.Hud.StorySize.ToString("0"), Width = 22, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center, FontWeight = FontWeight.SemiBold });
+        options.Children.Add(new TextBlock { Text = GameFonts.Story.SizeWith(TextSteps).ToString("0"), Width = 22, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center, FontWeight = FontWeight.SemiBold });
         Choice("+", false, () => SetTextSize(_vm.Hud.StorySize + 1), last: true);
         Heading("Start over with");
         Choice("Left dock", false, () => UsePreset("leftdock"));
@@ -655,8 +662,10 @@ public sealed partial class HudView : Grid, ILinkClicks
     {
         foreach (var text in _texts)
         {
-            text.TextSize = _vm.Hud.StorySize - (text == _story ? 0 : 1);
+            text.SetSteps(TextSteps);
         }
+
+        _fillRoomText?.Invoke();
     }
 
     private void UsePreset(string name)
