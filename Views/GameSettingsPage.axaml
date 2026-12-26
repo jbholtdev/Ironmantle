@@ -21,6 +21,35 @@
                     <CheckBox Content="someone whispers to you" IsChecked="{Binding AlertWhisper}" Margin="0,0,18,0" />
                     <CheckBox Content="the connection drops" IsChecked="{Binding AlertDisconnected}" />
                 </WrapPanel>
+                <TextBlock Text="Fonts" Classes="caps-title" Margin="0,8,0,0" />
+                <TextBlock Text="To make all text bigger or smaller for one character only, use Text size in the Panels list. Tables from Lich scripts keep their own font so the columns line up."
+                           Foreground="#A4A9B0"
+                           TextWrapping="Wrap"
+                           Margin="0,0,30,0" />
+                <ItemsControl ItemsSource="{Binding GameFontRows}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:GameFontViewModel">
+                            <Border Classes="profile-card" Padding="12,8" Margin="0,0,0,6">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="{Binding Font.Name}" FontWeight="SemiBold" />
+                                    <WrapPanel>
+                                        <ComboBox Width="250"
+                                                  ItemsSource="{Binding Families}"
+                                                  SelectedItem="{Binding Family}"
+                                                  PlaceholderText="{Binding Missing}"
+                                                  IsTextSearchEnabled="True"
+                                                  Margin="0,0,12,0" />
+                                        <Button Classes="login-secondary" Content="–" Command="{Binding SmallerCommand}" ToolTip.Tip="Smaller" />
+                                        <TextBlock Text="{Binding Size}" Width="34" TextAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                        <Button Classes="login-secondary" Content="+" Command="{Binding LargerCommand}" ToolTip.Tip="Bigger" Margin="0,0,12,0" />
+                                        <Button Classes="login-secondary" Content="Default" Command="{Binding ResetCommand}" />
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding Font.Sample}" FontFamily="{Binding Face}" FontSize="{Binding FaceSize}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
                 <TextBlock Text="Story colors" Classes="caps-title" Margin="0,8,0,0" />
                 <TextBlock Text="Text already on screen changes too. Highlights still go on top."
                            Foreground="#A4A9B0"

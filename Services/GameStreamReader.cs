@@ -221,9 +221,13 @@ public sealed partial class GameStreamReader(GameState state)
         {
             brush = FeedColors.Link;
         }
-        else if (_preset is "speech" or "whisper")
+        else if (_preset is "speech")
         {
             brush = FeedColors.Speech;
+        }
+        else if (_preset is "whisper")
+        {
+            brush = FeedColors.Whisper;
         }
         else if (_preset is "thought")
         {
@@ -1057,6 +1061,7 @@ public static partial class FeedColors
     public static readonly IBrush Friendly = GameColors.Brush("friendly");
     public static readonly IBrush RoomName = GameColors.Brush("room");
     public static readonly IBrush Speech = GameColors.Brush("speech");
+    public static readonly IBrush Whisper = GameColors.Brush("whisper");
     public static readonly IBrush Warning = Brush.Parse("#F2CF5B");
     public static readonly IBrush Bright = Brush.Parse("#FFFFFF");
 

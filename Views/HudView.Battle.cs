@@ -73,6 +73,8 @@ public sealed partial class HudView
         void Name() => button.Content = _vm.Hud.HideSpirits ? "Show friendlies" : "Hide friendlies";
     }
 
+    private SpriteGuideWindow? _spriteGuide;
+
     private void ShowLooks(Control from, PlacementMode place)
     {
         var looks = ArtLibrary.Looks();
@@ -106,6 +108,14 @@ public sealed partial class HudView
             }
         };
         body.Children.Add(import);
+        var guide = new Button { Content = "How to make your own pictures...", Classes = { "iron" }, HorizontalAlignment = HorizontalAlignment.Left };
+        ToolTip.SetTip(guide, "Step by step, with prompts for an image generator");
+        guide.Click += (_, _) =>
+        {
+            flyout.Hide();
+            ShowSpriteGuide();
+        };
+        body.Children.Add(guide);
         flyout.ShowAt(from);
 
         void Fill()
@@ -149,6 +159,23 @@ public sealed partial class HudView
         }
     }
 
+    private void ShowSpriteGuide()
+    {
+        if (_spriteGuide is null)
+        {
+            _spriteGuide = new SpriteGuideWindow(_vm.CharacterName);
+            _spriteGuide.Closed += (_, _) => _spriteGuide = null;
+            if (TopLevel.GetTopLevel(this) is Window main)
+            {
+                main.Closed += (_, _) => _spriteGuide?.Close();
+            }
+
+            _spriteGuide.Show();
+        }
+
+        _spriteGuide.Activate();
+    }
+
     /// <summary>What is in a pack, with a place to say whose pictures they are.</summary>
     private async Task ShowPackAsync(Control from, string path)
     {
@@ -166,7 +193,7 @@ public sealed partial class HudView
         catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or NotSupportedException)
         {
             form.Children.Add(Say(ex.Message));
-            form.Children.Add(Say("A pack is a zip of 768 by 768 PNG pictures named idle.png, attack.png, cast.png and so on. Library\\custom\\HOW-TO.md has all the rules.", HudTheme.Dim));
+            form.Children.Add(Say("A pack is a zip of 768 by 768 PNG pictures named idle.png, attack.png, cast.png and so on. My look, How to make your own pictures explains how.", HudTheme.Dim));
             flyout.ShowAt(from);
             return;
         }

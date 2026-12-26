@@ -31,7 +31,7 @@ internal static partial class SettingsParts
         new("Notes", "What is in each Notes panel", "notes"),
         new("Scripts", ".name scripts and their variables", "script", "variable"),
         new("Web panels", "Pages shown in panels", "web"),
-        new("Game", "Text colors, alerts, links, mute", "game"),
+        new("Game", "Colors, fonts, alerts, links, mute", "game"),
         new("Quick play", "Has account names, no passwords", "quick", "group")
     ];
 
@@ -136,6 +136,8 @@ internal static partial class SettingsParts
 
         GameColors.Load();
         Add("game", null, "Text colors", GameColors.All.ToDictionary(color => color.Id, GameColors.Hex));
+        GameFonts.Load();
+        Add("game", null, "Fonts", GameFonts.All.ToDictionary(font => font.Id, font => font.Choice));
         Add("game", null, "Alerts", AlertSettings.Load());
         StoryLinks.Check();
         Add("game", null, "Clickable links", StoryLinks.On);
@@ -207,6 +209,7 @@ internal static partial class SettingsParts
             List<string> members => ($"Group {entry.Name}", string.Join(", ", members)),
             string text when entry.Kind == "variable" => ("%" + entry.Name, text),
             string text => ("." + entry.Name, $"{text.Count(ch => ch == '\n')} lines"),
+            Dictionary<string, FontChoice> fonts => (entry.Name, GameFonts.Describe(fonts)),
             bool on => (entry.Name, on ? "on" : "off"),
             _ => (entry.Name, string.Empty)
         };
@@ -246,6 +249,8 @@ internal static partial class SettingsParts
                 return data.Deserialize<WebPanel>() is { IsWhole: true } panel ? panel : null;
             case "game" when entry.Name == "Text colors":
                 return data.Deserialize<Dictionary<string, string>>();
+            case "game" when entry.Name == "Fonts":
+                return data.Deserialize<Dictionary<string, FontChoice>>();
             case "game" when entry.Name == "Alerts":
                 return data.Deserialize<AlertSettings>();
             case "game" when entry.Name is "Clickable links" or "Highlight sounds":
@@ -381,6 +386,10 @@ internal static partial class SettingsParts
                 case Dictionary<string, string> colors:
                     GameColors.Use(colors);
                     GameColors.Save();
+                    break;
+                case Dictionary<string, FontChoice> fonts:
+                    GameFonts.Use(fonts);
+                    GameFonts.Save();
                     break;
                 case AlertSettings alerts:
                     alerts.Save();
