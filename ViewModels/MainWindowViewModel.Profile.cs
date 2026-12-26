@@ -110,6 +110,7 @@ public sealed partial class MainWindowViewModel
         ProfileSection.Aliases => "Aliases",
         ProfileSection.Game => "Game settings",
         ProfileSection.Logging => "Logging",
+        ProfileSection.Backups => "Backups",
         ProfileSection.Flags => "Flags",
         ProfileSection.Advanced => "Advanced",
         _ => "Profile"
@@ -174,6 +175,7 @@ public sealed partial class MainWindowViewModel
         InitializeAliases();
         InitializeGameSettings();
         InitializeLogs();
+        InitializeBackups();
         InitializeImport();
         InitializeSettingsFile();
     }
@@ -210,6 +212,10 @@ public sealed partial class MainWindowViewModel
         {
             ShowLogs();
         }
+        else if (section == ProfileSection.Backups)
+        {
+            ShowBackups();
+        }
         else if (section == ProfileSection.Advanced)
         {
             StoryLinks.Check();
@@ -224,6 +230,7 @@ public sealed partial class MainWindowViewModel
         OnPropertyChanged(nameof(IsAliasesSectionVisible));
         OnPropertyChanged(nameof(IsGameSectionVisible));
         OnPropertyChanged(nameof(IsLoggingSectionVisible));
+        OnPropertyChanged(nameof(IsBackupsSectionVisible));
         OnPropertyChanged(nameof(IsFlagsSectionVisible));
         OnPropertyChanged(nameof(IsAdvancedSectionVisible));
     }

@@ -94,6 +94,10 @@
                                           IsChecked="{Binding IsLoggingSectionVisible}"
                                           Command="{Binding OpenProfileLoggingCommand}" />
                             <ToggleButton Classes="window-chip"
+                                          Content="Backups"
+                                          IsChecked="{Binding IsBackupsSectionVisible}"
+                                          Command="{Binding OpenProfileBackupsCommand}" />
+                            <ToggleButton Classes="window-chip"
                                           Content="Flags"
                                           IsChecked="{Binding IsFlagsSectionVisible}"
                                           Command="{Binding OpenProfileFlagsCommand}" />
@@ -229,6 +233,8 @@
                         <views:GameSettingsPage IsVisible="{Binding IsGameSectionVisible}" />
 
                         <views:LoggingPage IsVisible="{Binding IsLoggingSectionVisible}" />
+
+                        <views:BackupsPage IsVisible="{Binding IsBackupsSectionVisible}" />
 
                         <views:FlagsPage IsVisible="{Binding IsFlagsSectionVisible}" />
 

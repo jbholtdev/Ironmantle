@@ -981,6 +981,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
         _disposed = true;
         SaveHud();
         StopTypedScript();
+        _backupTimer?.Stop();
         _lifetime.Cancel();
         _ = _group.DisposeAsync();
         _ = _scriptDoor.DisposeAsync();

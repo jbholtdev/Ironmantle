@@ -31,7 +31,7 @@ internal static partial class SettingsParts
         new("Notes", "What is in each Notes panel", "notes"),
         new("Scripts", ".name scripts and their variables", "script", "variable"),
         new("Web panels", "Pages shown in panels", "web"),
-        new("Game", "Colors, fonts, alerts, logging, links, mute", "game"),
+        new("Game", "Colors, fonts, alerts, logging, backups, links, mute", "game"),
         new("Quick play", "Has account names, no passwords", "quick", "group")
     ];
 
@@ -142,6 +142,9 @@ internal static partial class SettingsParts
         var logs = LogSettings.Load();
         logs.Folder = null;
         Add("game", null, "Logging", logs);
+        var backups = BackupSettings.Load();
+        backups.Folder = null;
+        Add("game", null, "Backups", backups);
         StoryLinks.Check();
         Add("game", null, "Clickable links", StoryLinks.On);
         Add("game", null, "Highlight sounds", !Sounds.Muted);
@@ -258,6 +261,8 @@ internal static partial class SettingsParts
                 return data.Deserialize<AlertSettings>();
             case "game" when entry.Name == "Logging":
                 return data.Deserialize<LogSettings>()?.Repair();
+            case "game" when entry.Name == "Backups":
+                return data.Deserialize<BackupSettings>()?.Repair();
             case "game" when entry.Name is "Clickable links" or "Highlight sounds":
                 return data.GetBoolean();
             case "quick":
@@ -399,6 +404,10 @@ internal static partial class SettingsParts
                 case LogSettings logs:
                     logs.Folder = LogSettings.Load().Folder;
                     logs.Save();
+                    break;
+                case BackupSettings backups:
+                    backups.Folder = BackupSettings.Load().Folder;
+                    backups.Save();
                     break;
                 case AlertSettings alerts:
                     alerts.Save();

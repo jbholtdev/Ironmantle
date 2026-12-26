@@ -11,6 +11,7 @@ public enum ProfileSection
     Aliases,
     Game,
     Logging,
+    Backups,
     Flags,
     Advanced
 }
