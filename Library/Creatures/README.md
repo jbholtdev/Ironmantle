@@ -66,4 +66,4 @@ end of the name. `noun` alone is not enough: many creatures share one.
 ## Sources
 
 Creature data comes from the files Lich ships (`lib/gemstone/creatures`), which follow the GemStone IV wiki. Missing
-descriptions were looked up on the wiki. The descriptions are Simutronics' text, so check with them before publishing this.
+descriptions were looked up on the wiki. The descriptions are Simutronics' text.

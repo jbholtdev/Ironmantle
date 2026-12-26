@@ -26,6 +26,8 @@ If you save your password, it's encrypted and stays on your computer. When there
 - **Quick play.** Log in one character or a whole group with one click.
 - **Highlights, macros and aliases.** Set them for all characters or just one. Highlights can play sounds.
 - **Map.** Double-click a room to go there (uses Lich's `go2`).
+- **Logs.** Save your story to a folder you pick.
+- **Automatic backups.** Keep dated copies of your Ironmantle settings and your Lich folder.
 - **Import and export.** Back up your settings or move them to another computer, all of them or just the parts you want.
 
 ## Using it with Lich
