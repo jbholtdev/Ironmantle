@@ -252,14 +252,15 @@ public sealed partial class HudView : Grid, ILinkClicks
             stack.Children.Clear();
             if (_game.RoomTitle.Length > 0)
             {
-                stack.Children.Add(new StoryLine(new FeedLineViewModel(string.Empty, [new FeedTextSegmentViewModel(RoomName(), ViewModelColors.Room) { Strong = true }, new FeedTextSegmentViewModel("  " + RoomNumber(), HudTheme.Dim)], ViewModelColors.Room), 14, this));
+                var name = _vm.Highlighter.Apply(new FeedLineViewModel(string.Empty, [new FeedTextSegmentViewModel(RoomName(), ViewModelColors.Room) { Strong = true }], ViewModelColors.Room), quiet: true);
+                stack.Children.Add(new StoryLine(new FeedLineViewModel(string.Empty, [.. name.Segments, new FeedTextSegmentViewModel("  " + RoomNumber(), HudTheme.Dim)], ViewModelColors.Room), 14, this));
             }
 
             foreach (var part in new[] { "desc", "objs", "players", "exits" })
             {
                 if (_game.RoomParts.TryGetValue(part, out var line) && line.Segments.Any(segment => !string.IsNullOrWhiteSpace(segment.Text)))
                 {
-                    stack.Children.Add(new StoryLine(line, 13, this));
+                    stack.Children.Add(new StoryLine(_vm.Highlighter.Apply(line, quiet: true), 13, this));
                 }
             }
         }
@@ -271,6 +272,7 @@ public sealed partial class HudView : Grid, ILinkClicks
                 Fill();
             }
         };
+        _vm.Highlighter.Changed += Fill;
         Fill();
         return Scroll(stack);
     }
@@ -365,7 +367,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         var exit = new MenuItem { Header = "Exit" };
         exit.Click += (_, _) => (TopLevel.GetTopLevel(this) as Window)?.Close();
         var updates = new MenuItem { Header = "Check for updates..." };
-        updates.Click += (_, _) => AskForUpdates(from);
+        updates.Click += (_, _) => AskForUpdates(_updateButton.IsVisible ? _updateButton : from);
         return new MenuFlyout
         {
             Placement = PlacementMode.BottomEdgeAlignedRight,

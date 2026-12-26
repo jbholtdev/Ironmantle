@@ -195,8 +195,18 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
     public bool IsLoginOverlayVisible
     {
         get => _isLoginOverlayVisible;
-        private set => SetProperty(ref _isLoginOverlayVisible, value);
+        private set
+        {
+            if (SetProperty(ref _isLoginOverlayVisible, value) && !value)
+            {
+                CanLeaveLogin = true;
+                OnPropertyChanged(nameof(CanLeaveLogin));
+            }
+        }
     }
+
+    /// <summary>There is a game behind the login screen to go back to, or to read after a lost connection.</summary>
+    public bool CanLeaveLogin { get; private set; }
 
     public bool HasSavedAccounts => SavedAccounts.Count > 0;
 

@@ -63,6 +63,9 @@ public sealed partial class MainWindowViewModel
     public const string AllCharacters = "All characters";
 
     private readonly HighlightEngine _highlighter = new();
+
+    public HighlightEngine Highlighter => _highlighter;
+
     private string _highlightScope = AllCharacters;
     private HighlightRowViewModel? _selectedHighlight;
     private string _highlightText = string.Empty;

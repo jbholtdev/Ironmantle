@@ -21,6 +21,9 @@ public sealed class HighlightEngine
     /// <summary>A highlight's sound could not be played: the file, and why. Once for each file.</summary>
     public event Action<string, string>? SoundFailed;
 
+    /// <summary>The rules are different now, so text that stays on screen can be coloured again.</summary>
+    public event Action? Changed;
+
     /// <summary>Later rules win, so pass the shared list first and the character's own after it.</summary>
     public void Use(IEnumerable<HighlightRule> rules)
     {
@@ -41,9 +44,14 @@ public sealed class HighlightEngine
         Sort();
     }
 
-    private void Sort() => _rules = _saved.Concat(_temporary).OrderByDescending(rule => rule.WholeLine).ToList();
+    private void Sort()
+    {
+        _rules = _saved.Concat(_temporary).OrderByDescending(rule => rule.WholeLine).ToList();
+        Changed?.Invoke();
+    }
 
-    public FeedLineViewModel Apply(FeedLineViewModel line)
+    /// <summary>Quiet is for text that is drawn again and again, or that the story has too: colours, but no sounds.</summary>
+    public FeedLineViewModel Apply(FeedLineViewModel line, bool quiet = false)
     {
         if (_rules.Count == 0)
         {
@@ -79,7 +87,7 @@ public sealed class HighlightEngine
             }
         }
 
-        if (sound is not null && Sounds.PlayOnce(sound) is false && Sounds.CanPlay && !_badSounds.Contains(sound) && Sounds.Problem(sound) is { } problem)
+        if (!quiet && sound is not null && Sounds.PlayOnce(sound) is false && Sounds.CanPlay && !_badSounds.Contains(sound) && Sounds.Problem(sound) is { } problem)
         {
             _badSounds.Add(sound);
             SoundFailed?.Invoke(sound, problem);

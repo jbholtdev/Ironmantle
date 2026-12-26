@@ -57,6 +57,7 @@ public sealed class RoomList : HudWidget
     {
         base.OnAttachedToVisualTree(e);
         _vm.GroupChanged += Refresh;
+        _vm.Highlighter.Changed += Refresh;
         _vm.HudLoaded += Refresh;
         Refresh();
     }
@@ -64,6 +65,7 @@ public sealed class RoomList : HudWidget
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         _vm.GroupChanged -= Refresh;
+        _vm.Highlighter.Changed -= Refresh;
         _vm.HudLoaded -= Refresh;
         base.OnDetachedFromVisualTree(e);
     }
@@ -134,8 +136,33 @@ public sealed class RoomList : HudWidget
             }
 
             var status = HudTheme.Text(context, foe.Status, HudTheme.Regular, 13, kind == Kind.Dead ? HudTheme.Dim : Condition, box.Right - 7, box.Center.Y, box.Width / 2, alignRight: true);
-            HudTheme.Text(context, foe.Name, HudTheme.Regular, 14, foe.IsCurrent ? HudTheme.White : ink, NameX, box.Center.Y, box.Width - NameX - 12 - status);
+            DrawName(context, foe.Name, foe.IsCurrent ? HudTheme.White : ink, box.Center.Y, box.Width - NameX - 12 - status);
         }
+    }
+
+    /// <summary>The name with your highlights on it.</summary>
+    private void DrawName(DrawingContext context, string name, IBrush ink, double midY, double width)
+    {
+        if (width < 4 || name.Length == 0)
+        {
+            return;
+        }
+
+        var label = HudTheme.Label(name, HudTheme.Regular, 14, ink, width);
+        var origin = new Point(NameX, midY - (label.Height / 2));
+        var at = 0;
+        foreach (var piece in _vm.Highlighter.Apply(new FeedLineViewModel(string.Empty, [new FeedTextSegmentViewModel(name, ink)], ink), quiet: true).Segments)
+        {
+            label.SetForegroundBrush(piece.Foreground, at, piece.Text.Length);
+            if (piece.Background is { } back && label.BuildHighlightGeometry(origin, at, piece.Text.Length) is { } behind)
+            {
+                context.DrawGeometry(back, null, behind);
+            }
+
+            at += piece.Text.Length;
+        }
+
+        context.DrawText(label, origin);
     }
 
     /// <summary>The line under the mouse: -1 for the counts.</summary>

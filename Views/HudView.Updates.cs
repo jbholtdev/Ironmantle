@@ -19,8 +19,9 @@ namespace Ironmantle.Views;
 public sealed partial class HudView
 {
     private readonly Button _updateButton = HudTheme.FlatButton(string.Empty, () => { }, "hud-plate");
-    private readonly StackPanel _updateCard = new() { Width = 380, Spacing = 8, Margin = new Thickness(4) };
+    private readonly StackPanel _updateCard = new() { Focusable = true, Width = 380, Spacing = 8, Margin = new Thickness(4) };
     private readonly TextBlock _loginUpdateText = new() { Foreground = HudTheme.Gold, FontSize = 16, VerticalAlignment = VerticalAlignment.Center };
+    private readonly Button _loginCheckLink = new() { Classes = { "hud-flat" }, VerticalAlignment = VerticalAlignment.Center, Content = new TextBlock { Text = "Check for updates", Foreground = HudTheme.Gold, TextDecorations = TextDecorations.Underline } };
     private readonly Button _loginUpdateButton = new() { Classes = { "iron-primary" }, VerticalAlignment = VerticalAlignment.Center };
     private Flyout? _updateFlyout;
     private DispatcherTimer? _updateTimer;
@@ -31,7 +32,7 @@ public sealed partial class HudView
     private bool _checking;
     private double _fetched;
 
-    /// <summary>The same offer for the login screen, which covers the top bar.</summary>
+    /// <summary>The version and the same offer for the login screen, which covers the top bar.</summary>
     public Control LoginUpdateNotice { get; private set; } = new Panel();
 
     private Control BuildUpdateButton()
@@ -40,15 +41,22 @@ public sealed partial class HudView
         _updateFlyout.FlyoutPresenterClasses.Add("iron");
         _updateButton.IsVisible = false;
         _updateButton.Click += (_, _) => _updateFlyout.ShowAt(_updateButton);
-        _loginUpdateButton.Click += (_, _) => _updateFlyout.ShowAt(_loginUpdateButton);
+        _loginUpdateButton.Click += (_, _) => _updateFlyout.ShowAt(LoginUpdateNotice);
+        _loginCheckLink.Click += (_, _) => AskForUpdates(LoginUpdateNotice);
         LoginUpdateNotice = new StackPanel
         {
             Orientation = Orientation.Horizontal,
             HorizontalAlignment = HorizontalAlignment.Center,
             Spacing = 12,
-            IsVisible = false,
-            Children = { _loginUpdateText, _loginUpdateButton }
+            Children =
+            {
+                new TextBlock { Text = $"Version {AppUpdates.Version}", Foreground = HudTheme.Muted, VerticalAlignment = VerticalAlignment.Center },
+                _loginCheckLink,
+                _loginUpdateText,
+                _loginUpdateButton
+            }
         };
+        ShowUpdateButton();
         return _updateButton;
     }
 
@@ -70,7 +78,7 @@ public sealed partial class HudView
 
     private void AskForUpdates(Control from)
     {
-        _updateFlyout!.ShowAt(_updateButton.IsVisible ? _updateButton : from);
+        _updateFlyout!.ShowAt(from);
         if (_fetching is null && _installer is null)
         {
             _ = CheckForUpdatesAsync(asked: true);
@@ -112,6 +120,13 @@ public sealed partial class HudView
     private void FillUpdateCard()
     {
         ShowUpdateButton();
+
+        // What had the focus is about to go, and without it Escape would no longer close this.
+        if (_updateCard.IsKeyboardFocusWithin)
+        {
+            _updateCard.Focus();
+        }
+
         _updateCard.Children.Clear();
         Say(_offer is { Installer: not null } newer ? $"Ironmantle {newer.Version} is out" : $"Ironmantle {AppUpdates.Version}", HudTheme.Gold, 16);
         if (_checking)
@@ -135,7 +150,7 @@ public sealed partial class HudView
             {
                 if (_offer.Notes.Trim() is { Length: > 0 } notes)
                 {
-                    _updateCard.Children.Add(new ScrollViewer { MaxHeight = 220, Content = new TextBlock { Text = notes, TextWrapping = TextWrapping.Wrap, FontSize = 13 } });
+                    _updateCard.Children.Add(new ScrollViewer { MaxHeight = 220, Content = ReleaseNotes.Build(notes) });
                 }
 
                 if (AppUpdates.CanInstall)
@@ -200,7 +215,8 @@ public sealed partial class HudView
             : _offer?.Installer is not null ? "Update"
             : _offer?.Art is { First: true } ? "Get artwork" : "New artwork";
 
-        LoginUpdateNotice.IsVisible = _updateButton.IsVisible;
+        _loginCheckLink.IsVisible = !_updateButton.IsVisible;
+        _loginUpdateText.IsVisible = _loginUpdateButton.IsVisible = _updateButton.IsVisible;
         _loginUpdateButton.Content = _updateButton.Content;
         _loginUpdateText.Text = _offer switch
         {
