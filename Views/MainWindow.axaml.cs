@@ -42,6 +42,7 @@ public partial class MainWindow : Window
         Hud = new HudView(viewModel);
         Hud.CommandBox.AddHandler(KeyDownEvent, CommandBox_OnKeyDown, RoutingStrategies.Tunnel);
         HudHost.Content = Hud;
+        Login.UpdateHost.Content = Hud.LoginUpdateNotice;
         viewModel.AlertRaised += _ =>
         {
             // A panel in its own window counts as being in front.

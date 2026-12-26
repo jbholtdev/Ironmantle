@@ -15,6 +15,6 @@
         <ContentControl x:Name="HudHost" />
         <views:ProfileView IsVisible="{Binding IsProfileOverlayVisible}" />
         <views:ImportView IsVisible="{Binding IsImportOverlayVisible}" />
-        <views:LoginView IsVisible="{Binding IsLoginOverlayVisible}" />
+        <views:LoginView x:Name="Login" IsVisible="{Binding IsLoginOverlayVisible}" />
     </Panel>
 </Window>
