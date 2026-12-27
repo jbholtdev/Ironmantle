@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia.Input;
 using Ironmantle.Models;
 
@@ -47,6 +49,26 @@ public sealed partial class MainWindowViewModel
         }
 
         return ResolveBinding(key, modifiers) is { } binding ? $"Key bindings has this key too: {binding.ActionText.Trim()}. The button goes first while its bar is open." : null;
+    }
+
+    /// <summary>
+    /// The commands in a button, in order. As in a key binding, \r ends one and \x drops what is before it,
+    /// but the last one needs no \r.
+    /// </summary>
+    public static IReadOnlyList<string> CommandsIn(string text) =>
+        text.Replace(@"\r", "\n", StringComparison.OrdinalIgnoreCase)
+            .Split('\n', '\r')
+            .Select(line => line[(line.LastIndexOf(@"\x", StringComparison.OrdinalIgnoreCase) is var at and >= 0 ? at + 2 : 0)..].Trim())
+            .Where(line => line.Length > 0)
+            .ToList();
+
+    /// <summary>Sends everything in a button, one after the other.</summary>
+    public async Task PressAsync(string text)
+    {
+        foreach (var command in CommandsIn(text))
+        {
+            await SubmitAsync(command);
+        }
     }
 
     /// <summary>The button this key presses. Those of a bar that is not open do nothing.</summary>

@@ -168,6 +168,7 @@ public sealed class ActionPad : Panel
         [
             new TextBlock { Text = "Name", Classes = { "field-label" } }, name,
             new TextBlock { Text = "Sent command", Classes = { "field-label" }, Margin = new Thickness(0, 6, 0, 0) }, command,
+            new TextBlock { Text = @"For several commands, put \r between them: stand\rhide", FontSize = 13, Foreground = HudTheme.Muted, TextWrapping = TextWrapping.Wrap },
             new TextBlock { Text = "Key", Classes = { "field-label" }, Margin = new Thickness(0, 6, 0, 0) }, keyRow, note,
             actions,
             new Border { Height = 1, Background = HudTheme.BrassDark, Margin = new Thickness(0, 10, 0, 4) }
