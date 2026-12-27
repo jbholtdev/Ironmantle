@@ -96,6 +96,19 @@ public class GameStreamTests
     }
 
     [AvaloniaFact]
+    public void Directions_and_speech_have_colors_of_their_own()
+    {
+        var lines = new List<IReadOnlyList<FeedSegmentViewModel>>();
+        var reader = new GameStreamReader(new GameState());
+        reader.LineReady += (_, line) => lines.Add(line.Segments);
+        reader.Feed("Obvious paths: <d>north</d>, <d>east</d>\n<preset id='speech'>Bob says</preset>, \"Hi.\"\n");
+
+        Assert.All(lines[0], segment => Assert.Same(FeedColors.Exits, segment.Foreground));
+        Assert.Same(FeedColors.Speech, lines[1][0].Foreground);
+        Assert.NotSame(FeedColors.Exits, FeedColors.Speech);
+    }
+
+    [AvaloniaFact]
     public void The_script_list_from_Lich_is_passed_on()
     {
         string? list = null;

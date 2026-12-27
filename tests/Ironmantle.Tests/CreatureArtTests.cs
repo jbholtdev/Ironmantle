@@ -4,6 +4,28 @@ namespace Ironmantle.Tests;
 
 public class CreatureArtTests
 {
+    [Fact]
+    public void Every_spell_and_flare_picture_is_there_and_used()
+    {
+        // The real Library beside the tests, not the empty one they run with.
+        var library = Path.Combine(SourceFolder(), "..", "..", "Library");
+        string[] Names(string folder) => Directory.GetFiles(Path.Combine(library, folder), "*.png").Select(file => Path.GetFileNameWithoutExtension(file)).Order(StringComparer.Ordinal).ToArray();
+        IEnumerable<string> Listed(string file, string field)
+        {
+            using var list = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(library, file)));
+            return list.RootElement.EnumerateArray().Select(item => item.GetProperty(field).ToString()).ToList();
+        }
+
+        Assert.Equal(Listed("Spells/spells.json", "id").Concat([ArtLibrary.AnySpell, "bind", "vines"]).Distinct().Order(StringComparer.Ordinal), Names("Spells"));
+        Assert.Equal(Listed("Flares/triggers.json", "effect").Distinct().Order(StringComparer.Ordinal), Names("Flares"));
+    }
+
+    private static string SourceFolder([System.Runtime.CompilerServices.CallerFilePath] string file = "") => Path.GetDirectoryName(file)!;
+
+    [Fact]
+    public void A_spell_without_a_picture_gets_the_one_for_any_spell() =>
+        Assert.Equal(ArtLibrary.AnySpell, ArtLibrary.EffectOf(new SpellEntry(99999, "New Spell", "", "fire")));
+
     [Theory]
     [InlineData("a half-krolvin marauder", "half_krolvin_marauder")]
     [InlineData("halfling highwayman", "halfling_highwayman")]

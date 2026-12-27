@@ -1108,6 +1108,7 @@ public static partial class FeedColors
     public static readonly IBrush Friendly = GameColors.Brush("friendly");
     public static readonly IBrush RoomName = GameColors.Brush("room");
     public static readonly IBrush Speech = GameColors.Brush("speech");
+    public static readonly IBrush Exits = GameColors.Brush("exits");
     public static readonly IBrush Whisper = GameColors.Brush("whisper");
     public static readonly IBrush Warning = Brush.Parse("#F2CF5B");
     public static readonly IBrush Bright = Brush.Parse("#FFFFFF");
@@ -1121,8 +1122,8 @@ public static partial class FeedColors
             if (exits)
             {
                 result.Add(segment is FeedLinkSegmentViewModel link
-                    ? new FeedLinkSegmentViewModel(link.Text, Speech, link.ObjectId, link.Noun, link.Command) { Url = link.Url }
-                    : new FeedTextSegmentViewModel(segment.Text, Speech));
+                    ? new FeedLinkSegmentViewModel(link.Text, Exits, link.ObjectId, link.Noun, link.Command) { Url = link.Url }
+                    : new FeedTextSegmentViewModel(segment.Text, Exits));
                 continue;
             }
 

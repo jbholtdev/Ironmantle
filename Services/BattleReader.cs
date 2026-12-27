@@ -64,7 +64,7 @@ public sealed partial class BattleReader(GameState state)
     }
 
     /// <summary>Stands in for a spell the library does not list, so that casting it still shows.</summary>
-    private static readonly SpellEntry Unlisted = new(0, string.Empty, string.Empty, "arcane");
+    private static readonly SpellEntry Unlisted = new(0, string.Empty, string.Empty, ArtLibrary.AnySpell);
 
     /// <summary>A prepared spell is no longer ready: it was cast, or let go.</summary>
     public void OnSpellReleased(string name) => _spell = ArtLibrary.FindSpell(name) ?? Unlisted;
