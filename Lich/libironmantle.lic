@@ -1,7 +1,7 @@
 =begin
   libironmantle.lic:
 
-            author: Bhuryn
+            author: jbholtdev
               game: GemStone
               tags: ironmantle, library, group, healing
            version: 0.3
@@ -15,11 +15,11 @@
     Script.loadlib('ironmantle')
 
     Ironmantle.injured.each { |who| echo "#{who.name}: #{who.wounds} missing #{who.missing_health}" }
-    echo 'help!' if Ironmantle['Khalaya']&.stunned?
+    echo 'help!' if Ironmantle['Alice']&.stunned?
 
     Ironmantle.connected?        is an Ironmantle there to ask?
     Ironmantle.all               everyone playing, this character too
-    Ironmantle['Khalaya']        one of them, or nil
+    Ironmantle['Alice']        one of them, or nil
     Ironmantle.injured           those with a wound, a scar or missing health, worst first
     Ironmantle.watch { |who| }   stays, and calls the block each time somebody changes
 
@@ -40,9 +40,9 @@
       panel.button(:now, 'Heal now') { heal_now }
       panel.button(:stop, 'Stop') { Script.current.kill }
     end
-    panel.table(:group, %w[Name Health], [['Mxena', { text: '54%', color: :red }]]) { |row| echo row[0] }
+    panel.table(:group, %w[Name Health], [['Alice', { text: '54%', color: :red }]]) { |row| echo row[0] }
 
-    panel[:status] = 'Healing Mxena'          change what a control shows
+    panel[:status] = 'Healing Alice'          change what a control shows
     panel[:full]                              what it shows, or what the player chose
     panel.set(:status, color: :green)         change anything else about it
 
@@ -64,7 +64,7 @@
   Ironmantle.panel('ask', title: 'Pick one', popup: true) opens over the game instead of in the dock.
   It does not stop the game or take the typing, and the player can still dock it. Needs Ironmantle 1.1.2.
 
-  The panel is in the window of the character running the script (or character: 'Mxena'), stays where
+  The panel is in the window of the character running the script (or character: 'Alice'), stays where
   the player puts it, and goes away when the script ends. A block runs beside the script, one at a
   time. Without an Ironmantle the calls do nothing and the panel appears once there is one.
 
@@ -77,12 +77,12 @@
   A panel is found by its id or its title. It has id, title, shelf, open? (in the window at all),
   showing? (not behind another tab) and floating?, and open, close, dock and popup, which are true
   if the window did it. One that does not exist does nothing and has exist? false. These need
-  Ironmantle 1.1.2 and the character's own window (or character: 'Mxena').
+  Ironmantle 1.1.2 and the character's own window (or character: 'Alice').
 
   Messages between your characters:
 
     Ironmantle.on_message { |from, text| echo "#{from}: #{text}" }     goes on listening beside the script
-    Ironmantle.tell('Mxena', 'heal me')       true if a script there was listening
+    Ironmantle.tell('Alice', 'heal me')       true if a script there was listening
 
   Improvements:
   Major_change.feature_addition.bugfix
@@ -119,7 +119,7 @@ module Ironmantle
   class Member
     attr_reader :line, :name, :wounds, :scars, :missing_health, :max_health, :missing_mana, :max_mana, :roundtime, :room
 
-    # "Khalaya:40005000000004~128/180~50/260~SBP~9~7120"
+    # "Alice:40005000000004~128/180~50/260~SBP~9~7120"
     def initialize(line)
       @line = line
       @name, rest = line.split(':', 2)

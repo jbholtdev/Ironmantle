@@ -30,7 +30,7 @@ public static partial class GroupState
 
     public static readonly string[] Help =
     [
-        "Khalaya:40005000000004~128/180~50/260~SBP~9~7120",
+        "Alice:40005000000004~128/180~50/260~SBP~9~7120",
         "  injuries    a digit for each place, in this order: head neck chest abdomen back,",
         "              right arm, left arm, right hand, left hand, right leg, left leg,",
         "              right eye, left eye, nerves",
@@ -42,7 +42,7 @@ public static partial class GroupState
         "              J in a group, X overexerted; - for none of these",
         "  roundtime   seconds left",
         "  room        the game's own room number, 0 if unknown",
-        "Lich scripts: Script.loadlib('ironmantle'), then Ironmantle['Khalaya'].wounds",
+        "Lich scripts: Script.loadlib('ironmantle'), then Ironmantle['Alice'].wounds",
         "Anything else: connect to 127.0.0.1 port 47116 and send \"state\" for these lines once,",
         "or \"watch\" to stay connected and get a line whenever someone changes."
     ];
