@@ -20,6 +20,8 @@ Each rule names its PNG without the extension. Use `target` for the victim, `sou
 
 ## Spell-specific effects
 
+The [spell and flare prompts](prompts-spell-effects.json) describe the painted animations and list the layers used for each spell number. Xazkruvrixis and death flares share the black-and-green skull. The Rusalkan wave travels left to right as it crests and breaks.
+
 The optional `scale` in [spells.json](Spells/spells.json) multiplies the displayed width and height around the target. It defaults to 1. The sheet dimensions stay the same.
 
 Ironmantle knows exactly which spell was cast, so any spell can have its own animation. Save it as `Spells/<id>.png`, for example `Spells/908.png` for Major Fire. Nothing else needs changing: a spell without its own file uses the shared effect named in [spells.json](Spells/spells.json).
