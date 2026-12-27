@@ -1,4 +1,5 @@
 using Avalonia.Headless.XUnit;
+using Ironmantle.Models;
 using Ironmantle.Services;
 using Ironmantle.ViewModels;
 
@@ -106,6 +107,27 @@ public class GameStreamTests
         Assert.All(lines[0], segment => Assert.Same(FeedColors.Exits, segment.Foreground));
         Assert.Same(FeedColors.Speech, lines[1][0].Foreground);
         Assert.NotSame(FeedColors.Exits, FeedColors.Speech);
+    }
+
+    [AvaloniaFact]
+    public void A_highlight_wins_over_the_color_of_directions()
+    {
+        FeedLineViewModel? line = null;
+        var reader = new GameStreamReader(new GameState());
+        reader.LineReady += (_, read) => line = read;
+        reader.Feed("Obvious paths: <d>north</d>, <d>east</d>\n");
+        var highlights = new HighlightEngine();
+        highlights.Use([new HighlightRule { Text = "Obvious Paths:", Color = "#FF0000", IgnoreCase = true }]);
+
+        var label = highlights.Apply(line!).Segments;
+        Assert.Equal("Obvious paths:", label[0].Text);
+        Assert.NotSame(FeedColors.Exits, label[0].Foreground);
+        Assert.All(label.Skip(1), segment => Assert.Same(FeedColors.Exits, segment.Foreground));
+
+        highlights.Use([new HighlightRule { Text = "Obvious paths:", Color = "#FF0000", WholeLine = true }]);
+        var whole = highlights.Apply(line!).Segments;
+        Assert.DoesNotContain(whole, segment => ReferenceEquals(segment.Foreground, FeedColors.Exits));
+        Assert.Equal(["north", "east"], whole.OfType<FeedLinkSegmentViewModel>().Select(link => link.Text));
     }
 
     [AvaloniaFact]
