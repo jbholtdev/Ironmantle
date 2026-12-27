@@ -55,7 +55,7 @@ echo 'Alice is stunned!' if friend&.stunned?
 
 For each character you can get:
 
-- `name`, `room` (the game's room ID, not Lich's), `roundtime` (in seconds)
+- `name`, `room` (the game's room ID, not Lich's; 0 in private places such as a major sanctuary), `roundtime` (in seconds)
 - `wounds` and `scars`, with the rank of each: `{'left arm' => 2}`
 - `percent_health`, `missing_health`, `max_health`, plus `percent_mana`, `missing_mana`, `max_mana`
 - `injured?` `dead?` `stunned?` `webbed?` `bleeding?` `poisoned?` `diseased?` `prone?` `kneeling?` `sitting?` `hidden?` `invisible?` `grouped?` `overexerted?`

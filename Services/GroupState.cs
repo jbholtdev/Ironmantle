@@ -41,7 +41,7 @@ public static partial class GroupState
         "              T sitting, O poisoned, I diseased, H hidden, V invisible,",
         "              J in a group, X overexerted; - for none of these",
         "  roundtime   seconds left",
-        "  room        the game's own room number, 0 if unknown",
+        "  room        the game's own room number, 0 if unknown or a private place",
         "Lich scripts: Script.loadlib('ironmantle'), then Ironmantle['Khalaya'].wounds",
         "Anything else: connect to 127.0.0.1 port 47116 and send \"state\" for these lines once,",
         "or \"watch\" to stay connected and get a line whenever someone changes."
@@ -54,7 +54,7 @@ public static partial class GroupState
         var roundtime = Math.Max(0, Math.Ceiling((member.RoundtimeEnds - now).TotalSeconds));
         return string.Create(
             CultureInfo.InvariantCulture,
-            $"{member.Name}:{injuries}~{Missing(member.HealthText)}~{Missing(member.ManaText)}~{(conditions.Length == 0 ? "-" : conditions)}~{roundtime:0}~{(member.RoomId.Length == 0 ? "0" : member.RoomId)}");
+            $"{member.Name}:{injuries}~{Missing(member.HealthText)}~{Missing(member.ManaText)}~{(conditions.Length == 0 ? "-" : conditions)}~{roundtime:0}~{Room(member.RoomId)}");
     }
 
     /// <summary>How much health is gone, or 0 if the game has not said.</summary>
@@ -69,6 +69,10 @@ public static partial class GroupState
 
     private static string Missing(string text) =>
         Amount().Match(text) is { Success: true } amount ? $"{Gone(amount)}/{amount.Groups[2].Value}" : "?/?";
+
+    // Private places, such as a major sanctuary, have a number below zero. Copies of libironmantle before 0.4
+    // take a line with one for something that is not from Ironmantle, and then know nobody at all.
+    private static string Room(string id) => id.Length == 0 || id.StartsWith('-') ? "0" : id;
 
     private static int Gone(Match amount) =>
         int.TryParse(amount.Groups[1].Value, out var now) && int.TryParse(amount.Groups[2].Value, out var most) ? Math.Max(0, most - now) : 0;
