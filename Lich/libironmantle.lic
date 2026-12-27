@@ -4,7 +4,7 @@
             author: Bhuryn
               game: GemStone
               tags: ironmantle, library, group, healing
-           version: 0.3
+           version: 0.4
 
   Lets scripts read the state of every character playing in Ironmantle on this PC (wounds, scars,
   health, mana, conditions, roundtime and room), put their own panels in Ironmantle, and send
@@ -89,6 +89,8 @@
     v0.1 - Initial release
     v0.2 - Panels in Ironmantle, and messages between characters
     v0.3 - Panels that pop up over the game, and open, close, dock and popup for any panel
+    v0.4 - Works in private places such as a major sanctuary, where the game's room number is below zero.
+           One character there made it look as if nobody was in Ironmantle
 =end
 
 require 'json'
@@ -114,7 +116,7 @@ module Ironmantle
   }.freeze unless const_defined?(:CONDITIONS, false)
 
   # Anything else is an Ironmantle from before 1.0.8, or another program.
-  LINE = /\A[^:~]+:\d{14}~[^~]+~[^~]+~[^~]+~\d+~\d+/.freeze unless const_defined?(:LINE, false)
+  LINE = /\A[^:~]+:\d{14}~[^~]+~[^~]+~[^~]+~\d+~-?\d+/.freeze unless const_defined?(:LINE, false)
 
   class Member
     attr_reader :line, :name, :wounds, :scars, :missing_health, :max_health, :missing_mana, :max_mana, :roundtime, :room

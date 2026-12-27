@@ -8,6 +8,14 @@ namespace Ironmantle.Tests;
 
 public class GroupTests
 {
+    // Copies of libironmantle before 0.4 know nobody at all when one line has a room number below zero.
+    [Theory]
+    [InlineData("7120", "7120")]
+    [InlineData("-369000", "0")]
+    [InlineData("", "0")]
+    public void Scripts_get_a_room_number_they_can_read(string room, string sent) =>
+        Assert.EndsWith("~0~" + sent, GroupState.Encode(new GroupMember { Name = "Ann", RoomId = room }, DateTime.UnixEpoch.AddYears(60)));
+
     private static async Task UntilAsync(Func<bool> done)
     {
         for (var turn = 0; turn < 300 && !done(); turn++)
