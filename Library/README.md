@@ -8,7 +8,7 @@ Ironmantle reads these files for its Battlefield panel (Panels > Combat > Battle
 - [Creatures](Creatures/README.md) face left. All entries have idle, attack and prone poses inside `Creatures/creatures/<id>/`. Unknown creatures use [one ghost](Creatures/default.png). A knocked-down creature stays visible until it gets up or dies. Remove it on death. The [level 11–22 prompts](Creatures/prompts-levels-11-22.json) and [remaining creature prompts](Creatures/prompts-remaining.json) cover the later batches. In the final batch, each row shows one creature in idle, attack and prone poses from left to right.
 - Each pose uses a transparent 768 by 768 PNG anchored at (384, 700). Flying creatures hover at y = 640 and fall to y = 700 when prone. Play idle, briefly switch to attack, then return to idle. A spellcaster can use the attack pose for casting.
 - [Backgrounds](Backgrounds/zones.json) maps exact zone names to wide paintings. Place the ground line at 84% of the stage height. These are original interpretations of the zones in the creature briefs. Every other zone shares one of 28 [scene types](Backgrounds/SCENES.md). The [Glatoph description](https://gswiki.play.net/Glatoph) informed the glacier and steel doors.
-- [Spells](Spells/spells.json) lists 307 named entries with 306 numbered sheets and 21 shared fallback effects. Heal and Harm share 1101. Preserve both name and number to determine who receives the effect.
+- [Spells](Spells/spells.json) lists 307 named entries with 306 numbered sheets. `arcane.png` is used for any spell without its own sheet. Heal and Harm share 1101. Preserve both name and number to determine who receives the effect.
 
 The built-in image generator produced the original artwork from the [initial prompts](prompts.json) and [level 1–10 creature prompts](Creatures/prompts-levels-1-10.json). Each attack and prone sheet uses its idle sheet as reference. The bard and paladin idle sheets include a second pass for transparency. Character sheets use male variants 1 through 3 across the top and female variants 1 through 3 below. Creature sheets follow the order in the prompts.
 
@@ -18,16 +18,20 @@ The built-in image generator produced the original artwork from the [initial pro
 
 Each rule names its PNG without the extension. Use `target` for the victim, `source` for the wielder or `me` for the player. Each pattern needs at least one literal word in `hints` to pass the fast text filter. Holy Fire uses the named damage line when present. Rusalkan armor can knock down several enemies with one wave.
 
+The [combat ability prompts](prompts-combat-abilities.json) list the painted layers for all 43 `proc` sheets. Each file uses the ability number from the trigger list. For example, [Griffin's Voice](Flares/proc9628.png) combines a spectral griffin with a shock wave.
+
 ## Spell-specific effects
 
 The [spell and flare prompts](prompts-spell-effects.json) describe the painted animations and list the layers used for each spell number. Xazkruvrixis and death flares share the black-and-green skull. The Rusalkan wave travels left to right as it crests and breaks.
 
+The [weapon flare prompts](prompts-weapon-flares.json) cover the other 98 flare sheets. Starsong uses [Vethinye](Flares/flarevethinye.png) for every weapon that produces the resonating song and star-sparked pressure message.
+
 The optional `scale` in [spells.json](Spells/spells.json) multiplies the displayed width and height around the target. It defaults to 1. The sheet dimensions stay the same.
 
-Ironmantle knows exactly which spell was cast, so any spell can have its own animation. Save it as `Spells/<id>.png`, for example `Spells/908.png` for Major Fire. Nothing else needs changing: a spell without its own file uses the shared effect named in [spells.json](Spells/spells.json).
+Ironmantle knows exactly which spell was cast, so any spell can have its own animation. Save it as `Spells/<id>.png`, for example `Spells/908.png` for Major Fire. Nothing else needs changing: a spell without its own file uses `Spells/arcane.png`. The `effect` in [spells.json](Spells/spells.json) only names its kind.
 
-- **Brief:** read `Spells/briefs/<id>.json`. `messaging` is the text the game shows for the spell, so follow it first for colour, shape and what happens. `description` says what the spell does, `type` who it lands on. Some briefs have no messaging or description: use the name, circle and shared `effect`.
-- **Format:** the same as the shared effects. A 1024 by 1024 transparent PNG holding 16 frames of 256 by 256, four across and four down, read row by row at 55 ms each (0.9 seconds in all). Start small, peak around frames 5 to 9, and fade to nothing by frame 16. It plays once.
+- **Brief:** read `Spells/briefs/<id>.json`. `messaging` is the text the game shows for the spell, so follow it first for colour, shape and what happens. `description` says what the spell does, `type` who it lands on. Some briefs have no messaging or description: use the name, circle and `effect`.
+- **Format:** a 1024 by 1024 transparent PNG holding 16 frames of 256 by 256, four across and four down, read row by row at 55 ms each (0.9 seconds in all). Start small, peak around frames 5 to 9, and fade to nothing by frame 16. It plays once.
 - **Placement:** each frame is centred on the body of whoever the spell lands on, and drawn about as wide as they are tall. Attack spells land on the target, the rest on the person helped. Do not draw the caster, the target or the ground. Keep the middle partly see-through so the creature still shows.
 - **Several forms:** where the messaging differs by deity, element or version, draw the most general one. One file per spell.
 - **Order:** attack spells first, since those are seen most.
