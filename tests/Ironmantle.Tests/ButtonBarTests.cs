@@ -63,6 +63,16 @@ public class ButtonBarTests
     [InlineData(Key.NumPad5, KeyModifiers.None, false)]
     public void Keys_you_type_with_cannot_press_a_button(Key key, KeyModifiers modifiers, bool typing) => Assert.Equal(typing, HotkeyFormatter.IsTyping(key, modifiers));
 
+    [Theory]
+    [InlineData("hide", "hide")]
+    [InlineData(@"stand\rhide", "stand|hide")]
+    [InlineData(@"\xstand\r\xhide\r", "stand|hide")]
+    [InlineData(@"stand \R  hide \r\r ", "stand|hide")]
+    [InlineData(@"stow left\r;go2 bank\r!im @group sit", "stow left|;go2 bank|!im @group sit")]
+    [InlineData("stand\r\nhide", "stand|hide")]
+    [InlineData(@"\r", "")]
+    public void A_button_can_send_several_commands(string text, string sent) => Assert.Equal(sent, string.Join('|', MainWindowViewModel.CommandsIn(text)));
+
     /// <summary>Saves once to learn where the file goes.</summary>
     private static string SettingsFileOf(string character)
     {

@@ -404,9 +404,12 @@ public static partial class ArtLibrary
         return at > 0 && !char.IsLetter(line[at - 1]) && !char.IsLetter(line[at + words.Length]);
     }
 
-    /// <summary>The spell's own picture if somebody drew one (Spells/908.png), otherwise the one for its kind.</summary>
+    /// <summary>What a spell without a picture of its own looks like.</summary>
+    public const string AnySpell = "arcane";
+
+    /// <summary>The spell's own picture (Spells/908.png), or one for its kind if there is such a file, otherwise the one for any spell.</summary>
     public static string EffectOf(SpellEntry spell) =>
-        Root is not null && File.Exists(Path.Combine(Root, "Spells", spell.Id + ".png")) ? spell.Id.ToString() : spell.Effect;
+        Array.Find([spell.Id.ToString(), spell.Effect], name => Root is not null && File.Exists(Path.Combine(Root, "Spells", name + ".png"))) ?? AnySpell;
 
     public static Sprite EffectSprite(string effect)
     {

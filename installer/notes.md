@@ -1,19 +1,11 @@
-New here? Download Ironmantle-1.2.1.msi and run it. That's the only file you need. Then click "Get artwork" on the login screen to download the Battlefield art (about 1.6 GB, one time). Windows may warn about an unknown publisher: click "More info", then "Run anyway".
+New here? Download Ironmantle-1.2.2.msi and run it. That's the only file you need. Then click "Get artwork" on the login screen to download the Battlefield art (about 1.6 GB, one time). Windows may warn about an unknown publisher: click "More info", then "Run anyway".
 
 ## New
 
-- **A second action bar.** Turn on "Action buttons 2" from the Panels menu. It opens under the story, and you can drag it anywhere.
-- **Rows or squares.** Either bar can be rows of buttons or squares from left to right, with up to 20 buttons. Right-click a button to change its bar.
-- **Keys for buttons.** Right-click a button and press the key you want for it.
-- **Exp/Min and Exp This Session** in the Exp panel. Exp/Min covers the last 10 minutes. Both count absorbed experience, Ascension included.
-- **Voln favor in the Quests panel.** See how much favor your next step still takes and about how many solo or group kills that is. After you've hunted a while, it also shows how many more at your own pace. The estimates use the formulas on the GemStone IV wiki.
-- **Maps without Lich.** If you have a copy of Lich's map files, click "Choose a map folder..." in the Map panel.
-
-## Changed
-
-- Without Lich installed, "Log in through Lich" stays off, and buttons that only work with Lich are hidden.
-- The Exp panel says P2M and M2P instead of spelling them out.
+- **New spell, flare and ability effects.** Every spell, weapon flare and combat ability on the Battlefield has new painted artwork. If you already have the artwork, Ironmantle offers you the new pictures.
+- **A color for directions.** "Obvious paths" and "Obvious exits" used to share a color with speech. They now have their own, light blue to start with. Change it in Game menu > Game settings > Story colors. Your highlights still go on top.
+- **Several commands on one button.** Put \r between them, as in key bindings: `stand\rhide`. This works on action buttons, their keys, and the commands you set on the hand icons.
 
 ## Fixed
 
-- Special characters are no longer garbled now and then when you play without Lich.
+- Lich scripts that read your group from Ironmantle no longer lose everybody when one character is in a private place, such as a major sanctuary. If you use libironmantle.lic, there's a new version (0.4) below.
