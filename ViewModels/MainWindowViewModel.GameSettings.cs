@@ -136,6 +136,7 @@ public sealed partial class MainWindowViewModel
 
     private void InitializeGameSettings()
     {
+        InitializeThemes();
         GameColors.Load();
         GameFonts.Load();
         GameFontRows = GameFonts.All.Select(font => new GameFontViewModel(font, () => SaveGameSettings(GameFonts.Save))).ToList();

@@ -1101,8 +1101,8 @@ public sealed partial class GameStreamReader(GameState state)
 /// <summary>Story colours, plus the few extra highlights the HUD adds to plain text.</summary>
 public static partial class FeedColors
 {
-    public static readonly IBrush Text = Brush.Parse("#D9DFE7");
-    public static readonly IBrush Dim = Brush.Parse("#95A0AF");
+    public static readonly IBrush Text = Themes.Find("#D9DFE7")!;
+    public static readonly IBrush Dim = Themes.Find("#95A0AF")!;
     public static readonly IBrush Link = GameColors.Brush("link");
     public static readonly IBrush Creature = GameColors.Brush("creature");
     public static readonly IBrush Friendly = GameColors.Brush("friendly");

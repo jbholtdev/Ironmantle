@@ -1,11 +1,12 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hud="using:Ironmantle.Controls"
              xmlns:vm="using:Ironmantle.ViewModels"
              x:Class="Ironmantle.Views.BackupsPage"
              x:DataType="vm:MainWindowViewModel">
     <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
         <TextBlock Text="Backups" Classes="title" />
-        <TextBlock Grid.Row="1" Text="Shared by all your characters. Each copy is a zip file with its date in the name." Foreground="#A4A9B0" TextWrapping="Wrap" />
+        <TextBlock Grid.Row="1" Text="Shared by all your characters. Each copy is a zip file with its date in the name." Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" />
         <ScrollViewer Grid.Row="2">
             <StackPanel Spacing="10" Margin="0,0,14,0">
                 <CheckBox Content="Back up automatically while Ironmantle is open" IsChecked="{Binding BackupOn}" FontWeight="SemiBold" />
@@ -13,14 +14,14 @@
                 <Border Classes="profile-card">
                     <WrapPanel>
                         <StackPanel Spacing="6" Margin="0,0,24,0">
-                            <TextBlock Text="How often" Foreground="#F6E3B4" FontWeight="SemiBold" />
+                            <TextBlock Text="How often" Foreground="{hud:Themed #F6E3B4}" FontWeight="SemiBold" />
                             <ComboBox Width="170" ItemsSource="{Binding BackupHourOptions}" SelectedIndex="{Binding BackupHourIndex}" />
                         </StackPanel>
                         <StackPanel Spacing="6">
-                            <TextBlock Text="Copies to keep" Foreground="#F6E3B4" FontWeight="SemiBold" />
+                            <TextBlock Text="Copies to keep" Foreground="{hud:Themed #F6E3B4}" FontWeight="SemiBold" />
                             <StackPanel Orientation="Horizontal" Spacing="10">
                                 <ComboBox Width="90" ItemsSource="{Binding BackupKeepOptions}" SelectedIndex="{Binding BackupKeepIndex}" />
-                                <TextBlock Text="A new copy replaces the oldest." Foreground="#A4A9B0" VerticalAlignment="Center" />
+                                <TextBlock Text="A new copy replaces the oldest." Foreground="{hud:Themed #A4A9B0}" VerticalAlignment="Center" />
                             </StackPanel>
                         </StackPanel>
                     </WrapPanel>
@@ -28,7 +29,7 @@
 
                 <Border Classes="profile-card">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="Where to put them" Foreground="#F6E3B4" FontWeight="SemiBold" />
+                        <TextBlock Text="Where to put them" Foreground="{hud:Themed #F6E3B4}" FontWeight="SemiBold" />
                         <SelectableTextBlock Text="{Binding BackupFolder}" Foreground="#FFFFFF" TextWrapping="Wrap" />
                         <WrapPanel>
                             <Button Classes="login-secondary" Content="Choose folder..." Click="ChooseFolder_OnClick" Margin="0,0,8,0" />
@@ -40,12 +41,12 @@
 
                 <Border Classes="profile-card">
                     <StackPanel Spacing="4">
-                        <TextBlock Text="What to back up" Foreground="#F6E3B4" FontWeight="SemiBold" />
+                        <TextBlock Text="What to back up" Foreground="{hud:Themed #F6E3B4}" FontWeight="SemiBold" />
                         <CheckBox Content="Ironmantle settings and your own character pictures" IsChecked="{Binding BackupIronmantle}" />
                         <CheckBox Content="Lich folder: Lich, scripts, their settings and maps" IsVisible="{Binding ShowBackupLich}" IsChecked="{Binding BackupLich}" />
                         <StackPanel Margin="28,0,0,0" Spacing="4" IsVisible="{Binding BackupLich}">
-                            <TextBlock Text="{Binding BackupLichFolder}" Foreground="#A4A9B0" TextWrapping="Wrap" />
-                            <TextBlock Text="Leaves out temp, logs, Lich's own backups, old map files and Git projects. Scripts can keep private things in their settings, so be careful who you share a copy with." Foreground="#A4A9B0" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding BackupLichFolder}" Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" />
+                            <TextBlock Text="Leaves out temp, logs, Lich's own backups, old map files and Git projects. Scripts can keep private things in their settings, so be careful who you share a copy with." Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" />
                             <CheckBox Content="Lich's saved logins and GitHub token too (they can hold passwords)" IsChecked="{Binding BackupLogins}" />
                         </StackPanel>
                     </StackPanel>
@@ -55,8 +56,8 @@
                     <StackPanel Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
                             <StackPanel>
-                                <TextBlock Text="Copies" Foreground="#F6E3B4" FontWeight="SemiBold" />
-                                <TextBlock Text="{Binding BackupTotal}" Foreground="#A4A9B0" />
+                                <TextBlock Text="Copies" Foreground="{hud:Themed #F6E3B4}" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding BackupTotal}" Foreground="{hud:Themed #A4A9B0}" />
                             </StackPanel>
                             <Button Grid.Column="1" Classes="login-primary" Content="Back up now" Command="{Binding BackUpNowCommand}" />
                         </Grid>
@@ -65,7 +66,7 @@
                                 <DataTemplate x:DataType="vm:BackupCopyViewModel">
                                     <Grid ColumnDefinitions="140,*,Auto,Auto" Margin="0,2">
                                         <TextBlock Text="{Binding When}" FontWeight="SemiBold" VerticalAlignment="Center" />
-                                        <TextBlock Grid.Column="1" Text="{Binding About}" Foreground="#A4A9B0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{Binding About}" Foreground="{hud:Themed #A4A9B0}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                                         <Button Grid.Column="2" Classes="login-secondary" Content="Restore settings..." Click="Restore_OnClick" Margin="8,0" ToolTip.Tip="Shows the Ironmantle settings in this copy, to tick what comes back" />
                                         <Button Grid.Column="3" Classes="login-secondary" Content="Open" Click="Open_OnClick" ToolTip.Tip="Opens the zip file, to take out single files" />
                                     </Grid>
@@ -73,11 +74,11 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                         <TextBlock Text="To get a script or other Lich file back, open a copy and drag the file out."
-                                   IsVisible="{Binding HasBackupCopies}" Foreground="#A4A9B0" TextWrapping="Wrap" />
+                                   IsVisible="{Binding HasBackupCopies}" Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
             </StackPanel>
         </ScrollViewer>
-        <TextBlock Grid.Row="3" Text="{Binding BackupNote}" Foreground="#F6E3B4" TextWrapping="Wrap" MinHeight="19" />
+        <TextBlock Grid.Row="3" Text="{Binding BackupNote}" Foreground="{hud:Themed #F6E3B4}" TextWrapping="Wrap" MinHeight="19" />
     </Grid>
 </UserControl>

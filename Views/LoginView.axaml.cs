@@ -7,6 +7,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Ironmantle.Controls;
+using Ironmantle.Services;
 using Ironmantle.ViewModels;
 
 namespace Ironmantle.Views;
@@ -46,7 +47,7 @@ public partial class LoginView : UserControl
 /// <summary>Forged plate behind the login: riveted iron, lit from above, with a brass edge.</summary>
 public sealed class LoginBackdrop : Control
 {
-    private static readonly IBrush Glow = new RadialGradientBrush
+    private static IBrush Glow() => new RadialGradientBrush
     {
         Center = new RelativePoint(0.5, 0.18, RelativeUnit.Relative),
         GradientOrigin = new RelativePoint(0.5, 0.18, RelativeUnit.Relative),
@@ -54,16 +55,28 @@ public sealed class LoginBackdrop : Control
         RadiusY = new RelativeScalar(0.7, RelativeUnit.Relative),
         GradientStops =
         {
-            new GradientStop(Color.Parse("#2B333D"), 0),
-            new GradientStop(Color.Parse("#151A20"), 0.5),
-            new GradientStop(Color.Parse("#080A0D"), 1)
+            new GradientStop(Themes.Now("#2B333D"), 0),
+            new GradientStop(Themes.Now("#151A20"), 0.5),
+            new GradientStop(Themes.Now("#080A0D"), 1)
         }
     }.ToImmutable();
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        Themes.Changed += InvalidateVisual;
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromVisualTree(e);
+        Themes.Changed -= InvalidateVisual;
+    }
 
     public override void Render(DrawingContext context)
     {
         var all = new Rect(Bounds.Size);
-        context.FillRectangle(Glow, all);
+        context.FillRectangle(Glow(), all);
 
         const double width = 132, height = 152;
         var dark = new Pen(HudTheme.Solid("#59000000"), 1.5);

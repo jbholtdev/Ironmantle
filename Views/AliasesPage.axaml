@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hud="using:Ironmantle.Controls"
              xmlns:vm="using:Ironmantle.ViewModels"
              x:Class="Ironmantle.Views.AliasesPage"
              x:DataType="vm:MainWindowViewModel">
@@ -7,7 +8,7 @@
         <StackPanel Spacing="6">
             <TextBlock Text="Aliases" Classes="title" />
             <TextBlock Text="Short words that send longer commands. A character's own alias beats a shared one."
-                       Foreground="#A4A9B0"
+                       Foreground="{hud:Themed #A4A9B0}"
                        TextWrapping="Wrap" />
         </StackPanel>
 
@@ -23,14 +24,14 @@
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:AliasRowViewModel">
                         <Grid ColumnDefinitions="150,*,Auto" ColumnSpacing="10" Background="Transparent">
-                            <TextBlock Text="{Binding Trigger}" Foreground="#F6E3B4" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding Trigger}" Foreground="{hud:Themed #F6E3B4}" TextTrimming="CharacterEllipsis" />
                             <TextBlock Grid.Column="1" Text="{Binding Commands}" TextTrimming="CharacterEllipsis" />
-                            <TextBlock Grid.Column="2" Text="{Binding Note}" Foreground="#95A0AF" />
+                            <TextBlock Grid.Column="2" Text="{Binding Note}" Foreground="{hud:Themed #95A0AF}" />
                         </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
-            <TextBlock IsVisible="{Binding !AliasRows.Count}" Text="Nothing here yet." Foreground="#95A0AF" Margin="14,12" />
+            <TextBlock IsVisible="{Binding !AliasRows.Count}" Text="Nothing here yet." Foreground="{hud:Themed #95A0AF}" Margin="14,12" />
         </Panel>
 
         <Border Grid.Row="3" Classes="profile-card">
@@ -46,7 +47,7 @@
                 <TextBlock Grid.Row="1"
                            Grid.ColumnSpan="2"
                            Text="\? is replaced by whatever you type after the alias. Without it, that's added to the end of a one-line alias."
-                           Foreground="#A4A9B0"
+                           Foreground="{hud:Themed #A4A9B0}"
                            TextWrapping="Wrap" />
                 <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
                     <Button Classes="login-primary" Content="Save" Command="{Binding SaveAliasCommand}" />
@@ -55,6 +56,6 @@
             </Grid>
         </Border>
 
-        <TextBlock Grid.Row="4" Text="{Binding AliasNote}" Foreground="#F6E3B4" TextWrapping="Wrap" MinHeight="19" />
+        <TextBlock Grid.Row="4" Text="{Binding AliasNote}" Foreground="{hud:Themed #F6E3B4}" TextWrapping="Wrap" MinHeight="19" />
     </Grid>
 </UserControl>

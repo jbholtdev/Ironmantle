@@ -34,9 +34,10 @@ public sealed partial class MainWindowViewModel
 
     public bool HasOwnLogFolder => _logs.Folder is not null;
 
-    /// <summary>Today's log of this character, the page if there is one. Null if nothing has been logged today.</summary>
+    /// <summary>Today's log of this character, the page if there is one, or the folder if there is only the XML, which a browser cannot show. Null if nothing has been logged today.</summary>
     public string? TodaysLog => _hudCharacter is { Length: > 0 } character
         ? new[] { true, false }.Select(page => StoryLog.PathFor(_logs.Home, character, string.Empty, DateTime.Now, page)).FirstOrDefault(File.Exists)
+            ?? (StoryLog.RawPathFor(_logs.Home, character, DateTime.Now) is var raw && File.Exists(raw) ? Path.GetDirectoryName(raw) : null)
         : null;
 
     public bool LogOn
@@ -48,13 +49,24 @@ public sealed partial class MainWindowViewModel
     public bool LogAsText
     {
         get => _logs.AsText;
-        set => ChangeLogs(logs => (logs.AsText, logs.AsPage) = (value, logs.AsPage || !value));
+        set => ChangeLogs(logs => (logs.AsText, logs.AsPage) = (value, logs.AsPage || (!value && !logs.AsXml)));
     }
 
     public bool LogAsPage
     {
         get => _logs.AsPage;
-        set => ChangeLogs(logs => (logs.AsPage, logs.AsText) = (value, logs.AsText || !value));
+        set => ChangeLogs(logs => (logs.AsPage, logs.AsText) = (value, logs.AsText || (!value && !logs.AsXml)));
+    }
+
+    /// <summary>Everything the game sends, untouched. It can be the only log there is.</summary>
+    public bool LogAsXml
+    {
+        get => _logs.AsXml;
+        set => ChangeLogs(logs =>
+        {
+            logs.AsXml = value;
+            logs.Repair();
+        });
     }
 
     public bool LogTimes
@@ -184,14 +196,28 @@ public sealed partial class MainWindowViewModel
             LogNote = $"Could not save: {ex.Message}";
         }
 
+        if (!_logs.On || !_logs.AsXml)
+        {
+            _storyLog.EndRaw();
+        }
+
         OnLogsChanged();
+    }
+
+    /// <summary>Called where the game is read, away from the window.</summary>
+    private void LogRaw(string chunk)
+    {
+        if (_logs is { On: true, AsXml: true } settings && _hudCharacter is { Length: > 0 } character)
+        {
+            _storyLog.AddRaw(settings, character, chunk, DateTime.Now);
+        }
     }
 
     private void OnLogsChanged()
     {
         foreach (var name in new[]
         {
-            nameof(LogOn), nameof(LogFolder), nameof(HasOwnLogFolder), nameof(LogAsText), nameof(LogAsPage), nameof(LogTimes), nameof(LogCommands),
+            nameof(LogOn), nameof(LogFolder), nameof(HasOwnLogFolder), nameof(LogAsText), nameof(LogAsPage), nameof(LogAsXml), nameof(LogTimes), nameof(LogCommands),
             nameof(LogRoomNumbers), nameof(LogThoughts), nameof(LogArrivals), nameof(LogThoughtsFile), nameof(LogSpeechFile), nameof(LogTroubleshooting)
         })
         {

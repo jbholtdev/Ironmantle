@@ -31,7 +31,7 @@ internal static partial class SettingsParts
         new("Notes", "What is in each Notes panel", "notes"),
         new("Scripts", ".name scripts and their variables", "script", "variable"),
         new("Web panels", "Pages shown in panels", "web"),
-        new("Game", "Colors, fonts, alerts, logging, backups, map favorites, Group Assist", "game"),
+        new("Game", "Themes, colors, fonts, alerts, logging, backups, map favorites, Group Assist", "game"),
         new("Quick play", "Has account names, no passwords", "quick", "group")
     ];
 
@@ -136,6 +136,7 @@ internal static partial class SettingsParts
 
         GameColors.Load();
         Add("game", null, "Text colors", GameColors.All.ToDictionary(color => color.Id, GameColors.Hex));
+        Add("game", null, "Themes", Themes.Now());
         GameFonts.Load();
         Add("game", null, "Fonts", GameFonts.All.ToDictionary(font => font.Id, font => font.Choice));
         Add("game", null, "Alerts", AlertSettings.Load());
@@ -261,6 +262,8 @@ internal static partial class SettingsParts
                 return data.Deserialize<WebPanel>() is { IsWhole: true } panel ? panel : null;
             case "game" when entry.Name == "Text colors":
                 return data.Deserialize<Dictionary<string, string>>();
+            case "game" when entry.Name == "Themes":
+                return data.Deserialize<Themes.Saved>();
             case "game" when entry.Name == "Fonts":
                 return data.Deserialize<Dictionary<string, FontChoice>>();
             case "game" when entry.Name == "Alerts":
@@ -406,6 +409,9 @@ internal static partial class SettingsParts
                 case Dictionary<string, string> colors:
                     GameColors.Use(colors);
                     GameColors.Save();
+                    break;
+                case Themes.Saved themes:
+                    Themes.Bring(themes);
                     break;
                 case Dictionary<string, FontChoice> fonts:
                     GameFonts.Use(fonts);

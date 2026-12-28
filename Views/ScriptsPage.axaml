@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hud="using:Ironmantle.Controls"
              xmlns:vm="using:Ironmantle.ViewModels"
              xmlns:services="using:Ironmantle.Services"
              x:Class="Ironmantle.Views.ScriptsPage"
@@ -32,9 +33,9 @@
                 <DataTemplate x:DataType="services:LichScriptFile">
                     <Grid ColumnDefinitions="190,64,*,84" ColumnSpacing="10" Background="Transparent">
                         <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#FFFFFF" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Grid.Column="1" Text="{Binding Version}" Foreground="#F6E3B4" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Grid.Column="2" Text="{Binding About}" Foreground="#A4A9B0" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding About}" />
-                        <TextBlock Grid.Column="3" Text="{Binding ChangedText}" Foreground="#95A0AF" />
+                        <TextBlock Grid.Column="1" Text="{Binding Version}" Foreground="{hud:Themed #F6E3B4}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Column="2" Text="{Binding About}" Foreground="{hud:Themed #A4A9B0}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding About}" />
+                        <TextBlock Grid.Column="3" Text="{Binding ChangedText}" Foreground="{hud:Themed #95A0AF}" />
                     </Grid>
                 </DataTemplate>
             </ListBox.ItemTemplate>
@@ -49,14 +50,14 @@
                     <DataTemplate x:DataType="services:TypedScriptFile">
                         <Grid ColumnDefinitions="190,*" ColumnSpacing="10" Background="Transparent">
                             <TextBlock Text="{Binding Name, StringFormat=.{0}}" FontWeight="SemiBold" Foreground="#FFFFFF" TextTrimming="CharacterEllipsis" />
-                            <TextBlock Grid.Column="1" Text="{Binding About}" Foreground="#A4A9B0" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Grid.Column="1" Text="{Binding About}" Foreground="{hud:Themed #A4A9B0}" TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
             <TextBlock IsVisible="{Binding !TypedScriptList.Count}"
                        Text="None yet. Add one below, or bring yours in with Menu > Import > Wrayth."
-                       Foreground="#95A0AF"
+                       Foreground="{hud:Themed #95A0AF}"
                        Margin="14,12" />
         </Panel>
 
@@ -81,12 +82,12 @@
             <Button Classes="login-secondary" Content="Run" Command="{Binding RunTypedScriptCommand}" IsEnabled="{Binding CanRunTypedScript}" />
             <Button Classes="login-secondary" Content="Add script" Command="{Binding AddScriptCommand}" />
             <Button Classes="login-danger" Content="Delete" Command="{Binding DeleteTypedScriptCommand}" IsEnabled="{Binding CanEditScript}" />
-            <TextBlock Text="Type .name to start one. Esc stops it." Foreground="#A4A9B0" VerticalAlignment="Center" Margin="8,0,0,0" />
+            <TextBlock Text="Type .name to start one. Esc stops it." Foreground="{hud:Themed #A4A9B0}" VerticalAlignment="Center" Margin="8,0,0,0" />
         </StackPanel>
 
         <Border x:Name="AddRow" Grid.Row="4" Classes="profile-card" Padding="10,8" IsVisible="{Binding IsAddingScript}">
             <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="8">
-                <TextBlock Text="New script" Foreground="#F6E3B4" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <TextBlock Text="New script" Foreground="{hud:Themed #F6E3B4}" FontWeight="SemiBold" VerticalAlignment="Center" />
                 <TextBox x:Name="NewName" Grid.Column="1" Watermark="Name, without spaces" Text="{Binding NewScriptName}">
                     <TextBox.KeyBindings>
                         <KeyBinding Gesture="Enter" Command="{Binding CreateScriptCommand}" />
@@ -102,8 +103,8 @@
         <Border Grid.Row="4" Classes="profile-card" Padding="10,8" IsVisible="{Binding IsDeletingLichScript}">
             <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
                 <StackPanel Spacing="2" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding DeleteQuestion}" Foreground="#F6E3B4" FontWeight="SemiBold" />
-                    <TextBlock Text="{Binding DeleteDetails}" Foreground="#D9DFE7" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding DeleteQuestion}" Foreground="{hud:Themed #F6E3B4}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding DeleteDetails}" Foreground="{hud:Themed #D9DFE7}" TextWrapping="Wrap" />
                 </StackPanel>
                 <Button Grid.Column="1" Classes="login-danger" Content="Yes, delete it" VerticalAlignment="Center" Command="{Binding ConfirmDeleteLichScriptCommand}" />
                 <Button Grid.Column="2" Classes="login-secondary" Content="Keep it" VerticalAlignment="Center" Command="{Binding CancelDeleteLichScriptCommand}" />
@@ -111,7 +112,7 @@
         </Border>
 
         <ScrollViewer Grid.Row="5" MaxHeight="130">
-            <TextBlock Text="{Binding ScriptsNote}" Foreground="#F6E3B4" TextWrapping="Wrap" MinHeight="19" />
+            <TextBlock Text="{Binding ScriptsNote}" Foreground="{hud:Themed #F6E3B4}" TextWrapping="Wrap" MinHeight="19" />
         </ScrollViewer>
     </Grid>
 </UserControl>

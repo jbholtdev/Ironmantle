@@ -48,17 +48,26 @@ public sealed class StoryLog : IDisposable
     private readonly HashSet<string> _blank = [];
     private bool _failed;
 
+    /// <summary>The raw file being written, while its last line is not finished.</summary>
+    private string? _openRaw;
+
     public StoryLog() => _timer = new Timer(_ => Flush(), null, TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(2));
 
     /// <summary>Writing stopped working, with the reason, or works again (null). Comes from another thread.</summary>
     public event Action<string?>? Trouble;
 
     /// <summary>The file for one day. The kind is empty for the story, or the name of a separate log.</summary>
-    public static string PathFor(string home, string character, string kind, DateTime day, bool page) => Path.Combine(
+    public static string PathFor(string home, string character, string kind, DateTime day, bool page) =>
+        PathFor(home, character, kind, day, page ? ".html" : ".txt");
+
+    /// <summary>The file with what the game sent on one day.</summary>
+    public static string RawPathFor(string home, string character, DateTime day) => PathFor(home, character, string.Empty, day, ".xml");
+
+    private static string PathFor(string home, string character, string kind, DateTime day, string extension) => Path.Combine(
         home,
         AppPaths.SafeName(character),
         day.ToString("yyyy-MM", CultureInfo.InvariantCulture),
-        $"{day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} {AppPaths.SafeName(character)}{(kind.Length > 0 ? " " + kind : string.Empty)}{(page ? ".html" : ".txt")}");
+        $"{day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} {AppPaths.SafeName(character)}{(kind.Length > 0 ? " " + kind : string.Empty)}{extension}");
 
     /// <summary>The next line starts under a new heading. For logging in.</summary>
     public void Begin()
@@ -66,6 +75,51 @@ public sealed class StoryLog : IDisposable
         lock (_gate)
         {
             _begun.Clear();
+            FinishRaw();
+        }
+    }
+
+    /// <summary>What the game sent, exactly as it came. From any thread.</summary>
+    public void AddRaw(LogSettings settings, string character, string chunk, DateTime now)
+    {
+        if (chunk.Length == 0)
+        {
+            return;
+        }
+
+        var path = RawPathFor(settings.Home, character, now);
+        lock (_gate)
+        {
+            // At midnight the old file gets the rest of its last line, so no tag is cut in two.
+            if (_openRaw is { } old && old != path)
+            {
+                var end = chunk.IndexOf('\n') + 1;
+                if (end == 0)
+                {
+                    Waiting(old).Append(chunk);
+                    return;
+                }
+
+                Waiting(old).Append(chunk, 0, end);
+                chunk = chunk[end..];
+                _openRaw = null;
+                if (chunk.Length == 0)
+                {
+                    return;
+                }
+            }
+
+            Waiting(path).Append(chunk);
+            _openRaw = chunk.EndsWith('\n') ? null : path;
+        }
+    }
+
+    /// <summary>The next raw text does not follow on from the last, so it starts on a new line.</summary>
+    public void EndRaw()
+    {
+        lock (_gate)
+        {
+            FinishRaw();
         }
     }
 
@@ -129,7 +183,27 @@ public sealed class StoryLog : IDisposable
     public void Dispose()
     {
         _timer.Dispose();
+        EndRaw();
         Flush();
+    }
+
+    private void FinishRaw()
+    {
+        if (_openRaw is { } path)
+        {
+            Waiting(path).Append("\r\n");
+            _openRaw = null;
+        }
+    }
+
+    private StringBuilder Waiting(string path)
+    {
+        if (!_waiting.TryGetValue(path, out var text))
+        {
+            _waiting[path] = text = new StringBuilder();
+        }
+
+        return text;
     }
 
     private void PutBack(string path, string text)
@@ -152,11 +226,7 @@ public sealed class StoryLog : IDisposable
         var blank = line.Segments.All(segment => string.IsNullOrWhiteSpace(segment.Text));
         lock (_gate)
         {
-            if (!_waiting.TryGetValue(path, out var text))
-            {
-                _waiting[path] = text = new StringBuilder();
-            }
-
+            var text = Waiting(path);
             if (_begun.Add(path))
             {
                 var title = $"{character}, {now.ToString("d MMMM yyyy, HH:mm", CultureInfo.InvariantCulture)}";

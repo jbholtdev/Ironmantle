@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Ironmantle.ViewModels"
+             xmlns:hud="using:Ironmantle.Controls"
+             x:Class="Ironmantle.Views.ThemesPage"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+        <TextBlock Text="Themes" Classes="title" />
+        <TextBlock Grid.Row="1" Text="Shared by all your characters. Your highlights and story colors stay the way you set them." Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" Margin="0,0,30,0" />
+        <ScrollViewer Grid.Row="2">
+            <StackPanel Spacing="10" Margin="0,0,14,0">
+                <ItemsControl ItemsSource="{Binding ThemeRows}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ThemeRowViewModel">
+                            <Button Classes="theme" Classes.on="{Binding IsCurrent}" Command="{Binding PickCommand}" AutomationProperties.Name="{Binding Name}">
+                                <StackPanel Spacing="6">
+                                    <Border Background="{Binding Window}" BorderBrush="{Binding Line}" BorderThickness="1" Width="172" Height="78" ClipToBounds="True">
+                                        <Grid ColumnDefinitions="58,*" RowDefinitions="15,*">
+                                            <Border Grid.ColumnSpan="2" Background="{Binding Bar}" BorderBrush="{Binding Line}" BorderThickness="0,0,0,1">
+                                                <Border Background="{Binding Accent}" Width="26" Height="2" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="6,0,0,0" />
+                                            </Border>
+                                            <Border Grid.Row="1" Background="{Binding Panel}" BorderBrush="{Binding Line}" BorderThickness="0,0,1,0">
+                                                <StackPanel Spacing="4" Margin="6,7">
+                                                    <Border Height="13" CornerRadius="3" Background="{Binding Button}" BorderBrush="{Binding Line}" BorderThickness="1" />
+                                                    <Border Height="13" CornerRadius="3" Background="{Binding Accent}" />
+                                                </StackPanel>
+                                            </Border>
+                                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,4">
+                                                <TextBlock Text="Heading" Foreground="{Binding Heading}" FontWeight="Bold" FontSize="13" />
+                                                <TextBlock Text="The story so far" Foreground="{Binding Text}" FontSize="12" />
+                                                <TextBlock Text="Quiet text" Foreground="{Binding Quiet}" FontSize="12" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Width="172" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <WrapPanel>
+                    <Button Classes="login-primary" Content="Make a copy to change" Command="{Binding CopyThemeCommand}" Margin="0,0,8,8" />
+                    <Button Classes="login-secondary" Content="Import..." Click="Import_OnClick" Margin="0,0,8,8" />
+                    <Button Classes="login-secondary" Content="Export..." Click="Export_OnClick" Margin="0,0,8,8" ToolTip.Tip="Save the theme you use as a file to share" />
+                </WrapPanel>
+
+                <Border Classes="profile-card" IsVisible="{Binding IsOwnTheme}">
+                    <StackPanel Spacing="10">
+                        <WrapPanel>
+                            <TextBox Width="230" MaxLength="40" Text="{Binding ThemeName}" Watermark="Name" Margin="0,0,8,0">
+                                <TextBox.KeyBindings>
+                                    <KeyBinding Gesture="Enter" Command="{Binding RenameThemeCommand}" />
+                                </TextBox.KeyBindings>
+                            </TextBox>
+                            <Button Classes="login-secondary" Content="Rename" Command="{Binding RenameThemeCommand}" Margin="0,0,8,0" />
+                            <Button Classes="login-danger" Content="Delete..." Command="{Binding AskDeleteThemeCommand}" IsVisible="{Binding !AskDeleteTheme}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding AskDeleteTheme}">
+                                <TextBlock Text="Delete this theme?" VerticalAlignment="Center" />
+                                <Button Classes="login-danger" Content="Delete" Command="{Binding DeleteThemeCommand}" />
+                                <Button Classes="login-secondary" Content="Keep" Command="{Binding KeepThemeCommand}" />
+                            </StackPanel>
+                        </WrapPanel>
+                        <ItemsControl ItemsSource="{Binding ThemeParts}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ThemePartViewModel">
+                                    <Grid ColumnDefinitions="Auto,96,150" ColumnSpacing="8" Margin="0,0,16,8">
+                                        <Button Width="34" Height="32" Background="{Binding Brush}" BorderBrush="{hud:Themed #8D7440}" BorderThickness="1" Click="Color_OnClick" ToolTip.Tip="Pick a color" AutomationProperties.Name="{Binding Name}" />
+                                        <TextBox Grid.Column="1" Text="{Binding Text}" Watermark="#RRGGBB" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Name}" VerticalAlignment="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        <TextBlock Grid.Row="3" Text="{Binding ThemeNote}" Foreground="{hud:Themed #F6E3B4}" TextWrapping="Wrap" MinHeight="19" />
+    </Grid>
+</UserControl>

@@ -599,19 +599,9 @@ public sealed class HudDock : Grid
             return bare;
         }
 
-        var strip = new StackPanel { Orientation = Orientation.Horizontal };
-        foreach (var id in tabs)
-        {
-            strip.Children.Add(BuildTab(group, _panels[id], Same(id, front.Id)));
-        }
-
+        var strip = tabs.Select(id => BuildTab(group, _panels[id], Same(id, front.Id))).ToList();
         var header = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), Height = 21 };
-        header.Children.Add(new ScrollViewer
-        {
-            Content = strip,
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Hidden,
-            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
-        });
+        header.Children.Add(new TabStrip(strip, strip[tabs.IndexOf(front.Id)]));
         if (front.NeedsStrip && !group.Shut)
         {
             var tools = Tools(front);
@@ -688,12 +678,6 @@ public sealed class HudDock : Grid
             BorderBrush = active ? HudTheme.Brass : HudTheme.Clear,
             BorderThickness = new Thickness(0, 0, 0, 2)
         };
-        if (active)
-        {
-            // With more tabs than fit, keep the open one in sight.
-            tab.Loaded += (_, _) => tab.BringIntoView();
-        }
-
         MakeHandle(tab, panel.Id, () =>
         {
             group.Active = panel.Id;
@@ -839,8 +823,53 @@ public sealed class HudDock : Grid
 
     // ---- moving ---------------------------------------------------------------------------
 
+    /// <summary>
+    /// The panel's options and what can be done with the panel itself. The menu button is only there for the tab in
+    /// front, and not for a folded panel; this is there for every tab and grip.
+    /// </summary>
+    private void ShowTabMenu(Control handle, HudPanel panel)
+    {
+        // Options may look at the contents.
+        _ = panel.Content;
+        var items = panel.Menu?.Invoke(handle).ToList() ?? [];
+        if (!Same(panel.Id, "story"))
+        {
+            if (items.Count > 0)
+            {
+                items.Add(new Separator());
+            }
+
+            items.Add(Item("Open in its own window", () => Float(panel.Id, null)));
+            items.Add(Item("Close this panel", () => Close(panel.Id)));
+        }
+
+        if (items.Count == 0)
+        {
+            return;
+        }
+
+        var flyout = new MenuFlyout { Placement = PlacementMode.Pointer };
+        items.ForEach(item => flyout.Items.Add(item));
+        flyout.ShowAt(handle, showAtPointer: true);
+
+        static MenuItem Item(string text, Action action)
+        {
+            var item = new MenuItem { Header = text };
+            item.Click += (_, _) => action();
+            return item;
+        }
+    }
+
     private void MakeHandle(Control handle, string id, Action? click = null)
     {
+        handle.ContextRequested += (_, e) =>
+        {
+            if (_panels.TryGetValue(id, out var panel))
+            {
+                e.Handled = true;
+                ShowTabMenu(handle, panel);
+            }
+        };
         handle.PointerPressed += (_, e) =>
         {
             if (!e.GetCurrentPoint(handle).Properties.IsLeftButtonPressed)

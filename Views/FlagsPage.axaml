@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hud="using:Ironmantle.Controls"
              xmlns:vm="using:Ironmantle.ViewModels"
              x:Class="Ironmantle.Views.FlagsPage"
              x:Name="Page"
@@ -8,7 +9,7 @@
         <TextBlock Text="Flags" Classes="title" />
         <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,0,30,0">
             <TextBlock Text="This character's flags in the game."
-                       Foreground="#A4A9B0"
+                       Foreground="{hud:Themed #A4A9B0}"
                        TextWrapping="Wrap"
                        VerticalAlignment="Center" />
             <Button Grid.Column="1" Classes="login-secondary" Content="Refresh" Command="{Binding RefreshFlagsCommand}" />
@@ -22,17 +23,17 @@
                                 Command="{Binding #Page.((vm:MainWindowViewModel)DataContext).ToggleFlagCommand}"
                                 CommandParameter="{Binding}">
                             <Grid ColumnDefinitions="24,140,*" ColumnSpacing="8">
-                                <Border Width="16" Height="16" BorderBrush="#8D7440" BorderThickness="1" Background="#0B0E13" VerticalAlignment="Center">
-                                    <Border Margin="3" Background="#E0B04C" IsVisible="{Binding IsOn}" />
+                                <Border Width="16" Height="16" BorderBrush="{hud:Themed #8D7440}" BorderThickness="1" Background="{hud:Themed #0B0E13}" VerticalAlignment="Center">
+                                    <Border Margin="3" Background="{hud:Themed #E0B04C}" IsVisible="{Binding IsOn}" />
                                 </Border>
                                 <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="2" Text="{Binding About}" Foreground="#A4A9B0" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding About}" Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" VerticalAlignment="Center" />
                             </Grid>
                         </Button>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
-        <TextBlock Grid.Row="3" Text="{Binding FlagsNote}" Foreground="#F6E3B4" TextWrapping="Wrap" MinHeight="19" />
+        <TextBlock Grid.Row="3" Text="{Binding FlagsNote}" Foreground="{hud:Themed #F6E3B4}" TextWrapping="Wrap" MinHeight="19" />
     </Grid>
 </UserControl>

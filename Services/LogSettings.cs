@@ -18,6 +18,9 @@ public sealed class LogSettings
     /// <summary>A page that opens in a browser with the colours of the game window.</summary>
     public bool AsPage { get; set; }
 
+    /// <summary>What the game sends, untouched, for other programs to read.</summary>
+    public bool AsXml { get; set; }
+
     public bool Times { get; set; } = true;
 
     public bool Commands { get; set; } = true;
@@ -67,7 +70,7 @@ public sealed class LogSettings
     /// <summary>A log is saved as something.</summary>
     public LogSettings Repair()
     {
-        AsText |= !AsPage;
+        AsText |= !AsPage && !AsXml;
         return this;
     }
 

@@ -1,11 +1,12 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hud="using:Ironmantle.Controls"
              xmlns:vm="using:Ironmantle.ViewModels"
              x:Class="Ironmantle.Views.ImportView"
              x:Name="Page"
              x:DataType="vm:MainWindowViewModel">
     <Grid>
-        <Border Background="#E6080A0D" />
+        <Border Background="{hud:Themed #E6080A0D}" />
         <Border Classes="login-surface" HorizontalAlignment="Stretch" VerticalAlignment="Center" MaxWidth="860" MaxHeight="860" Margin="12">
             <Panel>
                 <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="12" Margin="22,18">
@@ -23,8 +24,8 @@
                                 <Border Classes="profile-card import-group" Classes.open="{Binding IsOpen}" Padding="10,4" Margin="0,0,0,4">
                                     <Grid ColumnDefinitions="118,72,*,Auto,Auto" ColumnSpacing="8">
                                         <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}" FontWeight="SemiBold" />
-                                        <TextBlock Grid.Column="1" Text="{Binding Count}" Foreground="#F6E3B4" VerticalAlignment="Center" />
-                                        <TextBlock Grid.Column="2" Text="{Binding About}" Foreground="#95A0AF" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Count}" Foreground="{hud:Themed #F6E3B4}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding About}" Foreground="{hud:Themed #95A0AF}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                         <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="12" IsVisible="{Binding HasScopes}">
                                             <CheckBox Content="All characters" IsChecked="{Binding ToAll}" />
                                             <CheckBox Content="{Binding CharacterLabel}" IsChecked="{Binding ToCharacter}" IsVisible="{Binding HasCharacterScope}" />
@@ -45,7 +46,7 @@
                     <Panel Grid.Row="3" IsVisible="{Binding HasImport}"><Grid RowDefinitions="Auto,Auto,*" RowSpacing="6" DataContext="{Binding OpenImportGroup}">
                         <TextBox x:DataType="vm:ImportGroupViewModel" Watermark="Filter this list" Text="{Binding Filter}" />
                         <StackPanel Grid.Row="1" x:DataType="vm:ImportGroupViewModel" Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasTargets}">
-                            <TextBlock Text="{Binding ShownLabel}" Foreground="#F6E3B4" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding ShownLabel}" Foreground="{hud:Themed #F6E3B4}" VerticalAlignment="Center" />
                             <Button Classes="hud-choice" Content="Global" Command="{Binding SendShownToCommand}" CommandParameter="Global" />
                             <Button Classes="hud-choice" Content="{Binding Character}" IsVisible="{Binding HasCharacterTarget}" Command="{Binding SendShownToCommand}" CommandParameter="Character" />
                         </StackPanel>
@@ -59,7 +60,7 @@
                                                        Background="{Binding Background}"
                                                        HorizontalAlignment="Left"
                                                        TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Grid.Column="1" Text="{Binding Details}" Foreground="#95A0AF" MaxWidth="380" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Details}" Foreground="{hud:Themed #95A0AF}" MaxWidth="380" TextTrimming="CharacterEllipsis" />
                                         </Grid>
                                     </CheckBox>
                                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" IsVisible="{Binding HasTargets}">
@@ -73,7 +74,7 @@
                     </Grid></Panel>
 
                     <Grid Grid.Row="4" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
-                        <TextBlock Text="{Binding ImportNote}" Foreground="#F6E3B4" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding ImportNote}" Foreground="{hud:Themed #F6E3B4}" TextWrapping="Wrap" VerticalAlignment="Center" />
                         <Button Grid.Column="1" Classes="login-primary" Content="Import ticked" Command="{Binding RunImportCommand}" IsEnabled="{Binding HasImport}" />
                         <Button Grid.Column="2" Classes="login-secondary" Content="Close" Command="{Binding CloseImportCommand}" />
                     </Grid>
