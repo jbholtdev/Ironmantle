@@ -13,7 +13,12 @@ public sealed class ThemeTests : IDisposable
 
     public void Dispose()
     {
-        File.Delete(Themes.FilePath);
+        // The folder is not there yet when these run first, and then deleting would fail.
+        if (File.Exists(Themes.FilePath))
+        {
+            File.Delete(Themes.FilePath);
+        }
+
         Themes.Load();
     }
 
