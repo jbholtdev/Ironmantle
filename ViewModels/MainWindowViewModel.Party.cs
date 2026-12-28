@@ -37,8 +37,13 @@ public sealed partial class MainWindowViewModel
     private bool _joined;
     private HashSet<string> _savedNames = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>The other characters the Group panel's filter lets through; last those of your group without an Ironmantle here.</summary>
-    public IReadOnlyList<GroupMember> ShownMembers => Hud.GroupFilter switch
+    /// <summary>
+    /// Who the Group panel shows: this character first if you want that, the others its filter lets through, and last
+    /// those of your group without an Ironmantle here.
+    /// </summary>
+    public IReadOnlyList<GroupMember> ShownMembers => Hud.ShowMe && OwnName is not null ? [OwnStatus() with { Me = true }, .. OtherMembers] : OtherMembers;
+
+    private IReadOnlyList<GroupMember> OtherMembers => Hud.GroupFilter switch
     {
         "" => [.. GroupMembers, .. Guests()],
         MyGroup => [.. GroupMembers.Where(member => _party.Contains(member.Name)), .. Guests()],
@@ -85,6 +90,13 @@ public sealed partial class MainWindowViewModel
         Hud.GroupFilter = filter;
         QueueHudSave();
         ReadSavedNames();
+        GroupChanged?.Invoke();
+    }
+
+    public void SetShowMe(bool show)
+    {
+        Hud.ShowMe = show;
+        QueueHudSave();
         GroupChanged?.Invoke();
     }
 

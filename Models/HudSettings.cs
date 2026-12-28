@@ -281,6 +281,9 @@ public sealed class HudSettings
     /// <summary>Who the Group panel shows: empty for everyone, * for your in-game group, or a saved group's name.</summary>
     public string GroupFilter { get; set; } = string.Empty;
 
+    /// <summary>The Group panel shows this character too, at the top.</summary>
+    public bool ShowMe { get; set; }
+
     /// <summary>Shuts the list of quests you could take, in the Quests panel.</summary>
     public bool HideOfferedQuests { get; set; }
 

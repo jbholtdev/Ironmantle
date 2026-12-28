@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Ironmantle.Controls;
 using Ironmantle.Models;
 
@@ -90,6 +91,26 @@ public class DockTests
         Settle();
         Assert.Equal(new Point(0, 570), _command.TranslatePoint(default, _dock));
     }
+
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void A_panel_with_options_has_a_menu_docked_or_in_its_own_window(bool popUp)
+    {
+        var panel = new HudPanel("map", "Map", "", "", PanelShape.Grow, () => new Border())
+        {
+            Menu = _ => []
+        };
+        _dock.AddPanel(panel, popUp);
+        Settle();
+
+        var button = TopLevel.GetTopLevel(panel.Content)!.GetVisualDescendants().OfType<Button>().Single(button => button.Classes.Contains("hud-menu"));
+        Assert.Equal("Map options", Avalonia.Automation.AutomationProperties.GetName(button));
+    }
+
+    [AvaloniaFact]
+    public void A_panel_without_options_has_no_menu() =>
+        Assert.DoesNotContain(_window.GetVisualDescendants().OfType<Button>(), button => button.Classes.Contains("hud-menu"));
 
     [AvaloniaFact]
     public void A_moved_or_resized_panel_window_is_remembered_at_once()

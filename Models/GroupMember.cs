@@ -59,6 +59,10 @@ public sealed record GroupMember
     [JsonIgnore]
     public bool Guest { get; init; }
 
+    /// <summary>This window's own character. Never sent.</summary>
+    [JsonIgnore]
+    public bool Me { get; init; }
+
     /// <summary>The last spell they cast. A new time means a new cast.</summary>
     public GroupCast? Cast { get; init; }
 

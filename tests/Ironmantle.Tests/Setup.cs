@@ -13,7 +13,7 @@ namespace Ironmantle.Tests;
 /// <summary>Colours and cursors need a screen, or something that passes for one. Tests that touch them are AvaloniaFact or AvaloniaTheory.</summary>
 public static class Screen
 {
-    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<Application>().UseHeadless(new AvaloniaHeadlessPlatformOptions());
+    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<Application>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 }
 
 /// <summary>Points Ironmantle at an empty folder before anything in it runs, so no test touches real settings.</summary>

@@ -18,17 +18,10 @@ public sealed class RunningScriptList : UserControl
     public RunningScriptList(MainWindowViewModel vm)
     {
         _vm = vm;
-        var hidden = new CheckBox { Content = "Show hidden", IsChecked = vm.ShowHiddenScripts, Focusable = false, FontSize = 13, MinHeight = 0, Margin = new Thickness(6, 0) };
-        ToolTip.SetTip(hidden, "Scripts that hide themselves from Lich's own list");
-        hidden.IsCheckedChanged += (_, _) => vm.ShowHiddenScripts = hidden.IsChecked == true;
-        DockPanel.SetDock(hidden, Dock.Bottom);
         var body = new StackPanel();
         body.Children.Add(_empty);
         body.Children.Add(_rows);
-        var root = new DockPanel();
-        root.Children.Add(hidden);
-        root.Children.Add(new ScrollViewer { Content = body, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled });
-        Content = root;
+        Content = new ScrollViewer { Content = body, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)

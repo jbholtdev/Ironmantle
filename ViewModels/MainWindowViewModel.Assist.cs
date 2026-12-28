@@ -30,8 +30,6 @@ public sealed partial class MainWindowViewModel
     private (AssistMove Move, AssistSpell Spell, DateTime Until)? _preparing;
     private int _assistTurn;
 
-    public event Action? AssistChanged;
-
     public AssistSettings Assist => _assist;
 
     /// <summary>The character this window plays, or null before login.</summary>
@@ -73,7 +71,6 @@ public sealed partial class MainWindowViewModel
     private void ReadAssist()
     {
         _assist = AssistSettings.Load();
-        AssistChanged?.Invoke();
         QueueGroupStatus();
     }
 
@@ -93,7 +90,6 @@ public sealed partial class MainWindowViewModel
 
         _assist = settings;
         _fileMarks[AssistSettings.FilePath] = MarkOf(AssistSettings.FilePath);
-        AssistChanged?.Invoke();
         QueueGroupStatus();
     }
 

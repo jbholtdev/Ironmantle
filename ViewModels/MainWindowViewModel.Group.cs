@@ -152,6 +152,11 @@ public sealed partial class MainWindowViewModel
     private void SendGroupStatus()
     {
         _groupQueued = false;
+        if (Hud.ShowMe)
+        {
+            GroupChanged?.Invoke();
+        }
+
         if (_client?.IsConnected != true)
         {
             _group.Publish(new GroupMember());

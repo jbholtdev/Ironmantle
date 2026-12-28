@@ -68,7 +68,7 @@ public sealed class SpriteGuideWindow : Window
         if (FullBrief(character) is { } brief)
         {
             Step("Let an AI do all of it");
-            Say("This copies one long prompt with every rule, pose and size. Paste it to an AI assistant that can make pictures and work with files, and attach idle.png from the Example folder (the button at the bottom opens it) so it can see the style. At the end of the prompt are three places to fill in: your looks from PROFILE FULL, your INVENTORY, and the items to leave out of the picture. Then import the zip it gives you with My look, Import a sprite pack.");
+            Say("This copies one long prompt with every rule, pose and size. Paste it to an AI assistant that can make pictures and work with files, and attach idle.png from the Example folder (the button at the bottom opens it) so it can see the style. At the end of the prompt are three places to fill in: your looks from PROFILE FULL, your INVENTORY, and the items to leave out of the picture. Then import the zip it gives you with My look in the Battlefield panel's menu, Import a sprite pack.");
             CopyButton(brief, "Copy the full prompt");
             Say("Or do it yourself, one picture at a time:");
         }
@@ -116,7 +116,7 @@ public sealed class SpriteGuideWindow : Window
         }
 
         Step("6. Share them");
-        Say("To give the pictures to someone else, name them idle.png, attack.png and so on, put them in a folder with the character's name, and zip that folder. They load the zip in the Battlefield panel with My look, Import a sprite pack.");
+        Say("To give the pictures to someone else, name them idle.png, attack.png and so on, put them in a folder with the character's name, and zip that folder. They load the zip with My look in the Battlefield panel's menu, Import a sprite pack.");
 
         if (ArtLibrary.Root is { } library && Path.Combine(library, ArtLibrary.OwnLooks) is var folder && Directory.Exists(folder))
         {

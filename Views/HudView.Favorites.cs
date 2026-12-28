@@ -14,7 +14,7 @@ namespace Ironmantle.Views;
 /// <summary>The Map panel's favorite maps and rooms.</summary>
 public sealed partial class HudView
 {
-    private async void ShowFavorites(Control from)
+    private async void ShowFavorites(Control from, PlacementMode place)
     {
         if (_map is not { } map)
         {
@@ -31,6 +31,7 @@ public sealed partial class HudView
             Children = { adding, new ScrollViewer { MaxHeight = 420, Content = rows }, note }
         };
         var flyout = IronFlyout(body);
+        flyout.Placement = place;
         flyout.ShowAt(from);
         LichMaps maps;
         try

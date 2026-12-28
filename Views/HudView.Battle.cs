@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -25,53 +26,16 @@ public sealed partial class HudView
         return scene;
     }
 
-    private Control BuildLookButton()
-    {
-        Button button = null!;
-        button = HudTheme.FlatButton("My look", () => ShowLooks(button, PlacementMode.BottomEdgeAlignedRight), "hud-flat");
-        var friends = HudTheme.FlatButton(string.Empty, () => _vm.SetHideFriendlies(!_vm.Hud.HideFriendlies), "hud-flat");
-        ToolTip.SetTip(friends, "Familiars, spirits, pets, escorts and shopkeepers");
-        var dead = HudTheme.FlatButton(string.Empty, () => _vm.SetHideDead(!_vm.Hud.HideDead), "hud-flat");
-        ToolTip.SetTip(dead, "Dead creatures. While they are hidden, the corner shows how many there are.");
-        friends.AttachedToVisualTree += (_, _) =>
-        {
-            _vm.GroupChanged += Name;
-            _vm.HudLoaded += Name;
-            Name();
-        };
-        friends.DetachedFromVisualTree += (_, _) =>
-        {
-            _vm.GroupChanged -= Name;
-            _vm.HudLoaded -= Name;
-        };
-        return new StackPanel { Orientation = Orientation.Horizontal, Children = { dead, friends, button } };
+    private IEnumerable<Control> BattleOptions(Control from) =>
+    [
+        Tick("Hide friendlies", _vm.Hud.HideFriendlies, _vm.SetHideFriendlies, "Familiars, spirits, pets, escorts and shopkeepers"),
+        Tick("Hide dead", _vm.Hud.HideDead, _vm.SetHideDead, "Dead creatures. While they are hidden, the corner shows how many there are."),
+        new Separator(),
+        Item("My look...", () => ShowLooks(from, PlacementMode.BottomEdgeAlignedRight))
+    ];
 
-        void Name()
-        {
-            friends.Content = _vm.Hud.HideFriendlies ? "Show friendlies" : "Hide friendlies";
-            dead.Content = _vm.Hud.HideDead ? "Show dead" : "Hide dead";
-        }
-    }
-
-    private Control BuildSpiritsButton()
-    {
-        var button = HudTheme.FlatButton(string.Empty, () => _vm.SetHideSpirits(!_vm.Hud.HideSpirits), "hud-flat");
-        ToolTip.SetTip(button, "Pets, familiars, spirits and anything else that will not fight you");
-        button.AttachedToVisualTree += (_, _) =>
-        {
-            _vm.GroupChanged += Name;
-            _vm.HudLoaded += Name;
-            Name();
-        };
-        button.DetachedFromVisualTree += (_, _) =>
-        {
-            _vm.GroupChanged -= Name;
-            _vm.HudLoaded -= Name;
-        };
-        return button;
-
-        void Name() => button.Content = _vm.Hud.HideSpirits ? "Show friendlies" : "Hide friendlies";
-    }
+    private IEnumerable<Control> RoomOptions(Control from) =>
+        [Tick("Hide friendlies", _vm.Hud.HideSpirits, _vm.SetHideSpirits, "Pets, familiars, spirits and anything else that will not fight you")];
 
     private SpriteGuideWindow? _spriteGuide;
 

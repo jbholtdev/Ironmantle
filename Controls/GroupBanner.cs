@@ -12,7 +12,7 @@ using Ironmantle.ViewModels;
 
 namespace Ironmantle.Controls;
 
-/// <summary>A banner for each of your other characters on this PC: health, state, roundtime and injuries.</summary>
+/// <summary>A banner for each of your characters on this PC, this window's own only if you want it: health, state, roundtime and injuries.</summary>
 public sealed class GroupBanner : HudWidget
 {
     private const double Banner = 45;
@@ -185,10 +185,11 @@ public sealed class GroupBanner : HudWidget
         if (member.RoomId.Length > 0)
         {
             var number = RoomOf(member);
+            var walk = number is not null && !member.Me;
             // A red banner is for danger or for somebody who is not with you. The number tells which.
-            var ink = apart ? Lost : number is null ? HudTheme.Dim : Link;
+            var ink = apart ? Lost : walk ? Link : HudTheme.Dim;
             var wide = HudTheme.Text(context, number?.ToString() ?? "u" + member.RoomId, HudTheme.Semi, 14, ink, right, mid, alignRight: true);
-            if (number is { } room)
+            if (walk && number is { } room)
             {
                 context.FillRectangle(ink, new Rect(right - wide, mid + 8, wide, 1));
                 _rooms.Add((new Rect(right - wide - 5, y - 1, wide + 10, box.Bottom - y + 1), room, member.Name));

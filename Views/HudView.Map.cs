@@ -37,48 +37,20 @@ public sealed partial class HudView
         };
         map.MenuRequested += (room, click) =>
         {
-            var at = click.GetPosition(this);
-            var walks = _vm.IsThroughLich;
-            var toggle = Item("Double-click walks there", () => _vm.SetMapTravel(!_vm.Hud.MapTravel));
-            toggle.ToggleType = MenuItemToggleType.CheckBox;
-            toggle.IsChecked = _vm.Hud.MapTravel;
-            List<Control> items = room is null ? [] : [Note(room.Title.Length > 0 ? room.Title : $"Room {room.Id}")];
-            if (room is not null && walks)
-            {
-                items.Add(Item("Walk here", () => _vm.TravelTo(room.Id, room.Title)));
-            }
-
+            List<Control> items = [];
             if (room is not null)
             {
+                items.Add(Note(room.Title.Length > 0 ? room.Title : $"Room {room.Id}"));
+                if (_vm.IsThroughLich)
+                {
+                    items.Add(Item("Walk here", () => _vm.TravelTo(room.Id, room.Title)));
+                }
+
                 items.Add(FavoriteItem(MapFavorite.Of(room), "this room"));
+                items.Add(new Separator());
             }
 
-            if (map.ShownPage is { } page)
-            {
-                items.Add(FavoriteItem(MapFavorite.Of(page), "this map"));
-            }
-
-            if (walks)
-            {
-                items.Add(Item("Stop walking", () => Send(";kill go2")));
-            }
-
-            items.Add(Item("Find a map or room...", () => ShowFinder(map, PlacementMode.Center)));
-            if (map.Opened is not null)
-            {
-                items.Add(Item("Back to my map", map.Follow));
-            }
-
-            if (LichMapStore.PickedFolder is not null)
-            {
-                items.Add(Item("Stop using the map folder I picked", () => UnpickMaps(map)));
-            }
-            else if (map.HasNoMaps)
-            {
-                items.Add(Item("Choose a map folder...", () => _ = PickMapsAsync(map)));
-            }
-
-            OpenMenu(at, walks ? [.. items, new Separator(), toggle] : items);
+            OpenMenu(click.GetPosition(this), [.. items, .. MapOptions(map, map)]);
         };
 
         var back = HudTheme.FlatButton("Back to my map", map.Follow, "hud-choice");
@@ -140,15 +112,36 @@ public sealed partial class HudView
         }
     }
 
-    private Control BuildMapTools()
+    /// <summary>For the menu button, and for a right-click on the map itself.</summary>
+    private IEnumerable<Control> MapOptions(MapView map, Control from)
     {
-        Button find = null!;
-        find = HudTheme.FlatButton("Find", () => ShowFinder(find, PlacementMode.BottomEdgeAlignedRight));
-        ToolTip.SetTip(find, "Open another map, or search for a room");
-        Button favorites = null!;
-        favorites = HudTheme.FlatButton("Favorites", () => ShowFavorites(favorites));
-        ToolTip.SetTip(favorites, "Maps and rooms you come back to");
-        return new StackPanel { Orientation = Orientation.Horizontal, Children = { favorites, find } };
+        yield return Item("Find a map or room...", () => ShowFinder(from, from == map ? PlacementMode.Center : PlacementMode.BottomEdgeAlignedRight));
+        yield return Item("Favorites...", () => ShowFavorites(from, from == map ? PlacementMode.Center : PlacementMode.BottomEdgeAlignedRight));
+        if (map.ShownPage is { } page)
+        {
+            yield return FavoriteItem(MapFavorite.Of(page), "this map");
+        }
+
+        if (map.Opened is not null)
+        {
+            yield return Item("Back to my map", map.Follow);
+        }
+
+        if (LichMapStore.PickedFolder is not null)
+        {
+            yield return Item("Stop using the map folder I picked", () => UnpickMaps(map));
+        }
+        else if (map.HasNoMaps)
+        {
+            yield return Item("Choose a map folder...", () => _ = PickMapsAsync(map));
+        }
+
+        if (_vm.IsThroughLich)
+        {
+            yield return new Separator();
+            yield return Item("Stop walking", () => Send(";kill go2"));
+            yield return Tick("Double-click walks there", _vm.Hud.MapTravel, _vm.SetMapTravel);
+        }
     }
 
     private async void ShowFinder(Control from, PlacementMode place)

@@ -45,8 +45,17 @@ public sealed class HudPanel(string id, string title, string shelf, string about
     /// <summary>Built once and moved around the docks from then on.</summary>
     public Control Content => _content ??= build();
 
-    /// <summary>Extra controls at the right of the tab strip. A panel with these always shows its strip.</summary>
+    /// <summary>Things to read at the right of the tab strip, such as counts. Options go in the menu.</summary>
     public Func<Control>? HeaderTools { get; init; }
+
+    /// <summary>
+    /// The panel's options, behind the menu button at the right of the tab strip. Asked for each time it opens, with the
+    /// button, so a box that an option opens has something to hang from.
+    /// </summary>
+    public Func<Control, IEnumerable<Control>>? Menu { get; init; }
+
+    /// <summary>A panel with something in its strip shows it even when there is no other tab.</summary>
+    public bool NeedsStrip => HeaderTools is not null || Menu is not null;
 
     /// <summary>First opens across the top of the middle at this height, instead of in a side dock.</summary>
     public double? TopHeight { get; init; }
@@ -579,7 +588,7 @@ public sealed class HudDock : Grid
         }
 
         var body = new Border { Child = front.Content, ClipToBounds = true };
-        if (tabs.Count == 1 && front.HeaderTools is null && !group.Shut)
+        if (tabs.Count == 1 && !front.NeedsStrip && !group.Shut)
         {
             var grip = new Border { Width = 5, Background = HudTheme.Grip, Cursor = new Cursor(StandardCursorType.SizeAll) };
             ToolTip.SetTip(grip, $"{front.Title}: drag to move, double-click to float");
@@ -603,9 +612,9 @@ public sealed class HudDock : Grid
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Hidden,
             VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
         });
-        if (front.HeaderTools is not null && !group.Shut)
+        if (front.NeedsStrip && !group.Shut)
         {
-            var tools = front.HeaderTools();
+            var tools = Tools(front);
             Grid.SetColumn(tools, 1);
             header.Children.Add(tools);
         }
@@ -629,6 +638,34 @@ public sealed class HudDock : Grid
         }
 
         return frame;
+    }
+
+    /// <summary>What a panel adds to its strip: what there is to read, then the menu button.</summary>
+    private static StackPanel Tools(HudPanel panel)
+    {
+        var tools = new StackPanel { Orientation = Orientation.Horizontal };
+        if (panel.HeaderTools is not null)
+        {
+            tools.Children.Add(panel.HeaderTools());
+        }
+
+        if (panel.Menu is { } menu)
+        {
+            Button button = null!;
+            button = HudTheme.MenuButton($"{panel.Title} options", () =>
+            {
+                var flyout = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedRight };
+                foreach (var item in menu(button))
+                {
+                    flyout.Items.Add(item);
+                }
+
+                flyout.ShowAt(button);
+            });
+            tools.Children.Add(button);
+        }
+
+        return tools;
     }
 
     private Control BuildTab(DockGroup group, HudPanel panel, bool active)
@@ -1141,7 +1178,7 @@ public sealed class HudDock : Grid
             ShowActivated = !bounds.PopUp
         };
         var frame = new Border { Child = panel.Content, Background = HudTheme.Dock };
-        window.Content = bounds.PopUp ? WithDockButton(panel, frame) : frame;
+        window.Content = bounds.PopUp || panel.NeedsStrip ? WithStrip(panel, frame, bounds.PopUp) : frame;
         if (bounds.Height > 0)
         {
             window.Height = bounds.Height;
@@ -1193,17 +1230,17 @@ public sealed class HudDock : Grid
         }
     }
 
-    private DockPanel WithDockButton(HudPanel panel, Control body)
+    private DockPanel WithStrip(HudPanel panel, Control body, bool canDock)
     {
-        var dock = HudTheme.FlatButton("Dock", () => DockAgain(panel.Id), "hud-flat");
-        ToolTip.SetTip(dock, "Put this panel in the dock, and open it there from now on");
-        var tools = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
-        if (panel.HeaderTools is not null)
+        var tools = Tools(panel);
+        tools.HorizontalAlignment = HorizontalAlignment.Right;
+        if (canDock)
         {
-            tools.Children.Add(panel.HeaderTools());
+            var dock = HudTheme.FlatButton("Dock", () => DockAgain(panel.Id), "hud-flat");
+            ToolTip.SetTip(dock, "Put this panel in the dock, and open it there from now on");
+            tools.Children.Add(dock);
         }
 
-        tools.Children.Add(dock);
         var strip = new Border { Child = tools, Background = HudTheme.Header, BorderBrush = HudTheme.BrassDark, BorderThickness = new Thickness(0, 0, 0, 1), Height = 24 };
         DockPanel.SetDock(strip, Avalonia.Controls.Dock.Top);
         return new DockPanel { Children = { strip, body } };
