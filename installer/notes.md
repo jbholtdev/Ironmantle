@@ -1,11 +1,9 @@
-New here? Download Ironmantle-1.2.4.msi and run it. That's the only file you need. Then click "Get artwork" on the login screen to download the Battlefield art (about 1.7 GB, one time). Windows may warn about an unknown publisher: click "More info", then "Run anyway".
+New here? Download Ironmantle-1.2.5.msi and run it. That's the only file you need. Then click "Get artwork" on the login screen to download the Battlefield art (about 1.7 GB, one time). Windows may warn about an unknown publisher: click "More info", then "Run anyway".
 
 ## New
 
-- **Back to the newest line.** When you scroll up in Story, Thoughts or any other text window, a round button with a down arrow appears near the top. Click it to jump back to the end.
-- **Script Control buttons can have their own name.** Leave the name empty to show the name of the script.
-- **Icons for the docks and Let go.** The left and right dock buttons are now small icons, filled in on that side while the dock is open. Let go on a Lich script window is one click on an icon.
-
-## Fixed
-
-- **foreach and other scripts with a quick bar.** Their progress, stop and pause now show in the title bar instead of a stray panel. Click the × to hide the bar; the script keeps running.
+- **Themes.** Pick from seven looks under Menu > Game menu > Themes. You can also copy one, change its colors, and share it as a file. Your highlights and story colors stay the way you set them.
+- **Right-click a tab** for that panel's options, to open it in its own window, or to close it. It works on tabs in the background and on collapsed panels too.
+- **Arrows for crowded tabs.** When there are more tabs than fit, arrows at both ends take you to the rest.
+- **Raw XML logs.** Under Menu > Game menu > Logging, you can save everything the game sends as XML, for use with other programs. It includes whispers, so look before you share a file.
+- Buttons have rounded corners.
