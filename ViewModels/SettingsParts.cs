@@ -212,7 +212,7 @@ internal static partial class SettingsParts
             Alias alias => (alias.Trigger, $"{who}: {alias.Commands.ReplaceLineEndings("  |  ")}"),
             HudSettings hud => (who, entry.Kind switch
             {
-                "buttons" => string.Join(", ", hud.Buttons.Concat(hud.SecondButtons).Where(button => button?.Name is { Length: > 0 }).Select(button => button.Name)),
+                "buttons" => string.Join(", ", hud.Buttons.Concat(hud.SecondButtons).Where(button => button is { IsScript: true, Command.Length: > 0 } or { Name.Length: > 0 }).Select(button => button.Label)),
                 "notes" => hud.Notes.ReplaceLineEndings(" ").Trim(),
                 _ => $"{hud.Layout.Zones.Sum(zone => zone.Sum(group => group.Tabs.Count)) + hud.Layout.Floating.Count} panels"
             }),

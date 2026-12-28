@@ -248,7 +248,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         {
             var now = bar(_vm.Hud);
             look = (now.Squares, now.Count, now.Side);
-            host.Child = new ActionPad(_vm, now, Press);
+            host.Child = new ActionPad(_vm, now);
             // The dock gave the panel its height, so it has to be told that another may be needed.
             foreach (var above in host.GetVisualAncestors().OfType<Layoutable>())
             {

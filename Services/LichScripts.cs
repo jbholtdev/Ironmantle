@@ -134,11 +134,20 @@ public static partial class LichScripts
     /// </summary>
     public static string RestartCommand(string name)
     {
-        var quoted = name.Replace("\\", "\\\\", StringComparison.Ordinal).Replace("'", "\\'", StringComparison.Ordinal);
-        return $";eq n='{quoted}'; all=proc{{Script.running+Script.hidden}}; s=all.call.find{{|x| x.name==n}}; " +
+        return $";eq n='{Quoted(name)}'; all=proc{{Script.running+Script.hidden}}; s=all.call.find{{|x| x.name==n}}; " +
                "if s; a=s.vars[0].to_s; s.kill; 100.times{break unless all.call.include?(s); sleep 0.1}; " +
                "a.empty? ? Script.start(n) : Script.start(n, a); else; respond \"--- Lich: #{n} is not running.\"; end";
     }
+
+    /// <summary>
+    /// One line of Ruby for Lich to run: stop the script if it is running, hidden or not, otherwise start it. Lich
+    /// decides, as its list for front ends leaves out scripts that hide themselves.
+    /// </summary>
+    public static string ToggleCommand(string name, string arguments) =>
+        $";eq n='{Quoted(name)}'; on=(Script.running+Script.hidden).select{{|x| x.name.casecmp?(n)}}; " +
+        $"on.empty? ? Script.start(n{(arguments.Length > 0 ? $", '{Quoted(arguments)}'" : string.Empty)}) : on.each{{|x| x.kill}}";
+
+    private static string Quoted(string text) => text.Replace("\\", "\\\\", StringComparison.Ordinal).Replace("'", "\\'", StringComparison.Ordinal);
 
     /// <summary>
     /// One line of Ruby for Lich to run: start go2 to a room, first ending any trip under way (go2 may

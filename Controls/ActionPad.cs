@@ -20,21 +20,55 @@ public sealed class ActionPad : Panel
 {
     private const double RowHeight = 28;
 
+    private static readonly IBrush Running = HudTheme.Solid("#43C878");
+
     private readonly MainWindowViewModel _vm;
-    private readonly Action<string> _send;
     private readonly HotBar _bar;
 
-    public ActionPad(MainWindowViewModel vm, HotBar bar, Action<string> send)
+    // The frame inside each Script Control button, and its script.
+    private readonly List<(Border Frame, string Script)> _scripts = [];
+
+    public ActionPad(MainWindowViewModel vm, HotBar bar)
     {
         _vm = vm;
         _bar = bar;
-        _send = send;
         Margin = new Thickness(2, 2, 1, 1);
         Build();
     }
 
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        if (_scripts.Count > 0)
+        {
+            _vm.RunningScriptsChanged += ShowRunning;
+            _vm.WatchRunningScripts(true);
+            ShowRunning();
+        }
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        if (_scripts.Count > 0)
+        {
+            _vm.WatchRunningScripts(false);
+            _vm.RunningScriptsChanged -= ShowRunning;
+        }
+
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    private void ShowRunning()
+    {
+        foreach (var (frame, script) in _scripts)
+        {
+            frame.BorderBrush = _vm.IsScriptRunning(script) ? Running : HudTheme.Clear;
+        }
+    }
+
     private void Build()
     {
+        _scripts.Clear();
         Children.Clear();
         Children.AddRange(_bar.Shown.Select(Build));
         InvalidateMeasure();
@@ -92,7 +126,7 @@ public sealed class ActionPad : Panel
             }
             else
             {
-                _send(slot.Command);
+                _ = _vm.PressAsync(slot);
             }
         };
         button.AddHandler(PointerPressedEvent, (_, e) =>
@@ -112,7 +146,7 @@ public sealed class ActionPad : Panel
         button.Classes.Set("empty", empty);
         var name = new TextBlock
         {
-            Text = empty ? "+" : string.IsNullOrWhiteSpace(slot.Name) ? slot.Command : slot.Name,
+            Text = empty ? "+" : slot.Label,
             TextTrimming = TextTrimming.CharacterEllipsis,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center
@@ -143,7 +177,18 @@ public sealed class ActionPad : Panel
 
         button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         button.VerticalContentAlignment = VerticalAlignment.Stretch;
-        button.Content = new DockPanel { Children = { key, name } };
+        var face = new DockPanel { Children = { key, name } };
+        if (slot.IsScript && !empty)
+        {
+            var frame = new Border { Child = face, BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(2), Margin = new Thickness(2), Padding = new Thickness(2, 0) };
+            button.Padding = default;
+            button.Content = frame;
+            _scripts.Add((frame, slot.Command));
+            ToolTip.SetTip(button, $"{slot.Command}\nStarts the script, or stops it if it is running{(slot.HasKey ? $"\n{slot.KeyText}" : string.Empty)}\nRight-click to edit");
+            return;
+        }
+
+        button.Content = face;
         ToolTip.SetTip(button, empty ? "Add a button. Right-click for the bar's options." : $"{slot.Name}\n{slot.Command}{(slot.HasKey ? $"\n{slot.KeyText}" : string.Empty)}\nRight-click to edit".TrimStart('\n'));
     }
 
@@ -151,6 +196,8 @@ public sealed class ActionPad : Panel
     {
         var name = new TextBox { Text = slot.Name, Watermark = "Search", MaxLength = 40 };
         var command = new TextBox { Text = slot.Command, Watermark = ";searchlichscript", MaxLength = 400 };
+        var script = new TextBox { Text = slot.IsScript ? slot.Command : string.Empty, Watermark = "bigshot", MaxLength = 400 };
+        var isScript = slot.IsScript;
         var (key, modifiers) = (slot.Key, slot.Modifiers);
         var press = new TextBox { Text = slot.KeyText, Watermark = "Click here and press a key", IsReadOnly = true };
         var note = new TextBlock { FontSize = 13, Foreground = HudTheme.Muted, TextWrapping = TextWrapping.Wrap, IsVisible = false };
@@ -163,12 +210,47 @@ public sealed class ActionPad : Panel
         Grid.SetColumn(clear, 1);
         actions.Children.AddRange([save, clear]);
 
+        var sends = new StackPanel
+        {
+            Spacing = 4,
+            Children =
+            {
+                new TextBlock { Text = "Name", Classes = { "field-label" } }, name,
+                new TextBlock { Text = "Sent command", Classes = { "field-label" }, Margin = new Thickness(0, 6, 0, 0) }, command,
+                new TextBlock { Text = @"For several commands, put \r between them: stand\rhide", FontSize = 13, Foreground = HudTheme.Muted, TextWrapping = TextWrapping.Wrap }
+            }
+        };
+        var toggles = new StackPanel
+        {
+            Spacing = 4,
+            Children =
+            {
+                new TextBlock { Text = "Script name", Classes = { "field-label" } }, script,
+                new TextBlock { Text = "Starts the script, or stops it if it is running. A green border shows that it is.", FontSize = 13, Foreground = HudTheme.Muted, TextWrapping = TextWrapping.Wrap }
+            }
+        };
+        Button asCommand = null!, asScript = null!;
+        void Show(bool scripted)
+        {
+            isScript = scripted;
+            (sends.IsVisible, toggles.IsVisible) = (!scripted, scripted);
+            asCommand.Classes.Set("on", !scripted);
+            asScript.Classes.Set("on", scripted);
+        }
+
+        asCommand = HudTheme.FlatButton("Command", () => Show(false), "hud-choice");
+        asScript = HudTheme.FlatButton("Script Control", () =>
+        {
+            Show(true);
+            script.Focus();
+        }, "hud-choice");
+        Show(isScript);
+
         var form = new StackPanel { Width = 290, Spacing = 4 };
         form.Children.AddRange(
         [
-            new TextBlock { Text = "Name", Classes = { "field-label" } }, name,
-            new TextBlock { Text = "Sent command", Classes = { "field-label" }, Margin = new Thickness(0, 6, 0, 0) }, command,
-            new TextBlock { Text = @"For several commands, put \r between them: stand\rhide", FontSize = 13, Foreground = HudTheme.Muted, TextWrapping = TextWrapping.Wrap },
+            new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, Margin = new Thickness(0, 0, 0, 6), Children = { asCommand, asScript } },
+            sends, toggles,
             new TextBlock { Text = "Key", Classes = { "field-label" }, Margin = new Thickness(0, 6, 0, 0) }, keyRow, note,
             actions,
             new Border { Height = 1, Background = HudTheme.BrassDark, Margin = new Thickness(0, 10, 0, 4) }
@@ -210,25 +292,26 @@ public sealed class ActionPad : Panel
         }, RoutingStrategies.Tunnel);
         none.Click += (_, _) => SetKey(Key.None, KeyModifiers.None);
 
-        void Commit(string newName, string newCommand)
+        void Commit(bool clearing)
         {
-            slot.Name = newName.Trim();
-            slot.Command = newCommand.Trim();
+            slot.IsScript = isScript && !clearing;
+            slot.Name = clearing || isScript ? string.Empty : (name.Text ?? string.Empty).Trim();
+            slot.Command = clearing ? string.Empty : isScript ? MainWindowViewModel.ScriptNamed(script.Text ?? string.Empty) : (command.Text ?? string.Empty).Trim();
             flyout.Hide();
             _vm.SetButtonKey(slot, slot.Command.Length == 0 ? Key.None : key, modifiers);
         }
 
-        save.Click += (_, _) => Commit(name.Text ?? string.Empty, command.Text ?? string.Empty);
-        clear.Click += (_, _) => Commit(string.Empty, string.Empty);
+        save.Click += (_, _) => Commit(clearing: false);
+        clear.Click += (_, _) => Commit(clearing: true);
         form.KeyDown += (_, e) =>
         {
-            if (e.Key == Key.Enter && (e.Source == name || e.Source == command))
+            if (e.Key == Key.Enter && (e.Source == name || e.Source == command || e.Source == script))
             {
-                Commit(name.Text ?? string.Empty, command.Text ?? string.Empty);
+                Commit(clearing: false);
                 e.Handled = true;
             }
         };
-        flyout.Opened += (_, _) => (string.IsNullOrEmpty(slot.Name) ? name : command).Focus();
+        flyout.Opened += (_, _) => (isScript ? script : string.IsNullOrEmpty(slot.Name) ? name : command).Focus();
         flyout.ShowAt(button);
     }
 

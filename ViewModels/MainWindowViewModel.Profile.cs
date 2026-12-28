@@ -261,7 +261,7 @@ public sealed partial class MainWindowViewModel
         if (ButtonFor(key, modifiers) is { } button)
         {
             // Like a click on it: what you are typing stays.
-            await PressAsync(button.Command);
+            await PressAsync(button);
             return new HotkeyExecutionResult(currentText, caretIndex);
         }
 

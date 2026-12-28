@@ -173,7 +173,15 @@ public sealed class HotButton
 {
     public string Name { get; set; } = string.Empty;
 
+    /// <summary>What it sends, or for Script Control the script's name.</summary>
     public string Command { get; set; } = string.Empty;
+
+    /// <summary>Script Control: starts the script, or stops it if it is running.</summary>
+    public bool IsScript { get; set; }
+
+    /// <summary>What to call it where only one name fits.</summary>
+    [JsonIgnore]
+    public string Label => Name.Length > 0 ? Name : Command;
 
     /// <summary>The key that presses it, by the names key bindings use. Null for none.</summary>
     public string? KeyName { get; set; }

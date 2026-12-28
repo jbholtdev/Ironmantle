@@ -36,6 +36,11 @@ public sealed partial class MainWindowViewModel : IScriptHost
     /// <summary>What Lich last told us is running. Null until it does: Lich before 5.26 has to be asked.</summary>
     private List<RunningScript>? _scriptFeed;
 
+    /// <summary>Every script by name as of the last time a button needed to know, those that hide themselves too.</summary>
+    private HashSet<string> _everyScript = [];
+
+    private bool _hiddenPending;
+    private DateTime _hiddenAskedAt;
     private int _runningWatchers;
     private bool _showHiddenScripts;
     private string _scriptFilter = string.Empty;
@@ -381,11 +386,21 @@ public sealed partial class MainWindowViewModel : IScriptHost
     public void WatchRunningScripts(bool watch)
     {
         _runningWatchers += watch ? 1 : -1;
-        _runningTimer ??= new DispatcherTimer(TimeSpan.FromSeconds(2), DispatcherPriority.Background, (_, _) => AskWhatIsRunning());
+        _runningTimer ??= new DispatcherTimer(TimeSpan.FromSeconds(2), DispatcherPriority.Background, (_, _) =>
+        {
+            AskWhatIsRunning();
+
+            // Lich says nothing when a script starts or stops quietly.
+            if (DateTime.UtcNow - _hiddenAskedAt > ListWait)
+            {
+                AskForHidden();
+            }
+        });
         if (_runningWatchers > 0)
         {
             _runningTimer.Start();
             AskWhatIsRunning();
+            AskForHidden();
         }
         else
         {
@@ -427,6 +442,7 @@ public sealed partial class MainWindowViewModel : IScriptHost
             .Select(parts => new RunningScript(Uri.UnescapeDataString(parts[0]), parts.Length > 1 && parts[1] == "1", false))
             .ToList();
         AskWhatIsRunning();
+        AskForHidden();
     }
 
     /// <summary>Reads Lich's own messages. True hides the line: it answers a question the panel asked.</summary>
@@ -451,12 +467,75 @@ public sealed partial class MainWindowViewModel : IScriptHost
             return true;
         }
 
+        if (_hiddenPending && ReadScriptNames(rest) is { } every)
+        {
+            _hiddenPending = false;
+            _everyScript = every.Select(script => script.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            RunningScriptsChanged?.Invoke();
+            return true;
+        }
+
         if (!_listPending && LifecycleLine().IsMatch(rest))
         {
             AskWhatIsRunning();
+            AskForHidden();
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// Lich's feed leaves out scripts that hide themselves. If a Script Control button is for one the feed does not
+    /// have, asks for the whole list, out of sight.
+    /// </summary>
+    private void AskForHidden()
+    {
+        if (_scriptFeed is not { } feed || _listPending || !IsThroughLich || (_hiddenPending && DateTime.UtcNow - _hiddenAskedAt < ListWait) ||
+            !OpenButtons().Any(button => button is { IsScript: true, Command.Length: > 0 } && button.Command[0] != '.' && !feed.Exists(script => IsNamed(script, button.Command))))
+        {
+            return;
+        }
+
+        _hiddenPending = true;
+        _hiddenAskedAt = DateTime.UtcNow;
+        _ = SendRawCommandAsync(";listall", appendLocalEcho: false);
+    }
+
+    /// <summary>"bigshot quick" is the script bigshot; ".loot" is Ironmantle's own script loot.</summary>
+    private static bool IsNamed(RunningScript script, string text) => script.Display.Equals(NameIn(text), StringComparison.OrdinalIgnoreCase);
+
+    private static string NameIn(string text) => text.Split(' ', 2)[0];
+
+    /// <summary>What a script is called, from what somebody typed: Lich's ; in front is not part of it.</summary>
+    public static string ScriptNamed(string typed) => typed.Trim().TrimStart(';').Trim();
+
+    public bool IsScriptRunning(string text) =>
+        text.Length > 0 && (RunningScripts.Any(script => IsNamed(script, text)) || (IsThroughLich && _everyScript.Contains(NameIn(text))));
+
+    /// <summary>Starts a script, or stops it if it is running.</summary>
+    public async Task ToggleScriptAsync(string text)
+    {
+        if (text.StartsWith('.'))
+        {
+            if (IsScriptRunning(text))
+            {
+                StopTypedScript();
+            }
+            else
+            {
+                StartTypedScript(text[1..]);
+            }
+
+            return;
+        }
+
+        if (!IsThroughLich)
+        {
+            AppendLines(FeedLines, WarningBrush, $"{NameIn(text)} is a Lich script. Sign in through Lich to use it.");
+            return;
+        }
+
+        await SendRawCommandAsync(LichScripts.ToggleCommand(NameIn(text), text[NameIn(text).Length..].Trim()), appendLocalEcho: false);
     }
 
     private static List<RunningScript>? ReadScriptNames(string text)
