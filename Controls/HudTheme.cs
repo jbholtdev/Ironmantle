@@ -180,13 +180,24 @@ public static class HudTheme
     /// <summary>The three lines that open a panel's options, the same in every panel.</summary>
     public static Button MenuButton(string name, Action click)
     {
-        var button = FlatButton(string.Empty, click, "hud-fold");
-        button.Content = new Avalonia.Controls.Shapes.Path { Data = MenuLines, Stroke = Parchment, StrokeThickness = 1.6, Width = 12, Height = 10 };
+        var button = IconButton(MenuLines, name, name, click);
         button.Classes.Add("hud-menu");
-        ToolTip.SetTip(button, name);
+        return button;
+    }
+
+    /// <summary>A window with an arrow out of it.</summary>
+    public static Button LetGoButton(string name, string tip, Action click) => IconButton(OutOfBox, name, tip, click);
+
+    private static Button IconButton(Geometry lines, string name, string tip, Action click)
+    {
+        var button = FlatButton(string.Empty, click, "hud-fold");
+        button.Content = new Avalonia.Controls.Shapes.Path { Data = lines, Stroke = Parchment, StrokeThickness = 1.6, Width = 12, Height = 11 };
+        ToolTip.SetTip(button, tip);
         Avalonia.Automation.AutomationProperties.SetName(button, name);
         return button;
     }
+
+    private static readonly Geometry OutOfBox = Geometry.Parse("M5,2 H1 V10 H9 V6 M5,6 L11,0.8 M7,0.8 H11 V4.8");
 
     private static readonly Geometry MenuLines = Geometry.Parse("M0,1 H12 M0,5 H12 M0,9 H12");
 

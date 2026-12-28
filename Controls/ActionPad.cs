@@ -184,7 +184,7 @@ public sealed class ActionPad : Panel
             button.Padding = default;
             button.Content = frame;
             _scripts.Add((frame, slot.Command));
-            ToolTip.SetTip(button, $"{slot.Command}\nStarts the script, or stops it if it is running{(slot.HasKey ? $"\n{slot.KeyText}" : string.Empty)}\nRight-click to edit");
+            ToolTip.SetTip(button, $"{(slot.Name.Length > 0 ? $"{slot.Name}\n" : string.Empty)}{slot.Command}\nStarts the script, or stops it if it is running{(slot.HasKey ? $"\n{slot.KeyText}" : string.Empty)}\nRight-click to edit");
             return;
         }
 
@@ -215,8 +215,7 @@ public sealed class ActionPad : Panel
             Spacing = 4,
             Children =
             {
-                new TextBlock { Text = "Name", Classes = { "field-label" } }, name,
-                new TextBlock { Text = "Sent command", Classes = { "field-label" }, Margin = new Thickness(0, 6, 0, 0) }, command,
+                new TextBlock { Text = "Sent command", Classes = { "field-label" } }, command,
                 new TextBlock { Text = @"For several commands, put \r between them: stand\rhide", FontSize = 13, Foreground = HudTheme.Muted, TextWrapping = TextWrapping.Wrap }
             }
         };
@@ -234,6 +233,7 @@ public sealed class ActionPad : Panel
         {
             isScript = scripted;
             (sends.IsVisible, toggles.IsVisible) = (!scripted, scripted);
+            name.Watermark = scripted ? "Same as the script" : "Search";
             asCommand.Classes.Set("on", !scripted);
             asScript.Classes.Set("on", scripted);
         }
@@ -250,6 +250,8 @@ public sealed class ActionPad : Panel
         form.Children.AddRange(
         [
             new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, Margin = new Thickness(0, 0, 0, 6), Children = { asCommand, asScript } },
+            new TextBlock { Text = "Name", Classes = { "field-label" } }, name,
+            new Border { Height = 2 },
             sends, toggles,
             new TextBlock { Text = "Key", Classes = { "field-label" }, Margin = new Thickness(0, 6, 0, 0) }, keyRow, note,
             actions,
@@ -295,7 +297,7 @@ public sealed class ActionPad : Panel
         void Commit(bool clearing)
         {
             slot.IsScript = isScript && !clearing;
-            slot.Name = clearing || isScript ? string.Empty : (name.Text ?? string.Empty).Trim();
+            slot.Name = clearing ? string.Empty : (name.Text ?? string.Empty).Trim();
             slot.Command = clearing ? string.Empty : isScript ? MainWindowViewModel.ScriptNamed(script.Text ?? string.Empty) : (command.Text ?? string.Empty).Trim();
             flyout.Hide();
             _vm.SetButtonKey(slot, slot.Command.Length == 0 ? Key.None : key, modifiers);

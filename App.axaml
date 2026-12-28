@@ -318,6 +318,29 @@
             <Setter Property="Foreground" Value="#FFFFFF" />
         </Style>
 
+        <Style Selector="Button.to-end">
+            <Setter Property="Width" Value="36" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="Background" Value="#2A313A" />
+            <Setter Property="BorderBrush" Value="#C9A24B" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="Opacity" Value="0.5" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.to-end:pointerover">
+            <Setter Property="Opacity" Value="0.9" />
+        </Style>
+        <Style Selector="Button.to-end:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#3D3524" />
+        </Style>
+
         <Style Selector="Button.hud-action">
             <Setter Property="Background" Value="{StaticResource PlateBrush}" />
             <Setter Property="BorderBrush" Value="#54482D" />

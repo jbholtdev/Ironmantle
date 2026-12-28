@@ -40,6 +40,7 @@ public sealed class StoryView : UserControl
     private readonly TextBlock? _empty;
     private readonly GameFont _font;
     private readonly DispatcherTimer _drag;
+    private readonly Button _toEnd;
     private bool _pinned = true;
     private Point _dragAt;
 
@@ -79,6 +80,20 @@ public sealed class StoryView : UserControl
         }
 
         root.Children.Add(_scroll);
+
+        // Back to the newest line, an eighth of the way down while you are scrolled up.
+        _toEnd = HudTheme.FlatButton(string.Empty, () => ToEnd(top: false), "to-end");
+        _toEnd.Content = new Avalonia.Controls.Shapes.Path { Data = Geometry.Parse("M7,0 V13 M1,7 L7,13 L13,7"), Stroke = HudTheme.White, StrokeThickness = 2, Width = 14, Height = 14 };
+        _toEnd.IsVisible = false;
+        ToolTip.SetTip(_toEnd, "Go to the newest line");
+        Avalonia.Automation.AutomationProperties.SetName(_toEnd, "Go to the newest line");
+        _toEnd.PointerWheelChanged += (_, e) =>
+        {
+            LineBy(-Math.Sign(e.Delta.Y) * 3);
+            e.Handled = true;
+        };
+        root.SizeChanged += (_, e) => _toEnd.Margin = new Thickness(0, Math.Round(e.NewSize.Height / 8), 0, 0);
+        root.Children.Add(_toEnd);
         Content = root;
         Rebuild();
         lines.CollectionChanged += OnLinesChanged;
@@ -125,11 +140,13 @@ public sealed class StoryView : UserControl
 
             _pinned = false;
             _drag.Start();
+            ShowToEnd();
             return;
         }
 
         _drag.Stop();
         _pinned = AtEnd;
+        ShowToEnd();
     }
 
     private void FollowDrag()
@@ -147,6 +164,9 @@ public sealed class StoryView : UserControl
     }
 
     private bool AtEnd => _scroll.Offset.Y + _scroll.Viewport.Height >= _scroll.Extent.Height - 4;
+
+    // Not while text is being selected: it would be in the way.
+    private void ShowToEnd() => _toEnd.IsVisible = !_pinned && !AtEnd && !_drag.IsEnabled;
 
     private void Rebuild()
     {
@@ -198,6 +218,7 @@ public sealed class StoryView : UserControl
                 _scroll.ScrollToEnd();
             }
 
+            ShowToEnd();
             return;
         }
 
@@ -205,6 +226,8 @@ public sealed class StoryView : UserControl
         {
             _pinned = AtEnd;
         }
+
+        ShowToEnd();
     }
 }
 
