@@ -1,11 +1,7 @@
-New here? Download Ironmantle-1.2.2.msi and run it. That's the only file you need. Then click "Get artwork" on the login screen to download the Battlefield art (about 1.6 GB, one time). Windows may warn about an unknown publisher: click "More info", then "Run anyway".
+New here? Download Ironmantle-1.2.3.msi and run it. That's the only file you need. Then click "Get artwork" on the login screen to download the Battlefield art (about 1.7 GB, one time). Windows may warn about an unknown publisher: click "More info", then "Run anyway".
 
 ## New
 
-- **New spell, flare and ability effects.** Every spell, weapon flare and combat ability on the Battlefield has new painted artwork. If you already have the artwork, Ironmantle offers you the new pictures.
-- **A color for directions.** "Obvious paths" and "Obvious exits" used to share a color with speech. They now have their own, light blue to start with. Change it in Game menu > Game settings > Story colors. Your highlights still go on top.
-- **Several commands on one button.** Put \r between them, as in key bindings: `stand\rhide`. This works on action buttons, their keys, and the commands you set on the hand icons.
-
-## Fixed
-
-- Lich scripts that read your group from Ironmantle no longer lose everybody when one character is in a private place, such as a major sanctuary. If you use libironmantle.lic, there's a new version (0.4) below.
+- **One menu for panel options.** The Group, Battlefield, Room, Map, Running scripts and Lich script panels now keep their options behind one ☰ button at the top right of the panel. Group Assist, Hide dead, Hide friendlies, My look, Find and Favorites are all in there. Panels in their own window have the menu too.
+- **Show me in group.** Puts your own character at the top of the Group panel. Turn it on in the Group panel's ☰ menu. Each character has their own setting.
+- **Script Control buttons.** When you edit an action button, pick Script Control and type the name of a Lich script. Click the button to start the script, and click it again to stop it. The button has a green border while the script is running. You need to be logged in through Lich.
