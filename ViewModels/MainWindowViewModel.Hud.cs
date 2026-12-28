@@ -253,6 +253,7 @@ public sealed partial class MainWindowViewModel
     private void OnChunkReceived(string chunk)
     {
         WriteGameChunkLog(chunk);
+        LogRaw(chunk);
         Dispatcher.UIThread.Post(() => ReceiveText(chunk));
     }
 

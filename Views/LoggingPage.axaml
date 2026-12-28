@@ -29,6 +29,8 @@
                         <TextBlock Text="Save as" Foreground="#F6E3B4" FontWeight="SemiBold" />
                         <CheckBox Content="Plain text (.txt)" IsChecked="{Binding LogAsText}" />
                         <CheckBox Content="Web page in full color (.html), with your colors and highlights" IsChecked="{Binding LogAsPage}" />
+                        <CheckBox Content="Raw game XML (.xml), for other programs" IsChecked="{Binding LogAsXml}" />
+                        <TextBlock Text="The XML has everything the game sends, whatever you tick below. It includes whispers, so look before you share it. The files can get large." Foreground="#A4A9B0" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
 
