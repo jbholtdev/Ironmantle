@@ -188,6 +188,19 @@ public static class HudTheme
     /// <summary>A window with an arrow out of it.</summary>
     public static Button LetGoButton(string name, string tip, Action click) => IconButton(OutOfBox, name, tip, click);
 
+    /// <summary>Moves a crowded row of tabs along.</summary>
+    public static Button TabArrow(bool left, string name, Action click)
+    {
+        var button = IconButton(left ? LeftMark : RightMark, name, name, click);
+        ((Control)button.Content!).Width = 7;
+        button.Classes.Add("hud-tabs");
+        return button;
+    }
+
+    private static readonly Geometry LeftMark = Geometry.Parse("M6,1 L1,5.5 L6,10");
+
+    private static readonly Geometry RightMark = Geometry.Parse("M1,1 L6,5.5 L1,10");
+
     private static Button IconButton(Geometry lines, string name, string tip, Action click)
     {
         var button = FlatButton(string.Empty, click, "hud-fold");

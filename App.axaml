@@ -206,6 +206,9 @@
         </Style>
 
         <!-- Buttons -->
+        <Style Selector="Button, ToggleButton">
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
         <Style Selector="Button.iron, Button.iron-primary, Button.iron-danger, Button.login-primary, Button.login-secondary, Button.login-danger, Button.modal-close-button, ToggleButton.window-chip">
             <Setter Property="Background" Value="{StaticResource PlateBrush}" />
             <Setter Property="BorderBrush" Value="#54482D" />
@@ -312,6 +315,13 @@
             <Setter Property="Height" Value="21" />
             <Setter Property="HorizontalContentAlignment" Value="Center" />
             <Setter Property="Foreground" Value="#A4A9B0" />
+        </Style>
+        <Style Selector="Button.hud-tabs">
+            <Setter Property="Width" Value="16" />
+        </Style>
+        <Style Selector="Button.hud-tabs:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Opacity" Value="0.35" />
         </Style>
         <Style Selector="Button.hud-flat:pointerover /template/ ContentPresenter, Button.hud-fold:pointerover /template/ ContentPresenter, Button.hud-plate:pointerover /template/ ContentPresenter, Button.hud-choice:pointerover /template/ ContentPresenter">
             <Setter Property="Background" Value="#3D3524" />
