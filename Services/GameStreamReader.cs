@@ -846,7 +846,7 @@ public sealed partial class GameStreamReader(GameState state)
     private void OpenDialog(Dictionary<string, string> attrs)
     {
         var id = attrs.GetValueOrDefault("id", string.Empty);
-        if (IgnoredDialogs.Contains(id) || KnownDialogs.Contains(id) || attrs.GetValueOrDefault("location") is "quickBar" or "statBar")
+        if (IgnoredDialogs.Contains(id) || KnownDialogs.Contains(id) || attrs.GetValueOrDefault("location") is "statBar")
         {
             return;
         }

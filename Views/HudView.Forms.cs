@@ -17,6 +17,9 @@ public sealed partial class HudView
     // No background, so clicks beside a form reach the game.
     private readonly Canvas _forms = new() { ZIndex = 70 };
 
+    // Lines that scripts put in the title bar. There is room for one: the newest.
+    private readonly Panel _bars = new();
+
     /// <summary>Whether a control belongs to an open form, whose keys are its own.</summary>
     public bool IsInForm(Visual control) => _forms.IsVisualAncestorOf(control);
 
@@ -33,6 +36,32 @@ public sealed partial class HudView
         };
         _vm.FormShown += ShowForm;
         _vm.FormClosed += CloseForm;
+        _vm.BarShown += ShowBar;
+        _vm.BarClosed += bar =>
+        {
+            _bars.Children.Remove(bar);
+            PlaceBars();
+        };
+    }
+
+    private void ShowBar(QuickBar bar)
+    {
+        if (!_bars.Children.Contains(bar))
+        {
+            _bars.Children.Add(bar);
+            PlaceBars();
+        }
+    }
+
+    // The room name shares its space only while there is something to show.
+    private void PlaceBars()
+    {
+        for (var i = 0; i < _bars.Children.Count; i++)
+        {
+            _bars.Children[i].IsVisible = i == _bars.Children.Count - 1;
+        }
+
+        ((Grid)_bars.Parent!).ColumnDefinitions[GetColumn(_bars)].Width = new GridLength(_bars.Children.Count > 0 ? 1.8 : 0, GridUnitType.Star);
     }
 
     private bool CloseTopForm()

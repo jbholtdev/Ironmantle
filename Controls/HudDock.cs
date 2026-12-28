@@ -45,7 +45,7 @@ public sealed class HudPanel(string id, string title, string shelf, string about
     /// <summary>Built once and moved around the docks from then on.</summary>
     public Control Content => _content ??= build();
 
-    /// <summary>Things to read at the right of the tab strip, such as counts. Options go in the menu.</summary>
+    /// <summary>Things to read at the right of the tab strip, such as counts, or a single action. Options go in the menu.</summary>
     public Func<Control>? HeaderTools { get; init; }
 
     /// <summary>

@@ -39,6 +39,8 @@ public sealed partial class HudView : Grid, ILinkClicks
     private readonly TextBlock _roomNumber = new() { FontSize = 14, Foreground = HudTheme.Dim, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
     private LichMaps? _maps;
     private readonly Button _panelsButton;
+    private readonly DockButton _leftDock;
+    private readonly DockButton _rightDock;
     private Paperdoll? _doll;
     private EffectList? _effects;
 
@@ -63,7 +65,9 @@ public sealed partial class HudView : Grid, ILinkClicks
             VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis
         };
-        _panelsButton = HudTheme.FlatButton(string.Empty, TogglePicker, "hud-plate");
+        _panelsButton = HudTheme.FlatButton("Panels", TogglePicker, "hud-plate");
+        _leftDock = new DockButton(true, () => _dock!.ToggleSide(true));
+        _rightDock = new DockButton(false, () => _dock!.ToggleSide(false));
         _dock = new HudDock(_panels, vm.Hud.Layout, BuildFooter(), OnLayoutChanged) { WindowMoved = vm.QueueHudSave };
         Grid.SetRow(_dock, 1);
         Children.Add(BuildHeader());
@@ -406,15 +410,13 @@ public sealed partial class HudView : Grid, ILinkClicks
             FlyoutBase.ShowAttachedFlyout(lich);
         }, "hud-flat");
         lich.Bind(IsVisibleProperty, new Binding(nameof(MainWindowViewModel.IsThroughLich)) { Source = _vm });
-        var left = HudTheme.FlatButton("Left dock", () => _dock.ToggleSide(true));
-        var right = HudTheme.FlatButton("Right dock", () => _dock.ToggleSide(false));
 
-        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,Auto") };
+        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*,0*,Auto,Auto,Auto,Auto,Auto,Auto") };
         var room = new DockPanel { HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(12, 0) };
         DockPanel.SetDock(_roomNumber, Avalonia.Controls.Dock.Right);
         room.Children.Add(_roomNumber);
         room.Children.Add(_roomTitle);
-        Control[] cells = [crest, name, room, BuildUpdateButton(), _panelsButton, left, right, lich, menu];
+        Control[] cells = [crest, name, room, _bars, BuildUpdateButton(), _panelsButton, _leftDock.Button, _rightDock.Button, lich, menu];
         for (var i = 0; i < cells.Length; i++)
         {
             Grid.SetColumn(cells[i], i);
@@ -686,8 +688,8 @@ public sealed partial class HudView : Grid, ILinkClicks
 
     private void OnLayoutChanged()
     {
-        _panelsButton.Content = $"Panels {_panels.Keys.Count(_dock.IsOpen)} of {_panels.Count}";
-
+        _leftDock.Show(!_dock.Layout.HideLeft);
+        _rightDock.Show(!_dock.Layout.HideRight);
         CloseLichWindows();
 
         // The vitals row steps aside when the Vitals panel is showing the same bars.
