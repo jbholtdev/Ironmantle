@@ -100,6 +100,8 @@ public class ButtonBarTests
 
         Assert.True(button.IsScript);
         Assert.Equal("bigshot", button.Label);
+        button.Name = "Hunt";
+        Assert.Equal("Hunt", button.Label);
     }
 
     /// <summary>Saves once to learn where the file goes.</summary>
