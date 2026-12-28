@@ -1,7 +1,11 @@
-New here? Download Ironmantle-1.2.3.msi and run it. That's the only file you need. Then click "Get artwork" on the login screen to download the Battlefield art (about 1.7 GB, one time). Windows may warn about an unknown publisher: click "More info", then "Run anyway".
+New here? Download Ironmantle-1.2.4.msi and run it. That's the only file you need. Then click "Get artwork" on the login screen to download the Battlefield art (about 1.7 GB, one time). Windows may warn about an unknown publisher: click "More info", then "Run anyway".
 
 ## New
 
-- **One menu for panel options.** The Group, Battlefield, Room, Map, Running scripts and Lich script panels now keep their options behind one ☰ button at the top right of the panel. Group Assist, Hide dead, Hide friendlies, My look, Find and Favorites are all in there. Panels in their own window have the menu too.
-- **Show me in group.** Puts your own character at the top of the Group panel. Turn it on in the Group panel's ☰ menu. Each character has their own setting.
-- **Script Control buttons.** When you edit an action button, pick Script Control and type the name of a Lich script. Click the button to start the script, and click it again to stop it. The button has a green border while the script is running. You need to be logged in through Lich.
+- **Back to the newest line.** When you scroll up in Story, Thoughts or any other text window, a round button with a down arrow appears near the top. Click it to jump back to the end.
+- **Script Control buttons can have their own name.** Leave the name empty to show the name of the script.
+- **Icons for the docks and Let go.** The left and right dock buttons are now small icons, filled in on that side while the dock is open. Let go on a Lich script window is one click on an icon.
+
+## Fixed
+
+- **foreach and other scripts with a quick bar.** Their progress, stop and pause now show in the title bar instead of a stray panel. Click the × to hide the bar; the script keeps running.
