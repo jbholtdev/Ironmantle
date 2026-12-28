@@ -9,7 +9,7 @@ using Avalonia.Media;
 
 namespace Ironmantle.Controls;
 
-/// <summary>Dark iron and brass: the colours, fonts and drawing helpers every HUD control shares.</summary>
+/// <summary>The colours, fonts and drawing helpers every HUD control shares.</summary>
 public static class HudTheme
 {
     // Declared first: the brushes below are created through these.
@@ -57,8 +57,14 @@ public static class HudTheme
         GradientStops = { new GradientStop(Color.Parse("#93A9AB"), 0), new GradientStop(Color.Parse("#4A5D63"), 1) }
     }.ToImmutable();
 
+    /// <summary>A colour that belongs to the theme follows it. See <see cref="Services.Themes"/> for which do.</summary>
     public static IBrush Solid(string color)
     {
+        if (Services.Themes.Find(color) is { } themed)
+        {
+            return themed;
+        }
+
         if (!Brushed.TryGetValue(color, out var brush))
         {
             Brushed[color] = brush = new SolidColorBrush(Color.Parse(color)).ToImmutable();
@@ -67,9 +73,9 @@ public static class HudTheme
         return brush;
     }
 
-    public static IBrush Down(string from, string to) => Gradient(from, to, new RelativePoint(0, 1, RelativeUnit.Relative));
+    public static IBrush Down(string from, string to) => Services.Themes.Find(from, to, across: false) ?? Gradient(from, to, new RelativePoint(0, 1, RelativeUnit.Relative));
 
-    public static IBrush Across(string from, string to) => Gradient(from, to, new RelativePoint(1, 0, RelativeUnit.Relative));
+    public static IBrush Across(string from, string to) => Services.Themes.Find(from, to, across: true) ?? Gradient(from, to, new RelativePoint(1, 0, RelativeUnit.Relative));
 
     private static IBrush Gradient(string from, string to, RelativePoint end) => new LinearGradientBrush
     {

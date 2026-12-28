@@ -29,8 +29,8 @@ namespace Ironmantle.ViewModels;
 public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
 {
     private const int MaxFeedLines = 1500;
-    private static readonly IBrush PanelTextBrush = Brush.Parse("#D9DFE7");
-    private static readonly IBrush DimTextBrush = Brush.Parse("#95A0AF");
+    private static readonly IBrush PanelTextBrush = Themes.Find("#D9DFE7")!;
+    private static readonly IBrush DimTextBrush = Themes.Find("#95A0AF")!;
     private static readonly IBrush LinkBrush = Brush.Parse("#7DB4FF");
     private static readonly IBrush WarningBrush = Brush.Parse("#F2CF5B");
     private static readonly IBrush PositiveBrush = Brush.Parse("#7FD694");

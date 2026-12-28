@@ -20,6 +20,7 @@ If you save your password, it's encrypted and stays on your computer. When there
 ## Features
 
 - **Customizable layout.** Drag panels around, tab them together, pop them out, or dock them on either side. Every character has their own layout.
+- **Themes.** Pick one of seven looks, or make your own and share it as a file. Your highlights and story colors don't change.
 - **Battlefield.** See the fight as it happens: your group, the creatures, damage, and who is stunned, webbed, prone or dead.
 - **Injuries, buffs, debuffs and cooldowns.** All on screen, all the time. Click a wound to `CURE` it.
 - **Group panel.** Health, mana, wounds, roundtime and location for every character you're running, and who else is in your group.
@@ -28,7 +29,7 @@ If you save your password, it's encrypted and stays on your computer. When there
 - **Two action bars.** Fill them with your own commands and give each button a key. Show them as rows or as squares from left to right, up to 20 buttons each.
 - **Highlights, macros and aliases.** Set them for all characters or just one. Highlights can play sounds.
 - **Map.** Double-click a room to go there (uses Lich's `go2`). Save your favorite maps and rooms.
-- **Logs.** Save your story to a folder you pick.
+- **Logs.** Save your story to a folder you pick, as text, as a web page in color, or as the raw XML the game sends.
 - **Automatic backups.** Keep dated copies of your Ironmantle settings and your Lich folder.
 - **Import and export.** Back up your settings or move them to another computer, all of them or just the parts you want.
 

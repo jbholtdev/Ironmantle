@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hud="using:Ironmantle.Controls"
              xmlns:vm="using:Ironmantle.ViewModels"
              xmlns:views="using:Ironmantle.Views"
              x:Class="Ironmantle.Views.ProfileView"
@@ -15,18 +16,18 @@
                                    FontWeight="SemiBold"
                                    Foreground="#FFFFFF" />
                         <TextBlock Text="{Binding BindingSet}"
-                                   Foreground="#95A0AF"
+                                   Foreground="{hud:Themed #95A0AF}"
                                    FontSize="12" />
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
                         <TextBlock Text="{Binding ActionText}"
                                    Classes="mono"
-                                   Foreground="#D9DFE7"
+                                   Foreground="{hud:Themed #D9DFE7}"
                                    TextWrapping="Wrap" />
                         <TextBlock Text="{Binding Note}"
                                    IsVisible="{Binding HasNote}"
-                                   Foreground="#D3AB58"
+                                   Foreground="{hud:Themed #D3AB58}"
                                    FontSize="12"
                                    TextWrapping="Wrap" />
                     </StackPanel>
@@ -36,7 +37,7 @@
                             VerticalAlignment="Center"
                             IsVisible="{Binding IsBuiltIn}">
                         <TextBlock Text="Built-in"
-                                   Foreground="#F6E3B4"
+                                   Foreground="{hud:Themed #F6E3B4}"
                                    FontWeight="SemiBold" />
                     </Border>
                 </Grid>
@@ -45,7 +46,7 @@
     </UserControl.DataTemplates>
 
     <Grid>
-        <Border Background="#E6080A0D" />
+        <Border Background="{hud:Themed #E6080A0D}" />
 
         <!-- Stretched up to its largest size, so it never follows what is on the page. -->
         <Border Classes="login-surface"
@@ -90,6 +91,10 @@
                                           IsChecked="{Binding IsGameSectionVisible}"
                                           Command="{Binding OpenProfileGameCommand}" />
                             <ToggleButton Classes="window-chip"
+                                          Content="Themes"
+                                          IsChecked="{Binding IsThemesSectionVisible}"
+                                          Command="{Binding OpenProfileThemesCommand}" />
+                            <ToggleButton Classes="window-chip"
                                           Content="Logging"
                                           IsChecked="{Binding IsLoggingSectionVisible}"
                                           Command="{Binding OpenProfileLoggingCommand}" />
@@ -111,27 +116,27 @@
                                 IsVisible="{Binding IsKeyBindingsSectionVisible}"
                                 VerticalAlignment="Top"
                                 Classes="profile-card"
-                                Background="#0D1116">
+                                Background="{hud:Themed #0D1116}">
                             <StackPanel Spacing="8">
                                 <TextBlock Text="Keybinding syntax"
-                                           Foreground="#F6E3B4"
+                                           Foreground="{hud:Themed #F6E3B4}"
                                            FontWeight="SemiBold" />
                                 <TextBlock Text="\x clears the command line."
                                            TextWrapping="Wrap"
                                            Classes="mono"
-                                           Foreground="#D9DFE7" />
+                                           Foreground="{hud:Themed #D9DFE7}" />
                                 <TextBlock Text="@ leaves the cursor at that position."
                                            TextWrapping="Wrap"
                                            Classes="mono"
-                                           Foreground="#D9DFE7" />
+                                           Foreground="{hud:Themed #D9DFE7}" />
                                 <TextBlock Text="\r sends whatever comes before it."
                                            TextWrapping="Wrap"
                                            Classes="mono"
-                                           Foreground="#D9DFE7" />
+                                           Foreground="{hud:Themed #D9DFE7}" />
                                 <TextBlock Text="[command] expands to \xcommand\r."
                                            TextWrapping="Wrap"
                                            Classes="mono"
-                                           Foreground="#D9DFE7" />
+                                           Foreground="{hud:Themed #D9DFE7}" />
                             </StackPanel>
                         </Border>
 
@@ -153,7 +158,7 @@
                                 <TextBlock Text="Key Bindings"
                                            Classes="title" />
                                 <TextBlock Text="Global keys work for every character. A character's own key beats a Global one."
-                                           Foreground="#A4A9B0"
+                                           Foreground="{hud:Themed #A4A9B0}"
                                            TextWrapping="Wrap" />
                             </StackPanel>
 
@@ -191,7 +196,7 @@
                                         Content="{Binding OtherKeyBindingSet, StringFormat='Copy to {0}'}"
                                         Command="{Binding CopyKeyBindingsCommand}"
                                         CommandParameter="{Binding #KeyList.SelectedItems}" />
-                                <TextBlock Text="{Binding KeyBindingNote}" Foreground="#F6E3B4" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding KeyBindingNote}" Foreground="{hud:Themed #F6E3B4}" TextWrapping="Wrap" VerticalAlignment="Center" />
                             </WrapPanel>
 
                             <Grid Grid.Row="3" RowDefinitions="Auto,*" RowSpacing="10">
@@ -215,22 +220,24 @@
                                          SelectedItem="{Binding SelectedHotkeyBinding, Mode=TwoWay}" />
                             </Grid>
 
-                            <Border Grid.Row="4" Classes="profile-card" Background="#0D1116">
+                            <Border Grid.Row="4" Classes="profile-card" Background="{hud:Themed #0D1116}">
                                 <StackPanel Spacing="8">
                                     <TextBlock Text="Macro example"
-                                               Foreground="#F6E3B4"
+                                               Foreground="{hud:Themed #F6E3B4}"
                                                FontWeight="SemiBold" />
                                     <TextBlock Text="\xstow right\rget @\rstow right"
                                                Classes="mono"
                                                Foreground="#FFFFFF" />
                                     <TextBlock Text="Sends stow right, waits for you to finish the get, then sends stow right again."
-                                               Foreground="#A4A9B0"
+                                               Foreground="{hud:Themed #A4A9B0}"
                                                TextWrapping="Wrap" />
                                 </StackPanel>
                             </Border>
                         </Grid>
 
                         <views:GameSettingsPage IsVisible="{Binding IsGameSectionVisible}" />
+
+                        <views:ThemesPage IsVisible="{Binding IsThemesSectionVisible}" />
 
                         <views:LoggingPage IsVisible="{Binding IsLoggingSectionVisible}" />
 
@@ -245,19 +252,19 @@
                                 <TextBlock Text="Advanced"
                                            Classes="title" />
                                 <TextBlock Text="Shared by all your characters."
-                                           Foreground="#A4A9B0"
+                                           Foreground="{hud:Themed #A4A9B0}"
                                            TextWrapping="Wrap" />
                             </StackPanel>
 
                             <Border Grid.Row="1" Classes="profile-card">
                                 <StackPanel Spacing="8">
                                     <TextBlock Text="Game text"
-                                               Foreground="#F6E3B4"
+                                               Foreground="{hud:Themed #F6E3B4}"
                                                FontWeight="SemiBold" />
                                     <CheckBox Content="Clickable links"
                                               IsChecked="{Binding ClickableLinks}" />
                                     <TextBlock Text="Click things, exits, commands and web addresses in the game text."
-                                               Foreground="#D9DFE7"
+                                               Foreground="{hud:Themed #D9DFE7}"
                                                TextWrapping="Wrap" />
                                     <TextBlock Text="{Binding AdvancedNote}"
                                                Foreground="#F2CF5B"
@@ -269,10 +276,10 @@
                             <Border Grid.Row="2" Classes="profile-card">
                                 <StackPanel Spacing="8">
                                     <TextBlock Text="Export and import"
-                                               Foreground="#F6E3B4"
+                                               Foreground="{hud:Themed #F6E3B4}"
                                                FontWeight="SemiBold" />
                                     <TextBlock Text="Save your settings to one file, as a backup or for another computer. You pick what goes in and what comes back."
-                                               Foreground="#D9DFE7"
+                                               Foreground="{hud:Themed #D9DFE7}"
                                                TextWrapping="Wrap" />
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <Button Classes="login-primary" Content="Export all..." Click="ExportButton_OnClick" />
@@ -296,7 +303,7 @@
                                         <TextBlock Text="Add Key Binding"
                                                    Classes="title" />
                                         <TextBlock Text="Press the keys, then enter what they should send."
-                                                   Foreground="#A4A9B0"
+                                                   Foreground="{hud:Themed #A4A9B0}"
                                                    TextWrapping="Wrap" />
                                     </StackPanel>
 
@@ -307,8 +314,8 @@
                                                     Classes="profile-card"
                                                     Focusable="True"
                                                     KeyDown="KeyBindingCaptureBox_OnKeyDown"
-                                                    Background="#090C10"
-                                                    BorderBrush="#D3AB58">
+                                                    Background="{hud:Themed #090C10}"
+                                                    BorderBrush="{hud:Themed #D3AB58}">
                                                 <TextBlock Text="{Binding PendingKeyGestureDisplay}"
                                                            Classes="mono"
                                                            Foreground="#FFFFFF" />
@@ -319,7 +326,7 @@
                                                 Classes="login-badge"
                                                 VerticalAlignment="Bottom">
                                             <TextBlock Text="{Binding SelectedKeyBindingSet}"
-                                                       Foreground="#D9DFE7"
+                                                       Foreground="{hud:Themed #D9DFE7}"
                                                        FontWeight="SemiBold" />
                                         </Border>
                                     </Grid>
@@ -344,7 +351,7 @@
                                                 Command="{Binding CancelPendingKeyBindingCommand}" />
                                         <TextBlock Grid.Column="2"
                                                    Text="Use \x to clear, @ to leave the cursor, \r to send, and [command] as shorthand for \xcommand\r."
-                                                   Foreground="#A4A9B0"
+                                                   Foreground="{hud:Themed #A4A9B0}"
                                                    TextWrapping="Wrap"
                                                    VerticalAlignment="Center" />
                                     </Grid>

@@ -109,6 +109,7 @@ public sealed partial class MainWindowViewModel
         ProfileSection.KeyBindings => "Key Bindings",
         ProfileSection.Aliases => "Aliases",
         ProfileSection.Game => "Game settings",
+        ProfileSection.Themes => "Themes",
         ProfileSection.Logging => "Logging",
         ProfileSection.Backups => "Backups",
         ProfileSection.Flags => "Flags",
@@ -208,6 +209,10 @@ public sealed partial class MainWindowViewModel
         {
             ShowGameSettings();
         }
+        else if (section == ProfileSection.Themes)
+        {
+            ShowThemes();
+        }
         else if (section == ProfileSection.Logging)
         {
             ShowLogs();
@@ -229,6 +234,7 @@ public sealed partial class MainWindowViewModel
         OnPropertyChanged(nameof(IsKeyBindingsSectionVisible));
         OnPropertyChanged(nameof(IsAliasesSectionVisible));
         OnPropertyChanged(nameof(IsGameSectionVisible));
+        OnPropertyChanged(nameof(IsThemesSectionVisible));
         OnPropertyChanged(nameof(IsLoggingSectionVisible));
         OnPropertyChanged(nameof(IsBackupsSectionVisible));
         OnPropertyChanged(nameof(IsFlagsSectionVisible));

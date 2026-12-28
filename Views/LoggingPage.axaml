@@ -1,20 +1,21 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hud="using:Ironmantle.Controls"
              xmlns:vm="using:Ironmantle.ViewModels"
              x:Class="Ironmantle.Views.LoggingPage"
              x:DataType="vm:MainWindowViewModel">
     <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
         <TextBlock Text="Logging" Classes="title" />
-        <TextBlock Grid.Row="1" Text="Shared by all your characters." Foreground="#A4A9B0" TextWrapping="Wrap" />
+        <TextBlock Grid.Row="1" Text="Shared by all your characters." Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" />
         <ScrollViewer Grid.Row="2">
             <StackPanel Spacing="10" Margin="0,0,14,0">
                 <CheckBox Content="Keep a log of the game" IsChecked="{Binding LogOn}" FontWeight="SemiBold" />
 
                 <Border Classes="profile-card">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="Folder" Foreground="#F6E3B4" FontWeight="SemiBold" />
+                        <TextBlock Text="Folder" Foreground="{hud:Themed #F6E3B4}" FontWeight="SemiBold" />
                         <SelectableTextBlock Text="{Binding LogFolder}" Foreground="#FFFFFF" TextWrapping="Wrap" />
-                        <TextBlock Text="Each character gets a folder inside, with one file per day." Foreground="#A4A9B0" TextWrapping="Wrap" />
+                        <TextBlock Text="Each character gets a folder inside, with one file per day." Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" />
                         <WrapPanel>
                             <Button Classes="login-primary" Content="Choose folder..." Click="ChooseFolder_OnClick" Margin="0,0,8,0" />
                             <Button Classes="login-secondary" Content="Open folder" Click="OpenFolder_OnClick" Margin="0,0,8,0" />
@@ -26,18 +27,18 @@
 
                 <Border Classes="profile-card">
                     <StackPanel Spacing="4">
-                        <TextBlock Text="Save as" Foreground="#F6E3B4" FontWeight="SemiBold" />
+                        <TextBlock Text="Save as" Foreground="{hud:Themed #F6E3B4}" FontWeight="SemiBold" />
                         <CheckBox Content="Plain text (.txt)" IsChecked="{Binding LogAsText}" />
                         <CheckBox Content="Web page in full color (.html), with your colors and highlights" IsChecked="{Binding LogAsPage}" />
                         <CheckBox Content="Raw game XML (.xml), for other programs" IsChecked="{Binding LogAsXml}" />
-                        <TextBlock Text="The XML has everything the game sends, whatever you tick below. It includes whispers, so look before you share it. The files can get large." Foreground="#A4A9B0" TextWrapping="Wrap" />
+                        <TextBlock Text="The XML has everything the game sends, whatever you tick below. It includes whispers, so look before you share it. The files can get large." Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
 
                 <Border Classes="profile-card">
                     <StackPanel Spacing="4">
-                        <TextBlock Text="Put in the log" Foreground="#F6E3B4" FontWeight="SemiBold" />
-                        <TextBlock Text="Everything in the Story window, plus:" Foreground="#A4A9B0" />
+                        <TextBlock Text="Put in the log" Foreground="{hud:Themed #F6E3B4}" FontWeight="SemiBold" />
+                        <TextBlock Text="Everything in the Story window, plus:" Foreground="{hud:Themed #A4A9B0}" />
                         <CheckBox Content="the time in front of every line" IsChecked="{Binding LogTimes}" />
                         <CheckBox Content="the commands you send" IsChecked="{Binding LogCommands}" />
                         <CheckBox Content="room numbers after room names" IsChecked="{Binding LogRoomNumbers}" />
@@ -48,7 +49,7 @@
 
                 <Border Classes="profile-card">
                     <StackPanel Spacing="4">
-                        <TextBlock Text="Also keep in files of their own" Foreground="#F6E3B4" FontWeight="SemiBold" />
+                        <TextBlock Text="Also keep in files of their own" Foreground="{hud:Themed #F6E3B4}" FontWeight="SemiBold" />
                         <CheckBox Content="Thoughts" IsChecked="{Binding LogThoughtsFile}" />
                         <CheckBox Content="Speech and whispers" IsChecked="{Binding LogSpeechFile}" />
                     </StackPanel>
@@ -56,14 +57,14 @@
 
                 <Border Classes="profile-card">
                     <StackPanel Spacing="4">
-                        <TextBlock Text="Troubleshooting" Foreground="#F6E3B4" FontWeight="SemiBold" />
+                        <TextBlock Text="Troubleshooting" Foreground="{hud:Themed #F6E3B4}" FontWeight="SemiBold" />
                         <CheckBox Content="Keep everything the game sends" IsChecked="{Binding LogTroubleshooting}" />
-                        <TextBlock Text="For tracking down a problem. It includes whispers, so look before you share it. At most 20 MB per window." Foreground="#A4A9B0" TextWrapping="Wrap" />
+                        <TextBlock Text="For tracking down a problem. It includes whispers, so look before you share it. At most 20 MB per window." Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" />
                         <Button Classes="login-secondary" Content="Open folder" Click="OpenTroubleshooting_OnClick" HorizontalAlignment="Left" />
                     </StackPanel>
                 </Border>
             </StackPanel>
         </ScrollViewer>
-        <TextBlock Grid.Row="3" Text="{Binding LogNote}" Foreground="#F6E3B4" TextWrapping="Wrap" MinHeight="19" />
+        <TextBlock Grid.Row="3" Text="{Binding LogNote}" Foreground="{hud:Themed #F6E3B4}" TextWrapping="Wrap" MinHeight="19" />
     </Grid>
 </UserControl>
