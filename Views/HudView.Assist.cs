@@ -11,28 +11,9 @@ using Ironmantle.Services;
 
 namespace Ironmantle.Views;
 
-/// <summary>The Assist button of the Group panel, and its settings.</summary>
+/// <summary>Group Assist's settings, opened from the Group panel's menu.</summary>
 public sealed partial class HudView
 {
-    private Control BuildGroupTools()
-    {
-        Button assist = null!;
-        assist = HudTheme.FlatButton("Assist", () => ShowAssist(assist));
-        void Show()
-        {
-            assist.Foreground = _vm.Assist.On ? HudTheme.Gold : HudTheme.Muted;
-            ToolTip.SetTip(assist, _vm.Assist.On ? "Group Assist is on: your characters pull each other up and cure each other" : "Group Assist is off");
-        }
-
-        assist.AttachedToVisualTree += (_, _) =>
-        {
-            _vm.AssistChanged += Show;
-            Show();
-        };
-        assist.DetachedFromVisualTree += (_, _) => _vm.AssistChanged -= Show;
-        return new StackPanel { Orientation = Orientation.Horizontal, Children = { assist, BuildGroupFilter() } };
-    }
-
     private void ShowAssist(Control from)
     {
         var settings = _vm.Assist;

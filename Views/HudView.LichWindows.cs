@@ -19,7 +19,7 @@ public sealed partial class HudView
             var scale = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
             var panel = new HudPanel(window.Id, window.Title, ScriptShelf, "A Lich script's window", PanelShape.Grow, () => new WindowPane(window, all))
             {
-                HeaderTools = () => LetGoButton(window),
+                Menu = _ => [LetGoItem(window)],
 
                 // The strip with the buttons is on top of it.
                 PopUpSize = new Size(window.Size.Width / scale, (window.Size.Height / scale) + 24)
@@ -37,16 +37,16 @@ public sealed partial class HudView
         all.Renamed += window => _dock.Retitle(window.Id, window.Title);
     }
 
-    private Button LetGoButton(LichWindow window)
+    private MenuItem LetGoItem(LichWindow window)
     {
-        var button = HudTheme.FlatButton("Let go", () =>
+        var item = Item("Let go", () =>
         {
             _vm.Hud.LooseWindows.Add(window.Id);
             _vm.LichWindows.LetGo(window);
             _vm.QueueHudSave();
-        }, "hud-flat");
-        ToolTip.SetTip(button, "Make this an ordinary window again. Panels, From scripts puts it back.");
-        return button;
+        });
+        ToolTip.SetTip(item, "Make this an ordinary window again. Panels, From scripts puts it back.");
+        return item;
     }
 
     private Button LooseRow(string id)

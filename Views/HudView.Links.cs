@@ -132,6 +132,16 @@ public sealed partial class HudView
         return item;
     }
 
+    /// <summary>An option that is on or off.</summary>
+    private static MenuItem Tick(string text, bool on, Action<bool> set, string? tip = null)
+    {
+        var item = Item(text, () => set(!on));
+        item.ToggleType = MenuItemToggleType.CheckBox;
+        item.IsChecked = on;
+        ToolTip.SetTip(item, tip);
+        return item;
+    }
+
     private static MenuItem Note(string text) => new() { Header = Plain(text), IsEnabled = false };
 
     /// <summary>A lone underscore would vanish and become a shortcut key.</summary>

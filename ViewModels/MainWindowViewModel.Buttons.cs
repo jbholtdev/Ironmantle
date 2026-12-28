@@ -45,7 +45,7 @@ public sealed partial class MainWindowViewModel
         modifiers = HotkeyFormatter.Normalize(modifiers);
         if (Hud.Bar.Buttons.Concat(Hud.SecondBar.Buttons).FirstOrDefault(other => other != button && other.Key == key && other.Modifiers == modifiers) is { } taken)
         {
-            return $"The button \"{(taken.Name.Length > 0 ? taken.Name : taken.Command)}\" has this key now. Saving moves it here.";
+            return $"The button \"{taken.Label}\" has this key now. Saving moves it here.";
         }
 
         return ResolveBinding(key, modifiers) is { } binding ? $"Key bindings has this key too: {binding.ActionText.Trim()}. The button goes first while its bar is open." : null;
@@ -71,13 +71,18 @@ public sealed partial class MainWindowViewModel
         }
     }
 
+    /// <summary>A click on a button, or its key.</summary>
+    public Task PressAsync(HotButton button) => button.IsScript ? ToggleScriptAsync(button.Command) : PressAsync(button.Command);
+
+    /// <summary>The bars that are open, each with the buttons it shows.</summary>
+    private IEnumerable<HotButton> OpenButtons() =>
+        new[] { (Id: FirstBar, Hud.Bar), (Id: SecondBar, Bar: Hud.SecondBar) }.Where(bar => Hud.Layout.Contains(bar.Id)).SelectMany(bar => bar.Bar.Shown);
+
     /// <summary>The button this key presses. Those of a bar that is not open do nothing.</summary>
     private HotButton? ButtonFor(Key key, KeyModifiers modifiers)
     {
         modifiers = HotkeyFormatter.Normalize(modifiers);
-        return new[] { (Id: FirstBar, Hud.Bar), (Id: SecondBar, Bar: Hud.SecondBar) }
-            .Where(bar => Hud.Layout.Contains(bar.Id))
-            .SelectMany(bar => bar.Bar.Shown)
+        return OpenButtons()
             .FirstOrDefault(button => key != Key.None && button.Key == key && button.Modifiers == modifiers && !string.IsNullOrWhiteSpace(button.Command));
     }
 }

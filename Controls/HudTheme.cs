@@ -177,6 +177,19 @@ public static class HudTheme
         return button;
     }
 
+    /// <summary>The three lines that open a panel's options, the same in every panel.</summary>
+    public static Button MenuButton(string name, Action click)
+    {
+        var button = FlatButton(string.Empty, click, "hud-fold");
+        button.Content = new Avalonia.Controls.Shapes.Path { Data = MenuLines, Stroke = Parchment, StrokeThickness = 1.6, Width = 12, Height = 10 };
+        button.Classes.Add("hud-menu");
+        ToolTip.SetTip(button, name);
+        Avalonia.Automation.AutomationProperties.SetName(button, name);
+        return button;
+    }
+
+    private static readonly Geometry MenuLines = Geometry.Parse("M0,1 H12 M0,5 H12 M0,9 H12");
+
     public static readonly Cursor Hand = new(StandardCursorType.Hand);
 }
 

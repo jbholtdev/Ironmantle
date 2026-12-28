@@ -218,7 +218,7 @@ public sealed partial class MainWindowViewModel
     {
         if (ButtonFor(binding.Key, binding.Modifiers) is { } button)
         {
-            return $"an action button uses it: {(button.Name.Length > 0 ? button.Name : button.Command)}";
+            return $"an action button uses it: {button.Label}";
         }
 
         var other = _allKeyBindings.Find(item => item.BindingSet != binding.BindingSet && item.Matches(binding.Key, binding.Modifiers));

@@ -191,6 +191,8 @@ public sealed partial class MainWindowViewModel
         _listPending = false;
         _lichRunning = [];
         _scriptFeed = null;
+        _everyScript = [];
+        _hiddenPending = false;
         ForgetLichVersions();
         _menuAsked = null;
         ShowRunning();

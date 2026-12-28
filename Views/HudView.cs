@@ -148,8 +148,8 @@ public sealed partial class HudView : Grid, ILinkClicks
 
     private void DefinePanels()
     {
-        void Add(string id, string title, string shelf, string about, PanelShape shape, Func<Control> build, Func<Control>? tools = null) =>
-            _panels[id] = new HudPanel(id, title, shelf, about, shape, build) { HeaderTools = tools };
+        void Add(string id, string title, string shelf, string about, PanelShape shape, Func<Control> build, Func<Control, IEnumerable<Control>>? menu = null, Func<Control>? tools = null) =>
+            _panels[id] = new HudPanel(id, title, shelf, about, shape, build) { Menu = menu, HeaderTools = tools };
 
         void Stream(string id, string title, string shelf, string about, string empty)
         {
@@ -173,7 +173,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         Add("chips", "State", "Character", "Posture and active conditions", PanelShape.Whole, () => new StateStrip(_game));
         Add("hands", "Hands", "Character", "What you hold and your prepared spell", PanelShape.Whole, () => new HandsList(_game, () => _vm.Hud, Press, _vm.QueueHudSave));
         Add("body", "Injuries", "Character", "Wounds and scars", PanelShape.Whole, () => _doll = new Paperdoll(_game, Send) { Female = _vm.Hud.Figure == "female" });
-        Add("effects", "Effects", "Character", "Buffs and debuffs together", PanelShape.Fit, () => Scroll(_effects = new EffectList(_game, "No active effects")), EffectCounts);
+        Add("effects", "Effects", "Character", "Buffs and debuffs together", PanelShape.Fit, () => Scroll(_effects = new EffectList(_game, "No active effects")), tools: EffectCounts);
         Add("spells", "Active spells", "Character", "Spells only", PanelShape.Fit, () => Scroll(new EffectList(_game, "No active spells", GameState.SpellGroup)));
         Add("buffs", "Buffs", "Character", "Beneficial effects only", PanelShape.Fit, () => Scroll(new EffectList(_game, "No buffs", GameState.BuffGroup)));
         Add("debuffs", "Debuffs", "Character", "Harmful effects only", PanelShape.Fit, () => Scroll(new EffectList(_game, "No debuffs", GameState.DebuffGroup)));
@@ -182,20 +182,21 @@ public sealed partial class HudView : Grid, ILinkClicks
         Stream("inventory", "Worn items", "Character", "What you are wearing", "No inventory sent yet.");
         Stream("spellbook", "Spells", "Character", "Spells you know", "No spells sent yet.");
 
-        Add("group", "Group", "Combat", "Your other characters on this PC, and the rest of your group", PanelShape.Fit, () => Scroll(GroupList()), BuildGroupTools);
-        Add("board", "Room", "Combat", "People, hazards and creatures here; click one to target it", PanelShape.Grow, () => Scroll(new RoomList(_vm, Send, (foe, click) => ShowMenu(foe.Id, foe.Name.Split(' ')[^1], foe.Name, click))), BuildSpiritsButton);
-        _panels["battle"] = new HudPanel("battle", "Battlefield", "Combat", "The fight drawn out; click a creature to target it", PanelShape.Grow, BuildBattle) { HeaderTools = BuildLookButton, TopHeight = 340 };
+        Add("group", "Group", "Combat", "Your other characters on this PC, and the rest of your group", PanelShape.Fit, () => Scroll(GroupList()), GroupOptions);
+        Add("board", "Room", "Combat", "People, hazards and creatures here; click one to target it", PanelShape.Grow, () => Scroll(new RoomList(_vm, Send, (foe, click) => ShowMenu(foe.Id, foe.Name.Split(' ')[^1], foe.Name, click))), RoomOptions);
+        _panels["battle"] = new HudPanel("battle", "Battlefield", "Combat", "The fight drawn out; click a creature to target it", PanelShape.Grow, BuildBattle) { Menu = BattleOptions, TopHeight = 340 };
         Add(MainWindowViewModel.FirstBar, "Action buttons", "Combat", "Buttons and keys you set yourself", PanelShape.Whole, () => BuildActions(MainWindowViewModel.FirstBar, hud => hud.Bar));
         _panels[MainWindowViewModel.SecondBar] = new HudPanel(MainWindowViewModel.SecondBar, "Action buttons 2", "Combat", "A second bar, under the story at first", PanelShape.Whole, () => BuildActions(MainWindowViewModel.SecondBar, hud => hud.SecondBar)) { UnderStory = true };
 
         Add("room", "Room text", "World", "Room description and exits", PanelShape.Grow, BuildRoom);
-        Add("map", "Map", "World", "The map around you; double-click a room to walk there with Lich", PanelShape.Grow, BuildMap, BuildMapTools);
+        Add("map", "Map", "World", "The map around you; double-click a room to walk there with Lich", PanelShape.Grow, BuildMap, from => MapOptions(_map!, from));
         Add("bounty", "Quests", "World", "Bounty, society task and quests, with progress", PanelShape.Fit, () => Scroll(new QuestCard(_vm, Send)));
         CountUnread("bounty", _vm.StreamLines("bounty"));
         Stream("loot", "Loot", "World", "Loot messages", "Nothing yet.");
         Add("container", "Container", "World", "Contents of your stow container", PanelShape.Grow, () => Text(_game.ContainerLines, "No container open."));
 
-        Add("running", "Running scripts", "Tools", "Scripts running now, with Restart and Kill", PanelShape.Grow, () => new RunningScriptList(_vm));
+        Add("running", "Running scripts", "Tools", "Scripts running now, with Restart and Kill", PanelShape.Grow, () => new RunningScriptList(_vm),
+            _ => [Tick("Show hidden scripts", _vm.ShowHiddenScripts, on => _vm.ShowHiddenScripts = on, "Scripts that hide themselves from Lich's own list")]);
         Add("notes", "Notes", "Tools", "Your notes for this character", PanelShape.Grow, BuildNotes);
         Add("log", "Session log", "Tools", "Connection and app messages", PanelShape.Grow, () => Text(_vm.StatusLines, "Nothing yet."));
         CountUnread("log", _vm.StatusLines);
@@ -247,7 +248,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         {
             var now = bar(_vm.Hud);
             look = (now.Squares, now.Count, now.Side);
-            host.Child = new ActionPad(_vm, now, Press);
+            host.Child = new ActionPad(_vm, now);
             // The dock gave the panel its height, so it has to be told that another may be needed.
             foreach (var above in host.GetVisualAncestors().OfType<Layoutable>())
             {
@@ -458,51 +459,27 @@ public sealed partial class HudView : Grid, ILinkClicks
         return list;
     }
 
-    /// <summary>Who the Group panel shows: everyone, your in-game group, or a group saved with !im.</summary>
-    private Control BuildGroupFilter()
+    /// <summary>You or not, then who else: everyone, your in-game group, or a group saved with !im.</summary>
+    private IEnumerable<Control> GroupOptions(Control from)
     {
-        Button button = null!;
-        button = HudTheme.FlatButton(string.Empty, () =>
+        MenuItem Show(string title, string filter, string tip)
         {
-            var flyout = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedRight };
-            void Add(string title, string filter)
-            {
-                var item = new MenuItem { Header = title, ToggleType = MenuItemToggleType.Radio, IsChecked = _vm.Hud.GroupFilter.Equals(filter, StringComparison.OrdinalIgnoreCase) };
-                item.Click += (_, _) => _vm.SetGroupFilter(filter);
-                flyout.Items.Add(item);
-            }
+            var item = Tick(title, _vm.Hud.GroupFilter.Equals(filter, StringComparison.OrdinalIgnoreCase), _ => _vm.SetGroupFilter(filter), tip);
+            item.ToggleType = MenuItemToggleType.Radio;
+            return item;
+        }
 
-            Add("Everyone", string.Empty);
-            Add("My group", MainWindowViewModel.MyGroup);
-            var saved = _vm.SavedGroupNames();
-            if (saved.Count > 0)
-            {
-                flyout.Items.Add(new Separator());
-                saved.ForEach(name => Add("@" + name, name));
-            }
+        yield return Tick("Show me in group", _vm.Hud.ShowMe, _vm.SetShowMe, "Puts this window's own character at the top of the list");
+        yield return new Separator();
+        yield return Show("Show everyone", string.Empty, "All your characters on this PC, and the rest of your group");
+        yield return Show("Show my group", MainWindowViewModel.MyGroup, "Only those in your group in the game");
+        foreach (var name in _vm.SavedGroupNames())
+        {
+            yield return Show("Show @" + name, name, "A group saved with !im group join");
+        }
 
-            flyout.ShowAt(button);
-        });
-        ToolTip.SetTip(button, "Which of your characters to show. My group is your group in the game; @ groups are the ones saved with !im group join.");
-        button.AttachedToVisualTree += (_, _) =>
-        {
-            _vm.GroupChanged += Name;
-            _vm.HudLoaded += Name;
-            Name();
-        };
-        button.DetachedFromVisualTree += (_, _) =>
-        {
-            _vm.GroupChanged -= Name;
-            _vm.HudLoaded -= Name;
-        };
-        return button;
-
-        void Name() => button.Content = "Show: " + _vm.Hud.GroupFilter switch
-        {
-            "" => "Everyone",
-            MainWindowViewModel.MyGroup => "My group",
-            var name => "@" + name
-        };
+        yield return new Separator();
+        yield return Item(_vm.Assist.On ? "Group Assist (on)..." : "Group Assist (off)...", () => ShowAssist(from));
     }
 
     private Control BuildFooter()

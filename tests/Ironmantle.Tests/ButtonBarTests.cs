@@ -1,6 +1,7 @@
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Ironmantle.Models;
+using Ironmantle.Services;
 using Ironmantle.ViewModels;
 
 namespace Ironmantle.Tests;
@@ -72,6 +73,34 @@ public class ButtonBarTests
     [InlineData("stand\r\nhide", "stand|hide")]
     [InlineData(@"\r", "")]
     public void A_button_can_send_several_commands(string text, string sent) => Assert.Equal(sent, string.Join('|', MainWindowViewModel.CommandsIn(text)));
+
+    [Theory]
+    [InlineData("bigshot", "bigshot")]
+    [InlineData(" ;bigshot quick ", "bigshot quick")]
+    [InlineData(".loot", ".loot")]
+    [InlineData(" ; ", "")]
+    public void A_script_is_named_without_the_semicolon(string typed, string name) => Assert.Equal(name, MainWindowViewModel.ScriptNamed(typed));
+
+    [Fact]
+    public void Lich_is_asked_to_toggle_a_script_with_its_name_quoted()
+    {
+        Assert.Contains(@"n='it\'s';", LichScripts.ToggleCommand("it's", string.Empty));
+        Assert.Contains("Script.start(n) :", LichScripts.ToggleCommand("bigshot", string.Empty));
+        Assert.Contains(@"Script.start(n, 'a\\b') :", LichScripts.ToggleCommand("bigshot", @"a\b"));
+    }
+
+    [AvaloniaFact]
+    public void A_script_button_comes_back()
+    {
+        var hud = HudSettings.Load("Scripter");
+        (hud.Bar.Buttons[9].Command, hud.Bar.Buttons[9].IsScript) = ("bigshot", true);
+        hud.Save("Scripter");
+
+        var button = HudSettings.Load("Scripter").Bar.Buttons[9];
+
+        Assert.True(button.IsScript);
+        Assert.Equal("bigshot", button.Label);
+    }
 
     /// <summary>Saves once to learn where the file goes.</summary>
     private static string SettingsFileOf(string character)
