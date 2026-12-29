@@ -196,6 +196,8 @@ public sealed partial class HudView : Grid, ILinkClicks
         Add("map", "Map", "World", "The map around you; double-click a room to walk there with Lich", PanelShape.Grow, BuildMap, from => MapOptions(_map!, from));
         Add("bounty", "Quests", "World", "Bounty, society task and quests, with progress", PanelShape.Fit, () => Scroll(new QuestCard(_vm, Send)));
         CountUnread("bounty", _vm.StreamLines("bounty"));
+        Add("shop", "Shop", "World", "Run your player shop: stock, prices, silver, sign and partners", PanelShape.Grow, () => Scroll(new ShopCard(_vm, ShowShopPrices)));
+        _panels["shop-prices"] = new HudPanel("shop-prices", "Shop prices", "World", "The things you picked to sell: how many, for how much and where", PanelShape.Grow, () => Scroll(new ShopCard(_vm))) { PopUpSize = new Size(480, 420) };
         Stream("loot", "Loot", "World", "Loot messages", "Nothing yet.");
         Add("container", "Container", "World", "Contents of your stow container", PanelShape.Grow, () => Text(_game.ContainerLines, "No container open."));
 
@@ -758,6 +760,19 @@ public sealed partial class HudView : Grid, ILinkClicks
         _game.RoomId.Length == 0 ? string.Empty
         : _maps is not null && long.TryParse(_game.RoomId, out var id) && _maps.LichIds.TryGetValue(id, out var lich) ? $"{lich} (u{_game.RoomId})"
         : $"(u{_game.RoomId})";
+
+    /// <summary>In a window of its own, unless you keep it in a dock.</summary>
+    private void ShowShopPrices()
+    {
+        if (_dock.IsOpen("shop-prices"))
+        {
+            _dock.Open("shop-prices");
+        }
+        else
+        {
+            _dock.PopUp("shop-prices");
+        }
+    }
 
     private void OnScriptWindow(string dialog, string title, Control content, bool bringUp)
     {

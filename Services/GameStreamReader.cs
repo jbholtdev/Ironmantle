@@ -78,6 +78,12 @@ public sealed partial class GameStreamReader(GameState state)
 
     public event Action? PromptSeen;
 
+    /// <summary>The container whose contents are being read.</summary>
+    private string _containerId = string.Empty;
+
+    /// <summary>The game calls the container you stow into "stow", and says only once which one it is.</summary>
+    private readonly Dictionary<string, string> _containerTargets = [];
+
     public event Action? RoomChanged;
 
     /// <summary>A creature's health and conditions: its id, what they were, and what they are now.</summary>
@@ -280,8 +286,16 @@ public sealed partial class GameStreamReader(GameState state)
             _lastBlank = false;
         }
 
-        LineReady?.Invoke(Stream, new FeedLineViewModel(string.Empty, FeedColors.Accent(segments), FeedColors.Text) { Mono = mono });
+        var line = new FeedLineViewModel(string.Empty, FeedColors.Accent(segments), FeedColors.Text) { Mono = mono };
+        if (Stream == "container" && ShopKeeper.ItemIn(line, _containerId) is { } item && state.Containers.TryGetValue(_containerId, out var held) && !held.Contains(item))
+        {
+            held.Add(item);
+        }
+
+        LineReady?.Invoke(Stream, line);
     }
+
+    private string ContainerId(string id) => _containerTargets.GetValueOrDefault(id, id);
 
     /// <summary>The game sends familiars and foes alike in bold. Gives friendly ones, with the "a" before them, their own colour.</summary>
     private FeedSegmentViewModel[] MarkFriends(List<FeedSegmentViewModel> line)
@@ -614,14 +628,24 @@ public sealed partial class GameStreamReader(GameState state)
 
                 return;
 
+            case "container":
+                if (!closing && Attr("target").TrimStart('#') is { Length: > 0 } target)
+                {
+                    _containerTargets[Attr("id")] = target;
+                }
+
+                return;
+
             case "clearContainer":
                 state.ContainerLines.Clear();
+                state.Containers[ContainerId(Attr("id"))] = [];
                 return;
 
             case "inv":
                 if (!closing)
                 {
                     EmitLine();
+                    _containerId = ContainerId(Attr("id"));
                     _streams.Add("container");
                 }
                 else if (_streams.Count > 0)

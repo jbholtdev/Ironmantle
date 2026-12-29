@@ -68,11 +68,11 @@ public sealed partial class MainWindowViewModel
         }
 
         _menuAsked = null;
-        asked.Show(offers
+        asked.Show(LinkCommands.WithRecall(offers
             .Select(offer => offer.Command is { Length: > 0 } command
                 ? new LinkMenuItem(offer.Text ?? command, command, int.MaxValue, [])
                 : LinkCommands.ForMenu(offer.Code, asked.ObjectId, asked.Noun, offer.Noun))
             .OfType<LinkMenuItem>()
-            .ToList());
+            .ToList(), asked.ObjectId, asked.Noun));
     }
 }
