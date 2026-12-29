@@ -28,6 +28,8 @@ public sealed class ScriptEditorWindow : Window
     private readonly TextBlock _note = new() { Foreground = HudTheme.Dim, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly TextBlock _place = new() { Foreground = HudTheme.Dim, VerticalAlignment = VerticalAlignment.Center };
     private readonly Border _question = new() { IsVisible = false, Background = HudTheme.Solid("#3A2A14"), BorderBrush = HudTheme.Brass, BorderThickness = new Thickness(0, 1), Padding = new Thickness(10, 6) };
+    private CodeAssist? _assist;
+    private string? _wrong;
     private Encoding _encoding = new UTF8Encoding(false);
     private DateTime _diskTime;
     private bool _backedUp;
@@ -55,7 +57,7 @@ public sealed class ScriptEditorWindow : Window
             SyntaxHighlighting = Highlighting(path)
         };
         _editor.Options.ConvertTabsToSpaces = true;
-        _editor.Options.IndentationSize = 2;
+        _editor.Options.IndentationSize = CSharpScripts.IsOne(path) ? 4 : 2;
         _editor.Options.AllowScrollBelowDocument = false;
         _editor.Options.EnableHyperlinks = false;
         _editor.Options.EnableEmailHyperlinks = false;
@@ -87,18 +89,39 @@ public sealed class ScriptEditorWindow : Window
         AddHandler(KeyDownEvent, OnKey, RoutingStrategies.Tunnel);
         Read();
         Opened += (_, _) => _editor.TextArea.Focus();
+        if (CSharpScripts.IsOne(path))
+        {
+            _editor.TextArea.IndentationStrategy = new AvaloniaEdit.Indentation.CSharp.CSharpIndentationStrategy(_editor.Options);
+            Opened += (_, _) => _assist = new CodeAssist(_editor, ShowWrong);
+            Closed += (_, _) => _assist?.Dispose();
+        }
     }
 
     public string FilePath { get; }
 
     public TextEditor Editor => _editor;
 
+    internal CodeAssist? Assist => _assist;
+
+    /// <summary>The first error in a C# script, in place of whatever the note said.</summary>
+    private void ShowWrong(string? problem)
+    {
+        if (problem is not null || _wrong is not null)
+        {
+            _note.Text = problem ?? FilePath;
+            _note.Foreground = problem is null ? HudTheme.Dim : HudTheme.Solid("#FF8A7A");
+            ToolTip.SetTip(_note, problem);
+        }
+
+        _wrong = problem;
+    }
+
     /// <summary>The file was written.</summary>
     public event Action? Saved;
 
     private static IHighlightingDefinition? Highlighting(string path)
     {
-        var name = Path.GetExtension(path).ToLowerInvariant() is ".lic" or ".rb" ? "ruby" : "typed";
+        var name = Path.GetExtension(path).ToLowerInvariant() is ".lic" or ".rb" ? "ruby" : CSharpScripts.IsOne(path) ? "csharp" : "typed";
         using var stream = AssetLoader.Open(new Uri($"avares://Ironmantle/Assets/{name}.xshd"));
         using var reader = XmlReader.Create(stream);
         return HighlightingLoader.Load(reader, HighlightingManager.Instance);

@@ -85,8 +85,8 @@ public sealed class StoryView : UserControl
         _toEnd = HudTheme.FlatButton(string.Empty, () => ToEnd(top: false), "to-end");
         _toEnd.Content = new Avalonia.Controls.Shapes.Path { Data = Geometry.Parse("M7,0 V13 M1,7 L7,13 L13,7"), Stroke = HudTheme.White, StrokeThickness = 2, Width = 14, Height = 14 };
         _toEnd.IsVisible = false;
-        ToolTip.SetTip(_toEnd, "Go to the newest line");
-        Avalonia.Automation.AutomationProperties.SetName(_toEnd, "Go to the newest line");
+        ToolTip.SetTip(_toEnd, "Jump to Newest");
+        Avalonia.Automation.AutomationProperties.SetName(_toEnd, "Jump to Newest");
         _toEnd.PointerWheelChanged += (_, e) =>
         {
             LineBy(-Math.Sign(e.Delta.Y) * 3);
@@ -100,6 +100,20 @@ public sealed class StoryView : UserControl
     }
 
     public double TextSize => _page.TextSize;
+
+    /// <summary>Whether there is an arrow back to the newest line while you are scrolled up.</summary>
+    public bool HasArrow
+    {
+        get;
+        set
+        {
+            field = value;
+            ShowToEnd();
+        }
+    }
+
+    /// <summary>For tests.</summary>
+    internal Button Arrow => _toEnd;
 
     /// <summary>Call this when the font has changed, too.</summary>
     public void SetSteps(double steps)
@@ -166,7 +180,7 @@ public sealed class StoryView : UserControl
     private bool AtEnd => _scroll.Offset.Y + _scroll.Viewport.Height >= _scroll.Extent.Height - 4;
 
     // Not while text is being selected: it would be in the way.
-    private void ShowToEnd() => _toEnd.IsVisible = !_pinned && !AtEnd && !_drag.IsEnabled;
+    private void ShowToEnd() => _toEnd.IsVisible = HasArrow && !_pinned && !AtEnd && !_drag.IsEnabled;
 
     private void Rebuild()
     {

@@ -246,7 +246,7 @@
                         <views:FlagsPage IsVisible="{Binding IsFlagsSectionVisible}" />
 
                         <Grid IsVisible="{Binding IsAdvancedSectionVisible}"
-                              RowDefinitions="Auto,Auto,Auto,Auto,Auto,*"
+                              RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*"
                               RowSpacing="18">
                             <StackPanel Spacing="6">
                                 <TextBlock Text="Advanced"
@@ -284,6 +284,19 @@
 
                             <Border Grid.Row="3" Classes="profile-card">
                                 <StackPanel Spacing="8">
+                                    <TextBlock Text="Scripts"
+                                               Foreground="{hud:Themed #F6E3B4}"
+                                               FontWeight="SemiBold" />
+                                    <CheckBox Content="C# scripts"
+                                              IsChecked="{Binding CSharpScriptsOn}" />
+                                    <TextBlock Text="Off unless you tick this. New, so expect rough edges. Your #name scripts run in a second Ironmantle process for each character, started when you first use one. They can do anything on this PC that you can, so only run ones you trust. Turning this off ends the ones that are running."
+                                               Foreground="{hud:Themed #D9DFE7}"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="4" Classes="profile-card">
+                                <StackPanel Spacing="8">
                                     <TextBlock Text="Export and import"
                                                Foreground="{hud:Themed #F6E3B4}"
                                                FontWeight="SemiBold" />
@@ -297,7 +310,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <TextBlock Grid.Row="4"
+                            <TextBlock Grid.Row="5"
                                        Text="{Binding AdvancedNote}"
                                        Foreground="#F2CF5B"
                                        IsVisible="{Binding AdvancedNote, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"

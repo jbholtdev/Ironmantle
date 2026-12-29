@@ -13,6 +13,13 @@ sealed class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        // The same program runs C# scripts, in a process without a window.
+        if (args is [Scripting.ScriptHost.Switch])
+        {
+            Scripting.ScriptHost.Run();
+            return;
+        }
+
         StartupArguments = args;
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
         Services.AppUpdates.StartInstaller();

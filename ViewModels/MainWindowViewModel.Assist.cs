@@ -132,6 +132,7 @@ public sealed partial class MainWindowViewModel
             ReadAssist();
         }
 
+        HeedCSharpSwitch();
         if (OwnName is not { } me)
         {
             return;

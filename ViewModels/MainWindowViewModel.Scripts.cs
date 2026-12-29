@@ -13,12 +13,12 @@ using Ironmantle.Services;
 namespace Ironmantle.ViewModels;
 
 /// <summary>A script on the Running scripts panel. Typed ones are Ironmantle's own .name scripts.</summary>
-public sealed record RunningScript(string Name, bool Paused, bool IsTyped)
+public sealed record RunningScript(string Name, bool Paused, bool IsTyped, bool IsCSharp = false)
 {
-    public string Display => IsTyped ? "." + Name : Name;
+    public string Display => IsCSharp ? "#" + Name : IsTyped ? "." + Name : Name;
 
     /// <summary>One-off ";e" code has no file to start again.</summary>
-    public bool CanRestart => IsTyped || !Regex.IsMatch(Name, @"^(exec|eval)\d*$", RegexOptions.IgnoreCase);
+    public bool CanRestart => IsTyped || IsCSharp || !Regex.IsMatch(Name, @"^(exec|eval)\d*$", RegexOptions.IgnoreCase);
 }
 
 /// <summary>Lich's scripts folder, what is running, and the .name scripts you start by typing them.</summary>
@@ -261,7 +261,7 @@ public sealed partial class MainWindowViewModel : IScriptHost
         }
 
         TypedScriptList.Clear();
-        foreach (var script in TypedScripts.List().Where(script =>
+        foreach (var script in CSharpScripts.List().Concat(TypedScripts.List()).Where(script =>
                      script.Name.Contains(filter, StringComparison.OrdinalIgnoreCase) || script.About.Contains(filter, StringComparison.OrdinalIgnoreCase)))
         {
             TypedScriptList.Add(script);
@@ -372,11 +372,11 @@ public sealed partial class MainWindowViewModel : IScriptHost
             LichScripts.BackUp(script.Path);
             File.Delete(script.Path);
             FilterScripts();
-            ScriptsNote = $"Deleted .{script.Name}. A copy is in {Path.Combine(AppPaths.Root, "script-backups")}.";
+            ScriptsNote = $"Deleted {script.Display}. A copy is in {Path.Combine(AppPaths.Root, "script-backups")}.";
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            ScriptsNote = $"Could not delete .{script.Name}: {ex.Message}";
+            ScriptsNote = $"Could not delete {script.Display}: {ex.Message}";
         }
     }
 
@@ -453,6 +453,11 @@ public sealed partial class MainWindowViewModel : IScriptHost
             return false;
         }
 
+        if (TakeLichAnswer(text))
+        {
+            return true;
+        }
+
         var rest = text[LichPrefix.Length..].Trim();
         if (TakeLichVersion(rest))
         {
@@ -491,7 +496,7 @@ public sealed partial class MainWindowViewModel : IScriptHost
     private void AskForHidden()
     {
         if (_scriptFeed is not { } feed || _listPending || !IsThroughLich || (_hiddenPending && DateTime.UtcNow - _hiddenAskedAt < ListWait) ||
-            !OpenButtons().Any(button => button is { IsScript: true, Command.Length: > 0 } && button.Command[0] != '.' && !feed.Exists(script => IsNamed(script, button.Command))))
+            !OpenButtons().Any(button => button is { IsScript: true, Command.Length: > 0 } && button.Command[0] is not ('.' or '#') && !feed.Exists(script => IsNamed(script, button.Command))))
         {
             return;
         }
@@ -532,6 +537,12 @@ public sealed partial class MainWindowViewModel : IScriptHost
             return;
         }
 
+        if (text.StartsWith('#'))
+        {
+            RunCSharpCommand(IsScriptRunning(text) ? "kill " + NameIn(text) : text[1..]);
+            return;
+        }
+
         if (!IsThroughLich)
         {
             AppendLines(FeedLines, WarningBrush, $"{NameIn(text)} is a Lich script. Sign in through Lich to use it.");
@@ -568,6 +579,7 @@ public sealed partial class MainWindowViewModel : IScriptHost
             now.Add(new RunningScript(typed.Name, typed.IsPaused, true));
         }
 
+        now.AddRange(_csharp.Select(script => new RunningScript(script.Name, false, false, true)));
         now.AddRange(_lichRunning);
         if (!now.SequenceEqual(RunningScripts))
         {
@@ -602,6 +614,12 @@ public sealed partial class MainWindowViewModel : IScriptHost
 
     public void KillScript(RunningScript script)
     {
+        if (script.IsCSharp)
+        {
+            _csharp.Where(running => running.Name == script.Name).ToList().ForEach(StopCSharpScript);
+            return;
+        }
+
         if (script.IsTyped)
         {
             StopTypedScript();
@@ -618,7 +636,11 @@ public sealed partial class MainWindowViewModel : IScriptHost
             return;
         }
 
-        if (!script.IsTyped)
+        if (script.IsCSharp)
+        {
+            StartCSharpScript(script.Name, _csharp.Find(running => running.Name == script.Name)?.Arguments ?? string.Empty);
+        }
+        else if (!script.IsTyped)
         {
             _ = SendRawCommandAsync(LichScripts.RestartCommand(script.Name), appendLocalEcho: false);
         }
@@ -639,12 +661,18 @@ public sealed partial class MainWindowViewModel : IScriptHost
         }
     }
 
-    /// <summary>Sends a command as it is. ".name" starts a script here, and "!im" goes to your other characters.</summary>
+    /// <summary>Sends a command as it is. ".name" and "#name" start a script here, and "!im" goes to your other characters.</summary>
     private async Task RunCommandAsync(string command)
     {
         if (command.Length > 1 && command[0] == '.' && char.IsLetterOrDigit(command[1]))
         {
             StartTypedScript(command[1..]);
+            return;
+        }
+
+        if (IsCSharpCommand(command))
+        {
+            RunCSharpCommand(command[1..]);
             return;
         }
 

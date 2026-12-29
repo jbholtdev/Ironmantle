@@ -54,6 +54,9 @@ public sealed class HudPanel(string id, string title, string shelf, string about
     /// </summary>
     public Func<Control, IEnumerable<Control>>? Menu { get; init; }
 
+    /// <summary>Options too small for a button: they are only there when you right-click the panel's tab or grip.</summary>
+    public Func<IEnumerable<Control>>? SmallOptions { get; init; }
+
     /// <summary>A panel with something in its strip shows it even when there is no other tab.</summary>
     public bool NeedsStrip => HeaderTools is not null || Menu is not null;
 
@@ -878,6 +881,7 @@ public sealed class HudDock : Grid
         // Options may look at the contents.
         _ = panel.Content;
         var items = panel.Menu?.Invoke(handle).ToList() ?? [];
+        items.AddRange(panel.SmallOptions?.Invoke() ?? []);
         if (!Same(panel.Id, "story"))
         {
             if (items.Count > 0)

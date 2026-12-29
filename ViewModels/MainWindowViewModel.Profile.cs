@@ -247,6 +247,7 @@ public sealed partial class MainWindowViewModel
             AdvancedNote = string.Empty;
             OnPropertyChanged(nameof(ClickableLinks));
             OnPropertyChanged(nameof(RememberWindowPlaces));
+            OnCSharpSwitched();
         }
 
         OnPropertyChanged(nameof(ProfileSectionTitle));

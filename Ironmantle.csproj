@@ -4,21 +4,22 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>Ironmantle</AssemblyName>
     <RootNamespace>Ironmantle</RootNamespace>
-    <Version>1.2.8</Version>
+    <Version>1.2.9</Version>
     <ApplicationIcon>Assets\ironmantle.ico</ApplicationIcon>
     <RollForward>Major</RollForward>
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <UsedAvaloniaProducts></UsedAvaloniaProducts>
   </PropertyGroup>
 
-  <!-- The tests are a project of their own. -->
+  <!-- The tests and the C# scripting are projects of their own. -->
   <ItemGroup>
-    <Compile Remove="tests\**" />
-    <EmbeddedResource Remove="tests\**" />
-    <None Remove="tests\**" />
-    <AvaloniaXaml Remove="tests\**" />
+    <Compile Remove="tests\**;Scripting\**" />
+    <EmbeddedResource Remove="tests\**;Scripting\**" />
+    <None Remove="tests\**;Scripting\**" />
+    <AvaloniaXaml Remove="tests\**;Scripting\**" />
     <InternalsVisibleTo Include="Ironmantle.Tests" />
   </ItemGroup>
 
@@ -28,6 +29,10 @@
     <None Include="Tools\**">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="Scripting\Ironmantle.Scripting.csproj" />
   </ItemGroup>
 
   <ItemGroup>

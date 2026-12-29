@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<SyntaxDefinition name="IronmantleCSharp" extensions=".cs" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="#7F9A7A" />
+  <Color name="String" foreground="#E0A878" />
+  <Color name="Number" foreground="#BFAAFF" />
+  <Color name="Keyword" foreground="#D3AB58" fontWeight="bold" />
+  <Color name="Toolkit" foreground="#7FE3CD" />
+  <RuleSet>
+    <Span color="Comment" begin="//" />
+    <Span color="Comment" multiline="true" begin="/\*" end="\*/" />
+    <Span color="String" multiline="true" begin="\$*&quot;&quot;&quot;+" end="&quot;&quot;&quot;+" />
+    <Span color="String" multiline="true" begin="(\$@|@\$?)&quot;" end="&quot;">
+      <RuleSet><Span begin="&quot;&quot;" end="" /></RuleSet>
+    </Span>
+    <Span color="String" begin="\$?&quot;" end="&quot;">
+      <RuleSet><Span begin="\\" end="." /></RuleSet>
+    </Span>
+    <Span color="String" begin="'" end="'">
+      <RuleSet><Span begin="\\" end="." /></RuleSet>
+    </Span>
+    <Keywords color="Keyword">
+      <Word>abstract</Word><Word>and</Word><Word>as</Word><Word>async</Word><Word>await</Word><Word>base</Word><Word>bool</Word><Word>break</Word><Word>byte</Word><Word>case</Word><Word>catch</Word><Word>char</Word><Word>class</Word><Word>const</Word><Word>continue</Word><Word>decimal</Word><Word>default</Word><Word>delegate</Word><Word>do</Word><Word>double</Word><Word>else</Word><Word>enum</Word><Word>event</Word><Word>false</Word><Word>finally</Word><Word>float</Word><Word>for</Word><Word>foreach</Word><Word>get</Word><Word>goto</Word><Word>if</Word><Word>in</Word><Word>int</Word><Word>interface</Word><Word>internal</Word><Word>is</Word><Word>lock</Word><Word>long</Word><Word>nameof</Word><Word>namespace</Word><Word>new</Word><Word>not</Word><Word>null</Word><Word>object</Word><Word>or</Word><Word>out</Word><Word>override</Word><Word>params</Word><Word>private</Word><Word>protected</Word><Word>public</Word><Word>readonly</Word><Word>record</Word><Word>ref</Word><Word>return</Word><Word>sealed</Word><Word>set</Word><Word>short</Word><Word>static</Word><Word>string</Word><Word>struct</Word><Word>switch</Word><Word>this</Word><Word>throw</Word><Word>true</Word><Word>try</Word><Word>typeof</Word><Word>using</Word><Word>var</Word><Word>virtual</Word><Word>void</Word><Word>when</Word><Word>where</Word><Word>while</Word><Word>with</Word><Word>yield</Word>
+    </Keywords>
+    <Keywords color="Toolkit">
+      <Word>Echo</Word><Word>Exit</Word><Word>Game</Word><Word>GameObj</Word><Word>Group</Word><Word>Me</Word><Word>Pause</Word><Word>Room</Word><Word>Start</Word>
+    </Keywords>
+    <Rule color="Number">\b\d[\d_]*(\.\d+)?\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>
