@@ -591,6 +591,11 @@ public sealed partial class GameStreamReader(GameState state)
                 return;
 
             case "left" or "right" or "spell":
+                if (!closing)
+                {
+                    _held = (Attr("exist"), Attr("noun"));
+                }
+
                 if (closing || selfClosing)
                 {
                     EndHand(name);
@@ -712,6 +717,9 @@ public sealed partial class GameStreamReader(GameState state)
         }
     }
 
+    // The id and noun of what is in the hand being read.
+    private (string Id, string Noun) _held;
+
     private void StartCapture(string what)
     {
         _capture = what;
@@ -746,6 +754,8 @@ public sealed partial class GameStreamReader(GameState state)
         PromptSeen?.Invoke();
     }
 
+    private HeldItem? Held(string name) => name.Length == 0 || _held.Id.Length == 0 ? null : new HeldItem(_held.Id, _held.Noun, name);
+
     private void EndHand(string which)
     {
         var text = _capture == which ? _captured.ToString().Trim() : string.Empty;
@@ -759,9 +769,11 @@ public sealed partial class GameStreamReader(GameState state)
         {
             case "left":
                 state.LeftHand = text;
+                state.LeftItem = Held(text);
                 break;
             case "right":
                 state.RightHand = text;
+                state.RightItem = Held(text);
                 break;
             default:
                 var ready = state.PreparedSpell;

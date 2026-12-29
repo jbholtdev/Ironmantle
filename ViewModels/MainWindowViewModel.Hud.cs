@@ -276,6 +276,7 @@ public sealed partial class MainWindowViewModel
             WatchHiding(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchParty(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchClosedGroup(string.Concat(line.Segments.Select(segment => segment.Text)));
+            WatchDisarm(line, DateTime.UtcNow);
             WatchPull(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchAscension(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchRelease(string.Concat(line.Segments.Select(segment => segment.Text)));

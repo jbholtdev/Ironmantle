@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using Ironmantle.Models;
 using Ironmantle.Services;
 
 namespace Ironmantle.ViewModels;
@@ -81,6 +82,11 @@ public sealed class GameState
     public string LeftHand { get; set; } = string.Empty;
 
     public string RightHand { get; set; } = string.Empty;
+
+    /// <summary>The same with its id, or null for an empty hand.</summary>
+    public HeldItem? LeftItem { get; set; }
+
+    public HeldItem? RightItem { get; set; }
 
     public string PreparedSpell { get; set; } = string.Empty;
 
@@ -178,6 +184,7 @@ public sealed class GameState
         Mind = Stance = Encumbrance = Gauge.Empty;
         Indicators.Clear();
         LeftHand = RightHand = PreparedSpell = string.Empty;
+        LeftItem = RightItem = null;
         Reserve.Clear();
         Injuries.Clear();
         Effects.Clear();

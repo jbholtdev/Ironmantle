@@ -46,6 +46,9 @@ public static class AssistPlanner
     /// <summary>Time to finish one thing before starting another.</summary>
     private static readonly TimeSpan Busy = TimeSpan.FromSeconds(3);
 
+    /// <summary>A pull is done at once. If the game does give roundtime for it, that counts by itself.</summary>
+    private static readonly TimeSpan BusyPulling = TimeSpan.FromMilliseconds(300);
+
     public static AssistSpell? SpellFor(AssistKind kind) => Array.Find(Spells, spell => spell.Kind == kind);
 
     /// <summary>What this person needs and the settings allow, most urgent first.</summary>
@@ -90,6 +93,21 @@ public static class AssistPlanner
         }
     }
 
+    /// <summary>
+    /// Everything that is wrong, whether or not anybody is free to help. How long somebody has been in trouble
+    /// counts from here, so it does not start over each time a helper is busy.
+    /// </summary>
+    public static IEnumerable<(string Patient, AssistKind Kind)> Troubles(
+        AssistSettings settings, IEnumerable<GroupMember> patients, IReadOnlyDictionary<(string Patient, AssistKind Kind), AssistTry> tried) =>
+        patients.SelectMany(patient => Needs(settings, patient)
+            .Concat(StaysDown(settings, patient, tried) ? [AssistKind.Surge] : [])
+            .Distinct()
+            .Select(kind => (patient.Name, kind)));
+
+    /// <summary>Adrenal Surge also stands people up, for when pulling did not.</summary>
+    private static bool StaysDown(AssistSettings settings, GroupMember patient, IReadOnlyDictionary<(string Patient, AssistKind Kind), AssistTry> tried) =>
+        settings.Surge && Needs(settings, patient).Contains(AssistKind.Pull) && patient.Indicators.Contains("PRONE") && tried.GetValueOrDefault((patient.Name, AssistKind.Pull)) is { Times: > 1 };
+
     /// <summary>The trouble this was for has passed, so the next one starts afresh. Rally always takes its rest.</summary>
     public static bool IsOver(GroupMember patient, AssistKind kind) => kind != AssistKind.Rally && !patient.Indicators.Exists(state => kind switch
     {
@@ -123,7 +141,7 @@ public static class AssistPlanner
         var rallied = settings.Rally && Rally();
         foreach (var kind in Enum.GetValues<AssistKind>())
         {
-            foreach (var patient in sorted.Where(patient => Needs(settings, patient).Contains(kind) || (kind == AssistKind.Surge && StaysDown(patient))))
+            foreach (var patient in sorted.Where(patient => Needs(settings, patient).Contains(kind) || (kind == AssistKind.Surge && StaysDown(settings, patient, tried))))
             {
                 if ((rallied && kind is AssistKind.Unstun or AssistKind.Unweb) || OnHold(patient.Name, kind))
                 {
@@ -163,10 +181,6 @@ public static class AssistPlanner
             return true;
         }
 
-        // Adrenal Surge also stands people up, for when pulling did not.
-        bool StaysDown(GroupMember patient) =>
-            settings.Surge && Needs(settings, patient).Contains(AssistKind.Pull) && patient.Indicators.Contains("PRONE") && tried.GetValueOrDefault((patient.Name, AssistKind.Pull)) is { Times: > 1 };
-
         bool Known(AssistKind kind) => helpers.Any(helper => helper.Assists && helper.Spells.Contains(SpellFor(kind)!.Number));
 
         bool OnHold(string patient, AssistKind kind) => tried.TryGetValue((patient, kind), out var before) && before.Until > now;
@@ -180,7 +194,7 @@ public static class AssistPlanner
 
     private static bool IsFree(GroupMember helper, DateTime now) =>
         helper is { Assists: true, RoomId.Length: > 0 } && helper.RoundtimeEnds <= now && helper.CastEnds <= now &&
-        (helper.Help is not { } help || help.At + Busy <= now) &&
+        (helper.Help is not { } help || help.At + (help.Kind == nameof(AssistKind.Pull) ? BusyPulling : Busy) <= now) &&
         !helper.Indicators.Exists(state => state is "DEAD" or "STUNNED" or "HIDDEN" or "INVISIBLE");
 
     private static bool Can(GroupMember helper, AssistKind kind, GroupMember patient)
@@ -208,12 +222,23 @@ public static class AssistPlanner
         return parts.Length == 2 && int.TryParse(parts[0], CultureInfo.InvariantCulture, out var now) && int.TryParse(parts[1], CultureInfo.InvariantCulture, out var most) ? (now, most) : (0, 0);
     }
 
+    private static bool IsCure(AssistKind kind) => kind is AssistKind.Unstun or AssistKind.Unweb or AssistKind.Unpoison or AssistKind.Undisease;
+
+    /// <summary>
+    /// How long somebody is in trouble before help comes. Most people get up by themselves at once. Nobody shakes off
+    /// a stun or poison like that, so cures wait only until every window has heard of it.
+    /// </summary>
+    public static TimeSpan Delay(AssistKind kind) => TimeSpan.FromMilliseconds(IsCure(kind) ? 250 : 1000);
+
     /// <summary>How long to leave it before trying the same again.</summary>
     public static TimeSpan Rest(AssistSettings settings, AssistKind kind, int times, bool isGuest) => kind switch
     {
         AssistKind.Rally => TimeSpan.FromSeconds(Math.Max(30, settings.Wait)),
         // The spell itself does nothing for ten seconds.
         AssistKind.Surge => TimeSpan.FromSeconds(Math.Max(11, settings.Wait)),
+        // One cast takes away one poison or disease, and a cast can fail. Three quick ones, just over the
+        // three seconds a cast takes, and then no more mana than the setting allows.
+        _ when IsCure(kind) && !isGuest && times <= 3 => TimeSpan.FromSeconds(Math.Min(4, settings.Wait)),
         // Only the room's text tells how a guest is, and that may be old. Ease off when it does not change.
         _ => TimeSpan.FromSeconds(isGuest ? Math.Min(300, settings.Wait * Math.Pow(2, Math.Min(times, 8))) : settings.Wait)
     };

@@ -77,6 +77,15 @@ public static partial class HudArt
         new("M13 26 A7 7 0 0 0 18 32.5", null, "#ffc2c2", 2, true, false, 0, false)
     ];
 
+    public static readonly ArtShape[] Disarmed =
+    [
+        new("M31 3 L37 3 L37 9 L18.5 27.5 L12.5 21.5 Z", "#c9d3da", "#ffffff", 1.2, false, false, 0, false),
+        new("M9 19 L21 31", null, "#e0a02c", 4, true, false, 0, false),
+        new("M13.5 26.5 L5 35", null, "#9a6a35", 5, true, false, 0, false),
+        new("M5 5 L35 35", null, "#000000", 7.5, true, false, 0, false),
+        new("M5 5 L35 35", null, "#ff4a55", 4.5, true, false, 0, false)
+    ];
+
     public static readonly ArtShape[] Poison =
     [
         new("M20 3 C20 3 8 18 8 26 A12 12 0 0 0 32 26 C32 18 20 3 20 3 Z", "#2f9e3f", "#a4f0a0", 1.2, false, false, 0, false),

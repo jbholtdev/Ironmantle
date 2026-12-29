@@ -41,7 +41,7 @@ public sealed class GroupBanner : HudWidget
     private static readonly IPen RoundtimeRing = new Pen(HudTheme.Solid("#E5404B"), 2);
 
     private readonly MainWindowViewModel _vm;
-    private readonly List<(Rect Box, long Room, string Name)> _rooms = [];
+    private readonly List<(Rect Box, long Room, string Title, string Tip)> _rooms = [];
     private LichMaps? _maps;
 
     /// <summary>A right-click on somebody, by name.</summary>
@@ -86,7 +86,7 @@ public sealed class GroupBanner : HudWidget
 
     private void Refresh()
     {
-        if (_vm.GroupMembers.Count > 0 && _maps is not { IsCurrent: true })
+        if (_maps is not { IsCurrent: true } && _vm.ShownMembers.Count > 0)
         {
             _ = LearnRoomNumbersAsync();
         }
@@ -104,7 +104,7 @@ public sealed class GroupBanner : HudWidget
         member.Health is > 0 and < 40 || member.Indicators.Contains("DEAD") || member.Indicators.Contains("BLEEDING");
 
     private static bool IsTrouble(GroupMember member) =>
-        member.Indicators.Any(name => name is "STUNNED" or "WEBBED" or "PRONE" or "POISONED" or "DISEASED") || member.Injuries.Any(injury => injury is { Scar: false, Rank: > 1 });
+        member.Indicators.Any(name => name is "STUNNED" or "WEBBED" or "PRONE" or "POISONED" or "DISEASED") || member.Disarms.Count > 0 || member.Injuries.Any(injury => injury is { Scar: false, Rank: > 1 });
 
     public override void Render(DrawingContext context)
     {
@@ -129,9 +129,10 @@ public sealed class GroupBanner : HudWidget
     private void Draw(DrawingContext context, GroupMember member, Rect box)
     {
         var danger = IsDanger(member);
+        var disarms = _vm.DisarmsOf(member);
         var apart = IsApart(member);
         context.FillRectangle(danger || apart ? Alarm : Fine, box);
-        context.FillRectangle(danger || apart ? Danger : IsTrouble(member) ? Trouble : Calm, box.WithWidth(4));
+        context.FillRectangle(danger || apart ? Danger : IsTrouble(member with { Disarms = disarms }) ? Trouble : Calm, box.WithWidth(4));
 
         // First line: name, whatever is in effect and roundtime.
         var mid = box.Y + 12;
@@ -149,7 +150,31 @@ public sealed class GroupBanner : HudWidget
         right -= RoundtimeSize + 6;
         var states = StateStrip.InEffect(member.Indicators);
         var icons = (states.Count * (IconSize + 2)) + (member.Burden > 0 ? BurdenWidth : 0);
+        var lost = disarms.Count == 0 ? null : HudTheme.Label(RoomText(disarms[^1].RoomId), HudTheme.Semi, 14, Lost);
+        if (lost is not null)
+        {
+            icons += IconSize + lost.Width + 10;
+        }
+
         var x = 10 + HudTheme.Text(context, member.Name, HudTheme.CapsHeavy, 16, HudTheme.Gold, 10, mid, Math.Max(40, right - 14 - icons)) + 6;
+        // Disarmed comes first, with the room to go back to.
+        if (lost is not null && x + IconSize <= right)
+        {
+            HudTheme.Art(context, HudArt.Disarmed, x, mid - (IconSize / 2), IconSize / 40);
+            x += IconSize + 3;
+            if (x + lost.Width <= right)
+            {
+                context.DrawText(lost, new Point(x, mid - (lost.Height / 2)));
+                if (RoomOf(disarms[^1].RoomId) is { } place)
+                {
+                    context.FillRectangle(Lost, new Rect(x, mid + 8, lost.Width, 1));
+                    _rooms.Add((new Rect(x - IconSize - 3, box.Y, IconSize + lost.Width + 6, 23), place, $"to where {member.Name} was disarmed", $"{DisarmText(disarms[^1])}\nClick to walk there"));
+                }
+
+                x += lost.Width + 7;
+            }
+        }
+
         foreach (var state in states)
         {
             if (x + IconSize > right)
@@ -184,15 +209,15 @@ public sealed class GroupBanner : HudWidget
         right = box.Right - 6;
         if (member.RoomId.Length > 0)
         {
-            var number = RoomOf(member);
+            var number = RoomOf(member.RoomId);
             var walk = number is not null && !member.Me;
             // A red banner is for danger or for somebody who is not with you. The number tells which.
             var ink = apart ? Lost : walk ? Link : HudTheme.Dim;
-            var wide = HudTheme.Text(context, number?.ToString() ?? "u" + member.RoomId, HudTheme.Semi, 14, ink, right, mid, alignRight: true);
+            var wide = HudTheme.Text(context, RoomText(member.RoomId), HudTheme.Semi, 14, ink, right, mid, alignRight: true);
             if (walk && number is { } room)
             {
                 context.FillRectangle(ink, new Rect(right - wide, mid + 8, wide, 1));
-                _rooms.Add((new Rect(right - wide - 5, y - 1, wide + 10, box.Bottom - y + 1), room, member.Name));
+                _rooms.Add((new Rect(right - wide - 5, y - 1, wide + 10, box.Bottom - y + 1), room, $"to {member.Name}", $"Walk to {member.Name}, room {room}"));
             }
 
             right -= wide + 8;
@@ -255,8 +280,13 @@ public sealed class GroupBanner : HudWidget
         (member.RoomId.Length > 0 ? "Here" : Game.HiddenPeople > 0 ? "Hiding, or not here" : "Not here") + " - no Ironmantle on this PC";
 
     /// <summary>Lich's number for the room, or null if it is not in Lich's map.</summary>
-    private long? RoomOf(GroupMember member) =>
-        long.TryParse(member.RoomId, out var id) && _maps?.LichIds.TryGetValue(id, out var lich) == true ? lich : null;
+    private long? RoomOf(string roomId) =>
+        long.TryParse(roomId, out var id) && _maps?.LichIds.TryGetValue(id, out var lich) == true ? lich : null;
+
+    private string RoomText(string roomId) => RoomOf(roomId)?.ToString() ?? (roomId.Length == 0 ? "?" : "u" + roomId);
+
+    private string DisarmText(GroupDisarm disarm) =>
+        $"Disarmed{(disarm.Item.Length == 0 ? string.Empty : " of " + disarm.Item)} in room {RoomText(disarm.RoomId)}";
 
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
@@ -270,9 +300,9 @@ public sealed class GroupBanner : HudWidget
             return;
         }
 
-        if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && _rooms.FirstOrDefault(room => room.Box.Contains(at)) is { Name: not null } spot)
+        if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && _rooms.FirstOrDefault(room => room.Box.Contains(at)) is { Title: not null } spot)
         {
-            _vm.TravelTo(spot.Room, $"to {spot.Name}");
+            _vm.TravelTo(spot.Room, spot.Title);
             e.Handled = true;
         }
     }
@@ -287,10 +317,10 @@ public sealed class GroupBanner : HudWidget
         base.OnPointerMoved(e);
         var at = e.GetPosition(this);
         var spot = _rooms.FirstOrDefault(room => room.Box.Contains(at));
-        Cursor = spot.Name is null ? Cursor.Default : HudTheme.Hand;
-        if (spot.Name is not null)
+        Cursor = spot.Title is null ? Cursor.Default : HudTheme.Hand;
+        if (spot.Title is not null)
         {
-            ToolTip.SetTip(this, $"Walk to {spot.Name}, room {spot.Room}");
+            ToolTip.SetTip(this, spot.Tip);
             return;
         }
 
@@ -305,6 +335,7 @@ public sealed class GroupBanner : HudWidget
         var member = shown[index];
         var lines = new List<string> { member.Guest ? $"{member.Name}: {WhereIs(member)}" : $"{member.Name}: health {member.HealthText}, mana {member.ManaText}" };
         lines.AddRange(StateStrip.InEffect(member.Indicators).Select(state => state.Name));
+        lines.AddRange(_vm.DisarmsOf(member).Select(DisarmText));
         if (IsApart(member) && !member.Guest)
         {
             lines.Add("In another room");

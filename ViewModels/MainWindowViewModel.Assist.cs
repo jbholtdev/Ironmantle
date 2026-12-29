@@ -18,8 +18,6 @@ public sealed partial class MainWindowViewModel
 {
     private static readonly TimeSpan AssistStep = TimeSpan.FromMilliseconds(400);
 
-    // Most people get up by themselves at once, and it lets the windows agree on who goes.
-    private static readonly TimeSpan BeforeHelping = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan PrepareWait = TimeSpan.FromSeconds(4);
     private static readonly TimeSpan ContentWait = TimeSpan.FromSeconds(60);
 
@@ -140,6 +138,7 @@ public sealed partial class MainWindowViewModel
         }
 
         KeepKnownSpells();
+        CheckHands(now);
         if (_preparing is { } waiting && waiting.Until < now)
         {
             _preparing = null;
@@ -160,17 +159,18 @@ public sealed partial class MainWindowViewModel
         }
 
         var moves = AssistPlanner.Plan(_assist, team, patients, _tried, now);
-        foreach (var gone in _troubleSince.Keys.Where(key => !moves.Exists(move => IsNamed(move.Patient, key.Patient) && move.Kind == key.Kind)).ToList())
+        var troubles = AssistPlanner.Troubles(_assist, patients, _tried).Concat(moves.Select(move => (move.Patient, move.Kind))).ToHashSet(_troubleSince.Comparer);
+        foreach (var gone in _troubleSince.Keys.Where(key => !troubles.Contains(key)).ToList())
         {
             _troubleSince.Remove(gone);
         }
 
-        foreach (var move in moves)
+        foreach (var trouble in troubles)
         {
-            _troubleSince.TryAdd((move.Patient, move.Kind), now);
+            _troubleSince.TryAdd(trouble, now);
         }
 
-        if (_preparing is null && moves.Find(move => IsNamed(move.Helper, me)) is { } mine && now - _troubleSince[(mine.Patient, mine.Kind)] >= BeforeHelping)
+        if (_preparing is null && moves.Find(move => IsNamed(move.Helper, me)) is { } mine && now - _troubleSince[(mine.Patient, mine.Kind)] >= AssistPlanner.Delay(mine.Kind))
         {
             Help(mine, patients.Exists(patient => patient.Guest && IsNamed(patient, mine.Patient)), now);
         }
