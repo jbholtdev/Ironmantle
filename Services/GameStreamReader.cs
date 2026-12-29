@@ -968,7 +968,15 @@ public sealed partial class GameStreamReader(GameState state)
                     }
                 }
 
-                state.Mind = new Gauge(percent, attrs.TryGetValue("field_exp", out var now) && attrs.TryGetValue("max_field_exp", out var max) ? $"{now}/{max}" : string.Empty);
+                // The percent it sends only goes in steps, one for each state of mind: 25 for all of "fresh and clear", even at 7/1005.
+                var numbers = attrs.TryGetValue("field_exp", out var now) & attrs.TryGetValue("max_field_exp", out var max);
+                if (numbers && double.TryParse(now, NumberStyles.Any, CultureInfo.InvariantCulture, out var held) &&
+                    double.TryParse(max, NumberStyles.Any, CultureInfo.InvariantCulture, out var room) && room > 0)
+                {
+                    percent = 100 * held / room;
+                }
+
+                state.Mind = new Gauge(percent, numbers ? $"{now}/{max}" : string.Empty);
                 state.Touch(HudTopic.Mind);
                 return;
 

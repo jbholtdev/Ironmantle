@@ -186,7 +186,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         Stream("inventory", "Worn items", "Character", "What you are wearing", "No inventory sent yet.");
         Stream("spellbook", "Spells", "Character", "Spells you know", "No spells sent yet.");
 
-        Add("group", "Group", "Combat", "Your other characters on this PC, and the rest of your group", PanelShape.Fit, () => Scroll(GroupList()), GroupOptions);
+        Add("group", "Group", "Combat", "Your other characters on this PC, and the rest of your group", PanelShape.Fit, () => Scroll(GroupList()), GroupOptions, AssistSwitch);
         Add("board", "Room", "Combat", "People, hazards and creatures here; click one to target it", PanelShape.Grow, () => Scroll(new RoomList(_vm, Send, (foe, click) => ShowMenu(foe.Id, foe.Name.Split(' ')[^1], foe.Name, click))), RoomOptions);
         _panels["battle"] = new HudPanel("battle", "Battlefield", "Combat", "The fight drawn out; click a creature to target it", PanelShape.Grow, BuildBattle) { Menu = BattleOptions, TopHeight = 340 };
         Add(MainWindowViewModel.FirstBar, "Action buttons", "Combat", "Buttons and keys you set yourself", PanelShape.Whole, () => BuildActions(MainWindowViewModel.FirstBar, hud => hud.Bar));

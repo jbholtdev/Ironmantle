@@ -153,4 +153,18 @@ public class GameStreamTests
         reader.Feed("<nav rm='5'/>\n");
         Assert.Equal(0, state.HiddenPeople);
     }
+
+    [AvaloniaTheory]
+    [InlineData("value='25' text='fresh and clear' field_exp='7' max_field_exp='1005'", 0.7, "7/1005")]
+    [InlineData("value='100' text='must rest' field_exp='950' max_field_exp='1000'", 95, "950/1000")]
+    [InlineData("value='100' text='saturated' field_exp='1407' max_field_exp='1005'", 140, "1407/1005")]
+    [InlineData("value='50' text='clear'", 50, "")]
+    [InlineData("value='50' text='clear' field_exp='0' max_field_exp='0'", 50, "0/0")]
+    public void The_mind_is_as_full_as_its_numbers_say(string sent, double percent, string text)
+    {
+        var state = new GameState();
+        new GameStreamReader(state).Feed($"<dialogData id='expr'><progressBar id='mindState' {sent}/></dialogData>\n");
+        Assert.Equal(percent, state.Mind.Percent, 0.1);
+        Assert.Equal(text, state.Mind.Text);
+    }
 }

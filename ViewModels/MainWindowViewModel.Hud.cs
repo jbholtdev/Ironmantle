@@ -271,6 +271,7 @@ public sealed partial class MainWindowViewModel
             WatchPull(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchAscension(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchRelease(string.Concat(line.Segments.Select(segment => segment.Text)));
+            WatchClosedGroup(string.Concat(line.Segments.Select(segment => segment.Text)));
         }
 
         if (_updating is not null)

@@ -26,7 +26,8 @@ public sealed record CreatureEntry(
     [property: JsonPropertyName("height_ft")] double? HeightFeet,
     [property: JsonPropertyName("zones")] List<string>? Zones,
     [property: JsonPropertyName("terrain")] List<string>? Terrain = null,
-    [property: JsonPropertyName("level")] int? Level = null);
+    [property: JsonPropertyName("level")] int? Level = null,
+    [property: JsonPropertyName("undead")] bool? Undead = null);
 
 /// <summary>A kind of place many zones share, from Backgrounds/scenes.json. Terrain and Climate are the game's numbers for rooms it suits; Until stands in while File is not painted.</summary>
 public sealed record SharedScene(
@@ -245,6 +246,27 @@ public static partial class ArtLibrary
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// The level of a released undead. The game leaves the first word out there: "the Citadel guardsman's body" is a
+    /// decaying Citadel guardsman. So the creatures in the room come first, the dead ones before the rest. Otherwise it
+    /// is any undead that name fits, but only if they are all the same level.
+    /// </summary>
+    public static int? UndeadLevel(string released, IEnumerable<Foe> room)
+    {
+        bool Fits(string name) => name.Equals(released, StringComparison.OrdinalIgnoreCase) || name.EndsWith(" " + released, StringComparison.OrdinalIgnoreCase);
+
+        foreach (var foe in room.Where(foe => Fits(foe.Name)).OrderByDescending(foe => foe.Status.Contains("dead", StringComparison.OrdinalIgnoreCase)))
+        {
+            if (FindCreature(foe.Name)?.Level is { } level)
+            {
+                return level;
+            }
+        }
+
+        var levels = Index.Value.Values.Where(entry => entry.Undead == true && entry.Level is not null && Fits(entry.Name)).Select(entry => entry.Level).Distinct().ToList();
+        return levels.Count == 1 ? levels[0] : null;
     }
 
     // BanditPatrol's ten nouns, paired with Lich's bandit races so unrelated thieves and rogues keep their art.

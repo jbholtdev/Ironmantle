@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Avalonia.Threading;
 using Ironmantle.Models;
@@ -29,8 +30,12 @@ public sealed partial class MainWindowViewModel
     private GroupHelp? _help;
     private (AssistMove Move, AssistSpell Spell, DateTime Until)? _preparing;
     private int _assistTurn;
+    private DateTime _openedGroupAt;
 
     public AssistSettings Assist => _assist;
+
+    /// <summary>The settings changed, here or in another window.</summary>
+    public event Action? AssistChanged;
 
     /// <summary>The character this window plays, or null before login.</summary>
     public string? OwnName => _client?.IsConnected == true && CharacterName is { Length: > 0 } name ? name : null;
@@ -72,6 +77,7 @@ public sealed partial class MainWindowViewModel
     {
         _assist = AssistSettings.Load();
         QueueGroupStatus();
+        AssistChanged?.Invoke();
     }
 
     /// <summary>Changes the settings for every window. Read again first: another window may have changed something else.</summary>
@@ -91,6 +97,7 @@ public sealed partial class MainWindowViewModel
         _assist = settings;
         _fileMarks[AssistSettings.FilePath] = MarkOf(AssistSettings.FilePath);
         QueueGroupStatus();
+        AssistChanged?.Invoke();
     }
 
     /// <summary>Adds a character to those who never help, or takes one off.</summary>
@@ -241,12 +248,46 @@ public sealed partial class MainWindowViewModel
         }
     }
 
+    /// <summary>One of yours wants in and your group is closed: open it. They have to ask again.</summary>
+    private void WatchClosedGroup(string text)
+    {
+        if (_assist is { On: true, OpenGroup: true } && OwnName is { } me && TurnedAway(text) is { } name && IsInImGroup(me, name) && DateTime.UtcNow - _openedGroupAt > TimeSpan.FromSeconds(3))
+        {
+            _openedGroupAt = DateTime.UtcNow;
+            _ = SendRawCommandAsync("group open", appendLocalEcho: true);
+        }
+    }
+
+    /// <summary>Who could not join you because your group is closed, or null for any other line.</summary>
+    internal static string? TurnedAway(string text) => TurnedAwayRegex().Match(text) is { Success: true } match ? match.Groups[1].Value : null;
+
+    /// <summary>Linked with an Ironmantle here, or in a saved !im group together with this character.</summary>
+    internal bool IsInImGroup(string me, string name)
+    {
+        if (GroupMembers.Any(member => IsNamed(member, name)))
+        {
+            return true;
+        }
+
+        try
+        {
+            return SavedGroups.Load(LichScriptsFolder).Values.Any(members => members.Contains(me, StringComparer.OrdinalIgnoreCase) && members.Contains(name, StringComparer.OrdinalIgnoreCase));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        {
+            return false;
+        }
+    }
+
     private string TargetOf(string name) =>
         PeopleHere().Find(person => person.Name.Equals(name, StringComparison.OrdinalIgnoreCase)) is { } person ? "#" + person.Id : name;
 
     private static bool IsNamed(GroupMember member, string name) => IsNamed(member.Name, name);
 
     private static bool IsNamed(string one, string other) => one.Equals(other, StringComparison.OrdinalIgnoreCase);
+
+    [GeneratedRegex(@"^(\w+) tried to (?:hold your hand|join your group), but your group status is closed\.")]
+    private static partial Regex TurnedAwayRegex();
 
     [GeneratedRegex(@"\blooks content where\b")]
     private static partial Regex ContentRegex();

@@ -188,7 +188,14 @@ public sealed partial class MainWindowViewModel
         {
             case "list":
                 var groups = SavedGroups.Load(scripts);
-                Im(groups.Count == 0 ? "no saved groups." : "groups: " + string.Join("; ", groups.Select(item => $"{item.Key} ({string.Join(", ", item.Value)})")));
+                if (groups.Count == 0)
+                {
+                    Im("no saved groups. !im group join <group> starts one.");
+                    return;
+                }
+
+                Im("saved groups, and how many of each are playing:");
+                ImList(SavedGroups.Describe(groups, GroupMembers.Select(member => member.Name).Append(CharacterName)));
                 return;
 
             case "who" when group.Length > 0:

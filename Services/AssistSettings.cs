@@ -35,6 +35,9 @@ public sealed class AssistSettings
     /// <summary>Troubadour's Rally, 40 mana. Off, because it is dear.</summary>
     public bool Rally { get; set; }
 
+    /// <summary>Opens a closed group when one of your own characters wants in.</summary>
+    public bool OpenGroup { get; set; } = true;
+
     /// <summary>Seconds before the same help is given to the same person again.</summary>
     public int Wait { get; set; } = 10;
 

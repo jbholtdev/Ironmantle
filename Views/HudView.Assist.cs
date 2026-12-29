@@ -11,9 +11,38 @@ using Ironmantle.Services;
 
 namespace Ironmantle.Views;
 
-/// <summary>Group Assist's settings, opened from the Group panel's menu.</summary>
+/// <summary>Group Assist: its start and stop button on the Group panel's title bar, and its settings, opened from that panel's menu.</summary>
 public sealed partial class HudView
 {
+    private static readonly Geometry StartMark = Geometry.Parse("M1,0 L11,5.5 L1,11 Z");
+    private static readonly Geometry StopMark = Geometry.Parse("M0,0 H10 V10 H0 Z");
+
+    /// <summary>A green arrow while helping is off, a red square while it is on. For all windows, like the setting.</summary>
+    private Control AssistSwitch()
+    {
+        var icon = new Avalonia.Controls.Shapes.Path { Width = 11, Height = 11, VerticalAlignment = VerticalAlignment.Center };
+        var button = HudTheme.FlatButton(string.Empty, () => _vm.ChangeAssist(now => now.On = !_vm.Assist.On), "hud-fold");
+        button.Content = icon;
+        void Show()
+        {
+            var on = _vm.Assist.On;
+            icon.Data = on ? StopMark : StartMark;
+            icon.Fill = on ? HudTheme.Solid("#E5484D") : HudTheme.Solid("#46C46A");
+            var words = on ? "Stop Group Assist" : "Start Group Assist";
+            ToolTip.SetTip(button, words + ", for all your windows");
+            Avalonia.Automation.AutomationProperties.SetName(button, words);
+        }
+
+        button.AttachedToVisualTree += (_, _) =>
+        {
+            Show();
+            _vm.AssistChanged += Show;
+        };
+        button.DetachedFromVisualTree += (_, _) => _vm.AssistChanged -= Show;
+        Show();
+        return button;
+    }
+
     private void ShowAssist(Control from)
     {
         var settings = _vm.Assist;
@@ -30,6 +59,7 @@ public sealed partial class HudView
 
         Title("Group Assist");
         Check("Help my group", "Your characters help everyone in their in-game group who is in the same room. For all your windows.", settings.On, (now, on) => now.On = on);
+        Check("Open my group for my characters", "When your group is closed and somebody from your !im groups, or with an Ironmantle here, tries to join: GROUP OPEN. They have to try again.", settings.OpenGroup, (now, on) => now.OpenGroup = on);
         Title("Pull up");
         Check("Lying down or asleep", "PULL, from somebody standing and out of roundtime", settings.Pull, (now, on) => now.Pull = on);
         Check("Sitting", "PULL", settings.PullSitting, (now, on) => now.PullSitting = on);
