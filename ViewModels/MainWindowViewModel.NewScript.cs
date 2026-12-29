@@ -12,6 +12,7 @@ public sealed partial class MainWindowViewModel
 {
     private bool _isAddingScript;
     private string _newScriptName = string.Empty;
+    private bool _newScriptIsCSharp = true;
 
     public IRelayCommand AddScriptCommand { get; private set; } = null!;
 
@@ -33,6 +34,13 @@ public sealed partial class MainWindowViewModel
         set => SetProperty(ref _newScriptName, value ?? string.Empty);
     }
 
+    /// <summary>A new script on the built-in list is a C# one, if those are on.</summary>
+    public bool NewScriptIsCSharp
+    {
+        get => _newScriptIsCSharp && CSharpScripts.On;
+        set => SetProperty(ref _newScriptIsCSharp, value);
+    }
+
     public bool CanRunTypedScript => SelectedTypedScript is not null && _client?.IsConnected == true;
 
     private void InitializeNewScript()
@@ -50,7 +58,7 @@ public sealed partial class MainWindowViewModel
             if (SelectedTypedScript is { } script)
             {
                 CloseProfileOverlay();
-                StartTypedScript(script.Name);
+                _ = RunCommandAsync(script.Display);
             }
         });
     }
@@ -60,7 +68,7 @@ public sealed partial class MainWindowViewModel
 
     private void AddScript(string name, string? from)
     {
-        name = Regex.Replace(name.Trim().TrimStart('.', ';'), @"\.(lic|txt|cmd|wiz)$", string.Empty, RegexOptions.IgnoreCase);
+        name = Regex.Replace(name.Trim().TrimStart('.', ';', '#'), @"\.(lic|txt|cmd|wiz|cs)$", string.Empty, RegexOptions.IgnoreCase);
         if (!NameRegex().IsMatch(name))
         {
             ScriptsNote = "Use letters, digits, - and _ in a script's name, with no spaces.";
@@ -68,7 +76,8 @@ public sealed partial class MainWindowViewModel
         }
 
         var typed = ShowTypedScripts;
-        if (typed ? TypedScripts.Exists(name) : _lichScripts.Any(script => script.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+        var csharp = typed && (from is null ? NewScriptIsCSharp : CSharpScripts.IsOne(from));
+        if (csharp ? CSharpScripts.Exists(name) : typed ? TypedScripts.Exists(name) : _lichScripts.Any(script => script.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
         {
             ScriptsNote = $"There is already a script called {name}. Nothing was changed.";
             return;
@@ -79,7 +88,7 @@ public sealed partial class MainWindowViewModel
         {
             if (typed)
             {
-                path = TypedScripts.PathFor(name);
+                path = csharp ? CSharpScripts.PathFor(name) : TypedScripts.PathFor(name);
             }
             else if (LichScriptsFolder is { } folder && Directory.Exists(folder))
             {
@@ -92,7 +101,7 @@ public sealed partial class MainWindowViewModel
             }
 
             AppPaths.WriteWhole(path, from is not null ? File.ReadAllBytes(from)
-                : System.Text.Encoding.UTF8.GetBytes(typed ? TypedScripts.Starter(name) : LichScripts.Starter(name)));
+                : System.Text.Encoding.UTF8.GetBytes(csharp ? CSharpScripts.Starter(name) : typed ? TypedScripts.Starter(name) : LichScripts.Starter(name)));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -105,7 +114,7 @@ public sealed partial class MainWindowViewModel
         LoadScripts();
         SelectedLichScript = typed ? SelectedLichScript : LichScriptList.FirstOrDefault(script => script.Path == path);
         SelectedTypedScript = typed ? TypedScriptList.FirstOrDefault(script => script.Path == path) : SelectedTypedScript;
-        ScriptsNote = $"Added {path}. Start it with {(typed ? "." : ";")}{name}.";
+        ScriptsNote = $"Added {path}. Start it with {(csharp ? "#" : typed ? "." : ";")}{name}.{(csharp && from is not null ? " " + CSharpScripts.Warning : string.Empty)}";
         if (from is null)
         {
             EditorRequested?.Invoke(path);

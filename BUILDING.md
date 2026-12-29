@@ -34,6 +34,7 @@ The tests need no game account, Lich or artwork, and never touch your own settin
 | `Services` | Login, Lich, reading the game's feed, settings, updates |
 | `Lich` | `libironmantle.lic`, for Lich scripts that work with Ironmantle ([guide](lich-scripts.md)) |
 | `Library` | Battlefield artwork, and the lists that say what each picture is for |
+| `Scripting` | Runs C# scripts in a process of their own, and what they can use ([guide](csharp-scripts.md)) |
 | `installer` | Builds the installer and the artwork downloads |
 | `tests` | Unit tests |
 

@@ -16,7 +16,7 @@
                           Command="{Binding ShowLichScriptsCommand}" />
             <ToggleButton Grid.Column="1"
                           Classes="window-chip"
-                          Content="Built-in .scripts"
+                          Content="Built-in scripts"
                           IsChecked="{Binding ShowTypedScripts, Mode=OneWay}"
                           Command="{Binding ShowTypedScriptsCommand}" />
             <TextBox Grid.Column="2" Watermark="Filter by name or description" Text="{Binding ScriptFilter}" />
@@ -49,7 +49,7 @@
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="services:TypedScriptFile">
                         <Grid ColumnDefinitions="190,*" ColumnSpacing="10" Background="Transparent">
-                            <TextBlock Text="{Binding Name, StringFormat=.{0}}" FontWeight="SemiBold" Foreground="#FFFFFF" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding Display}" FontWeight="SemiBold" Foreground="#FFFFFF" TextTrimming="CharacterEllipsis" />
                             <TextBlock Grid.Column="1" Text="{Binding About}" Foreground="{hud:Themed #A4A9B0}" TextTrimming="CharacterEllipsis" />
                         </Grid>
                     </DataTemplate>
@@ -82,11 +82,11 @@
             <Button Classes="login-secondary" Content="Run" Command="{Binding RunTypedScriptCommand}" IsEnabled="{Binding CanRunTypedScript}" />
             <Button Classes="login-secondary" Content="Add script" Command="{Binding AddScriptCommand}" />
             <Button Classes="login-danger" Content="Delete" Command="{Binding DeleteTypedScriptCommand}" IsEnabled="{Binding CanEditScript}" />
-            <TextBlock Text="Type .name to start one. Esc stops it." Foreground="{hud:Themed #A4A9B0}" VerticalAlignment="Center" Margin="8,0,0,0" />
+            <TextBlock Text="{Binding BuiltInScriptsTip}" Foreground="{hud:Themed #A4A9B0}" VerticalAlignment="Center" Margin="8,0,0,0" />
         </StackPanel>
 
         <Border x:Name="AddRow" Grid.Row="4" Classes="profile-card" Padding="10,8" IsVisible="{Binding IsAddingScript}">
-            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="8">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto" ColumnSpacing="8">
                 <TextBlock Text="New script" Foreground="{hud:Themed #F6E3B4}" FontWeight="SemiBold" VerticalAlignment="Center" />
                 <TextBox x:Name="NewName" Grid.Column="1" Watermark="Name, without spaces" Text="{Binding NewScriptName}">
                     <TextBox.KeyBindings>
@@ -94,9 +94,12 @@
                         <KeyBinding Gesture="Escape" Command="{Binding CancelAddScriptCommand}" />
                     </TextBox.KeyBindings>
                 </TextBox>
-                <Button Grid.Column="2" Classes="login-primary" Content="Create" Command="{Binding CreateScriptCommand}" />
-                <Button Grid.Column="3" x:Name="FromFile" Classes="login-secondary" Content="From a file..." ToolTip.Tip="Copies in a script you already have" />
-                <Button Grid.Column="4" Classes="login-secondary" Content="Cancel" Command="{Binding CancelAddScriptCommand}" />
+                <Panel Grid.Column="2" IsVisible="{Binding ShowTypedScripts}">
+                    <CheckBox Content="C#" IsVisible="{Binding CSharpScriptsOn}" IsChecked="{Binding NewScriptIsCSharp}" ToolTip.Tip="Ticked: a C# script, started with #name. Clear it for a Wrayth or Wizard style script, started with .name." />
+                </Panel>
+                <Button Grid.Column="3" Classes="login-primary" Content="Create" Command="{Binding CreateScriptCommand}" />
+                <Button Grid.Column="4" x:Name="FromFile" Classes="login-secondary" Content="From a file..." ToolTip.Tip="Copies in a script you already have" />
+                <Button Grid.Column="5" Classes="login-secondary" Content="Cancel" Command="{Binding CancelAddScriptCommand}" />
             </Grid>
         </Border>
 

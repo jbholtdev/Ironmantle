@@ -6,7 +6,11 @@ using System.Text.Json;
 
 namespace Ironmantle.Services;
 
-public sealed record TypedScriptFile(string Name, string Path, string About);
+public sealed record TypedScriptFile(string Name, string Path, string About)
+{
+    /// <summary>What you type to start it: .name, or #name if it is in C#.</summary>
+    public string Display => (CSharpScripts.IsOne(Path) ? "#" : ".") + Name;
+}
 
 /// <summary>The old Wrayth and Wizard style scripts you start by typing .name. Nothing to do with Lich.</summary>
 public static class TypedScripts

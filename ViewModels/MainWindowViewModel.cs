@@ -108,6 +108,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
         InitializeHud();
         InitializeGroup();
         InitializeAssist();
+        InitializeCSharp();
         InitializeLogin();
         InitializeAlerts();
         LoadSavedAccounts();
@@ -701,6 +702,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
             _initialLookSent = false;
             IsLoginOverlayVisible = true;
             StopTypedScript();
+            StopCSharpScripts();
             OnScriptButtonsChanged();
             QueueGroupStatus();
             UpdateProfileLine();
@@ -1005,6 +1007,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
         _disposed = true;
         SaveHud();
         StopTypedScript();
+        StopCSharpScripts();
         _backupTimer?.Stop();
         _lifetime.Cancel();
         _ = _group.DisposeAsync();

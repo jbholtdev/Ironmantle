@@ -95,7 +95,11 @@ public sealed partial class MainWindowViewModel
     }
 
     /// <summary>Feeds raw server text to the HUD. UI thread only.</summary>
-    public void ReceiveText(string chunk) => _reader.Feed(chunk);
+    public void ReceiveText(string chunk)
+    {
+        _reader.Feed(chunk);
+        FeedScripts(chunk);
+    }
 
     /// <summary>Sends what a button, compass point or creature row stands for.</summary>
     public Task SendFromHudAsync(string command) => RunCommandAsync(command);
@@ -187,6 +191,7 @@ public sealed partial class MainWindowViewModel
         MarkHud();
         Hud = HudSettings.Load(character);
         StopTypedScript();
+        StopCSharpScripts();
         RefreshKeyBindings();
         OnPropertyChanged(nameof(CanMoveKeyBindings));
         OnPropertyChanged(nameof(OtherKeyBindingSet));
@@ -276,6 +281,7 @@ public sealed partial class MainWindowViewModel
             WatchHiding(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchParty(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchClosedGroup(string.Concat(line.Segments.Select(segment => segment.Text)));
+            HearForScripts(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchDisarm(line, DateTime.UtcNow);
             WatchPull(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchAscension(string.Concat(line.Segments.Select(segment => segment.Text)));
@@ -373,6 +379,7 @@ public sealed partial class MainWindowViewModel
     private void OnPrompt()
     {
         _typedScript?.OnPrompt();
+        _promptForScripts = true;
         Battle.OnPrompt();
         Shop.OnPrompt();
         if (_initialLookSent || _client?.IsConnected != true)

@@ -13,7 +13,7 @@ public partial class ScriptsPage : UserControl
         FromFile.Click += async (_, _) =>
         {
             if (DataContext is MainWindowViewModel viewModel &&
-                await FilePick.OpenAsync(this, "Choose a script", "Scripts", viewModel.ShowTypedScripts ? "*.txt;*.cmd;*.wiz" : "*.lic") is { } path)
+                await FilePick.OpenAsync(this, "Choose a script", "Scripts", !viewModel.ShowTypedScripts ? "*.lic" : viewModel.CSharpScriptsOn ? "*.cs;*.txt;*.cmd;*.wiz" : "*.txt;*.cmd;*.wiz") is { } path)
             {
                 viewModel.AddScriptFile(path);
             }
