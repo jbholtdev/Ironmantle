@@ -1,4 +1,5 @@
 using Ironmantle.Services;
+using Ironmantle.ViewModels;
 
 namespace Ironmantle.Tests;
 
@@ -21,6 +22,43 @@ public class CreatureArtTests
     }
 
     private static string SourceFolder([System.Runtime.CompilerServices.CallerFilePath] string file = "") => Path.GetDirectoryName(file)!;
+
+    [Fact]
+    public void Every_creature_keeps_its_own_picture_and_flare_when_names_overlap()
+    {
+        var folder = Path.Combine(SourceFolder(), "..", "..", "Library", "Creatures");
+        using var index = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(folder, "creatures.json")));
+        var state = new GameState();
+        var battle = new BattleReader(state);
+        foreach (var row in index.RootElement.EnumerateArray())
+        {
+            var id = row.GetProperty("id").GetString()!;
+            var name = row.GetProperty("name").GetString()!;
+            state.Creatures.Add(new Foe(id, name, "", false, false));
+            foreach (var pose in new[] { "idle", "attack", "prone" })
+                Assert.True(File.Exists(Path.Combine(folder, "creatures", id, pose + ".png")), $"{id}/{pose}");
+        }
+        foreach (var foe in state.Creatures)
+        {
+            var name = $"a seasoned {foe.Name}";
+            Assert.Equal(foe.Id, ArtLibrary.FindCreature(name)?.Id);
+            Assert.Equal(foe.Id, battle.FlareFoe(name));
+        }
+    }
+
+    [Fact]
+    public void An_unlinked_flare_does_not_guess_between_identical_foes()
+    {
+        var state = new GameState();
+        var battle = new BattleReader(state);
+        state.Creatures.Add(new Foe("1", "kobold", "", false, false));
+        state.Creatures.Add(new Foe("2", "big ugly kobold", "", false, false));
+        Assert.Equal("2", battle.FlareFoe("the BIG UGLY KOBOLD"));
+        state.Creatures.Add(new Foe("3", "big ugly kobold", "", false, false));
+        Assert.Null(battle.FlareFoe("the big ugly kobold"));
+        Assert.Null(battle.FlareFoe("the pseudokobold"));
+        Assert.Equal("1", battle.FlareFoe("the kobold"));
+    }
 
     [Fact]
     public void A_spell_without_a_picture_gets_the_one_for_any_spell() =>
