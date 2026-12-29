@@ -31,6 +31,7 @@ public partial class App : Application
             desktop.MainWindow = window;
             ErrorLog.Reported += viewModel.NoteError;
             ErrorLog.Start();
+            FreezeWatch.Start(() => Controls.SizeGuard.Last);
             window.Opened += (_, _) => window.Hud?.WatchForUpdates();
         }
 

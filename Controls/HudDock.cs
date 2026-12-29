@@ -80,6 +80,9 @@ public sealed class HudDock : Grid
     private const double Splitter = 5;
     private const double LeastWidth = 110;
 
+    /// <summary>Room for the tabs and a few lines of text.</summary>
+    private const double LeastDropped = 80;
+
     private readonly Dictionary<string, HudPanel> _panels;
     private readonly Control _footer;
     private readonly Action _changed;
@@ -103,6 +106,7 @@ public sealed class HudDock : Grid
     private bool _dragMoved;
     private Drop? _drop;
     private Control? _typing;
+    private readonly SizeGuard _guard;
 
     public HudDock(Dictionary<string, HudPanel> panels, DockLayout layout, Control footer, Action changed)
     {
@@ -110,6 +114,7 @@ public sealed class HudDock : Grid
         _layout = layout;
         _footer = footer;
         _changed = changed;
+        _guard = new SizeGuard(this);
         _overlay.Children.Add(_dropMark);
         Background = HudTheme.Ground;
 
@@ -708,6 +713,20 @@ public sealed class HudDock : Grid
 
             var change = (e.GetPosition(this).X - from) * (left ? 1 : -1);
             var next = Math.Round(Math.Clamp(width + change, 150, Math.Max(150, Bounds.Width * 0.45)));
+            var now = left ? _layout.LeftWidth : _layout.RightWidth;
+            if (next == now)
+            {
+                return;
+            }
+
+            _guard.Step($"the {(left ? "left" : "right")} dock to {next} wide", () => GiveUp(e.Pointer, () => Set(now)));
+            Set(next);
+        };
+        bar.PointerReleased += (_, e) => Release(e);
+        return bar;
+
+        void Set(double next)
+        {
             if (left)
             {
                 _layout.LeftWidth = next;
@@ -718,9 +737,7 @@ public sealed class HudDock : Grid
                 _layout.RightWidth = next;
                 ColumnDefinitions[^1].Width = new GridLength(next);
             }
-        };
-        bar.PointerReleased += (_, e) => Release(e);
-        return bar;
+        }
     }
 
     private Control RowSplitter(ZoneStack stack, DockGroup above, DockGroup below)
@@ -744,8 +761,15 @@ public sealed class HudDock : Grid
                 return;
             }
 
-            sized.Height = Math.Round(Math.Clamp(height + ((e.GetPosition(this).Y - from) * direction), 40, Math.Max(40, stack.Bounds.Height * 0.8)));
-            stack.InvalidateMeasure();
+            var next = Math.Round(Math.Clamp(height + ((e.GetPosition(this).Y - from) * direction), 40, Math.Max(40, stack.Bounds.Height * 0.8)));
+            var (group, now) = (sized, sized.Height);
+            if (next == now)
+            {
+                return;
+            }
+
+            _guard.Step($"{string.Join(" + ", group.Tabs)} to {next} high", () => GiveUp(e.Pointer, () => Set(group, now)));
+            Set(group, next);
         };
         bar.PointerReleased += (_, e) => Release(e);
         bar.DoubleTapped += (_, _) =>
@@ -756,6 +780,12 @@ public sealed class HudDock : Grid
         };
         ToolTip.SetTip(bar, "Drag to resize, double-click to fit");
         return bar;
+
+        void Set(DockGroup group, double? next)
+        {
+            group.Height = next;
+            stack.InvalidateMeasure();
+        }
     }
 
     private Control ColumnSplitter(Grid row, DockGroup left, DockGroup right)
@@ -779,7 +809,15 @@ public sealed class HudDock : Grid
 
             var least = Math.Min(LeastWidth, both / 2);
             var next = Math.Clamp(width + e.GetPosition(this).X - from, least, both - least);
-            Share((left.Share + right.Share) * next / both);
+            var share = (left.Share + right.Share) * next / both;
+            var now = left.Share;
+            if (share == now)
+            {
+                return;
+            }
+
+            _guard.Step($"{string.Join(" + ", left.Tabs)} to {next:0} wide, beside {string.Join(" + ", right.Tabs)}", () => GiveUp(e.Pointer, () => Share(now)));
+            Share(share);
         };
         bar.PointerReleased += (_, e) => Release(e);
         bar.DoubleTapped += (_, _) =>
@@ -797,6 +835,14 @@ public sealed class HudDock : Grid
             row.ColumnDefinitions[at - 1].Width = new GridLength(left.Share, GridUnitType.Star);
             row.ColumnDefinitions[at + 1].Width = new GridLength(right.Share, GridUnitType.Star);
         }
+    }
+
+    /// <summary>Ends a drag at the last size that was fine.</summary>
+    private void GiveUp(IPointer pointer, Action back)
+    {
+        pointer.Capture(null);
+        back();
+        _changed();
     }
 
     private void Release(PointerReleasedEventArgs e)
@@ -1077,6 +1123,11 @@ public sealed class HudDock : Grid
             return;
         }
 
+        if (target is not null && (drop.Join || drop.Side != 0))
+        {
+            KeepHeight(id, target);
+        }
+
         if (drop.Join && target is not null)
         {
             _layout.Remove(id);
@@ -1121,6 +1172,27 @@ public sealed class HudDock : Grid
         }
 
         Commit();
+    }
+
+    /// <summary>
+    /// A row as tall as its contents would grow to share the middle with the story once something that fills space is
+    /// dropped in. It keeps the height it has, which is what the drop mark showed.
+    /// </summary>
+    private void KeepHeight(string id, DockGroup target)
+    {
+        if (!_panels.TryGetValue(id, out var panel) || panel.Shape != PanelShape.Grow)
+        {
+            return;
+        }
+
+        foreach (var (_, view, rows) in _zones)
+        {
+            if (view is ZoneStack stack && rows.Find(row => row.Any(cell => cell.Group == target)) is { } row &&
+                row[0].Group is { Height: null } first && !row.All(cell => cell.Group.Shut) && !stack.IsFilling(first))
+            {
+                first.Height = Math.Max(LeastDropped, stack.HeightOf(first));
+            }
+        }
     }
 
     // ---- floating -------------------------------------------------------------------------
@@ -1242,10 +1314,17 @@ public sealed class HudDock : Grid
         _windows[panel.Id] = window;
         window.Show(owner);
         window.PositionChanged += (_, _) => Moved();
+        var guard = new SizeGuard(window);
         window.PropertyChanged += (_, e) =>
         {
             if (e.Property == TopLevel.ClientSizeProperty)
             {
+                var before = e.GetOldValue<Size>();
+                guard.Step($"the window of {panel.Id} to {window.ClientSize}", () =>
+                {
+                    Services.WindowDrag.LetGo();
+                    (window.Width, window.Height) = (before.Width, before.Height);
+                }, timed: false);
                 Moved();
             }
         };
