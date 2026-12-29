@@ -329,6 +329,9 @@ public sealed class HudSettings
     /// <summary>Releases counted for this character's next Voln step.</summary>
     public VolnPace Voln { get; set; } = new();
 
+    /// <summary>The rooms of this character's shop.</summary>
+    public List<ShopRoom> ShopRooms { get; set; } = [];
+
     /// <summary>The spells this character knows. The game lists them only at login, and a window may join later.</summary>
     public List<int> KnownSpells { get; set; } = [];
 
@@ -406,6 +409,7 @@ public sealed class HudSettings
         Buttons ??= [];
         SecondButtons ??= [];
         Voln ??= new VolnPace();
+        ShopRooms ??= [];
         (Bar ??= new HotBar()).Hold(Buttons);
         (SecondBar ??= new HotBar { Squares = true }).Hold(SecondButtons);
 
@@ -476,4 +480,20 @@ public sealed class HudSettings
         StorySize = Math.Clamp(StorySize, 11, 20);
         return this;
     }
+}
+
+/// <summary>A room of your shop. Id is the game's own number for it; Spots are the names of the furniture you sell from.</summary>
+public sealed class ShopRoom
+{
+    public string Id { get; set; } = string.Empty;
+
+    public string Title { get; set; } = string.Empty;
+
+    public List<string> Spots { get; set; } = [];
+
+    /// <summary>The ways to the shop's other rooms: the game's word for the direction, and the room's id.</summary>
+    public Dictionary<string, string> Exits { get; set; } = [];
+
+    /// <summary>The one with the way out of the shop.</summary>
+    public bool Main { get; set; }
 }

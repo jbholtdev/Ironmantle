@@ -170,8 +170,10 @@ public sealed class QuestCard : UserControl
         top.Children.Add(side);
         body.Children.Add(top);
 
-        foreach (var task in item.Tasks)
+        foreach (var told in item.Tasks)
         {
+            // A vision can be ahead of the meter the game sent.
+            var task = told is { Percent: true, Max: 100 } && item.IsSociety && Voln.RankIn(item.Name) == _vm.Hud.Voln.Rank ? told with { Count = _vm.Hud.Voln.Percent } : told;
             if (task.Max > 0)
             {
                 if (task.Text.Length > 0)
@@ -258,6 +260,11 @@ public sealed class QuestCard : UserControl
         Line("Favor left, up to", $"{left:N0} of {cost:N0}", "The game moves the meter 10% at a time, so it can be up to a tenth of the step less.\nThe cost goes up when you gain a level. Using symbols does not take any of this away.");
         Line($"Solo kills, level {undead}", $"{alone:N0}", $"A level {undead} undead you release by yourself gives {Voln.Alone(level, undead):N0} favor.");
         Line("Group kills", $"{alone:N0} to {watching:N0}", $"Depends on how much of the damage you do.\nOnly watching gives about a fifth: {Voln.Watching(level, undead):N0} favor.");
+        if (pace.Since > 0)
+        {
+            Line("Released since", $"{pace.Since:N0}", "Undead released since the meter last moved. The numbers above do not count them yet.\nThe game's meter can be behind. Pray in a Voln monastery and the meter here follows your vision.");
+        }
+
         if (pace.ToGo() is { } more)
         {
             Line("At your pace", $"{more:N0} more", $"You released or saw released {(double)pace.Releases / pace.Tenths:N0} for each 10% so far.");

@@ -16,6 +16,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        _place = new PlaceKeeper(this);
         DataContextChanged += (_, _) => AttachHud();
         AddHandler(KeyDownEvent, Window_OnKeyDown, RoutingStrategies.Tunnel);
 
@@ -35,6 +36,7 @@ public partial class MainWindow : Window
         AddHandler(TextInputEvent, Window_OnTextInput, RoutingStrategies.Tunnel);
     }
 
+    private readonly PlaceKeeper _place;
     private readonly List<ScriptEditorWindow> _editors = [];
 
     /// <summary>Tests put something else here.</summary>
@@ -49,6 +51,9 @@ public partial class MainWindow : Window
             return;
         }
 
+        // Opened for a character, it can start in the right place instead of moving there at login.
+        _place.Use(viewModel.RequestedQuickCharacter);
+        viewModel.HudLoaded += () => _place.Use(viewModel.HudCharacter);
         Hud = new HudView(viewModel);
         Hud.CommandBox.AddHandler(KeyDownEvent, CommandBox_OnKeyDown, RoutingStrategies.Tunnel);
         HudHost.Content = Hud;

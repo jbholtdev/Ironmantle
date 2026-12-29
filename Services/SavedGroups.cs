@@ -35,6 +35,23 @@ public static class SavedGroups
         Save(groups);
     }
 
+    /// <summary>A line for each group, in columns: its name, how many are playing, and who. For a fixed-width font.</summary>
+    public static IEnumerable<string> Describe(IReadOnlyDictionary<string, List<string>> groups, IEnumerable<string> playing)
+    {
+        var here = playing.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var rows = groups.Select(group =>
+        {
+            var away = group.Value.Where(name => !here.Contains(name)).ToList();
+            var present = group.Value.Except(away).ToList();
+            var who = string.Join(", ", present);
+            var missing = away.Count == 0 ? string.Empty : $"(not playing: {string.Join(", ", away)})";
+            return (group.Key, Count: $"{present.Count}/{group.Value.Count}", Who: $"{who} {missing}".Trim());
+        }).ToList();
+        var name = rows.Select(row => row.Key.Length).DefaultIfEmpty().Max();
+        var count = rows.Select(row => row.Count.Length).DefaultIfEmpty().Max();
+        return rows.Select(row => $"  {row.Key.PadRight(name)}  {row.Count.PadLeft(count)}  {row.Who}");
+    }
+
     private static void Save(SortedDictionary<string, List<string>> groups) =>
         AppPaths.WriteWhole(FilePath, JsonSerializer.Serialize(groups, new JsonSerializerOptions { WriteIndented = true }));
 

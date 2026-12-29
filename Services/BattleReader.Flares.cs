@@ -110,6 +110,25 @@ public sealed partial class BattleReader
         }
     }
 
+    // Without an object link, "a big ugly kobold" can match both that foe and "kobold".
+    // Prefer the longest complete name. Two of the same kind still need a link.
+    internal string? FlareFoe(string name)
+    {
+        var longest = 0;
+        string? id = null;
+        foreach (var foe in state.Creatures)
+        {
+            var length = foe.Name.Length;
+            if (length == 0 || length < longest || !name.EndsWith(foe.Name, StringComparison.OrdinalIgnoreCase)
+                || (name.Length > length && name[name.Length - length - 1] != ' '))
+                continue;
+
+            id = length > longest ? foe.Id : null;
+            longest = length;
+        }
+        return id;
+    }
+
     private bool TryFlare(string text, List<(string Id, int At)> sides)
     {
         if (text.Length < 10 || text.Length > 2048 || !ArtLibrary.MayFlare(text)) return false;
@@ -146,9 +165,7 @@ public sealed partial class BattleReader
                             return side.Id;
                     var name = group.Value.Trim();
                     if (name.Equals("you", StringComparison.OrdinalIgnoreCase)) return Me;
-                    var foes = state.Creatures.Where(f => name.Equals(f.Name, StringComparison.OrdinalIgnoreCase)
-                        || name.EndsWith(" " + f.Name, StringComparison.OrdinalIgnoreCase)).Take(2).ToArray();
-                    return foes.Length == 1 ? foes[0].Id : FindMember(name);
+                    return FlareFoe(name) ?? FindMember(name);
                 }
 
                 var source = match.Groups["attacker"];

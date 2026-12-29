@@ -150,6 +150,9 @@ public sealed class GameState
 
     public ObservableCollection<FeedLineViewModel> ContainerLines { get; } = [];
 
+    /// <summary>What the game last listed in each container, by its number. A new list each time it is sent.</summary>
+    public Dictionary<string, List<ShopItem>> Containers { get; } = [];
+
     public DateTime RoundtimeEnds { get; private set; }
 
     public DateTime CastEnds { get; private set; }
@@ -194,6 +197,7 @@ public sealed class GameState
         Experience.Clear();
         LevelPercent = 0;
         ContainerLines.Clear();
+        Containers.Clear();
         RoundtimeEnds = CastEnds = default;
         _serverOffset = null;
         Touch(HudTopic.All);

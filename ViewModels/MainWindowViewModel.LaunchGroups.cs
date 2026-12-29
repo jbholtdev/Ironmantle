@@ -21,6 +21,9 @@ public partial class MainWindowViewModel
     /// <summary>Between two logins, so they do not all reach the login server at once.</summary>
     internal TimeSpan LaunchGap { get; set; } = TimeSpan.FromSeconds(2);
 
+    /// <summary>The character another window opened this one for.</summary>
+    public string? RequestedQuickCharacter { get; private set; }
+
     public IReadOnlyList<LaunchGroup> LaunchGroups { get; private set; } = [];
 
     public IAsyncRelayCommand<LaunchGroup?> PlayGroupCommand { get; private set; } = null!;
@@ -192,6 +195,8 @@ public partial class MainWindowViewModel
             StatusLine = $"{parts[^1]} is not in Quick play.";
             return;
         }
+
+        RequestedQuickCharacter = quick.CharacterName;
 
         _ = PlayQuickLoginAsync(quick);
     }

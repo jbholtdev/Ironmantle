@@ -15,7 +15,12 @@ public sealed partial class MainWindowViewModel
     {
         if (Voln.ReleasedIn(text) is { } undead && Hud.Voln.Rank > 0)
         {
-            Hud.Voln.Release(ArtLibrary.FindCreature(undead)?.Level);
+            Hud.Voln.Release(ArtLibrary.UndeadLevel(undead, Game.Creatures));
+            QueueHudSave();
+            Game.Touch(HudTopic.Objectives);
+        }
+        else if (Voln.VisionIn(text) is { } percent && Hud.Voln.Rank > 0 && Hud.Voln.See(percent))
+        {
             QueueHudSave();
             Game.Touch(HudTopic.Objectives);
         }
@@ -24,7 +29,7 @@ public sealed partial class MainWindowViewModel
     private void OnObjectives(HudTopic topics)
     {
         if (topics.HasFlag(HudTopic.Objectives) && Game.Objectives.Find(item => item.IsSociety && Voln.RankIn(item.Name) is not null) is { } step &&
-            step.Tasks.FirstOrDefault(task => task.Percent && task.Max == 100) is { } meter && Hud.Voln.Meter(Voln.RankIn(step.Name)!.Value, meter.Count))
+            step.Tasks.FirstOrDefault(task => task.Percent && task.Max == 100) is { } meter && Hud.Voln.Tell(Voln.RankIn(step.Name)!.Value, meter.Count))
         {
             QueueHudSave();
         }

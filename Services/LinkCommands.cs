@@ -70,6 +70,18 @@ public static partial class LinkCommands
         return new LinkMenuItem(text, command, group, path);
     }
 
+    /// <summary>The game never offers RECALL, so it goes after ANALYZE, which it offers for items.</summary>
+    public static List<LinkMenuItem> WithRecall(List<LinkMenuItem> menu, string objectId, string noun)
+    {
+        var at = menu.FindIndex(item => item.Command == $"analyze #{objectId}");
+        if (at >= 0 && !menu.Exists(item => item.Command.StartsWith("recall ", StringComparison.Ordinal)))
+        {
+            menu.Insert(at + 1, menu[at] with { Text = $"recall {noun}", Command = $"recall #{objectId}" });
+        }
+
+        return menu;
+    }
+
     /// <summary>Takes in commands the game just sent, and keeps them for next time.</summary>
     public static void Add(IEnumerable<(string Code, string Menu, string Command, string Category)> commands)
     {

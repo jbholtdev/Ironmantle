@@ -105,6 +105,34 @@ public class AssistTests
         Assert.Equal("Cleric Unstun Ann", Plan(new() { Rally = true }, two, new() { [("", AssistKind.Rally)] = new("Bard", Now.AddSeconds(20), 1) }));
     }
 
+    [Theory]
+    [InlineData("Bob tried to hold your hand, but your group status is closed.  Click GROUP OPEN to let him hold your hand.", "Bob")]
+    [InlineData("Ann tried to join your group, but your group status is closed.  Click GROUP OPEN to let her join you.", "Ann")]
+    [InlineData("Ann says, \"Bob tried to join your group, but your group status is closed.\"", null)]
+    [InlineData("Your group status is now closed.", null)]
+    public void Those_turned_away_from_a_closed_group_are_seen(string line, string? name) => Assert.Equal(name, MainWindowViewModel.TurnedAway(line));
+
+    [AvaloniaFact]
+    public void Only_those_in_an_im_group_with_you_are_let_in()
+    {
+        using var vm = new MainWindowViewModel([]);
+        SavedGroups.Change(null, "openers", "Ann", true);
+        SavedGroups.Change(null, "openers", "Bob", true);
+        SavedGroups.Change(null, "others", "Eve", true);
+        try
+        {
+            Assert.True(vm.IsInImGroup("Ann", "bob"));
+            Assert.False(vm.IsInImGroup("Ann", "Eve"));
+            Assert.False(vm.IsInImGroup("Ann", "Stranger"));
+        }
+        finally
+        {
+            SavedGroups.Change(null, "openers", "Ann", false);
+            SavedGroups.Change(null, "openers", "Bob", false);
+            SavedGroups.Change(null, "others", "Eve", false);
+        }
+    }
+
     [Fact]
     public void The_dead_are_left_alone() =>
         Assert.Equal("", Plan(new() { Rally = true, PullKneeling = true }, [Who("Ann", "", "90/90", 108, 1040, 1107), Who("Bob", "DEAD PRONE STUNNED")]));

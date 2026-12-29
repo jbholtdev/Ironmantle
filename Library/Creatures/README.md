@@ -47,6 +47,8 @@ part of its body on y = 700. Return to idle when it stands. Remove the sprite on
 | `carries` | Things seen on it, such as weapons and armour. Some entries are only injuries, such as a bruised eye: skip those |
 | `zones` | Where it lives |
 
+For all eight gnolls, follow the [revised art prompts](prompts-creature-review.json) for anatomy even when the brief compares them to dwarves or gnomes. Keep the spotted hyena's broad muzzle, rounded ears, bristling mane and high shoulders visible under each role's gear.
+
 ## Covering many at once
 
 A picture for a whole family goes in `families/<family>.png`, for example `families/Troll.png`, spelled as in the brief.
@@ -70,6 +72,7 @@ skirmisher of that race, then the general Grimswarm picture.
 
 - `creatures.json`: short index of all creatures
 - `default.png` is the single fallback sprite for unknown creatures.
+- [Revised creature prompts](prompts-creature-review.json) list the new pose sets and the rows used from each sheet.
 - `gallery.html`, `gallery-data.js` and `check.ps1` show and check what is done. They are kept on the art computer and are not in the repository.
 
 ## Sources

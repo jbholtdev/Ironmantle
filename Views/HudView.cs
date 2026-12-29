@@ -186,7 +186,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         Stream("inventory", "Worn items", "Character", "What you are wearing", "No inventory sent yet.");
         Stream("spellbook", "Spells", "Character", "Spells you know", "No spells sent yet.");
 
-        Add("group", "Group", "Combat", "Your other characters on this PC, and the rest of your group", PanelShape.Fit, () => Scroll(GroupList()), GroupOptions);
+        Add("group", "Group", "Combat", "Your other characters on this PC, and the rest of your group", PanelShape.Fit, () => Scroll(GroupList()), GroupOptions, AssistSwitch);
         Add("board", "Room", "Combat", "People, hazards and creatures here; click one to target it", PanelShape.Grow, () => Scroll(new RoomList(_vm, Send, (foe, click) => ShowMenu(foe.Id, foe.Name.Split(' ')[^1], foe.Name, click))), RoomOptions);
         _panels["battle"] = new HudPanel("battle", "Battlefield", "Combat", "The fight drawn out; click a creature to target it", PanelShape.Grow, BuildBattle) { Menu = BattleOptions, TopHeight = 340 };
         Add(MainWindowViewModel.FirstBar, "Action buttons", "Combat", "Buttons and keys you set yourself", PanelShape.Whole, () => BuildActions(MainWindowViewModel.FirstBar, hud => hud.Bar));
@@ -196,6 +196,8 @@ public sealed partial class HudView : Grid, ILinkClicks
         Add("map", "Map", "World", "The map around you; double-click a room to walk there with Lich", PanelShape.Grow, BuildMap, from => MapOptions(_map!, from));
         Add("bounty", "Quests", "World", "Bounty, society task and quests, with progress", PanelShape.Fit, () => Scroll(new QuestCard(_vm, Send)));
         CountUnread("bounty", _vm.StreamLines("bounty"));
+        Add("shop", "Shop", "World", "Run your player shop: stock, prices, silver, sign and partners", PanelShape.Grow, () => Scroll(new ShopCard(_vm, ShowShopPrices)));
+        _panels["shop-prices"] = new HudPanel("shop-prices", "Shop prices", "World", "The things you picked to sell: how many, for how much and where", PanelShape.Grow, () => Scroll(new ShopCard(_vm))) { PopUpSize = new Size(480, 420) };
         Stream("loot", "Loot", "World", "Loot messages", "Nothing yet.");
         Add("container", "Container", "World", "Contents of your stow container", PanelShape.Grow, () => Text(_game.ContainerLines, "No container open."));
 
@@ -758,6 +760,19 @@ public sealed partial class HudView : Grid, ILinkClicks
         _game.RoomId.Length == 0 ? string.Empty
         : _maps is not null && long.TryParse(_game.RoomId, out var id) && _maps.LichIds.TryGetValue(id, out var lich) ? $"{lich} (u{_game.RoomId})"
         : $"(u{_game.RoomId})";
+
+    /// <summary>In a window of its own, unless you keep it in a dock.</summary>
+    private void ShowShopPrices()
+    {
+        if (_dock.IsOpen("shop-prices"))
+        {
+            _dock.Open("shop-prices");
+        }
+        else
+        {
+            _dock.PopUp("shop-prices");
+        }
+    }
 
     private void OnScriptWindow(string dialog, string title, Control content, bool bringUp)
     {

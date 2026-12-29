@@ -35,6 +35,46 @@ public static partial class Voln
     public static string? ReleasedIn(string line) =>
         line.Contains("white glow separates itself", StringComparison.Ordinal) && ReleaseRegex().Match(line) is { Success: true } match ? match.Groups[1].Value : null;
 
+    // One for each tenth, 0 to 100%: the usual vision, then the one in the garden in River's Rest.
+    private static readonly string[][] Visions =
+    [
+        ["a flower that has not yet begun to open", "a monastery built of riverstone and timber"],
+        ["a baby eagle barely hatched from its egg", "a Grandmaster walking before an assembly of monks"],
+        ["a butterfly drying its wings on a leaf", "a column of monks marching over a hill"],
+        ["the headwaters of a mighty river", "a company of dust-covered monks sitting around campfires"],
+        ["a weaver on a loom", "a single monk standing atop a hill"],
+        ["twin bowls of wine", "a company of monks marching, surrounded by dry heat"],
+        ["a hiker as he clears the peak of a hill", "a column of monks standing on the side of a road"],
+        ["a lute, finely crafted, but missing a third of its strings", "a band of monks silhouetted against the radiant sky"],
+        ["a rainbow forming as a thunder storm begins to abate", "a company of monks marching quickly down a road"],
+        ["a path as it winds its way through a forest", "a great walled city and a host of undead"],
+        ["a pool of clear water", "an undead host charging across a plain"]
+    ];
+
+    /// <summary>How far along the step is, from what you see when you pray in a Voln monastery. Null for any other line. See https://gswiki.play.net/Order_of_Voln.</summary>
+    public static int? VisionIn(string line)
+    {
+        const string sees = "vision of ";
+        if (!line.StartsWith("After a few moments of prayer and reflection", StringComparison.Ordinal) || line.IndexOf(sees, StringComparison.Ordinal) is not (>= 0 and var at))
+        {
+            return null;
+        }
+
+        var scene = line.AsSpan(at + sees.Length);
+        for (var i = 0; i < Visions.Length; i++)
+        {
+            foreach (var start in Visions[i])
+            {
+                if (scene.StartsWith(start, StringComparison.Ordinal))
+                {
+                    return i * Tenth;
+                }
+            }
+        }
+
+        return null;
+    }
+
     [GeneratedRegex(@"^Order of Voln: Rank (\d{1,2})\b")]
     private static partial Regex RankRegex();
 
@@ -52,6 +92,9 @@ public sealed class VolnPace
 
     public int Percent { get; set; }
 
+    /// <summary>What the game's own meter said last. It can be behind what a vision showed.</summary>
+    public int? Told { get; set; }
+
     /// <summary>The meter has moved while we watched, so Since is right.</summary>
     public bool Started { get; set; }
 
@@ -63,13 +106,48 @@ public sealed class VolnPace
 
     public int Tenths { get; set; }
 
-    /// <summary>The level of the last undead released, if known.</summary>
+    /// <summary>The level of the last undead released. Null if not known, so an earlier hunt's level does not stay.</summary>
     public int? Undead { get; set; }
 
     public void Release(int? undead)
     {
         Since++;
-        Undead = undead ?? Undead;
+        Undead = undead;
+    }
+
+    /// <summary>Takes what the game's meter says. The same old number again, or one still behind a vision, changes nothing. True if there is something to save.</summary>
+    public bool Tell(int rank, int percent)
+    {
+        if (rank == Rank && percent == Told)
+        {
+            return false;
+        }
+
+        var catchingUp = rank == Rank && Told is { } before && percent > before && percent < Percent;
+        Told = percent;
+        if (!catchingUp)
+        {
+            Meter(rank, percent);
+        }
+
+        return true;
+    }
+
+    /// <summary>Takes what a vision showed. Nobody knows when that tenth began, so counting starts again at the next one.</summary>
+    public bool See(int percent)
+    {
+        if (percent == Percent)
+        {
+            return false;
+        }
+
+        if (percent < Percent)
+        {
+            (Releases, Tenths) = (0, 0);
+        }
+
+        (Percent, Since, Started) = (percent, 0, false);
+        return true;
     }
 
     /// <summary>Takes what the meter says now. True if that is news.</summary>

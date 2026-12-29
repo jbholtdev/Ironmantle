@@ -1,0 +1,160 @@
+{
+  "tool": "Built-in image generation",
+  "transparent_background": true,
+  "format": "Each row shows one creature in idle, attack and prone poses from left to right. The selected rows are packed as transparent 768 by 768 PNGs. The original siren art remains in use.",
+  "sheets": [
+    {
+      "rows": [
+        "gnoll_ranger",
+        "cave_gnoll",
+        "gnoll_guard"
+      ],
+      "used": [
+        "gnoll_ranger",
+        "cave_gnoll",
+        "gnoll_guard"
+      ],
+      "prompt": "Use case: stylized-concept. Create a square 3 x 3 original RPG creature animation sprite sheet on a truly transparent background. EXACTLY NINE separate full body cutouts. Three horizontal rows of THREE drawings each at precise equal intervals. Every figure faces LEFT in all three poses. Each row has one different creature repeated three times maintaining its exact design and equipment. Keep entire figures, tails, weapons within separate square cells with generous clear margins, no touching, no overlap, each sprite a single connected silhouette. NO labels, dividers, UI, lettering, props on ground, shadows on ground, scenery or backdrop. Painted Nordic dark fantasy bestiary art, hand inked fine dark outlines, rich mineral colors, dramatic hard-edged shading with subtle painted highlights, realistic anatomy, natural textures, crisp readable shapes at thumbnail size, strong lighting from top left. Serious, never cute or cartoonish. Fully clothed characters. \nLEFT COLUMN: idle alert full body standing in three quarter profile toward the LEFT. \nMIDDLE COLUMN: SAME creature attacking lunging forward to LEFT with weapon or bite.\nRIGHT COLUMN: SAME creature knocked down but alive, lying FLAT horizontally on its side, head on LEFT, legs or tail on right, keep equipment. NOT upright. \nCRITICAL: ALL creatures are fantasy GNOLLS with unmistakable SPOTTED HYENA heads, muscular shoulders hunched high, long muscular furred arms, digitigrade beast legs with clawed paws, ragged short tails. Wild animal faces with heavy long black muzzles, prominent rounded ears, snarling fanged jaws and stiff bristling manes. Strong visible contrasting dark spots on fur. NO human faces, absolutely no dwarves, gnomes, beards or humanoid noses. Side profile facing left, dark feral hand painted RPG bestiary.\nROW 1: GNOLL RANGER. Lean, amber spotted hyena hunter with scuffed forest green cloak, hood down, leather harness, dark green and brown trail gear, belt pouch, sharp iron handaxe in lead hand, wooden round buckler. Mane and both round ears in clear view. Attacks by leaping and hacking with hatchet.\nROW 2: CAVE GNOLL. Small feral smoke gray spotted hyena with a rough dark bristled mane, yellow eyes, hunched shoulders. Frayed grey reinforced leather armor and round wooden shield. Attacks with a curved silver scimitar.\nROW 3: GNOLL GUARD. Powerfully built rusty brown spotted hyena with tall black mane, black muzzle, reinforced oxblood leather armor, prominent brass star badge on chest, broadsword and round iron-bound wooden shield. Sword thrust to left.\nExactly THREE rows and THREE columns. Transparent cutouts. No extra figures."
+    },
+    {
+      "rows": [
+        "gnoll_jarl",
+        "gnoll_priest",
+        "gnoll_thief"
+      ],
+      "used": [
+        "gnoll_jarl",
+        "gnoll_priest",
+        "gnoll_thief"
+      ],
+      "prompt": "Use case: stylized-concept. Create a square 3 x 3 original RPG creature animation sprite sheet on a truly transparent background. EXACTLY NINE separate full body cutouts. Three horizontal rows of THREE drawings each at precise equal intervals. Every figure faces LEFT in all three poses. Each row has one different creature repeated three times maintaining its exact design and equipment. Keep entire figures, tails, weapons within separate square cells with generous clear margins, no touching, no overlap, each sprite a single connected silhouette. NO labels, dividers, UI, lettering, props on ground, shadows on ground, scenery or backdrop. Painted Nordic dark fantasy bestiary art, hand inked fine dark outlines, rich mineral colors, dramatic hard-edged shading with subtle painted highlights, realistic anatomy, natural textures, crisp readable shapes at thumbnail size, strong lighting from top left. Serious, never cute or cartoonish. Fully clothed characters. \nLEFT COLUMN: idle alert full body standing in three quarter profile toward the LEFT. \nMIDDLE COLUMN: SAME creature attacking lunging forward to LEFT with weapon or bite.\nRIGHT COLUMN: SAME creature knocked down but alive, lying FLAT horizontally on its side, head on LEFT, legs or tail on right, keep equipment. NOT upright. \nCRITICAL: ALL creatures are fantasy GNOLLS with unmistakable SPOTTED HYENA heads, muscular shoulders hunched high, long muscular furred arms, digitigrade beast legs with clawed paws, ragged short tails. Wild animal faces with heavy long black muzzles, prominent rounded ears, snarling fanged jaws and stiff bristling manes. Strong visible contrasting dark spots on fur. NO human faces, absolutely no dwarves, gnomes, beards or humanoid noses. Side profile facing left, dark feral hand painted RPG bestiary.\nROW 1: GNOLL JARL. Powerful grizzled silver spotted hyena chieftain, intimidating broad black hyena muzzle, high swept-back white mane, amber eyes, fur mantle, red cape, antique golden scale armor and ornate bronze battle axe. Two-handed sweeping axe strike.\nROW 2: GNOLL PRIEST. Tawny hyena with dark muzzle and black mane, wearing an ornate long ivory priest's vestment with crimson trim, gold sun medallion. Head fully visible, no hat. Lunges wielding a gold crozier.\nROW 3: GNOLL THIEF. Sneaky crouching small pale sandy spotted hyena, pale eyes, large rounded ears and black muzzle. Charcoal leather jerkin and indigo scarf, several bulging leather coin bags. Lunges low with a short sword.\nExactly THREE rows and THREE columns. Transparent cutouts. No extra figures."
+    },
+    {
+      "rows": [
+        "gnoll_miner",
+        "gnoll_worker",
+        "ranger_alt"
+      ],
+      "used": [
+        "gnoll_miner",
+        "gnoll_worker"
+      ],
+      "prompt": "Use case: stylized-concept. Create a square 3 x 3 original RPG creature animation sprite sheet on a truly transparent background. EXACTLY NINE separate full body cutouts. Three horizontal rows of THREE drawings each at precise equal intervals. Every figure faces LEFT in all three poses. Each row has one different creature repeated three times maintaining its exact design and equipment. Keep entire figures, tails, weapons within separate square cells with generous clear margins, no touching, no overlap, each sprite a single connected silhouette. NO labels, dividers, UI, lettering, props on ground, shadows on ground, scenery or backdrop. Painted Nordic dark fantasy bestiary art, hand inked fine dark outlines, rich mineral colors, dramatic hard-edged shading with subtle painted highlights, realistic anatomy, natural textures, crisp readable shapes at thumbnail size, strong lighting from top left. Serious, never cute or cartoonish. Fully clothed characters. \nLEFT COLUMN: idle alert full body standing in three quarter profile toward the LEFT. \nMIDDLE COLUMN: SAME creature attacking lunging forward to LEFT with weapon or bite.\nRIGHT COLUMN: SAME creature knocked down but alive, lying FLAT horizontally on its side, head on LEFT, legs or tail on right, keep equipment. NOT upright. \nCRITICAL: ALL creatures are fantasy GNOLLS with unmistakable SPOTTED HYENA heads, muscular shoulders hunched high, long muscular furred arms, digitigrade beast legs with clawed paws, ragged short tails. Wild animal faces with heavy long black muzzles, prominent rounded ears, snarling fanged jaws and stiff bristling manes. Strong visible contrasting dark spots on fur. NO human faces, absolutely no dwarves, gnomes, beards or humanoid noses. Side profile facing left, dark feral hand painted RPG bestiary.\nROW 1: GNOLL MINER. Strong ash-grey spotted hyena humanoid with large rounded ears, coal-stained spotted fur, dark muzzle, coarse mane, brown and grey miner's leathers and a pack with a few colorful crystals. Swings heavy iron mining pick.\nROW 2: GNOLL WORKER. Stocky dark ginger-brown spotted hyena humanoid, black crest and muzzle, rolled up sleeves, rugged ochre leather work apron, tool belt, a chopping hatchet and small plank shield. Lunges with hatchet.\nROW 3: GNOLL RANGER. Spotted yellow and black hyena scout in moss-green ranger cloak with russet leather straps, handaxe and wooden shield. Attacking with a chopping motion.\nExactly THREE rows and THREE columns. Transparent cutouts. No extra figures."
+    },
+    {
+      "rows": [
+        "siren",
+        "arachne_acolyte",
+        "triton_magus"
+      ],
+      "used": [
+        "arachne_acolyte",
+        "triton_magus"
+      ],
+      "prompt": "Use case: stylized-concept. Create a square 3 x 3 original RPG creature animation sprite sheet on a truly transparent background. EXACTLY NINE separate full body cutouts. Three horizontal rows of THREE drawings each at precise equal intervals. Every figure faces LEFT in all three poses. Each row has one different creature repeated three times maintaining its exact design and equipment. Keep entire figures, tails, weapons within separate square cells with generous clear margins, no touching, no overlap, each sprite a single connected silhouette. NO labels, dividers, UI, lettering, props on ground, shadows on ground, scenery or backdrop. Painted Nordic dark fantasy bestiary art, hand inked fine dark outlines, rich mineral colors, dramatic hard-edged shading with subtle painted highlights, realistic anatomy, natural textures, crisp readable shapes at thumbnail size, strong lighting from top left. Serious, never cute or cartoonish. Fully clothed characters. \nLEFT COLUMN: idle alert full body standing in three quarter profile toward the LEFT. \nMIDDLE COLUMN: SAME creature attacking lunging forward to LEFT with weapon or bite.\nRIGHT COLUMN: SAME creature knocked down but alive, lying FLAT horizontally on its side, head on LEFT, legs or tail on right, keep equipment. NOT upright. \nROW 1: Beautiful adult golden-haired mermaid warrior, long streaming blonde locks, armored turquoise shell bodice, pearly scallop shell shield, shimmering teal and gold scaled long fish tail ending in fin, no human legs. Lunges with shell shield.\nROW 2: Lean bald adult human male cultist with crimson spider tattoos across his bare scalp and face, dark chain hauberk, crimson sash, war hammer and round wooden shield. Ordinary human with two arms and two booted legs, no spider limbs.\nROW 3: Female amphibious sea sorcerer, mottled blue green skin, finned ears, webbed feet, long lizard tail, dark seaweed cloak, damp leather quiver and seaweed wrapped longbow. Draws bow to left.\nExactly THREE rows and THREE columns. Transparent cutouts. No extra figures."
+    },
+    {
+      "rows": [
+        "giant_rat",
+        "rolton",
+        "kobold"
+      ],
+      "used": [
+        "giant_rat",
+        "rolton",
+        "kobold"
+      ],
+      "prompt": "Use case: stylized-concept. Create a square 3 x 3 original RPG creature animation sprite sheet on a truly transparent background. EXACTLY NINE separate full body cutouts. Three horizontal rows of THREE drawings each at precise equal intervals. Every figure faces LEFT in all three poses. Each row has one different creature repeated three times maintaining its exact design and equipment. Keep entire figures, tails, weapons within separate square cells with generous clear margins, no touching, no overlap, each sprite a single connected silhouette. NO labels, dividers, UI, lettering, props on ground, shadows on ground, scenery or backdrop. Painted Nordic dark fantasy bestiary art, hand inked fine dark outlines, rich mineral colors, dramatic hard-edged shading with subtle painted highlights, realistic anatomy, natural textures, crisp readable shapes at thumbnail size, strong lighting from top left. Serious, never cute or cartoonish. Fully clothed characters. \nLEFT COLUMN: idle alert full body standing in three quarter profile toward the LEFT. \nMIDDLE COLUMN: SAME creature attacking lunging forward to LEFT with weapon or bite.\nRIGHT COLUMN: SAME creature knocked down but alive, lying FLAT horizontally on its side, head on LEFT, legs or tail on right, keep equipment. NOT upright. \nROW 1: Ferocious giant sewer RAT on all fours. Dark chocolate brown ragged fur, white belly, long pink naked tail, big pink round ears, prominent incisors, long whiskers and narrow black eyes, lunging with teeth out. Naturalistic rodent.\nROW 2: A fierce wild sheep with dirty cream shaggy wool, angry brown sheep face, dark cloven hooves and prominent curved tusks protruding from lower jaw. Compact, head low, charges headfirst at left. No horns.\nROW 3: Small wiry adult red-skinned hairless humanoid vermin warrior, long spindly arms and legs, two tiny horns on bald head, large pointed ears, sharp teeth, ragged leather armor and sack, wooden shield and a short sword. Ruddy humanoid face not a dog or lizard.\nExactly THREE rows and THREE columns. Transparent cutouts. No extra figures."
+    },
+    {
+      "rows": [
+        "barghest",
+        "phantasmal_bestial_swordsman",
+        "spectral_triton_defender"
+      ],
+      "used": [
+        "barghest",
+        "phantasmal_bestial_swordsman",
+        "spectral_triton_defender"
+      ],
+      "prompt": "Use case: stylized-concept. Create a square 3 x 3 original RPG creature animation sprite sheet on a truly transparent background. EXACTLY NINE separate full body cutouts. Three horizontal rows of THREE drawings each at precise equal intervals. Every figure faces LEFT in all three poses. Each row has one different creature repeated three times maintaining its exact design and equipment. Keep entire figures, tails, weapons within separate square cells with generous clear margins, no touching, no overlap, each sprite a single connected silhouette. NO labels, dividers, UI, lettering, props on ground, shadows on ground, scenery or backdrop. Painted Nordic dark fantasy bestiary art, hand inked fine dark outlines, rich mineral colors, dramatic hard-edged shading with subtle painted highlights, realistic anatomy, natural textures, crisp readable shapes at thumbnail size, strong lighting from top left. Serious, never cute or cartoonish. Fully clothed characters. \nLEFT COLUMN: idle alert full body standing in three quarter profile toward the LEFT. \nMIDDLE COLUMN: SAME creature attacking lunging forward to LEFT with weapon or bite.\nRIGHT COLUMN: SAME creature knocked down but alive, lying FLAT horizontally on its side, head on LEFT, legs or tail on right, keep equipment. NOT upright. \nROW 1: A great spectral wolfhound, wispy translucent turquoise-grey fur like rolling mist, ragged dark mane, red glinting eyes and blood-stained fangs. Idle raises long snout up in mournful howl toward left, attack leaps left in savage bite. NO background haze.\nROW 2: Lean muscular night-black spectral elf-like monster with smooth bald head, two long pointed ears, bright yellow tusks, black eyes, cold blue rim light, tattered brown leather trousers, holding a long black steel two handed sword with a glinting silver edge. Clear silhouette on dark background.\nROW 3: Squat muscular female amphibious ghost soldier with pale tan scales, long floating lizard tail and crested fins, blue rimlight, faded bronze scale mail and blue steel harpoon and shield, thrusts forward to left.\nExactly THREE rows and THREE columns. Transparent cutouts. No extra figures."
+    },
+    {
+      "rows": [
+        "decaying_citadel_guardsman",
+        "rotting_citadel_arbalester",
+        "putrefied_citadel_herald"
+      ],
+      "used": [
+        "decaying_citadel_guardsman",
+        "rotting_citadel_arbalester",
+        "putrefied_citadel_herald"
+      ],
+      "prompt": "Use case: stylized-concept. Create a square 3 x 3 original RPG creature animation sprite sheet on a truly transparent background. EXACTLY NINE separate full body cutouts. Three horizontal rows of THREE drawings each at precise equal intervals. Every figure faces LEFT in all three poses. Each row has one different creature repeated three times maintaining its exact design and equipment. Keep entire figures, tails, weapons within separate square cells with generous clear margins, no touching, no overlap, each sprite a single connected silhouette. NO labels, dividers, UI, lettering, props on ground, shadows on ground, scenery or backdrop. Painted Nordic dark fantasy bestiary art, hand inked fine dark outlines, rich mineral colors, dramatic hard-edged shading with subtle painted highlights, realistic anatomy, natural textures, crisp readable shapes at thumbnail size, strong lighting from top left. Serious, never cute or cartoonish. Fully clothed characters. \nLEFT COLUMN: idle alert full body standing in three quarter profile toward the LEFT. \nMIDDLE COLUMN: SAME creature attacking lunging forward to LEFT with weapon or bite.\nRIGHT COLUMN: SAME creature knocked down but alive, lying FLAT horizontally on its side, head on LEFT, legs or tail on right, keep equipment. NOT upright. \nROW 1: Undead gaunt skeletal guardsman in weathered faded buff and blue uniform with blazing WHITE eyes beneath a battered helmet, wielding a two-handed radiant white war hammer with a polearm shaft. White glow only on hammer head.\nROW 2: Skeletal undead crossbowman, clearly visible heavy horizontal oak and steel CROSSBOW with stock held in both hands. Rusty pointed conical iron helmet with blue band, ragged buff and blue guard uniform. Fires crossbow toward left.\nROW 3: Undead female court herald with withered grey face, elegant ivory and burgundy court robes, leather scroll case at hip, golden signet ring, star-topped red steel staff. Stands stiff and disdainful then thrusts staff to left.\nExactly THREE rows and THREE columns. Transparent cutouts. No extra figures."
+    },
+    {
+      "rows": [
+        "gnoll_jarl",
+        "cyclops",
+        "shan_wizard"
+      ],
+      "used": [
+        "cyclops",
+        "shan_wizard"
+      ],
+      "prompt": "Use case: stylized-concept. Make an original square RPG creature animation sprite atlas, true transparent RGBA. Exactly NINE full body cutouts in THREE even rows and THREE columns. Same monster repeated with identical design, equipment and colors across EACH ROW, one species per row. Every single figure faces to LEFT. Column ONE alert standing idle pose. Column TWO attacking left ferociously in a dynamic lunge. Column THREE knocked down but alive lying flat horizontally on side, head on LEFT and feet on right. Keep full weapons, heads, feet within separate square cells with transparent space on all sides. Each sprite a single connected silhouette. Zero overlap, no lettering, labels, dividers, ground, shadow plane, backgrounds, UI or effects. Hand inked Nordic dark fantasy bestiary, sophisticated hard-edged painted shading, crisp dark outlines, rich mineral colors and dramatic light from upper left. Believable anatomy, strong readable silhouettes when small, serious not cartoonish. Fully clothed characters.\nROW 1: A short and powerful DWARF-like chieftain, proud HUMAN face with a strong nose and wise grey eyes. Neatly braided long silver beard. Gold scale armor, burgundy cape trimmed in white fur, copper battleaxe. No animal features.\nROW 2: A brawny CYCLOPS with a single LARGE glaring eye in the centre of his forehead. Massive muscular bald giant in shaggy animal hides with broad belt swinging a thick splintered tree trunk as a club. Face turned partly toward viewer so that ONE big eye reads very clearly.\nROW 3: Lanky bipedal werewolf wizard with a snarling wolf head, glowing eyes, mottled grey fur, torn flowing slate grey wizard robes, long silver dagger in right hand and tall steel tower shield rimmed with spikes in left hand. Hunched stance.\nExactly THREE rows and THREE columns. Transparent cutouts. No extra figures."
+    },
+    {
+      "rows": [
+        "murky_soul_siphon",
+        "skeletal_giant",
+        "fire_sprite"
+      ],
+      "used": [
+        "murky_soul_siphon",
+        "skeletal_giant",
+        "fire_sprite"
+      ],
+      "prompt": "Use case: stylized-concept. Make an original square RPG creature animation sprite atlas, true transparent RGBA. Exactly NINE full body cutouts in THREE even rows and THREE columns. Same monster repeated with identical design, equipment and colors across EACH ROW, one species per row. Every single figure faces to LEFT. Column ONE alert standing idle pose. Column TWO attacking left ferociously in a dynamic lunge. Column THREE knocked down but alive lying flat horizontally on side, head on LEFT and feet on right. Keep full weapons, heads, feet within separate square cells with transparent space on all sides. Each sprite a single connected silhouette. Zero overlap, no lettering, labels, dividers, ground, shadow plane, backgrounds, UI or effects. Hand inked Nordic dark fantasy bestiary, sophisticated hard-edged painted shading, crisp dark outlines, rich mineral colors and dramatic light from upper left. Believable anatomy, strong readable silhouettes when small, serious not cartoonish. Fully clothed characters.\nROW 1: A nightmarish faceless lanky hairless monster. Skin dusty mottled pink with red patches. Where its face should be is a single sunken featureless pitch BLACK cavern, no eyes and no teeth. Elongated arms end in long curved bone scythe blades instead of hands. Twisted legs, ragged black waist wrappings. Lunges with bone scythes.\nROW 2: Towering powerful giant human skeleton, bare bleached thick bones, colossal white skull and glowing ember eyes, ancient leather belt with scraps of dark red cloth around hips. No flesh. Attacks with huge fist of white bones.\nROW 3: An orb-shaped whirling fire sprite with a fierce imp's face in the flames, coal eyes and a grimacing mouth. Fiery orange ball with short gnarled legs, unusually long wiry arms ending in clawed fingers of curling yellow flame. Rakes with its fiery arms.\nExactly THREE rows and THREE columns. Transparent cutouts. No extra figures."
+    },
+    {
+      "rows": [
+        "giant_fog_beetle",
+        "sand_beetle",
+        "dust_beetle"
+      ],
+      "used": [
+        "giant_fog_beetle",
+        "sand_beetle",
+        "dust_beetle"
+      ],
+      "prompt": "Use case: stylized-concept. Make an original square RPG creature animation sprite atlas, true transparent RGBA. Exactly NINE full body cutouts in THREE even rows and THREE columns. Same monster repeated with identical design, equipment and colors across EACH ROW, one species per row. Every single figure faces to LEFT. Column ONE alert standing idle pose. Column TWO attacking left ferociously in a dynamic lunge. Column THREE knocked down but alive lying flat horizontally on side, head on LEFT and feet on right. Keep full weapons, heads, feet within separate square cells with transparent space on all sides. Each sprite a single connected silhouette. Zero overlap, no lettering, labels, dividers, ground, shadow plane, backgrounds, UI or effects. Hand inked Nordic dark fantasy bestiary, sophisticated hard-edged painted shading, crisp dark outlines, rich mineral colors and dramatic light from upper left. Believable anatomy, strong readable silhouettes when small, serious not cartoonish. Fully clothed characters.\nROW 1: Giant fog beetle. Wide flat six-legged crustacean like an armored scorpion with massive lobster pincers, dull red segmented chitinous back with mist blue patches on the edges. Short upturned tail ending in a wide lobster fan, NO stinger. Attacks with raised pincers.\nROW 2: Sand beetle, ochre and rusty red desert scorpion-like beast, wide segmented chitin shell with sandy golden ridges, six short jointed legs, two extremely large spiny claws, short upturned lobster fan tail, no stinger. Attacks with open claws.\nROW 3: Dust beetle. Brick red low-slung armored scorpion-like beast dusted with grey ash, broad head carapace, six short jointed legs, two giant black-red crushing claws in front, short tail with a wide fan at the end, no stinger. Reaches forward snapping its pincers.\nExactly THREE rows and THREE columns. Transparent cutouts. No extra figures."
+    },
+    {
+      "rows": [
+        "big_ugly_kobold",
+        "kobold_shepherd",
+        "mongrel_kobold"
+      ],
+      "used": [
+        "big_ugly_kobold",
+        "kobold_shepherd",
+        "mongrel_kobold"
+      ],
+      "prompt": "Use case: stylized-concept. Make an original square RPG creature animation sprite atlas, true transparent RGBA. Exactly NINE full body cutouts in THREE even rows and THREE columns. Same monster repeated with identical design, equipment and colors across EACH ROW, one species per row. Every single figure faces to LEFT. Column ONE alert standing idle pose. Column TWO attacking left ferociously in a dynamic lunge. Column THREE knocked down but alive lying flat horizontally on side, head on LEFT and feet on right. Keep full weapons, heads, feet within separate square cells with transparent space on all sides. Each sprite a single connected silhouette. Zero overlap, no lettering, labels, dividers, ground, shadow plane, backgrounds, UI or effects. Hand inked Nordic dark fantasy bestiary, sophisticated hard-edged painted shading, crisp dark outlines, rich mineral colors and dramatic light from upper left. Believable anatomy, strong readable silhouettes when small, serious not cartoonish. Fully clothed characters.\nROW 1: Ugly short wiry red skinned humanoid with a bald head and tiny horns, beady black eyes, prominent pointed ears, crooked nose and jutting chin with jagged teeth. Lanky arms, leather waist wrap, round wooden shield and short sword. No reptile or dog features.\nROW 2: A small wiry red skinned humanoid shepherd with a bald head and two tiny horns, beady black eyes, large pointed ears, wearing dusty brown robes and leather sandals and carrying a long hooked shepherd's crook. No animal head.\nROW 3: A small wiry humanoid with splotchy brick red and grey skin and two small horns sticking out from a shaggy head of black hair. Black eyes, large pointed ears, long limbs, reinforced leather armor, handaxe and wooden buckler. No animal head.\nExactly THREE rows and THREE columns. Transparent cutouts. No extra figures."
+    },
+    {
+      "rows": [
+        "spotted_gnarp",
+        "white_vysan",
+        "dark_vysan"
+      ],
+      "used": [
+        "spotted_gnarp",
+        "white_vysan",
+        "dark_vysan"
+      ],
+      "prompt": "Use case: stylized-concept. Make an original square RPG creature animation sprite atlas, true transparent RGBA. Exactly NINE full body cutouts in THREE even rows and THREE columns. Same monster repeated with identical design, equipment and colors across EACH ROW, one species per row. Every single figure faces to LEFT. Column ONE alert standing idle pose. Column TWO attacking left ferociously in a dynamic lunge. Column THREE knocked down but alive lying flat horizontally on side, head on LEFT and feet on right. Keep full weapons, heads, feet within separate square cells with transparent space on all sides. Each sprite a single connected silhouette. Zero overlap, no lettering, labels, dividers, ground, shadow plane, backgrounds, UI or effects. Hand inked Nordic dark fantasy bestiary, sophisticated hard-edged painted shading, crisp dark outlines, rich mineral colors and dramatic light from upper left. Believable anatomy, strong readable silhouettes when small, serious not cartoonish. Fully clothed characters.\nROW 1: Grotesque goat monster with massive curled ram horns, long snout, huge floppy rabbit ears poking out sideways, ponderous sagging white belly covered in black spots under a brown ridge back. Long tail curled at tip, cloven hooves. Attacks with oversized teeth.\nROW 2: A freakish gas-bloated ivory white floating beast as round as a balloon, wrinkled pale hide, two tiny outstretched arms with claws and two stubby splayed feet, tiny black eyes in a low inverted kettle-shaped head with a protruding round tubular mouth. Grim, ominous and monstrous. Attack opens mouth and flails arms.\nROW 3: Same breed but dark slate grey skin dappled with charcoal spots. Freakishly gas-bloated spherical monster floating with tiny outstretched limbs, fierce little black eyes in a low overturned kettle-shaped head with protruding open tubular mouth and fangs. Deeply shadowed textured skin.\nExactly THREE rows and THREE columns. Transparent cutouts. No extra figures."
+    }
+  ]
+}

@@ -45,6 +45,10 @@ public sealed partial class MainWindowViewModel
     private readonly Dictionary<string, ObservableCollection<FeedLineViewModel>> _streams = new(StringComparer.OrdinalIgnoreCase);
     private GameStreamReader _reader = null!;
     private string? _hudCharacter;
+
+    /// <summary>Whose settings these are: the character playing here, or the last one.</summary>
+    public string? HudCharacter => _hudCharacter;
+
     private bool _isLoginBusy;
     private bool _rememberAccount;
     private bool _savePending;
@@ -214,6 +218,8 @@ public sealed partial class MainWindowViewModel
         HudLoaded?.Invoke();
     }
 
+    public ShopKeeper Shop { get; private set; } = null!;
+
     private void InitializeHud()
     {
         _hudCharacter = _startupOptions.CharacterName;
@@ -238,9 +244,10 @@ public sealed partial class MainWindowViewModel
         InitializeFlags();
         InitializeSex();
         InitializeParty();
+        Shop = new ShopKeeper(Game, () => Hud, command => SendRawCommandAsync(command, appendLocalEcho: true), QueueHudSave) { SendQuietly = command => SendRawCommandAsync(command, appendLocalEcho: false) };
         _reader.RoomChanged += () => _typedScript?.OnRoomChanged();
         _reader.Intercept = TakeLichLine;
-        _reader.Quiet = text => TakeFlagLine(text) || TakeInfoLine(text) || TakePartyLine(text);
+        _reader.Quiet = text => TakeFlagLine(text) || TakeInfoLine(text) || TakePartyLine(text) || Shop.TakeLine(text);
         _reader.StreamCleared += stream =>
         {
             if (StreamPanels.TryGetValue(stream, out var panel))
@@ -268,9 +275,15 @@ public sealed partial class MainWindowViewModel
         {
             WatchHiding(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchParty(string.Concat(line.Segments.Select(segment => segment.Text)));
+            WatchClosedGroup(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchPull(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchAscension(string.Concat(line.Segments.Select(segment => segment.Text)));
             WatchRelease(string.Concat(line.Segments.Select(segment => segment.Text)));
+        }
+
+        if (stream.Length == 0)
+        {
+            Shop.OnLine(line);
         }
 
         if (_updating is not null)
@@ -360,6 +373,7 @@ public sealed partial class MainWindowViewModel
     {
         _typedScript?.OnPrompt();
         Battle.OnPrompt();
+        Shop.OnPrompt();
         if (_initialLookSent || _client?.IsConnected != true)
         {
             return;

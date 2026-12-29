@@ -147,6 +147,26 @@ public sealed partial class MainWindowViewModel
         }
     }
 
+    /// <summary>Each character's window opens where it last was.</summary>
+    public bool RememberWindowPlaces
+    {
+        get => WindowPlaces.On;
+        set
+        {
+            try
+            {
+                WindowPlaces.Set(value);
+                AdvancedNote = string.Empty;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                AdvancedNote = $"Could not save: {ex.Message}";
+            }
+
+            OnPropertyChanged();
+        }
+    }
+
     public string AdvancedNote
     {
         get => _advancedNote;
@@ -226,6 +246,7 @@ public sealed partial class MainWindowViewModel
             StoryLinks.Check();
             AdvancedNote = string.Empty;
             OnPropertyChanged(nameof(ClickableLinks));
+            OnPropertyChanged(nameof(RememberWindowPlaces));
         }
 
         OnPropertyChanged(nameof(ProfileSectionTitle));
