@@ -192,11 +192,15 @@ public sealed class ActionPad : Panel
         ToolTip.SetTip(button, empty ? "Add a button. Right-click for the bar's options." : $"{slot.Name}\n{slot.Command}{(slot.HasKey ? $"\n{slot.KeyText}" : string.Empty)}\nRight-click to edit".TrimStart('\n'));
     }
 
-    private void Edit(Button button, HotButton slot)
+    private void Edit(Button button, HotButton slot) => EditForm(slot).ShowAt(button);
+
+    internal Flyout EditForm(HotButton slot)
     {
         var name = new TextBox { Text = slot.Name, Watermark = "Search", MaxLength = 40 };
         var command = new TextBox { Text = slot.Command, Watermark = ";searchlichscript", MaxLength = 400 };
-        var script = new TextBox { Text = slot.IsScript ? slot.Command : string.Empty, Watermark = "bigshot", MaxLength = 400 };
+        var (scriptName, scriptParameters) = slot.IsScript ? MainWindowViewModel.SplitScript(slot.Command) : (string.Empty, string.Empty);
+        var script = new TextBox { Text = scriptName, Watermark = "bigshot", MaxLength = 400 };
+        var parameters = new TextBox { Text = scriptParameters, Watermark = "None", MaxLength = 400 };
         var isScript = slot.IsScript;
         var (key, modifiers) = (slot.Key, slot.Modifiers);
         var press = new TextBox { Text = slot.KeyText, Watermark = "Click here and press a key", IsReadOnly = true };
@@ -225,6 +229,7 @@ public sealed class ActionPad : Panel
             Children =
             {
                 new TextBlock { Text = "Script name", Classes = { "field-label" } }, script,
+                new TextBlock { Text = "Parameters", Classes = { "field-label" } }, parameters,
                 new TextBlock { Text = "Starts the script, or stops it if it is running. A green border shows that it is.", FontSize = 13, Foreground = HudTheme.Muted, TextWrapping = TextWrapping.Wrap }
             }
         };
@@ -294,11 +299,14 @@ public sealed class ActionPad : Panel
         }, RoutingStrategies.Tunnel);
         none.Click += (_, _) => SetKey(Key.None, KeyModifiers.None);
 
+        // Parameters alone are no script, and the first of them must not be taken for one.
+        string WholeScript() => MainWindowViewModel.ScriptNamed(script.Text ?? string.Empty) is { Length: > 0 } named ? $"{named} {parameters.Text?.Trim()}".Trim() : string.Empty;
+
         void Commit(bool clearing)
         {
             slot.IsScript = isScript && !clearing;
             slot.Name = clearing ? string.Empty : (name.Text ?? string.Empty).Trim();
-            slot.Command = clearing ? string.Empty : isScript ? MainWindowViewModel.ScriptNamed(script.Text ?? string.Empty) : (command.Text ?? string.Empty).Trim();
+            slot.Command = clearing ? string.Empty : isScript ? WholeScript() : (command.Text ?? string.Empty).Trim();
             flyout.Hide();
             _vm.SetButtonKey(slot, slot.Command.Length == 0 ? Key.None : key, modifiers);
         }
@@ -307,14 +315,14 @@ public sealed class ActionPad : Panel
         clear.Click += (_, _) => Commit(clearing: true);
         form.KeyDown += (_, e) =>
         {
-            if (e.Key == Key.Enter && (e.Source == name || e.Source == command || e.Source == script))
+            if (e.Key == Key.Enter && (e.Source == name || e.Source == command || e.Source == script || e.Source == parameters))
             {
                 Commit(clearing: false);
                 e.Handled = true;
             }
         };
         flyout.Opened += (_, _) => (isScript ? script : string.IsNullOrEmpty(slot.Name) ? name : command).Focus();
-        flyout.ShowAt(button);
+        return flyout;
     }
 
     /// <summary>How the whole bar looks. A change shows at once.</summary>

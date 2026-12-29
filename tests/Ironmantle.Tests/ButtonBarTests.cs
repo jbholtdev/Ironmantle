@@ -1,3 +1,7 @@
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
+using Ironmantle.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Ironmantle.Models;
@@ -80,6 +84,36 @@ public class ButtonBarTests
     [InlineData(".loot", ".loot")]
     [InlineData(" ; ", "")]
     public void A_script_is_named_without_the_semicolon(string typed, string name) => Assert.Equal(name, MainWindowViewModel.ScriptNamed(typed));
+
+    [Theory]
+    [InlineData("bigshot", "bigshot", "")]
+    [InlineData("bigshot quick --loot", "bigshot", "quick --loot")]
+    [InlineData(".loot all", ".loot", "all")]
+    [InlineData("", "", "")]
+    public void A_script_and_its_parameters_are_told_apart(string text, string name, string parameters) => Assert.Equal((name, parameters), MainWindowViewModel.SplitScript(text));
+
+    [AvaloniaTheory]
+    [InlineData("bigshot quick", "bigshot", "quick", "solo", "bigshot solo")]
+    [InlineData("bigshot", "bigshot", "", " a  b ", "bigshot a  b")]
+    [InlineData("bigshot quick", "bigshot", "quick", "", "bigshot")]
+    public void Parameters_have_a_box_of_their_own(string before, string name, string parameters, string typed, string after)
+    {
+        using var vm = new MainWindowViewModel([]);
+        var slot = vm.Hud.Bar.Buttons[0];
+        (slot.Command, slot.IsScript) = (before, true);
+        var pad = new ActionPad(vm, vm.Hud.Bar);
+        var form = (StackPanel)pad.EditForm(slot).Content!;
+        var boxes = form.GetLogicalDescendants().OfType<TextBox>().ToList();
+        var script = boxes.Single(box => box.Watermark == "bigshot");
+        var extra = boxes.Single(box => box.Watermark == "None");
+        Assert.Equal((name, parameters), (script.Text, extra.Text));
+
+        extra.Text = typed;
+        form.GetLogicalDescendants().OfType<Button>().Single(button => button.Content is "Save").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+        Assert.Equal(after, slot.Command);
+        Assert.True(slot.IsScript);
+    }
 
     [Fact]
     public void Lich_is_asked_to_toggle_a_script_with_its_name_quoted()

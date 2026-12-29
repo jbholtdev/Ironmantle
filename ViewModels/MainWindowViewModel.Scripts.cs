@@ -509,6 +509,9 @@ public sealed partial class MainWindowViewModel : IScriptHost
     /// <summary>What a script is called, from what somebody typed: Lich's ; in front is not part of it.</summary>
     public static string ScriptNamed(string typed) => typed.Trim().TrimStart(';').Trim();
 
+    /// <summary>The name and the parameters in what a Script Control button holds: "bigshot quick" is bigshot with quick.</summary>
+    public static (string Name, string Parameters) SplitScript(string text) => (NameIn(text), text[NameIn(text).Length..].Trim());
+
     public bool IsScriptRunning(string text) =>
         text.Length > 0 && (RunningScripts.Any(script => IsNamed(script, text)) || (IsThroughLich && _everyScript.Contains(NameIn(text))));
 
@@ -535,7 +538,8 @@ public sealed partial class MainWindowViewModel : IScriptHost
             return;
         }
 
-        await SendRawCommandAsync(LichScripts.ToggleCommand(NameIn(text), text[NameIn(text).Length..].Trim()), appendLocalEcho: false);
+        var (name, parameters) = SplitScript(text);
+        await SendRawCommandAsync(LichScripts.ToggleCommand(name, parameters), appendLocalEcho: false);
     }
 
     private static List<RunningScript>? ReadScriptNames(string text)

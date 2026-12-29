@@ -173,7 +173,7 @@ public sealed class HotButton
 {
     public string Name { get; set; } = string.Empty;
 
-    /// <summary>What it sends, or for Script Control the script's name.</summary>
+    /// <summary>What it sends, or for Script Control the script's name and any parameters after it.</summary>
     public string Command { get; set; } = string.Empty;
 
     /// <summary>Script Control: starts the script, or stops it if it is running.</summary>
