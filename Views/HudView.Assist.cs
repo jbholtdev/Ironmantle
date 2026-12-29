@@ -81,6 +81,7 @@ public sealed partial class HudView
                 _vm.ChangeAssist(now => now.Wait = (int)seconds);
             }
         };
+        ToolTip.SetTip(wait, "For the same help to the same person. Cures for stuns, webs, poison and disease are first tried three times, 4 seconds apart.");
         body.Children.Add(new StackPanel
         {
             Orientation = Orientation.Horizontal,
@@ -153,6 +154,12 @@ public sealed partial class HudView
         var item = Item("Exclude from helping", () => _vm.SetExcluded(name, !_vm.Assist.Excludes(name)));
         item.ToggleType = MenuItemToggleType.CheckBox;
         item.IsChecked = _vm.Assist.Excludes(name);
-        OpenMenu(click.GetPosition(this), new List<Control> { Note(name), item });
+        var items = new List<Control> { Note(name), item };
+        if (_vm.ShownMembers.FirstOrDefault(member => member.Name == name) is { } member && _vm.DisarmsOf(member).Count > 0)
+        {
+            items.Add(Item("Clear disarmed", () => _vm.ClearDisarms(member)));
+        }
+
+        OpenMenu(click.GetPosition(this), items);
     }
 }

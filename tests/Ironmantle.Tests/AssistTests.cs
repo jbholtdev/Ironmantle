@@ -92,6 +92,38 @@ public class AssistTests
         Assert.Equal("Cid Unstun Ann, Dee Pull Bob", Plan(new(), [Who("Ann", "STUNNED"), Who("Bob", "PRONE"), Who("Cid", "", "50/50", 108), Who("Dee")]));
 
     [Fact]
+    public void One_helper_pulls_everybody_up_without_long_rests()
+    {
+        GroupMember After(string kind, int milliseconds) => Who("Ann", "", "50/50", 108) with { Help = new("Bob", kind, Now.AddMilliseconds(-milliseconds), Now.AddSeconds(10)) };
+        var cid = Who("Cid", "PRONE");
+        Assert.Equal("", Plan(new(), [After("Pull", 100), cid]));
+        Assert.Equal("Ann Pull Cid", Plan(new(), [After("Pull", 400), cid]));
+        Assert.Equal("", Plan(new(), [After("Unstun", 400), cid]));
+    }
+
+    [Theory]
+    [InlineData(AssistKind.Unstun)]
+    [InlineData(AssistKind.Unweb)]
+    [InlineData(AssistKind.Unpoison)]
+    [InlineData(AssistKind.Undisease)]
+    public void Cures_come_fast_and_are_repeated_three_times(AssistKind kind)
+    {
+        Assert.True(AssistPlanner.Delay(kind) < AssistPlanner.Delay(AssistKind.Pull));
+        Assert.Equal([4, 4, 4, 10], Enumerable.Range(1, 4).Select(times => AssistPlanner.Rest(new(), kind, times, isGuest: false).TotalSeconds));
+        Assert.Equal(20, AssistPlanner.Rest(new(), kind, 1, isGuest: true).TotalSeconds);
+    }
+
+    [Fact]
+    public void Trouble_counts_even_while_nobody_can_help()
+    {
+        GroupMember[] down = [Who("Ann", "PRONE"), Who("Bob", "SITTING"), Who("Cid", "KNEELING")];
+        Assert.Equal([("Ann", AssistKind.Pull), ("Bob", AssistKind.Pull)], AssistPlanner.Troubles(new(), down, new Dictionary<(string, AssistKind), AssistTry>()));
+        Assert.Equal(
+            [("Ann", AssistKind.Pull), ("Ann", AssistKind.Surge)],
+            AssistPlanner.Troubles(new(), [down[0]], new Dictionary<(string, AssistKind), AssistTry> { [("Ann", AssistKind.Pull)] = new("Bob", Now, 2) }));
+    }
+
+    [Fact]
     public void Rally_is_off_by_default_and_saved_for_when_it_pays()
     {
         var bard = Who("Bard", "", "90/90", 1040);

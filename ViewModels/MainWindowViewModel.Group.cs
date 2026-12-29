@@ -191,7 +191,8 @@ public sealed partial class MainWindowViewModel
             Spells = HelpfulSpells(),
             Preparing = Game.PreparedSpell,
             Assists = _assist.On && !_assist.Excludes(CharacterName),
-            Help = _help
+            Help = _help,
+            Disarms = _disarms.Missing
         };
     }
 }
