@@ -246,7 +246,7 @@
                         <views:FlagsPage IsVisible="{Binding IsFlagsSectionVisible}" />
 
                         <Grid IsVisible="{Binding IsAdvancedSectionVisible}"
-                              RowDefinitions="Auto,Auto,Auto,*"
+                              RowDefinitions="Auto,Auto,Auto,Auto,Auto,*"
                               RowSpacing="18">
                             <StackPanel Spacing="6">
                                 <TextBlock Text="Advanced"
@@ -266,14 +266,23 @@
                                     <TextBlock Text="Click things, exits, commands and web addresses in the game text."
                                                Foreground="{hud:Themed #D9DFE7}"
                                                TextWrapping="Wrap" />
-                                    <TextBlock Text="{Binding AdvancedNote}"
-                                               Foreground="#F2CF5B"
-                                               IsVisible="{Binding AdvancedNote, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                                               TextWrapping="Wrap" />
                                 </StackPanel>
                             </Border>
 
                             <Border Grid.Row="2" Classes="profile-card">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="Windows"
+                                               Foreground="{hud:Themed #F6E3B4}"
+                                               FontWeight="SemiBold" />
+                                    <CheckBox Content="Remember window positions"
+                                              IsChecked="{Binding RememberWindowPlaces}" />
+                                    <TextBlock Text="Each character's window opens where you last had it, at the same size."
+                                               Foreground="{hud:Themed #D9DFE7}"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="3" Classes="profile-card">
                                 <StackPanel Spacing="8">
                                     <TextBlock Text="Export and import"
                                                Foreground="{hud:Themed #F6E3B4}"
@@ -287,6 +296,12 @@
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
+
+                            <TextBlock Grid.Row="4"
+                                       Text="{Binding AdvancedNote}"
+                                       Foreground="#F2CF5B"
+                                       IsVisible="{Binding AdvancedNote, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                       TextWrapping="Wrap" />
                         </Grid>
 
                         <Grid IsVisible="{Binding IsKeyBindingEditorVisible}"

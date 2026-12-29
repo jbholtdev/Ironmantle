@@ -45,6 +45,10 @@ public sealed partial class MainWindowViewModel
     private readonly Dictionary<string, ObservableCollection<FeedLineViewModel>> _streams = new(StringComparer.OrdinalIgnoreCase);
     private GameStreamReader _reader = null!;
     private string? _hudCharacter;
+
+    /// <summary>Whose settings these are: the character playing here, or the last one.</summary>
+    public string? HudCharacter => _hudCharacter;
+
     private bool _isLoginBusy;
     private bool _rememberAccount;
     private bool _savePending;
