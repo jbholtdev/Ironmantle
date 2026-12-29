@@ -1,6 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
+using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Ironmantle.Controls;
@@ -131,5 +133,43 @@ public class DockTests
         Settle();
         Assert.True(_moves > 0);
         Assert.Equal(444, _dock.Layout.Floating["notes"].Width);
+    }
+
+    [AvaloniaTheory]
+    [InlineData("tab", 90, 112)]
+    [InlineData("left", 90, 112)]
+    [InlineData("right", 90, 112)]
+    [InlineData("right", 20, 80)]
+    public void Text_dropped_into_a_row_does_not_make_it_grow(string where, double content, double height)
+    {
+        Border story = new();
+        var panels = new Dictionary<string, HudPanel>
+        {
+            ["story"] = new("story", "Story", "", "", PanelShape.Grow, () => story) { Menu = _ => [] },
+            ["group"] = new("group", "Group", "", "", PanelShape.Fit, () => new Border { Height = content }) { Menu = _ => [] },
+            ["thoughts"] = new("thoughts", "Thoughts", "", "", PanelShape.Grow, () => new Border()) { Menu = _ => [] },
+            ["xp"] = new("xp", "Exp", "", "", PanelShape.Fit, () => new Border()) { Menu = _ => [] }
+        };
+        var layout = new DockLayout { Center = [DockGroup.Of("group"), DockGroup.Of("story")], Left = [DockGroup.Of("xp")], Right = [DockGroup.Of("thoughts")] };
+        var dock = new HudDock(panels, layout, new Border { Height = 30 }, () => { });
+        var window = new Window { Content = dock, Width = 1200, Height = 800 };
+        window.Show();
+        Settle();
+        Point Find(string title) => window.GetVisualDescendants().OfType<TextBlock>().Single(text => text.Text == title).TranslatePoint(new Point(3, 5), window)!.Value;
+        var from = Find("Thoughts");
+        var row = Find("Group");
+        var end = Find("Thoughts").X;
+        var to = where == "tab" ? row + new Point(100, 0) : new Point(where == "left" ? row.X + 6 : end - 25, 22 + (content / 2));
+
+        window.MouseDown(from, MouseButton.Left);
+        window.MouseMove(from + new Point(-20, 20));
+        window.MouseMove(to);
+        window.MouseUp(to, MouseButton.Left);
+        Settle();
+
+        Assert.Empty(layout.Right);
+        Assert.Equal(where == "tab" ? 2 : 3, layout.Center.Count);
+        Assert.Equal(height, layout.Center[0].Height);
+        Assert.Equal(800 - 30 - 5 - height - 22, story.Bounds.Height);
     }
 }

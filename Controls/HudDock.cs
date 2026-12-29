@@ -80,6 +80,9 @@ public sealed class HudDock : Grid
     private const double Splitter = 5;
     private const double LeastWidth = 110;
 
+    /// <summary>Room for the tabs and a few lines of text.</summary>
+    private const double LeastDropped = 80;
+
     private readonly Dictionary<string, HudPanel> _panels;
     private readonly Control _footer;
     private readonly Action _changed;
@@ -1120,6 +1123,11 @@ public sealed class HudDock : Grid
             return;
         }
 
+        if (target is not null && (drop.Join || drop.Side != 0))
+        {
+            KeepHeight(id, target);
+        }
+
         if (drop.Join && target is not null)
         {
             _layout.Remove(id);
@@ -1164,6 +1172,27 @@ public sealed class HudDock : Grid
         }
 
         Commit();
+    }
+
+    /// <summary>
+    /// A row as tall as its contents would grow to share the middle with the story once something that fills space is
+    /// dropped in. It keeps the height it has, which is what the drop mark showed.
+    /// </summary>
+    private void KeepHeight(string id, DockGroup target)
+    {
+        if (!_panels.TryGetValue(id, out var panel) || panel.Shape != PanelShape.Grow)
+        {
+            return;
+        }
+
+        foreach (var (_, view, rows) in _zones)
+        {
+            if (view is ZoneStack stack && rows.Find(row => row.Any(cell => cell.Group == target)) is { } row &&
+                row[0].Group is { Height: null } first && !row.All(cell => cell.Group.Shut) && !stack.IsFilling(first))
+            {
+                first.Height = Math.Max(LeastDropped, stack.HeightOf(first));
+            }
+        }
     }
 
     // ---- floating -------------------------------------------------------------------------
