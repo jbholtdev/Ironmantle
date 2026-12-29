@@ -144,7 +144,8 @@ public class SizeGuardTests
     public void A_freeze_is_written_down_with_what_was_resized()
     {
         var notes = new System.Collections.Concurrent.ConcurrentQueue<string>();
-        using var stop = new CancellationTokenSource();
+        // Not disposed of here: the watch may still be looking at it when the test is over.
+        var stop = new CancellationTokenSource();
         var watch = new Thread(() => FreezeWatch.Watch(() => "group to 212 high", TimeSpan.FromMilliseconds(20), TimeSpan.FromMilliseconds(200), notes.Enqueue, stop.Token)) { IsBackground = true };
         watch.Start();
         Thread.Sleep(600);

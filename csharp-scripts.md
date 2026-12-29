@@ -136,5 +136,6 @@ class Hunt
 - Each character's C# scripts run in a process of their own, started when you first use one. It takes about 100 MB of memory.
 - If a stuck script can't be stopped any other way, that process is ended, and that character's other C# scripts end with it.
 - Commands are held to 5 a second after the first 10.
+- The Session log panel notes when a script starts and ends. What goes wrong is told in the story.
 - Pausing scripts and Esc work on `.name` scripts only.
 - Scripts and what they save are not part of the settings export.

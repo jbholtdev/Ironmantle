@@ -165,7 +165,7 @@ public sealed partial class MainWindowViewModel
         _stateForScripts = true;
         FeedScripts();
         _scriptHost.Tell(new ToHost { Do = "start", Id = started.Id, Name = name, Code = code, Args = arguments.Split(ArgumentBreaks, StringSplitOptions.RemoveEmptyEntries) });
-        AppendLines(FeedLines, ScriptAccentBrush, $"[#{name} started. #kill {name} stops it.]");
+        AppendLines(StatusLines, ScriptAccentBrush, $"[#{name} started. #kill {name} stops it.]");
         ShowRunning();
     }
 
@@ -244,7 +244,7 @@ public sealed partial class MainWindowViewModel
                 _csharp.Remove(script);
                 _hostWasForced |= message.Forced;
                 AppendLines(
-                    FeedLines,
+                    message.Failed ? FeedLines : StatusLines,
                     message.Failed ? WarningBrush : ScriptAccentBrush,
                     message.Failed ? $"[#{script.Name} failed: {message.Text}]" : message.Forced ? $"[#{script.Name} was broken off.]" : $"[#{script.Name} ended.]");
                 ShowRunning();

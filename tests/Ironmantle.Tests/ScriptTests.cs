@@ -120,6 +120,8 @@ public class ScriptTests
 
     [Theory]
     [InlineData("while (true) { }", true)]
+    [InlineData("await Pause(0.05); while (true) { }", true)]
+    [InlineData("_ = Start(async () => { await Pause(0.05); while (true) { } }); await Pause(60);", true)]
     [InlineData("while (Me.Health < 1000) { }", false)]
     [InlineData("await Game.WaitFor(\"never\");", false)]
     [InlineData("while (true) { try { await Pause(1); } catch (Exception) { } }", true)]
@@ -137,6 +139,25 @@ public class ScriptTests
         var end = await host.EndAsync(bad);
         Assert.False(end.Failed, end.Text);
         Assert.Equal(forced, end.Forced);
+        host.Feed(null, "Still here.");
+        await host.EchoAsync("Still here.");
+    }
+
+    [Fact]
+    public async Task Breaking_off_a_script_after_it_waited_leaves_the_others_running()
+    {
+        using var host = new Host();
+        var bad = host.Start("await Game.WaitFor(\"health\"); while (true) { }", "bad");
+        host.Start("while (true) { Echo(await Game.NextLine()); }", "other");
+        await host.HearAsync(message => message.Say == "started" && message.Id == bad);
+        await Task.Delay(500);
+        host.Feed(null, "Your health is fine.");
+        await Task.Delay(300);
+        host.Tell(new ToHost { Do = "stop", Id = bad });
+        Assert.True((await host.EndAsync(bad)).Forced);
+
+        await Task.Delay(1000);
+        Assert.Null(host.Ended);
         host.Feed(null, "Still here.");
         await host.EchoAsync("Still here.");
     }
@@ -309,7 +330,11 @@ public class ScriptTests
         Assert.True(done(), what);
     }
 
-    private static string Story(MainWindowViewModel vm) => string.Join("\n", vm.FeedLines.Select(line => string.Concat(line.Segments.Select(segment => segment.Text))));
+    private static string Story(MainWindowViewModel vm) => Text(vm.FeedLines);
+
+    private static string Log(MainWindowViewModel vm) => Text(vm.StatusLines);
+
+    private static string Text(IEnumerable<FeedLineViewModel> lines) => string.Join("\n", lines.Select(line => string.Concat(line.Segments.Select(segment => segment.Text))));
 
     [AvaloniaFact]
     public async Task The_window_feeds_scripts_shows_them_and_ends_them()
@@ -336,7 +361,9 @@ public class ScriptTests
         vm.ReceiveText("You have 5 coins.\n<prompt time=\"2\">&gt;</prompt>\n");
         await UntilAsync(() => Story(vm).Contains("heard You have 5 coins."), Story(vm));
         await vm.SubmitAsync("#kill try");
-        await UntilAsync(() => Story(vm).Contains("[#try was broken off.]"), Story(vm));
+        await UntilAsync(() => Log(vm).Contains("[#try was broken off.]"), Log(vm));
+        Assert.Contains("[#try started.", Log(vm));
+        Assert.DoesNotContain("[#try", Story(vm));
         Assert.Empty(vm.RunningScripts);
         Assert.Null(vm.ScriptHostId);
 

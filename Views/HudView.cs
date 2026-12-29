@@ -30,7 +30,7 @@ public sealed partial class HudView : Grid, ILinkClicks
     private readonly GameState _game;
     private readonly Dictionary<string, HudPanel> _panels = [];
     private readonly Dictionary<string, Border> _scriptHosts = [];
-    private readonly List<StoryView> _texts = [];
+    private readonly Dictionary<string, StoryView> _texts = [];
     private readonly StoryView _story;
     private readonly HudDock _dock;
     private readonly MeterStack _vitals;
@@ -52,7 +52,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         Background = HudTheme.Ground;
 
         CommandBox = BuildCommandBox();
-        _story = Text(vm.FeedLines, null, isStory: true);
+        _story = Text("story", vm.FeedLines, null);
         _vitals = new MeterStack(_game, HudTopic.Vitals, sideBySide: true, 28, 0, MeterStack.Vitals);
         DefinePanels();
 
@@ -155,13 +155,16 @@ public sealed partial class HudView : Grid, ILinkClicks
         void Add(string id, string title, string shelf, string about, PanelShape shape, Func<Control> build, Func<Control, IEnumerable<Control>>? menu = null, Func<Control>? tools = null) =>
             _panels[id] = new HudPanel(id, title, shelf, about, shape, build) { Menu = menu, HeaderTools = tools };
 
+        void AddText(string id, string title, string shelf, string about, Func<Control> build) =>
+            _panels[id] = new HudPanel(id, title, shelf, about, PanelShape.Grow, build) { SmallOptions = () => ArrowOption(id) };
+
         void Stream(string id, string title, string shelf, string about, string empty)
         {
-            Add(id, title, shelf, about, PanelShape.Grow, () => Text(_vm.StreamLines(id), empty));
+            AddText(id, title, shelf, about, () => Text(id, _vm.StreamLines(id), empty));
             CountUnread(id, _vm.StreamLines(id));
         }
 
-        Add("story", "Story", "Streams", "Main game text", PanelShape.Grow, () => _story);
+        AddText("story", "Story", "Streams", "Main game text", () => _story);
         Stream("thoughts", "Thoughts", "Streams", "The thought net", "No thoughts yet.");
         Stream("speech", "Speech", "Streams", "Speech and whispers near you", "Nobody has spoken yet.");
         Stream("arrivals", "Arrivals", "Streams", "Players logging on and off", "No arrivals yet.");
@@ -199,12 +202,12 @@ public sealed partial class HudView : Grid, ILinkClicks
         Add("shop", "Shop", "World", "Run your player shop: stock, prices, silver, sign and partners", PanelShape.Grow, () => Scroll(new ShopCard(_vm, ShowShopPrices)));
         _panels["shop-prices"] = new HudPanel("shop-prices", "Shop prices", "World", "The things you picked to sell: how many, for how much and where", PanelShape.Grow, () => Scroll(new ShopCard(_vm))) { PopUpSize = new Size(480, 420) };
         Stream("loot", "Loot", "World", "Loot messages", "Nothing yet.");
-        Add("container", "Container", "World", "Contents of your stow container", PanelShape.Grow, () => Text(_game.ContainerLines, "No container open."));
+        AddText("container", "Container", "World", "Contents of your stow container", () => Text("container", _game.ContainerLines, "No container open."));
 
         Add("running", "Running scripts", "Tools", "Scripts running now, with Restart and Kill", PanelShape.Grow, () => new RunningScriptList(_vm),
             _ => [Tick("Show hidden scripts", _vm.ShowHiddenScripts, on => _vm.ShowHiddenScripts = on, "Scripts that hide themselves from Lich's own list")]);
         Add("notes", "Notes", "Tools", "Your notes for this character", PanelShape.Grow, BuildNotes);
-        Add("log", "Session log", "Tools", "Connection and app messages", PanelShape.Grow, () => Text(_vm.StatusLines, "Nothing yet."));
+        AddText("log", "Session log", "Tools", "Connection and app messages", () => Text("log", _vm.StatusLines, "Nothing yet."));
         CountUnread("log", _vm.StatusLines);
         ReadWebPanels();
     }
@@ -221,11 +224,29 @@ public sealed partial class HudView : Grid, ILinkClicks
     /// <summary>How much bigger or smaller this character has all game text than the fonts in Game settings.</summary>
     private double TextSteps => _vm.Hud.StorySize - HudSettings.UsualTextSize;
 
-    private StoryView Text(ObservableCollection<FeedLineViewModel> lines, string? empty, bool isStory = false)
+    private StoryView Text(string id, ObservableCollection<FeedLineViewModel> lines, string? empty) =>
+        _texts[id] = new StoryView(lines, this, id == "story" ? GameFonts.Story : GameFonts.Tabs, TextSteps, empty) { HasArrow = _vm.Hud.NewestArrows.Contains(id) };
+
+    private IEnumerable<Control> ArrowOption(string id)
     {
-        var view = new StoryView(lines, this, isStory ? GameFonts.Story : GameFonts.Tabs, TextSteps, empty);
-        _texts.Add(view);
-        return view;
+        yield return Tick(
+            "Jump to Newest",
+            _vm.Hud.NewestArrows.Contains(id),
+            on =>
+            {
+                _ = on ? _vm.Hud.NewestArrows.Add(id) : _vm.Hud.NewestArrows.Remove(id);
+                ApplyArrows();
+                _vm.QueueHudSave();
+            },
+            "An arrow that shows while you are scrolled up. Click it to go to the newest line.");
+    }
+
+    private void ApplyArrows()
+    {
+        foreach (var (id, text) in _texts)
+        {
+            text.HasArrow = _vm.Hud.NewestArrows.Contains(id);
+        }
     }
 
     private void CountUnread(string id, ObservableCollection<FeedLineViewModel> lines) =>
@@ -670,7 +691,7 @@ public sealed partial class HudView : Grid, ILinkClicks
 
     private void ApplyTextSize()
     {
-        foreach (var text in _texts)
+        foreach (var text in _texts.Values)
         {
             text.SetSteps(TextSteps);
         }
@@ -704,6 +725,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         ReadWebPanels();
         SetFigure(_vm.Hud.Figure);
         ApplyTextSize();
+        ApplyArrows();
         foreach (var id in _scriptHosts.Keys)
         {
             _panels.Remove(id);

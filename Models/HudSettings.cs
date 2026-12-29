@@ -310,6 +310,11 @@ public sealed class HudSettings
     /// <summary>Above or below the usual size makes all of this character's game text that much bigger or smaller.</summary>
     public double StorySize { get; set; } = UsualTextSize;
 
+    /// <summary>Text panels that show an arrow back to the newest line while you are scrolled up.</summary>
+    public HashSet<string> NewestArrows { get; set; } = UsualArrows();
+
+    private static HashSet<string> UsualArrows() => ["story", "deaths", "thoughts", "speech"];
+
     /// <summary>What clicking the left hand in the Hands panel sends while it holds something.</summary>
     public string LeftHandCommand { get; set; } = StowLeft;
 
@@ -422,6 +427,7 @@ public sealed class HudSettings
 
         HiddenHandRows ??= [];
         LooseWindows ??= [];
+        NewestArrows ??= UsualArrows();
         KnownSpells ??= [];
         Figure ??= "male";
         Look ??= string.Empty;

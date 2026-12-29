@@ -27,6 +27,9 @@ internal sealed class ScriptHost
         var utf8 = new UTF8Encoding(false);
         var host = new ScriptHost(new StreamWriter(Console.OpenStandardOutput(), utf8) { AutoFlush = true });
 
+        // Breaking a script off after an await also throws the abort on a thread of the pool. It has done its work by then.
+        System.Runtime.ExceptionServices.ExceptionHandling.SetUnhandledExceptionHandler(static ex => ex is ThreadAbortException);
+
         // Console.WriteLine in a script is an echo, and must not get between the messages.
         Console.SetOut(new EchoWriter());
         AppContext.SetData("REGEX_DEFAULT_MATCH_TIMEOUT", TimeSpan.FromSeconds(2));
