@@ -27,40 +27,33 @@ namespace Ironmantle.Views;
 internal sealed class CodeAssist : IBackgroundRenderer, IDisposable
 {
     private static readonly IPen Wrong = new Pen(HudTheme.Solid("#FF5A5A"), 1.4);
+    private static readonly IPen Doubtful = new Pen(HudTheme.Solid("#F2CF5B"), 1.4);
 
     private readonly TextEditor _editor;
-    private readonly Action<string?> _say;
+    private readonly Action<string?, bool> _tell;
     private readonly DispatcherTimer _pause = new() { Interval = TimeSpan.FromMilliseconds(600) };
     private readonly Dictionary<int, TextBlock> _abouts = [];
     private ScriptHostProcess? _host;
     private CompletionWindow? _list;
     private List<CodeProblem> _problems = [];
+    private List<CodeProblem> _hints = [];
     private int _asked;
     private int _askedItems;
     private int _askedCheck;
+    private int _askedCompile;
 
-    /// <summary>Say gets the first error, or null when there is none.</summary>
-    public CodeAssist(TextEditor editor, Action<string?> say)
+    /// <summary>Tell gets the first error, or else the first hint with true, or null when there is neither.</summary>
+    public CodeAssist(TextEditor editor, Action<string?, bool> tell)
     {
         _editor = editor;
-        _say = say;
+        _tell = tell;
         if (!CSharpScripts.On)
         {
-            say("C# scripts are turned off under Menu > Game menu > Advanced, so there is no code completion.");
+            Say("C# scripts are turned off under Menu > Game menu > Advanced, so there is no code completion.");
             return;
         }
 
-        try
-        {
-            _host = new ScriptHostProcess(
-                message => Dispatcher.UIThread.Post(() => OnAnswer(message)),
-                _ => Dispatcher.UIThread.Post(() => _host = null));
-        }
-        catch (Exception ex) when (ex is IOException or Win32Exception)
-        {
-            say($"No code completion: {ex.Message}");
-        }
-
+        StartHost();
         editor.TextArea.TextView.BackgroundRenderers.Add(this);
         editor.TextArea.TextEntering += OnEntering;
         editor.TextArea.TextEntered += OnEntered;
@@ -78,9 +71,56 @@ internal sealed class CodeAssist : IBackgroundRenderer, IDisposable
         _pause.Start();
     }
 
+    /// <summary>Every mistake, or none: first when Compile is done, and then each time the script was checked.</summary>
+    public event Action<IReadOnlyList<CodeProblem>, bool>? Checked;
+
+    /// <summary>Compiles what is in the editor, saved or not, the way starting the script does. Nothing is run.</summary>
+    public void Compile()
+    {
+        if (!CSharpScripts.On)
+        {
+            Say("C# scripts are turned off under Menu > Game menu > Advanced, so this cannot be compiled.");
+            return;
+        }
+
+        if (_host is null)
+        {
+            StartHost();
+        }
+
+        _host?.Tell(new ToHost { Do = "compile", Id = _askedCompile = ++_asked, Name = Path.GetFileNameWithoutExtension(_editor.Document.FileName), Code = _editor.Text });
+    }
+
+    private void StartHost()
+    {
+        try
+        {
+            ScriptHostProcess? host = null;
+            host = new ScriptHostProcess(
+                message => Dispatcher.UIThread.Post(() => OnAnswer(message)),
+                why => Dispatcher.UIThread.Post(() =>
+                {
+                    if (ReferenceEquals(host, _host))
+                    {
+                        _host = null;
+                        Say($"The compiler stopped, because {why}. Compile starts it again.");
+                    }
+                }));
+            _host = host;
+        }
+        catch (Exception ex) when (ex is IOException or Win32Exception)
+        {
+            Say($"The compiler could not be started: {ex.Message}");
+        }
+    }
+
     internal CompletionWindow? List => _list;
 
     internal IReadOnlyList<CodeProblem> Problems => _problems;
+
+    internal IReadOnlyList<CodeProblem> Hints => _hints;
+
+    private void Say(string? problem) => _tell(problem, false);
 
     private static bool IsWord(char letter) => char.IsLetterOrDigit(letter) || letter == '_';
 
@@ -136,8 +176,17 @@ internal sealed class CodeAssist : IBackgroundRenderer, IDisposable
                 break;
             case "problems" when answer.Id == _askedCheck:
                 _problems = answer.Problems ?? [];
+                _hints = answer.Hints ?? [];
                 _editor.TextArea.TextView.InvalidateLayer(KnownLayer.Selection);
-                _say(_problems.Count == 0 ? null : $"Line {_problems[0].Line}: {_problems[0].Message}");
+                var first = _problems.Concat(_hints).FirstOrDefault();
+                _tell(first is null ? null : $"Line {first.Line}: {first.Message}", _problems.Count == 0);
+                Checked?.Invoke(_problems, false);
+                break;
+            case "about" when answer.Failed && answer.Id == _askedCompile:
+                Say($"Could not compile: {answer.Text}");
+                break;
+            case "compiled" when answer.Id == _askedCompile:
+                Checked?.Invoke(answer.Problems ?? [], true);
                 break;
         }
     }
@@ -180,7 +229,7 @@ internal sealed class CodeAssist : IBackgroundRenderer, IDisposable
 
     KnownLayer IBackgroundRenderer.Layer => KnownLayer.Selection;
 
-    /// <summary>A wavy red line under what is wrong.</summary>
+    /// <summary>A wavy line under what is wrong, in red, and under what may be null, in yellow.</summary>
     void IBackgroundRenderer.Draw(TextView view, DrawingContext context)
     {
         if (!view.VisualLinesValid)
@@ -188,8 +237,14 @@ internal sealed class CodeAssist : IBackgroundRenderer, IDisposable
             return;
         }
 
+        Underline(view, context, _hints, Doubtful);
+        Underline(view, context, _problems, Wrong);
+    }
+
+    private void Underline(TextView view, DrawingContext context, List<CodeProblem> problems, IPen pen)
+    {
         var length = _editor.Document.TextLength;
-        foreach (var problem in _problems.Where(problem => problem.Start <= length))
+        foreach (var problem in problems.Where(problem => problem.Start <= length))
         {
             var start = Math.Min(problem.Start, Math.Max(0, length - 1));
             var end = Math.Min(length, Math.Max(problem.End, start + 1));
@@ -208,7 +263,7 @@ internal sealed class CodeAssist : IBackgroundRenderer, IDisposable
                     draw.EndFigure(isClosed: false);
                 }
 
-                context.DrawGeometry(null, Wrong, wave);
+                context.DrawGeometry(null, pen, wave);
             }
         }
     }

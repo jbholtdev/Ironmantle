@@ -30,7 +30,7 @@ When there are more tabs than fit, arrows appear at both ends.
 
 ## Options
 
-Right-click a tab, or the grip, for that panel's options. Panels with more to set also have a **☰** button at the top right.
+Right-click a tab, or the grip, for that panel's options. **Help** there opens the guide to that panel. Panels with more to set also have a **☰** button at the top right.
 
 Text panels have **Jump to Newest** there. When it's on, a round arrow appears while you're scrolled up, and a click takes you back down. It starts on for Story, Thoughts, Speech and Deaths.
 

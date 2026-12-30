@@ -18,6 +18,14 @@
                 Margin="12"
                 Command="{Binding CloseLoginOverlayCommand}" />
 
+        <Button Classes="hud-flat"
+                Content="Help"
+                ToolTip.Tip="Getting started, and every other guide"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="12"
+                Command="{Binding ShowHelpCommand}" />
+
         <ScrollViewer HorizontalScrollBarVisibility="Disabled">
             <StackPanel MaxWidth="860" Margin="24,48" VerticalAlignment="Center" Spacing="22">
                 <StackPanel HorizontalAlignment="Center" Spacing="2">

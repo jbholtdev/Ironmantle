@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using Avalonia.Threading;
+using CommunityToolkit.Mvvm.Input;
 using Ironmantle.Models;
 using Ironmantle.Scripting;
 using Ironmantle.Services;
@@ -84,8 +85,18 @@ public sealed partial class MainWindowViewModel
         }
     }
 
+    /// <summary>To the Scripts page, ready for the name of a new one.</summary>
+    public IRelayCommand AddCSharpScriptCommand { get; private set; } = null!;
+
     private void InitializeCSharp()
     {
+        AddCSharpScriptCommand = new RelayCommand(() =>
+        {
+            OpenProfileScriptsCommand.Execute(null);
+            ShowTypedScripts = true;
+            NewScriptIsCSharp = true;
+            AddScriptCommand.Execute(null);
+        });
         Game.Changed += _ => _stateForScripts = true;
         GroupChanged += QueueScriptFeed;
     }

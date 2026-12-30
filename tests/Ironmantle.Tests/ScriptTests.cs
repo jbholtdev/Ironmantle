@@ -300,23 +300,37 @@ public class ScriptTests
         Assert.Equal(2, Assert.Single((await host.HearAsync(message => message.Say == "problems")).Problems!).Line);
     }
 
+    [Theory]
+    [InlineData("Echo(GameObj.Target.Name);", "GameObj.Target can be null here. Use ?. or check it first.")]
+    [InlineData("var foe = GameObj.Target;\nEcho(foe.Name);", "foe can be null here. Use ?. or check it first.")]
+    [InlineData("Echo(GameObj.Target?.Name);", null)]
+    [InlineData("if (GameObj.Target is not null)\n{\n    Echo(GameObj.Target.Name);\n}", null)]
+    [InlineData("foreach (var foe in GameObj.Npcs)\n{\n    Echo(foe.Name);\n}", null)]
+    public void What_can_be_null_is_pointed_out_but_still_runs(string code, string? hint)
+    {
+        var script = Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree.ParseText(code, ScriptCompiler.Reading);
+        var compilation = Microsoft.CodeAnalysis.CSharp.CSharpCompilation.Create("hints", [script, Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree.ParseText(ScriptCompiler.Usings, ScriptCompiler.Reading)], ScriptCompiler.References.Value, ScriptCompiler.Options);
+        Assert.Equal(hint is null ? [] : [hint], ScriptCompiler.Hints(compilation, script).Select(found => found.Message));
+        Assert.NotNull(ScriptCompiler.Compile("hints", code).Code);
+    }
+
+    [Fact]
+    public void A_question_that_can_be_null_is_explained() =>
+        Assert.Contains("Write == true", Assert.Single(ScriptCompiler.Compile("maybe", "if (GameObj.Npcs?.Any())\n{\n}").Problems).Message);
+
     [Fact]
     public async Task What_the_guide_shows_compiles()
     {
-        var folder = AppContext.BaseDirectory;
-        while (!File.Exists(Path.Combine(folder, "csharp-scripts.md")))
-        {
-            folder = Path.GetDirectoryName(folder)!;
-        }
-
-        var examples = File.ReadAllText(Path.Combine(folder, "csharp-scripts.md")).ReplaceLineEndings("\n").Split("```csharp\n").Skip(1).Select(part => part.Split("```")[0]).ToList();
-        Assert.NotEmpty(examples);
+        var examples = HelpLibrary.Topics.SelectMany(topic => Ironmantle.Controls.MarkdownPage.Read(topic.Text)).OfType<Ironmantle.Controls.MarkdownPage.Code>()
+            .Where(code => code.Language == "csharp").Select(code => code.Text).ToList();
+        Assert.True(examples.Count > 5);
         using var host = new Host();
         for (var id = 1; id <= examples.Count; id++)
         {
             host.Tell(new ToHost { Do = "check", Id = id, Code = examples[id - 1] });
             var answer = await host.HearAsync(message => message.Say == "problems" && message.Id == id);
             Assert.True(answer.Problems is null or [], examples[id - 1] + answer.Problems?.FirstOrDefault()?.Message);
+            Assert.True(answer.Hints is null or [], examples[id - 1] + answer.Hints?.FirstOrDefault()?.Message);
         }
     }
 
@@ -353,6 +367,8 @@ public class ScriptTests
 
         vm.CSharpScriptsOn = true;
         Assert.True(vm.NewScriptIsCSharp);
+        vm.AddCSharpScriptCommand.Execute(null);
+        Assert.True(vm is { IsScriptsSectionVisible: true, ShowTypedScripts: true, IsAddingScript: true });
         await vm.SubmitAsync("#nosuch thing");
         Assert.Contains("no #nosuch script", Story(vm));
         vm.LaunchCSharp("try", string.Empty, path);
@@ -377,6 +393,67 @@ public class ScriptTests
         vm.CSharpScriptsOn = false;
         Assert.Null(vm.ScriptHostId);
         Assert.Contains("turned off. Ended: #try", Story(vm));
+    }
+
+    [Fact]
+    public async Task A_compiled_script_is_kept_until_its_source_changes()
+    {
+        var file = Path.Combine(CSharpScripts.DataFolder, "compiled", "kept.bin");
+        async Task<string> RunAsync(string code)
+        {
+            using var host = new Host();
+            var id = host.Start(code, "Kept");
+            Assert.False((await host.EndAsync(id)).Failed);
+            return Assert.Single(host.Echoes);
+        }
+
+        Assert.Equal("one", await RunAsync("Echo(\"one\");"));
+        var first = File.ReadAllBytes(file);
+        var written = File.GetLastWriteTimeUtc(file);
+        Assert.Equal("one", await RunAsync("Echo(\"one\");"));
+        Assert.Equal(written, File.GetLastWriteTimeUtc(file));
+
+        Assert.Equal("two", await RunAsync("Echo(\"two\");"));
+        Assert.NotEqual(first, File.ReadAllBytes(file));
+
+        // A damaged one is made again, and one with mistakes is not kept.
+        var bytes = File.ReadAllBytes(file);
+        bytes[^1] ^= 1;
+        File.WriteAllBytes(file, bytes);
+        Assert.Equal("two", await RunAsync("Echo(\"two\");"));
+        var good = File.ReadAllBytes(file);
+        using var last = new Host();
+        Assert.True((await last.EndAsync(last.Start("Echo(three);", "Kept"))).Failed);
+        Assert.Equal(good, File.ReadAllBytes(file));
+    }
+
+    [AvaloniaFact]
+    public async Task Compile_lists_every_mistake_and_runs_nothing()
+    {
+        CSharpScripts.Set(true);
+        var path = Path.Combine(Setup.Folder("scripts"), "compile.cs");
+        File.WriteAllText(path, "Echo(one);\nEcho(1);\nEcho(two);");
+        var window = new ScriptEditorWindow(path);
+        window.Show();
+        void Press() => window.RaiseEvent(new Avalonia.Input.KeyEventArgs { RoutedEvent = Avalonia.Input.InputElement.KeyDownEvent, Key = Avalonia.Input.Key.B, KeyModifiers = Avalonia.Input.KeyModifiers.Control });
+        List<Avalonia.Controls.Button> Rows() => window.Mistakes is { IsVisible: true, Child: Avalonia.Controls.ScrollViewer { Content: Avalonia.Controls.StackPanel rows } } ? rows.Children.OfType<Avalonia.Controls.Button>().ToList() : [];
+        Press();
+        await UntilAsync(() => Rows().Count == 2, "no list: " + window.Note);
+        Rows()[1].RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Avalonia.Controls.Button.ClickEvent));
+        Assert.Equal(3, window.Editor.TextArea.Caret.Line);
+
+        // The list follows what you type, and goes when nothing is wrong.
+        window.Editor.Text = "Echo(1);\nEcho(two);";
+        await UntilAsync(() => Rows().Count == 1, "not followed");
+        window.Editor.Text = "while (true) { }";
+        await UntilAsync(() => Rows().Count == 0, "still listed");
+        Press();
+        await UntilAsync(() => window.Note!.StartsWith("No errors"), window.Note!);
+        Assert.Contains("Save it", window.Note);
+
+        CSharpScripts.Set(false);
+        window.Editor.IsModified = false;
+        window.Close();
     }
 
     [AvaloniaFact]
@@ -410,19 +487,6 @@ public class ScriptTests
         await UntilAsync(() => window.Assist.List?.CompletionList.SelectedItem?.Text.StartsWith('G') == true, "no list for a word");
         window.Assist.List!.Close();
         await UntilAsync(() => window.Assist.Problems.Count > 0, "no problems");
-        if (Environment.GetEnvironmentVariable("SHOT") is { } shot)
-        {
-            window.Editor.Text = "// Watches for a disarm\nEcho($\"Hello {Me.Name}\");\nforeach (var item in GameObj.Loot.Where(item => item.IsType(\"gem\")))\n{\n    await Game.Send($\"get {item.Ref}\");\n    Pause(5);\n}\n";
-            window.Editor.CaretOffset = window.Editor.Text.Length;
-            var problems = window.Assist.Problems;
-            await UntilAsync(() => !ReferenceEquals(problems, window.Assist.Problems), "no check");
-            area.PerformTextInput("GameObj");
-            area.PerformTextInput(".");
-            await UntilAsync(() => window.Assist.List is not null, "no list");
-            await Task.Delay(1500);
-            Avalonia.Headless.HeadlessWindowExtensions.CaptureRenderedFrame(window)!.Save(shot);
-        }
-
         CSharpScripts.Set(false);
         window.Editor.IsModified = false;
         window.Close();

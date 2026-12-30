@@ -107,7 +107,7 @@ public sealed partial class MainWindowViewModel
     /// <summary>Opens the default browser. Tests put something else here.</summary>
     internal Action<string> OpenBrowser { get; set; } = address => Process.Start(new ProcessStartInfo(address) { UseShellExecute = true })?.Dispose();
 
-    private void OpenPage(string address)
+    internal void OpenPage(string address)
     {
         try
         {
@@ -225,6 +225,8 @@ public sealed partial class MainWindowViewModel
 
     public ShopKeeper Shop { get; private set; } = null!;
 
+    public PackKeeper Packs { get; private set; } = null!;
+
     private void InitializeHud()
     {
         _hudCharacter = _startupOptions.CharacterName;
@@ -250,6 +252,8 @@ public sealed partial class MainWindowViewModel
         InitializeSex();
         InitializeParty();
         Shop = new ShopKeeper(Game, () => Hud, command => SendRawCommandAsync(command, appendLocalEcho: true), QueueHudSave) { SendQuietly = command => SendRawCommandAsync(command, appendLocalEcho: false) };
+        Packs = new PackKeeper(Game, () => Hud, command => SendRawCommandAsync(command, appendLocalEcho: true), command => SendRawCommandAsync(command, appendLocalEcho: false), QueueHudSave);
+        _reader.QuietLine = Packs.TakeLine;
         _reader.RoomChanged += () => _typedScript?.OnRoomChanged();
         _reader.Intercept = TakeLichLine;
         _reader.Quiet = text => TakeFlagLine(text) || TakeInfoLine(text) || TakePartyLine(text) || Shop.TakeLine(text);
@@ -382,6 +386,7 @@ public sealed partial class MainWindowViewModel
         _promptForScripts = true;
         Battle.OnPrompt();
         Shop.OnPrompt();
+        Packs.OnPrompt();
         if (_initialLookSent || _client?.IsConnected != true)
         {
             return;

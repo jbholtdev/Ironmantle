@@ -59,6 +59,9 @@ internal sealed record FromHost
     public List<CodeItem>? Items { get; init; }
 
     public List<CodeProblem>? Problems { get; init; }
+
+    /// <summary>For problems: what runs, but fails when something turns out to be null.</summary>
+    public List<CodeProblem>? Hints { get; init; }
 }
 
 internal sealed record CodeItem(string Text, string Shown, string Kind);

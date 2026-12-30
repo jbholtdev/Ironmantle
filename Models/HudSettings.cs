@@ -337,6 +337,9 @@ public sealed class HudSettings
     /// <summary>The rooms of this character's shop.</summary>
     public List<ShopRoom> ShopRooms { get; set; } = [];
 
+    /// <summary>Containers left out of the inventory window, by name.</summary>
+    public HashSet<string> IgnoredBags { get; set; } = [];
+
     /// <summary>The spells this character knows. The game lists them only at login, and a window may join later.</summary>
     public List<int> KnownSpells { get; set; } = [];
 
@@ -415,6 +418,7 @@ public sealed class HudSettings
         SecondButtons ??= [];
         Voln ??= new VolnPace();
         ShopRooms ??= [];
+        IgnoredBags ??= [];
         (Bar ??= new HotBar()).Hold(Buttons);
         (SecondBar ??= new HotBar { Squares = true }).Hold(SecondButtons);
 

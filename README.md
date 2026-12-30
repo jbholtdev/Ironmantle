@@ -39,12 +39,14 @@ If you save your password, it's encrypted and stays on your computer.
 - **[Themes](docs/customize.md#themes).** Pick one of seven looks, or make your own and share it.
 - **[Highlights, keys and aliases](docs/customize.md)** for all characters or just one. Highlights can play sounds.
 - **[Web pages as panels](docs/panels.md#from-scripts-and-web-pages).** Keep the wiki next to the story.
+- **Help** with all the guides and a search, under **Menu > Help**.
 
 ## Get around and get things done
 
 - **[Map](docs/map.md).** Double-click a room to walk there (uses Lich's `go2`), search for places, and save favorites.
 - **[Quests](docs/progress.md#quests).** Bounty, society task and quests with their progress, and how much Voln favor your next step takes.
 - **[Experience](docs/progress.md#experience)** per minute and for the session.
+- **[Your inventory](docs/progress.md#your-inventory).** New: find anything in any container, then move, sell, drop or give away many things at once.
 - **[Your player shop](docs/progress.md#your-player-shop).** Sell, price and pull items without typing the `SHOP` commands.
 
 ## Run your scripts

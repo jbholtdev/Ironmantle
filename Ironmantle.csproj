@@ -26,6 +26,10 @@
   <ItemGroup>
     <Folder Include="Models\" />
     <AvaloniaResource Include="Assets\**" />
+    <!-- The guides, for the Help window. -->
+    <EmbeddedResource Include="docs\*.md" LogicalName="help/docs/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="docs\images\*.png" LogicalName="help/docs/images/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="csharp-scripts.md;lich-scripts.md" LogicalName="help/%(Filename)%(Extension)" />
     <None Include="Tools\**">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

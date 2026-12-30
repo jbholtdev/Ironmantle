@@ -6,7 +6,7 @@ Ironmantle can run scripts written in C#. They are off until you turn them on: t
 
 ## Your first script
 
-1. Open the Scripts page, pick **Built-in scripts**, then **Add script**.
+1. Press **Add a C# script...** under the tick box. Later, you'll find your scripts under Menu > Scripts, on the **Built-in scripts** tab.
 2. Leave **C#** ticked, type a name and press **Create**. The editor opens with a short example.
 3. Save it, then type `#name` in the game.
 
@@ -17,7 +17,9 @@ Ironmantle can run scripts written in C#. They are off until you turn them on: t
 | `#kill name` | Stops it, even if it is stuck |
 | `#kill all` | Stops all of this character's C# scripts |
 
-The editor suggests words as you type, or when you press Ctrl+Space. Errors are underlined in red.
+The editor suggests words as you type, or when you press Ctrl+Space. Errors are underlined in red. A yellow line marks something that can be null, such as `GameObj.Target.Name` when you have no target. The script still runs, but stops there if it is. Write `GameObj.Target?.Name`, or check it first.
+
+**Compile** (Ctrl+B) checks the whole script without running it, and lists everything that's wrong. Click an error to go to its line. Starting a script uses the file as you last saved it. It's only compiled again if it changed since the last time, no matter which editor you changed it in.
 
 ## Sending and waiting
 
@@ -133,7 +135,7 @@ class Hunt
 
 ## Good to know
 
-- Each character's C# scripts run in a process of their own, started when you first use one. It takes about 100 MB of memory.
+- Each character's C# scripts run in a process of their own, started when you first use one. It takes up to about 100 MB of memory, and much less when none of the scripts had to be compiled.
 - If a stuck script can't be stopped any other way, that process is ended, and that character's other C# scripts end with it.
 - Commands are held to 5 a second after the first 10.
 - The Session log panel notes when a script starts and ends. What goes wrong is told in the story.

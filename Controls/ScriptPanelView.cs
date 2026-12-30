@@ -26,6 +26,9 @@ public sealed class ScriptPanelView : UserControl
     private bool _applying;
     private int _queued;
 
+    /// <summary>Passes on what is being typed in a field, if anything changed.</summary>
+    private Action? _finishTyping;
+
     public ScriptPanelView(ScriptPanel panel)
     {
         _panel = panel;
@@ -134,6 +137,12 @@ public sealed class ScriptPanelView : UserControl
             return;
         }
 
+        // Buttons and tick boxes do not take the keyboard, so clicking one does not end the typing by itself. The script
+        // hears what was typed first, because the button may close the panel.
+        var typing = _finishTyping;
+        _finishTyping = null;
+        typing?.Invoke();
+
         // So that a script can set back what the player just changed.
         if (_parts.Find(part => part.Control.Id == id) is { Control.Type: "toggle" or "choice" or "field" } used)
         {
@@ -183,6 +192,13 @@ public sealed class ScriptPanelView : UserControl
                     if (!KeptFocus.IsMoving)
                     {
                         last = field.Text ?? string.Empty;
+                    }
+                };
+                field.TextChanged += (_, _) =>
+                {
+                    if (field.IsFocused)
+                    {
+                        _finishTyping = () => Finish(always: false);
                     }
                 };
                 field.LostFocus += (_, _) =>

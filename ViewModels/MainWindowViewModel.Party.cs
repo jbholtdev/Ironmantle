@@ -138,6 +138,7 @@ public sealed partial class MainWindowViewModel
         ForgetAssist();
         _disarms.Forget();
         Shop.Forget();
+        Packs.Forget();
         _joined = _readingParty = _hidingParty = false;
         AnswerParty(null);
     }

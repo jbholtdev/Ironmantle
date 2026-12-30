@@ -6,7 +6,7 @@
 
 You need Windows, the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and [Git LFS](https://git-lfs.com).
 
-The artwork is about 1.6 GB. To get the code without it:
+The artwork is about 1.7 GB. To get the code without it:
 
 ```powershell
 $env:GIT_LFS_SKIP_SMUDGE = 1
@@ -24,6 +24,18 @@ dotnet test tests/Ironmantle.Tests
 ```
 
 The tests need no game account, Lich or artwork, and never touch your own settings. GitHub runs them on every change.
+
+## Change the guides
+
+The guides are in `docs`, with `csharp-scripts.md` and `lich-scripts.md` next to this file. They are built into the program too, for **Menu > Help**. A new guide shows up there once it's in the list in `docs/README.md`. The tests check every link, picture and C# example.
+
+The pictures come from the real panels, with made-up characters. To take them again, with the artwork in place:
+
+```powershell
+$env:IRONMANTLE_PICTURES = "$PWD\docs\images"
+dotnet test tests/Ironmantle.Tests --filter "FullyQualifiedName~Tests.Pictures"
+Remove-Item Env:IRONMANTLE_PICTURES
+```
 
 ## Find your way around
 

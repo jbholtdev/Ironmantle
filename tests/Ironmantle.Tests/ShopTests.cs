@@ -227,6 +227,44 @@ public class ShopTests
     }
 
     [AvaloniaFact]
+    public async Task Never_waits_for_a_prompt_that_is_not_coming()
+    {
+        // Nobody else is in the shop, so the game says nothing unasked.
+        var game = new Game { Three = true };
+        game.Enter("632");
+        game.Say(string.Empty);
+        game.Shop.Patience = TimeSpan.FromSeconds(3);
+        game.Shop.Lock();
+        List<string> slow = [];
+        async Task Time(string what, Func<Task> step)
+        {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            await step();
+            if (watch.Elapsed > TimeSpan.FromSeconds(1.5))
+            {
+                slow.Add($"{what}: {watch.Elapsed.TotalSeconds:0.0} s");
+            }
+        }
+
+        await Time("rooms", game.Shop.FindRoomsAsync);
+        await Time("read", game.Shop.RefreshAsync);
+        await Time("bags", game.Shop.FindBagsAsync);
+        await Time("open", () => game.Shop.OpenAsync("90"));
+        var lot = ShopKeeper.Unique(game.Shop.In("90")!)[0];
+        (lot.Price, lot.Spot) = ("250k", "632|white granite counter");
+        game.Shop.AddLots([lot]);
+        await Time("list", game.Shop.ListAsync);
+        var tanto = game.Shop.In("-50")!.Single(item => item.Id == "11");
+        await Time("price", () => game.Shop.PriceAsync([tanto], "120m"));
+        await Time("pull", () => game.Shop.PullAsync([tanto], "90"));
+        await Time("silver", () => game.Shop.MoveSilverAsync("90,990", deposit: false));
+        await Time("sign", () => game.Shop.SetSignAsync("New"));
+        await Time("ask", () => game.Shop.AskAboutAsync(new ShopItem("23", "gold ring"), "Analyze", "90"));
+        Assert.Equal([], slow);
+        Assert.Equal("90", game.Where("11"));
+    }
+
+    [AvaloniaFact]
     public async Task Alike_items_are_listed_one_by_one_where_you_say()
     {
         var game = new Game();

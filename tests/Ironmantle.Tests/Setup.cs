@@ -13,7 +13,7 @@ namespace Ironmantle.Tests;
 /// <summary>Colours and cursors need a screen, or something that passes for one. Tests that touch them are AvaloniaFact or AvaloniaTheory.</summary>
 public static class Screen
 {
-    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<Application>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+    public static AppBuilder BuildAvaloniaApp() => (Pictures.Folder is null ? AppBuilder.Configure<Application>() : AppBuilder.Configure<App>()).UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 }
 
 /// <summary>Points Ironmantle at an empty folder before anything in it runs, so no test touches real settings.</summary>
@@ -31,7 +31,7 @@ internal static class Setup
         // Only the name index is needed. The pictures themselves can stay in Git LFS.
         var library = Folder("library");
         Write(library, "Creatures/creatures.json", File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "creatures.json")));
-        Environment.SetEnvironmentVariable("IRONMANTLE_LIBRARY", library);
+        Environment.SetEnvironmentVariable("IRONMANTLE_LIBRARY", Pictures.Folder is null ? library : Path.Combine(HelpTests.Repository, "Library"));
         Environment.SetEnvironmentVariable("IRONMANTLE_UPDATES", $"http://127.0.0.1:{UpdatePort}");
         Environment.SetEnvironmentVariable("IRONMANTLE_GROUP_PORT", FreePort().ToString());
         AppDomain.CurrentDomain.ProcessExit += (_, _) =>
