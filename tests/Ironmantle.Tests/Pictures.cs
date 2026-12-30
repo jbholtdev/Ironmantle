@@ -144,9 +144,9 @@ public class Pictures
         }
 
         Directory.CreateDirectory(Folder);
-        var brielle = new GroupMember { Name = "Brielle", Health = 46, HealthText = "71/154", Mana = 80, ManaText = "240/300", RoomId = "7120", Look = "cleric/female_1", Injuries = [new("chest", 2, false)], Indicators = ["STANDING", "BLEEDING"], Spells = [108, 113, 114, 209] };
-        var corwin = new GroupMember { Name = "Corwin", Health = 100, HealthText = "163/163", Mana = 35, ManaText = "42/120", RoomId = "7120", Look = "ranger/male_1", Indicators = ["STANDING"], RoundtimeEnds = DateTime.UtcNow.AddMinutes(1), Spells = [108] };
-        var daela = new GroupMember { Name = "Daela", Health = 88, HealthText = "139/158", Mana = 91, ManaText = "310/340", RoomId = "7118", Look = "wizard/female_1", Indicators = ["PRONE", "STUNNED"], Disarms = [new("runestaff", "7118", DateTime.UtcNow)] };
+        var brielle = new GroupMember { Name = "Brielle", Health = 46, HealthText = "71/154", Mana = 80, ManaText = "240/300", RoomId = "7120", Look = "cleric/female_1", Injuries = [new("chest", 2, false)], Indicators = ["STANDING", "BLEEDING"], Burden = 2, BurdenText = "Light", Bounty = new(BountyState.Active, "Cull", "forest troll", 13, 20), Spells = [108, 113, 114, 209] };
+        var corwin = new GroupMember { Name = "Corwin", Health = 100, HealthText = "163/163", Mana = 35, ManaText = "42/120", RoomId = "7120", Look = "ranger/male_1", Indicators = ["STANDING"], RoundtimeEnds = DateTime.UtcNow.AddMinutes(1), Bounty = new(BountyState.Done, "Bounty done", "", 0, 0), Spells = [108] };
+        var daela = new GroupMember { Name = "Daela", Health = 88, HealthText = "139/158", Mana = 91, ManaText = "310/340", RoomId = "7118", Look = "wizard/female_1", Indicators = ["PRONE", "STUNNED"], Bounty = new(BountyState.Active, "Rescue", "kidnapped son", 0, 0), Disarms = [new("runestaff", "7118", DateTime.UtcNow)] };
         using var vm = new MainWindowViewModel([]);
         var others = new[] { brielle, corwin, daela }.Select(member =>
         {

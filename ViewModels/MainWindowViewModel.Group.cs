@@ -10,7 +10,7 @@ namespace Ironmantle.ViewModels;
 /// <summary>Your other characters on this PC, one Ironmantle window each.</summary>
 public sealed partial class MainWindowViewModel
 {
-    private const HudTopic SharedTopics = HudTopic.Vitals | HudTopic.Status | HudTopic.Injuries | HudTopic.Room | HudTopic.Timers | HudTopic.Effects | HudTopic.Encumbrance | HudTopic.Hands;
+    private const HudTopic SharedTopics = HudTopic.Vitals | HudTopic.Status | HudTopic.Injuries | HudTopic.Room | HudTopic.Timers | HudTopic.Effects | HudTopic.Encumbrance | HudTopic.Hands | HudTopic.Objectives;
 
     private readonly LocalGroup _group = new();
     private readonly Dictionary<string, GroupMember> _members = [];
@@ -32,6 +32,7 @@ public sealed partial class MainWindowViewModel
                 QueueGroupStatus();
             }
         };
+        InitializeBounty();
         _group.MemberChanged += member => Dispatcher.UIThread.Post(() => OnMember(member));
         _group.CommandReceived += command => Dispatcher.UIThread.Post(() => OnGroupCommand(command));
         StartScriptDoor();
@@ -192,7 +193,8 @@ public sealed partial class MainWindowViewModel
             Preparing = Game.PreparedSpell,
             Assists = _assist.On && !_assist.Excludes(CharacterName),
             Help = _help,
-            Disarms = _disarms.Missing
+            Disarms = _disarms.Missing,
+            Bounty = OwnBounty()
         };
     }
 }

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
-using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -20,17 +19,17 @@ public sealed class BountyCard : UserControl
     private static readonly IBrush FailedInk = HudTheme.Solid("#FF8C8C");
 
     private readonly ObservableCollection<FeedLineViewModel> _lines;
+    private readonly MainWindowViewModel _vm;
     private readonly GameState _game;
     private readonly StackPanel _body = new() { Margin = new Thickness(7, 3, 7, 5), Spacing = 2 };
-    private string _task = string.Empty;
-    private int _most;
     private bool _whole;
     private bool _waiting;
 
-    public BountyCard(ObservableCollection<FeedLineViewModel> lines, GameState game)
+    public BountyCard(MainWindowViewModel vm)
     {
-        _lines = lines;
-        _game = game;
+        _vm = vm;
+        _lines = vm.StreamLines("bounty");
+        _game = vm.Game;
         Background = HudTheme.Clear;
         MaxWidth = 460;
         HorizontalAlignment = HorizontalAlignment.Left;
@@ -94,17 +93,7 @@ public sealed class BountyCard : UserControl
 
     private void Fill()
     {
-        var listed = _game.Objectives.Find(item => item.IsBounty && item.Active);
-        var bounty = BountyReader.CatchUp(BountyReader.Read(string.Join(' ', _lines.Select(line => string.Concat(line.Segments.Select(segment => segment.Text))))), listed);
-
-        // The words only say how many are left. The game's list has the total; until it comes, use the most we have seen.
-        var task = bounty.Left is null ? string.Empty : $"{bounty.Kind}|{bounty.Target}|{string.Join('|', bounty.Facts)}";
-        _most = task == _task ? Math.Max(_most, bounty.Left ?? 0) : bounty.Left ?? 0;
-        _task = task;
-        var goal = listed?.Tasks.Find(step => step.Max > 0);
-        var counted = goal is not null && bounty.State == BountyState.Active && (bounty.Left ?? 0) <= goal.Max;
-        var total = counted ? goal!.Max : _most;
-        var done = counted ? Math.Max(goal!.Count, goal.Max - (bounty.Left ?? goal.Max)) : _most - (bounty.Left ?? 0);
+        var (bounty, done, total, listed) = _vm.ReadBounty();
 
         _body.Children.Clear();
         var ink = bounty.State switch
@@ -129,7 +118,7 @@ public sealed class BountyCard : UserControl
             _body.Children.Add(new TextBlock { Text = bounty.Target, FontSize = 16, FontWeight = FontWeight.SemiBold, Foreground = HudTheme.White, TextWrapping = TextWrapping.Wrap });
         }
 
-        if (counted || (bounty.Left is not null && done > 0))
+        if (listed || done > 0)
         {
             _body.Children.Add(new CountMeter(done, total) { Margin = new Thickness(0, 2, 0, 3) });
         }

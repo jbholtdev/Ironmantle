@@ -22,6 +22,7 @@ You only need this panel in **one** window. It shows, for each of your character
 - the worst wounds
 - stunned, webbed, prone, bleeding, poisoned and so on
 - roundtime
+- their bounty, as a **B** in a circle: blue while they work on it, and green when it's done
 - the room they're in: click the number to walk there (needs Lich)
 
 People in your in-game group who don't use Ironmantle on this computer show up too, with whether they're in the room and if they're down, stunned or webbed. The game doesn't send their health or mana.
@@ -29,8 +30,13 @@ People in your in-game group who don't use Ironmantle on this computer show up t
 The **☰** menu has:
 
 - **Show me in group:** puts this window's own character at the top.
+- **Show bounties:** untick it to leave out the bounty circles.
 - **Show everyone**, **Show my group**, or one of your saved groups.
 - **Group Assist...:** see below.
+
+### Bounties
+
+The circle around the **B** fills up as the count goes, such as creatures killed or gems handed in. A bounty with one thing to do, such as finding a child or an heirloom, stays empty until it's done. Grey means it was assigned but not started, and red means it failed. Point at the character to see what the bounty is.
 
 ### Who was disarmed
 

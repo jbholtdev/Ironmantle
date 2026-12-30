@@ -35,7 +35,7 @@ public sealed class QuestCard : UserControl
         _society = vm.StreamLines("society");
         MaxWidth = 460;
         HorizontalAlignment = HorizontalAlignment.Left;
-        Content = new StackPanel { Children = { new BountyCard(vm.StreamLines("bounty"), vm.Game), _rest } };
+        Content = new StackPanel { Children = { new BountyCard(vm), _rest } };
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
