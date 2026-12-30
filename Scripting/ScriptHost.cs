@@ -80,6 +80,9 @@ internal sealed class ScriptHost
             case "answer":
                 _runs.GetValueOrDefault(message.Id)?.Answer(message.At, message.Code);
                 break;
+            case "form":
+                _runs.GetValueOrDefault(message.Id)?.TakeForm(message);
+                break;
             case "start":
                 _ = Task.Run(() => Start(message));
                 break;
@@ -133,7 +136,7 @@ internal sealed class ScriptHost
                 return;
             }
 
-            var run = new ScriptRun(message.Id, message.Name, () => _state, Tell);
+            var run = new ScriptRun(message.Id, message.Name, message.Code, () => _state, Tell);
             lock (_stopped)
             {
                 if (_stopped.Contains(message.Id))

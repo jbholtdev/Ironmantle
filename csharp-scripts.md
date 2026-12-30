@@ -91,6 +91,86 @@ foreach (var gem in GameObj.Loot.Where(item => item.IsType("gem")))
 
 `IsType` uses Lich's own item lists, so it needs a character signed in through Lich.
 
+## Forms
+
+A form is a panel of your own, with buttons, fields, lists and anything else you need. You draw it, and it's kept inside the script's own file.
+
+1. Open your script in the editor and press **Form**.
+2. Drag controls from the left onto the form. Drop one on the left or right end of another to put them side by side.
+3. Click a control to change its name, text and color on the right. **Try it** lets you use the form right there.
+4. Double-click a button to save the form and go to the code it runs.
+
+![The form builder](docs/images/form-builder.png)
+
+The form becomes a comment at the top of your script, so you can also write or change it by hand:
+
+```csharp
+/* form heal "Group Heal"
+  group "Who to heal"
+    field who "Name"
+    toggle full "Heal scars too"
+  row
+    button heal "Heal"
+    button stop "Stop" color=red
+  list log rows=5
+*/
+
+var form = Form.Open("heal");
+
+form["heal"].Clicked += async () =>
+{
+    form["heal"].Enabled = false;
+    await Game.Send($"cure {form["who"].Text}");
+    form["log"].Add($"Healed {form["who"].Text}, {(form["full"].Checked ? "scars too" : "wounds only")}");
+    await Me.WaitForRoundtime();
+    form["heal"].Enabled = true;
+};
+
+form["stop"].Clicked += () => form.Close();
+```
+
+The form is a panel like any other: dock it, put it in a tab or let it float. Your script keeps running until you close it. `await form.Closed;` waits for that if there's more to do afterwards.
+
+### What goes in a form
+
+One line each. What a group, row or tab holds is further to the right than the group, row or tab itself.
+
+| Control | What it is |
+| --- | --- |
+| `label status "Ready"` | Text |
+| `field who "Name" value="Alaric"` | Something to type in |
+| `button heal "Heal"` | A button |
+| `toggle full "Heal scars too" on` | A tick box. `on` ticks it at first |
+| `choice spell "Spell" choices="Heal \| Cure"` | A drop-down |
+| `bar mana "Mana" value=40 max=80` | A bar |
+| `list log rows=5` | Lines of text. `rows` is how many show at once |
+| `table people columns="Name \| Health"` | Rows and columns |
+| `group "Who to heal" columns=2` | A frame around other controls, in one or more columns. The title can be left out |
+| `row` | Puts what it holds side by side |
+| `tabs main`, with `tab "Heal"` inside | Pages, one at a time |
+
+- **Any of them** can have `hint="..."`, `width=2` (twice the room of the others in its row), `disabled` and `hidden`.
+- **Colors** work on labels, buttons, bars and groups: `color=red`, `orange`, `amber`, `green`, `blue`, `purple`, `gold`, `gray`, `white` or `"#rrggbb"`.
+- **After the form's title,** `popup` opens it over the game, and `width=500` says how wide.
+- A script can have several forms, each with its own name.
+
+### What your script can do with it
+
+| In your script | What it does |
+| --- | --- |
+| `form["who"].Text` | What a field, label, button or drop-down says. Read it or change it |
+| `form["full"].Checked` | Whether a tick box is ticked |
+| `form["mana"].Value`, `.Max`, `.Note` | How far a bar is, when it's full, and what it says at its end |
+| `form["spell"].Choices`, `.Selected` | What a drop-down offers, and what's picked |
+| `form["main"].Selected = "Settings"` | Opens a tab |
+| `form["log"].Add("Done")`, `.Clear()` | Adds a line to a list, or empties it |
+| `form["people"].Add("Alaric", new Cell("54%", "red"))` | Adds a row to a table, with one cell in color |
+| `.Enabled`, `.Visible`, `.Color`, `.Hint` | Work on any control. For a group or tab, `.Enabled` and `.Visible` go for everything in it |
+| `.Clicked +=` | Runs when a button is clicked, or a row of a list or table. `.Row` is the row |
+| `.Changed +=` | Runs when a field, tick box, drop-down or tab changes. A field counts when you press Enter or leave it |
+
+A misspelled name is underlined as you type, like any other mistake.
+
 ## Asking Lich
 
 `Lich` runs a line of Ruby in Lich and brings back the answer.

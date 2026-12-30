@@ -2,12 +2,14 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Ironmantle.Models;
+using Ironmantle.Scripting;
 
 namespace Ironmantle.Services;
 
@@ -15,7 +17,7 @@ namespace Ironmantle.Services;
 /// Where Lich scripts connect to put panels in this window and to pass messages between characters. A
 /// script learns the port from the group's host. Loopback only, and a script has to prove that it can
 /// read this user's key, as the windows do with each other. Nothing here can run a game command.
-/// Each connection does one thing, named by its first line: open a panel, ask about
+/// Each connection does one thing, named by its first line: open a panel, read a form, ask about
 /// the panels there are, listen for messages or send one.
 /// </summary>
 public sealed class ScriptDoor : IAsyncDisposable
@@ -105,6 +107,11 @@ public sealed class ScriptDoor : IAsyncDisposable
             {
                 await ShowAsync(peer, open);
             }
+            else if (first.Form is { } text)
+            {
+                peer.Send(JsonSerializer.Serialize(ReadForm(text), Json));
+                await peer.FinishAsync();
+            }
             else if (first.Listen)
             {
                 _listeners[peer] = 0;
@@ -144,11 +151,32 @@ public sealed class ScriptDoor : IAsyncDisposable
         }
     }
 
+    /// <summary>A form as written in the script's file, ready for the script to show and change.</summary>
+    private static object ReadForm(string text)
+    {
+        var (forms, problems) = FormText.Read(text, ruby: true);
+        var form = forms.FirstOrDefault() ?? new FormDesign();
+        return new
+        {
+            form.Name,
+            form.Title,
+            Popup = form.PopUp,
+            form.Width,
+            Controls = form.Controls().Select(ScriptControl.From),
+            Problems = problems.OrderBy(problem => problem.Start).Select(problem => new { problem.Line, problem.Message })
+        };
+    }
+
     private async Task ShowAsync(LocalGroup.Peer peer, OpenPanel open)
     {
         var title = string.IsNullOrWhiteSpace(open.Title) ? open.Id : open.Title.Trim();
         var panel = new ScriptPanel(open.Id, title.Length > 40 ? title[..40] : title, open.Script ?? string.Empty,
-            (id, value) => peer.Send(JsonSerializer.Serialize(new { id, value }, Json))) { PopUp = open.Popup };
+            (id, value) => peer.Send(JsonSerializer.Serialize(new { id, value }, Json))) 
+        {
+            PopUp = open.Popup,
+            Width = open.Width is > 0 and <= 1400 ? open.Width : 380,
+            ClosedByPlayer = open.Form ? () => peer.Send("""{"closed":true}""") : null
+        };
         PanelOpened?.Invoke(panel);
         try
         {
@@ -189,11 +217,11 @@ public sealed class ScriptDoor : IAsyncDisposable
         await _running.ConfigureAwait(false);
     }
 
-    private sealed record ScriptMessage(OpenPanel? Open = null, ScriptControl? Set = null, string? Remove = null, bool Listen = false, Told? Tell = null, PanelAsk? Panels = null);
+    private sealed record ScriptMessage(OpenPanel? Open = null, ScriptControl? Set = null, string? Remove = null, bool Listen = false, Told? Tell = null, PanelAsk? Panels = null, string? Form = null);
 
     private sealed record PanelAsk(string? Id, string? Act);
 
-    private sealed record OpenPanel(string Id, string? Title, string? Script, bool Popup = false);
+    private sealed record OpenPanel(string Id, string? Title, string? Script, bool Popup = false, bool Form = false, int Width = 0);
 
     private sealed record Told(string? From, string? Text);
 }

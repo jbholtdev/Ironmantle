@@ -67,9 +67,13 @@ internal static class ScriptCompiler
     public static List<CodeProblem> Problems(Compilation compilation, SyntaxTree script)
     {
         var problems = compilation.GetDiagnostics().Where(IsError).Select(Tell).ToList();
+        var (forms, wrong) = FormText.Read(script.ToString(), ruby: false);
+        problems.AddRange(wrong);
         if (problems.Count == 0)
         {
-            problems.AddRange(Unawaited(compilation.GetSemanticModel(script)));
+            var model = compilation.GetSemanticModel(script);
+            problems.AddRange(Unawaited(model));
+            problems.AddRange(Misnamed(model, forms));
         }
 
         return problems.OrderBy(problem => problem.Start).ToList();
@@ -101,6 +105,31 @@ internal static class ScriptCompiler
               && type is { Name: "Task" or "ValueTask", ContainingNamespace.Name: "Tasks" }
               && !(name == nameof(Toolkit.Start) && home == nameof(Toolkit))
         select Tell(statement.GetLocation(), $"Write await in front of this: await {statement.Expression}");
+
+    /// <summary>Forms and controls that are asked for by a name nothing has.</summary>
+    private static IEnumerable<CodeProblem> Misnamed(SemanticModel model, List<FormDesign> forms)
+    {
+        foreach (var name in model.SyntaxTree.GetRoot().DescendantNodes().OfType<LiteralExpressionSyntax>().Where(literal => literal.IsKind(SyntaxKind.StringLiteralExpression)))
+        {
+            var text = name.Token.ValueText;
+            bool Is(string other) => other.Equals(text, StringComparison.OrdinalIgnoreCase);
+            if (name.Parent is not ArgumentSyntax { Parent.Parent: var use } argument)
+            {
+                continue;
+            }
+
+            if (use is InvocationExpressionSyntax call && call.ArgumentList.Arguments[0] == argument && IsForm(model.GetSymbolInfo(call).Symbol?.ContainingType) && !forms.Exists(form => Is(form.Name)))
+            {
+                yield return Tell(name.GetLocation(), $"There is no form called {text} in this script. One starts with /* form {text} \"Its title\"");
+            }
+            else if (use is ElementAccessExpressionSyntax access && IsForm(model.GetTypeInfo(access.Expression).Type) && !forms.Exists(form => form.All().Any(part => Is(part.Name))))
+            {
+                yield return Tell(name.GetLocation(), $"Nothing in a form is called {text}.");
+            }
+        }
+
+        static bool IsForm(ITypeSymbol? type) => type is { Name: nameof(Form), ContainingNamespace: { Name: "Scripting", ContainingNamespace.Name: "Ironmantle" } };
+    }
 
     private static bool IsError(Diagnostic problem) => problem.Severity == DiagnosticSeverity.Error;
 

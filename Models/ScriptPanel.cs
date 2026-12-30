@@ -10,11 +10,25 @@ public sealed record ScriptControl
 {
     public string Id { get; init; } = string.Empty;
 
-    /// <summary>label, bar, button, toggle, choice, field or table.</summary>
+    /// <summary>label, bar, button, toggle, choice, field or table, or to hold others: group, row, tabs or tab.</summary>
     public string Type { get; init; } = string.Empty;
 
     /// <summary>Controls with the same number sit side by side; 0 is a line of its own.</summary>
     public int Line { get; init; }
+
+    /// <summary>The group, row, tabs or tab it is in. Null for the panel itself.</summary>
+    public string? In { get; init; }
+
+    /// <summary>How much of a row it takes, next to the others, or how many columns of a group.</summary>
+    public int Width { get; init; } = 1;
+
+    /// <summary>How many columns a group has.</summary>
+    public int Across { get; init; } = 1;
+
+    /// <summary>How many lines of a table show at once. 0 is all of them.</summary>
+    public int Tall { get; init; }
+
+    public bool Hidden { get; init; }
 
     /// <summary>The caption, for the kinds whose value is something else.</summary>
     public string? Text { get; init; }
@@ -39,6 +53,28 @@ public sealed record ScriptControl
     public List<string>? Choices { get; init; }
 
     public List<string>? Columns { get; init; }
+
+    /// <summary>What a C# script's process sends about a control of a form.</summary>
+    internal static ScriptControl From(Scripting.WireControl control) => new()
+    {
+        Id = control.Id,
+        Type = control.Type,
+        In = control.In,
+        Text = control.Text,
+        Value = JsonSerializer.Deserialize<JsonElement>(control.Value ?? "null"),
+        Max = control.Max,
+        Note = control.Note,
+        Color = control.Color,
+        Hint = control.Hint,
+        Width = control.Width,
+        Across = control.Across,
+        Tall = control.Rows,
+        Choices = control.Choices,
+        Columns = control.Columns,
+        Click = control.Click,
+        Enabled = !control.Disabled,
+        Hidden = control.Hidden
+    };
 
     public string ValueText => Value.ValueKind switch
     {
@@ -91,6 +127,12 @@ public sealed class ScriptPanel(string id, string title, string script, Action<s
 
     /// <summary>The script wants it over the game instead of in a dock.</summary>
     public bool PopUp { get; init; }
+
+    /// <summary>How wide it pops up.</summary>
+    public int Width { get; init; } = 380;
+
+    /// <summary>Set if the script wants to know that the player closed the panel. It is gone for good then.</summary>
+    public Action? ClosedByPlayer { get; init; }
 
     public string Script { get; } = script;
 

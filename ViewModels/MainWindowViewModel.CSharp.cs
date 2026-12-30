@@ -36,6 +36,9 @@ public sealed partial class MainWindowViewModel
     private bool _scriptFeedQueued;
     private bool _hostWasForced;
 
+    /// <summary>Forms that are open, by script and by the script's own number for them.</summary>
+    private readonly Dictionary<(int Script, int Form), ScriptPanel> _forms = [];
+
     /// <summary>For tests: the process that runs the scripts.</summary>
     internal int? ScriptHostId => _scriptHost?.Id;
 
@@ -203,6 +206,7 @@ public sealed partial class MainWindowViewModel
     private void StopCSharpScripts()
     {
         _csharp.Clear();
+        CloseForms(null);
         CloseScriptHost(null);
     }
 
@@ -219,6 +223,7 @@ public sealed partial class MainWindowViewModel
         }
 
         _csharp.Clear();
+        CloseForms(null);
         ShowRunning();
     }
 
@@ -251,8 +256,12 @@ public sealed partial class MainWindowViewModel
             case "lich":
                 host!.Tell(new ToHost { Do = "answer", Id = script.Id, At = message.Start, Code = "{\"error\":\"this character is not signed in through Lich\"}" });
                 break;
+            case "form":
+                OnForm(host!, script, message);
+                break;
             case "ended":
                 _csharp.Remove(script);
+                CloseForms(script.Id);
                 _hostWasForced |= message.Forced;
                 AppendLines(
                     message.Failed ? FeedLines : StatusLines,
@@ -261,6 +270,52 @@ public sealed partial class MainWindowViewModel
                 ShowRunning();
                 RestScriptHost();
                 break;
+        }
+    }
+
+    private void OnForm(ScriptHostProcess host, CSharpScript script, FromHost message)
+    {
+        var key = (script.Id, message.Start);
+        if (message.Act == "open")
+        {
+            void Tell(string control, object? value) => host.Tell(new ToHost { Do = "form", Id = script.Id, At = message.Start, Name = control, Code = WireControl.Json(value) });
+            var form = new ScriptPanel($"#{script.Name.ToLowerInvariant()}/{message.Name}", message.Text, "#" + script.Name, Tell)
+            {
+                PopUp = message.PopUp,
+                Width = message.Width > 0 ? message.Width : 380,
+                ClosedByPlayer = () =>
+                {
+                    if (_forms.Remove(key, out var gone))
+                    {
+                        CloseScriptPanel(gone);
+                        Tell(string.Empty, null);
+                    }
+                }
+            };
+            _forms[key] = form;
+            Put(form);
+            OpenScriptPanel(form);
+        }
+        else if (_forms.TryGetValue(key, out var form))
+        {
+            Put(form);
+            if (message.Act == "close")
+            {
+                _forms.Remove(key);
+                CloseScriptPanel(form);
+            }
+        }
+
+        void Put(ScriptPanel form) => message.Controls?.ForEach(control => form.Put(control.Id, ScriptControl.From(control)));
+    }
+
+    /// <summary>Those of one script, or all of them.</summary>
+    private void CloseForms(int? script)
+    {
+        foreach (var (key, form) in _forms.Where(form => script is null || form.Key.Script == script).ToList())
+        {
+            _forms.Remove(key);
+            CloseScriptPanel(form);
         }
     }
 

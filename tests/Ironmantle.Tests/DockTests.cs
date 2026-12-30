@@ -36,6 +36,44 @@ public class DockTests
 
     private static HudPanel Script(string id) => new(id, id, "", "", PanelShape.Slim, () => new Border { Height = 20 });
 
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void A_form_hears_that_you_closed_it_but_not_that_you_docked_it(bool popUp)
+    {
+        var closed = 0;
+        _dock.AddPanel(new HudPanel("form", "Form", "", "", PanelShape.Fit, () => new Border { Height = 20 }) { Closed = () => closed++ }, popUp);
+        Settle();
+        if (popUp)
+        {
+            Assert.Single(_window.OwnedWindows);
+            _dock.DockAgain("form");
+            Settle();
+            Assert.Equal(0, closed);
+            _dock.PopUp("form");
+            Settle();
+            _window.OwnedWindows[0].Close();
+        }
+        else
+        {
+            _dock.PopUp("form");
+            Settle();
+            _dock.DockAgain("form");
+            Settle();
+            Assert.Equal(0, closed);
+            _dock.Close("form");
+        }
+
+        Settle();
+        Assert.Equal(1, closed);
+
+        // The script takes it away: that is no news to it.
+        _dock.Open("form");
+        _dock.RemovePanel("form");
+        Settle();
+        Assert.Equal(1, closed);
+    }
+
     [AvaloniaFact]
     public void The_command_box_keeps_the_keyboard_when_a_script_opens_and_closes_a_panel()
     {

@@ -4,7 +4,7 @@
             author: jbholtdev
               game: GemStone
               tags: ironmantle, library, group, healing
-           version: 0.4
+           version: 0.5
 
   Lets scripts read the state of every character playing in Ironmantle on this PC (wounds, scars,
   health, mana, conditions, roundtime and room), put their own panels in Ironmantle, and send
@@ -68,6 +68,32 @@
   the player puts it, and goes away when the script ends. A block runs beside the script, one at a
   time. Without an Ironmantle the calls do nothing and the panel appears once there is one.
 
+  Forms, which are panels that you write down in your script instead of building them step by step.
+  Needs Ironmantle 1.2.11:
+
+    =begin form heal "Group Heal"
+      group "Who to heal"
+        field who "Name"
+        toggle full "Heal scars too"
+      row
+        button heal "Heal"
+        button stop "Stop" disabled
+      list log rows=6
+    =end
+
+    (Here it is moved to the right. In your script, =begin and =end start the line.)
+
+    form = Ironmantle.form('heal')                   or with popup: true
+    form.on(:heal) { fput "cure #{form[:who]}" }     when it is clicked or changed
+    form[:who] = 'Alice'                             the same as with any panel
+    form.set(:stop, enabled: true)                   also hidden: true, for groups and tabs too
+    form.add(:log, 'Healed Alice')                   one more line or row
+    form.clear(:log)
+    form.wait                                        until you or the script close it
+
+  The kinds are label, field, button, toggle, choice, bar, list, table, and to hold others group, row,
+  and tabs with a tab for each page. All is explained in Ironmantle under Help.
+
   Any panel in the window, also Ironmantle's own and the windows of other scripts:
 
     Ironmantle.panels.each { |panel| echo "#{panel.id}: #{panel.title}" }
@@ -91,12 +117,14 @@
     v0.3 - Panels that pop up over the game, and open, close, dock and popup for any panel
     v0.4 - Works in private places such as a major sanctuary, where the game's room number is below zero.
            One character there made it look as if nobody was in Ironmantle
+    v0.5 - Forms: panels written down in the script itself, with groups and tabs
 =end
 
 require 'json'
 require 'openssl'
 require 'securerandom'
 require 'socket'
+require 'zlib'
 
 module Ironmantle
   PORT = 47_116 unless const_defined?(:PORT, false)
@@ -177,8 +205,8 @@ module Ironmantle
   # A panel in an Ironmantle window. Changes are sent by a thread of its own, so the script never waits
   # for them, and only the latest state of a control goes out when it changes quickly.
   class Panel
-    def initialize(id, title, character, script, popup)
-      @open = { id: "#{script}/#{id}", title: title, script: script, popup: popup }
+    def initialize(id, title, character, script, popup, **more)
+      @open = { id: "#{script}/#{id}", title: title, script: script, popup: popup, **more }
       @character = character
       @lock = Mutex.new
       @changed = ConditionVariable.new
@@ -318,7 +346,7 @@ module Ironmantle
         ensure
           @socket = nil
         end
-        sleep RETRY_SECONDS
+        sleep RETRY_SECONDS unless @closed
       end
     end
 
@@ -360,6 +388,90 @@ module Ironmantle
           Ironmantle.complain("#{@open[:title]}: #{e.message} (#{e.backtrace&.first})")
         end
       end
+    end
+  end
+
+  # A panel as written down in the script. The player closes it for good.
+  class Form < Panel
+    MOST_ROWS = 500 unless const_defined?(:MOST_ROWS, false)
+
+    def initialize(about, character, script, popup)
+      super(about['name'], about['title'], character, script, popup, form: true, width: about['width'])
+      @lock.synchronize { about['controls'].each { |control| store(control.transform_keys(&:to_sym)) } }
+    end
+
+    # Calls the block when a button, list or table is clicked, or when anything else is changed.
+    def on(id, &block)
+      @lock.synchronize do
+        now = control(id)
+        @blocks[now[:id]] = block
+        store(now.merge(click: true)) if now[:type] == 'table'
+      end
+      self
+    end
+
+    # For tabs: what the open one is called.
+    def [](id)
+      @lock.synchronize do
+        now = control(id)
+        now[:type] == 'tabs' ? tab_text(now, now[:value]) : now[:value]
+      end
+    end
+
+    def set(id, **changes)
+      now = @lock.synchronize { control(id) }
+      if now[:type] == 'tabs' && changes.key?(:value)
+        wanted = changes[:value].to_s
+        tab = tabs(now).find { |one| one[:id].casecmp?(wanted) || one[:text].to_s.casecmp?(wanted) }
+        raise ArgumentError, "there is no tab called #{wanted.inspect} in this form" unless tab
+
+        changes[:value] = tab[:id]
+      end
+      super(now[:id], **changes)
+    end
+
+    # One more line in a list, or row in a table: add(:people, 'Alice', { text: '54%', color: :red })
+    def add(id, *cells)
+      now = @lock.synchronize { control(id) }
+      set(id, value: (now[:value] + [cells]).last(MOST_ROWS))
+    end
+
+    def clear(id)
+      now = @lock.synchronize { control(id) }
+      set(id, value: now[:type] == 'table' ? [] : '')
+    end
+
+    private
+
+    def control(id)
+      @controls[id.to_s] || @controls.values.find { |one| one[:id].casecmp?(id.to_s) } or
+        raise ArgumentError, "there is no #{id.inspect} in this form"
+    end
+
+    def tabs(holder)
+      @controls.values.select { |one| one[:in] == holder[:id] }
+    end
+
+    def tab_text(holder, id)
+      (tabs(holder).find { |one| one[:id] == id } || tabs(holder).first)&.fetch(:text, nil)
+    end
+
+    def hear(event)
+      if event['closed']
+        @closed = true
+        @threads.drop(1).each(&:kill)
+        raise IOError, 'closed'
+      end
+
+      id = event['id']
+      now = @lock.synchronize { @controls[id] }
+      return super unless now && now[:type] == 'tabs'
+
+      block = @lock.synchronize do
+        @controls[id] = now.merge(value: event['value'])
+        @blocks[id]
+      end
+      @events << [block, self[id]] if block
     end
   end
 
@@ -457,6 +569,27 @@ module Ironmantle
       Panel.new(id.to_s, title.to_s, character || my_name, my_script, popup ? true : false)
     end
 
+    # Shows a form that is written down in the running script. See the top of this file.
+    def form(name, popup: nil, character: nil)
+      character ||= my_name
+      text = source_of(Script.current.file_name)
+      at = text.index(/^=begin[ \t]+form[ \t]+#{Regexp.escape(name.to_s)}[ \t]+"/i)
+      raise ArgumentError, "there is no form called #{name} in this script" unless at
+
+      about = nil
+      with_window(character) do |socket|
+        socket.puts(JSON.generate(form: text[at..][/\A.*?^=end\b/m] || text[at..]))
+        about = JSON.parse(read_line(socket) || 'null')
+      end
+      raise 'a form needs an Ironmantle, 1.2.11 or later' unless about&.key?('controls')
+
+      if (wrong = about['problems'].first)
+        raise ArgumentError, "line #{text[0...at].count("\n") + wrong['line']}: #{wrong['message']}"
+      end
+
+      Form.new(about, character, my_script, popup.nil? ? about['popup'] : popup)
+    end
+
     # Hands a message to every script that listens on that character. True if there was one.
     def tell(name, text)
       told = 0
@@ -549,6 +682,11 @@ module Ironmantle
 
     def my_name
       XMLData.name
+    end
+
+    def source_of(file)
+      text = file.match?(/\.gz\z/i) ? Zlib::GzipReader.open(file, &:read) : File.binread(file)
+      text.force_encoding(Encoding::UTF_8).scrub
     end
 
     def my_script

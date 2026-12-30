@@ -33,6 +33,9 @@ internal sealed class ScriptRun
     private readonly Func<Snapshot> _state;
     private readonly Action<FromHost> _tell;
     private readonly ConcurrentDictionary<int, TaskCompletionSource<string>> _questions = [];
+    private readonly string _source;
+    private readonly List<Form> _forms = [];
+    private int _lastForm;
     private int _lastQuestion;
     private Exception? _jobFailed;
     private Thread? _thread;
@@ -42,10 +45,11 @@ internal sealed class ScriptRun
     private long _echoFreeAt;
     private long _sentAt = -1;
 
-    public ScriptRun(int id, string name, Func<Snapshot> state, Action<FromHost> tell)
+    public ScriptRun(int id, string name, string source, Func<Snapshot> state, Action<FromHost> tell)
     {
         Id = id;
         Name = name;
+        _source = source;
         _state = state;
         _tell = tell;
     }
@@ -187,6 +191,7 @@ internal sealed class ScriptRun
 
         async Task WorkAsync()
         {
+            var done = 0;
             try
             {
                 object?[] given = main.GetParameters().Length == 0 ? [] : [args];
@@ -194,14 +199,35 @@ internal sealed class ScriptRun
                 {
                     await task;
                 }
+
+                await FormsAsync();
             }
             finally
             {
-                // One by one: a job may start another.
-                for (var i = 0; i < _jobs.Count && !_stop.IsCancellationRequested; i++)
+                // One by one: a job may start another, or open a form.
+                while (done < _jobs.Count && !_stop.IsCancellationRequested)
                 {
-                    await _jobs[i];
+                    await _jobs[done++];
+                    if (done == _jobs.Count)
+                    {
+                        await FormsAsync();
+                    }
                 }
+            }
+        }
+
+        // A form that is open is something to wait for. Once you close the last one, the script is over, whatever it was
+        // still doing for it. If the script closed it itself, it may finish what it is doing.
+        async Task FormsAsync()
+        {
+            while (_forms.Find(form => form.IsOpen) is { } open)
+            {
+                await open.Closed;
+            }
+
+            if (_forms is [.., { ByPlayer: true }])
+            {
+                Exit();
             }
         }
     }
@@ -214,6 +240,35 @@ internal sealed class ScriptRun
     }
 
     // ---- what the toolkit calls -----------------------------------------------------------
+
+    public Form OpenForm(string name, bool? popup)
+    {
+        _stop.Token.ThrowIfCancellationRequested();
+        if (_forms.Find(form => form.IsOpen && form.Name.Equals(name, StringComparison.OrdinalIgnoreCase)) is { } open)
+        {
+            return open;
+        }
+
+        var design = FormText.Read(_source, ruby: false).Forms.Find(form => form.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+                     ?? throw new ArgumentException($"There is no form called \"{name}\" in this script.");
+        var made = new Form(this, ++_lastForm, design);
+        _forms.Add(made);
+        made.Show(popup ?? design.PopUp, design.Width);
+        return made;
+    }
+
+    public void TellForm(FromHost message) => _tell(message with { Say = "form", Id = Id });
+
+    /// <summary>The player did something with a form. The script hears it between its own steps, like everything else.</summary>
+    public void TakeForm(ToHost message) => _pump.Post(
+        _ =>
+        {
+            if (!_stop.IsCancellationRequested)
+            {
+                _forms.Find(form => form.Number == message.At)?.Take(message.Name, message.Code);
+            }
+        },
+        null);
 
     public Task StartJob(Func<Task> job)
     {

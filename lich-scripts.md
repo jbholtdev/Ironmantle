@@ -3,7 +3,7 @@
 With `libironmantle.lic`, your Lich scripts can:
 
 - check the health, wounds and location of all your characters
-- add their own panels to Ironmantle
+- add their own panels to Ironmantle, which you can draw with the mouse
 - open, close and move existing panels
 - send messages to scripts on your other characters
 
@@ -32,6 +32,7 @@ You should see `true`. Your script is still safe to run without Ironmantle: list
 | Character info | 1.0.8 or later |
 | Your own panels, messages | 1.1.0 or later |
 | Pop-up panels, controlling other panels | 1.1.2 or later, with `libironmantle.lic` 0.3 |
+| Forms | 1.2.11 or later, with `libironmantle.lic` 0.5 |
 
 ## Character info
 
@@ -114,6 +115,41 @@ To open the panel as a pop-up instead of docking it, add `popup: true`:
 ```ruby
 panel = Ironmantle.panel('group', title: 'Group Heal', popup: true)
 ```
+
+## Draw a form
+
+Instead of building a panel step by step, you can draw it. Open your script in Ironmantle's editor (**Menu > Scripts**) and press **Form**. The form is kept in your script as a comment, which Lich skips:
+
+```ruby
+=begin form heal "Group Heal"
+  group "Who to heal"
+    field who "Name"
+    toggle full "Heal scars too"
+  row
+    button heal "Heal"
+    button stop "Stop"
+  list log rows=5
+=end
+
+Script.loadlib('ironmantle')
+form = Ironmantle.form('heal')
+
+form.on(:heal) do
+  fput "cure #{form[:who]}"
+  form.add(:log, "Healed #{form[:who]}")
+end
+
+form.on(:stop) { form.close }
+form.wait
+```
+
+- `form[:who]`, `form[:who] = 'Alaric'` and `form.set(:heal, enabled: false)` work as they do for panels. `hidden: true` takes a control out of sight, and on a group or tab it goes for everything in it.
+- `form.on(:name) { |value| }` runs when a button or row is clicked, or when anything else changes.
+- `form.add(:log, 'Done')` adds a line to a list or a row to a table, and `form.clear(:log)` empties it.
+- `Ironmantle.form('heal', popup: true)` opens it over the game.
+- When you close the form, `form.wait` ends.
+
+The [C# guide](csharp-scripts.md#what-goes-in-a-form) lists everything that can go in a form. It's the same for both.
 
 ## Control other panels
 

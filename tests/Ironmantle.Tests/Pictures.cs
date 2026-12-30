@@ -227,6 +227,42 @@ public class Pictures
     }
 
     [AvaloniaFact]
+    public async Task Picture_of_the_form_builder()
+    {
+        if (Folder is null)
+        {
+            return;
+        }
+
+        const string script = """
+            /* form heal "Group Heal"
+              tabs main
+                tab "Heal"
+                  group "Who to heal" color=blue
+                    field who "Name" value="Alaric"
+                    row
+                      choice spell "Spell" choices="Heal | Cure" value="Heal"
+                      toggle full "Heal scars too" on
+                  bar mana "Mana" value=64
+                  row
+                    button heal "Heal"
+                    button stop "Stop" color=red
+                  list log rows=5
+                tab "Settings"
+            */
+            """;
+        var window = new Ironmantle.Views.FormBuilderWindow(script, false) { Width = 1000, Height = 540 };
+        window.Show();
+        await SettleAsync(10);
+        var heal = window.Where(window.Form.All().Single(part => part.Name == "heal")).Center;
+        window.MouseDown(heal, Avalonia.Input.MouseButton.Left);
+        window.MouseUp(heal, Avalonia.Input.MouseButton.Left);
+        await SettleAsync(10);
+        Save(window, "form-builder", new Rect(0, 0, 1000, 540));
+        window.Close();
+    }
+
+    [AvaloniaFact]
     public async Task Picture_of_the_script_editor()
     {
         if (Folder is null)

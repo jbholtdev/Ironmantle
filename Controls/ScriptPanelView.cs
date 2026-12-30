@@ -13,11 +13,11 @@ using Ironmantle.Models;
 
 namespace Ironmantle.Controls;
 
-/// <summary>A panel whose contents a Lich script decides: text, bars, buttons, choices, fields and tables.</summary>
-public sealed class ScriptPanelView : UserControl
+/// <summary>A panel whose contents a script decides: text, bars, buttons, choices, fields and tables, in groups, rows and tabs.</summary>
+public sealed partial class ScriptPanelView : UserControl
 {
     private readonly ScriptPanel _panel;
-    private readonly StackPanel _stack = new() { Spacing = 5, Margin = new Thickness(7, 6) };
+    private readonly Pile _root = new() { Margin = new Thickness(7, 6) };
 
     /// <summary>In the order the script added them.</summary>
     private readonly List<Part> _parts = [];
@@ -29,13 +29,26 @@ public sealed class ScriptPanelView : UserControl
     /// <summary>Passes on what is being typed in a field, if anything changed.</summary>
     private Action? _finishTyping;
 
-    public ScriptPanelView(ScriptPanel panel)
+    private readonly bool _design;
+
+    /// <summary>With design, for the form builder, empty groups and tabs keep some room to put things in.</summary>
+    public ScriptPanelView(ScriptPanel panel, bool design = false)
     {
         _panel = panel;
-        Content = new ScrollViewer { Content = _stack };
+        _design = design;
+        Content = new ScrollViewer { Content = _root };
         _panel.Changed += Queue;
         Queue();
     }
+
+    /// <summary>For the form builder: does at once what would be done soon.</summary>
+    internal void Refresh() => TakeNews();
+
+    /// <summary>For the form builder: what is on screen, holders before what they hold.</summary>
+    internal IEnumerable<(string Id, Control View)> Views => _parts.Where(part => part.View.IsEffectivelyVisible).Select(part => (part.Control.Id, part.View));
+
+    /// <summary>For the form builder: what to click to open each tab.</summary>
+    internal IEnumerable<(string Id, Control View)> Heads => _parts.Select(part => part.View).OfType<Tabs>().Where(tabs => tabs.IsEffectivelyVisible).SelectMany(tabs => tabs.Heads);
 
     private sealed class Part(ScriptControl control, Control view)
     {
@@ -72,13 +85,18 @@ public sealed class ScriptPanelView : UserControl
                 }
                 else if (at >= 0 && _parts[at].Control.Type == control.Type)
                 {
-                    moved |= _parts[at].Control.Line != control.Line;
+                    moved |= Place(_parts[at].Control) != Place(control);
                     Apply(_parts[at].View, control, _parts[at].Control);
                     _parts[at].Control = control;
                 }
                 else if (Make(control) is { } view)
                 {
                     Apply(view, control, null);
+                    if (_design && view is IHolder)
+                    {
+                        view.MinHeight = control.Type == "group" ? 58 : 34;
+                    }
+
                     moved = true;
                     if (at >= 0)
                     {
@@ -102,32 +120,20 @@ public sealed class ScriptPanelView : UserControl
         }
     }
 
-    /// <summary>Puts controls of the same line side by side, in equal widths.</summary>
+    /// <summary>What decides where things go. Tabs have their names and whether they can be used drawn by what holds them.</summary>
+    private static (string?, int, int, int, bool, string?, bool) Place(ScriptControl control) =>
+        (control.In, control.Line, control.Width, control.Across, control.Hidden, control.Type == "tab" ? control.Text : null, control.Type != "tab" || control.Enabled);
+
+    /// <summary>Takes everything out of where it is and puts it where it belongs.</summary>
     private void Arrange()
     {
         using var focus = new KeptFocus(this);
-        foreach (var row in _stack.Children.OfType<Grid>())
-        {
-            row.Children.Clear();
-        }
-
-        _stack.Children.Clear();
-        for (var i = 0; i < _parts.Count;)
-        {
-            var line = _parts[i].Control.Line;
-            var together = line == 0 ? 1 : _parts.Skip(i).TakeWhile(part => part.Control.Line == line).Count();
-            var row = new Grid { ColumnSpacing = 5 };
-            for (var column = 0; column < together; column++)
-            {
-                row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
-                var view = _parts[i + column].View;
-                Grid.SetColumn(view, column);
-                row.Children.Add(view);
-            }
-
-            _stack.Children.Add(row);
-            i += together;
-        }
+        _root.Empty();
+        var within = _parts.Where(part => !part.Control.Hidden).ToLookup(part => part.Control.In ?? string.Empty);
+        var holders = _parts.Where(part => part.View is IHolder).ToList();
+        holders.ForEach(part => ((IHolder)part.View).Empty());
+        holders.ForEach(part => ((IHolder)part.View).Fill([.. within[part.Control.Id]]));
+        _root.Fill([.. within[string.Empty]]);
     }
 
     private void Tell(string id, object? value)
@@ -144,7 +150,7 @@ public sealed class ScriptPanelView : UserControl
         typing?.Invoke();
 
         // So that a script can set back what the player just changed.
-        if (_parts.Find(part => part.Control.Id == id) is { Control.Type: "toggle" or "choice" or "field" } used)
+        if (_parts.Find(part => part.Control.Id == id) is { Control.Type: "toggle" or "choice" or "field" or "tabs" } used)
         {
             used.Control = used.Control with { Value = JsonSerializer.SerializeToElement(value) };
         }
@@ -229,7 +235,20 @@ public sealed class ScriptPanelView : UserControl
                 }
 
             case "table":
-                return new Table(cells => Tell(id, cells));
+                var table = new Table(cells => Tell(id, cells));
+                return control.Tall > 0 ? new ScrollViewer { Content = table, Background = HudTheme.Trough, Height = table.HeightOf(control) } : table;
+
+            case "group":
+                return new Group();
+
+            case "row":
+                return new Row();
+
+            case "tabs":
+                return new Tabs(tab => Tell(id, tab));
+
+            case "tab":
+                return new Pile();
 
             default:
                 return null;
@@ -285,6 +304,32 @@ public sealed class ScriptPanelView : UserControl
                 table.Show(now);
                 break;
 
+            case ScrollViewer { Content: Table table } viewer:
+                var atEnd = viewer.Offset.Y >= viewer.Extent.Height - viewer.Viewport.Height - 1;
+                table.Show(now);
+                if (atEnd && before is not null && now.Columns is null)
+                {
+                    // A list that grows, such as a log, stays at its newest line until you scroll up.
+                    Dispatcher.UIThread.Post(viewer.ScrollToEnd, DispatcherPriority.Background);
+                }
+
+                break;
+
+            case Group group:
+                group.Show(now);
+                break;
+
+            case Tabs tabs:
+                if (newValue)
+                {
+                    tabs.Open(now.ValueText);
+                }
+
+                break;
+
+            case IHolder:
+                break;
+
             case Grid { Children: [TextBlock caption, var control] }:
                 caption.Text = now.Text;
                 caption.Margin = new Thickness(0, 0, string.IsNullOrEmpty(now.Text) ? 0 : 7, 0);
@@ -316,7 +361,7 @@ public sealed class ScriptPanelView : UserControl
     }
 
     /// <summary>One of the names the library lists, or #rrggbb. Null for none, or one that is neither.</summary>
-    private static IBrush? Ink(string? color) => color?.ToLowerInvariant() switch
+    internal static IBrush? Ink(string? color) => color?.ToLowerInvariant() switch
     {
         null or "" => null,
         "red" => HudTheme.Solid("#FF8080"),
@@ -370,6 +415,8 @@ public sealed class ScriptPanelView : UserControl
     {
         private const double Row = 21;
         private const double Gap = 12;
+
+        public double HeightOf(ScriptControl control) => (control.Tall + (control.Columns is { Count: > 0 } ? 1 : 0)) * Row;
 
         private static readonly IBrush Head = HudTheme.Solid("#14181D");
         private static readonly IBrush Rule = HudTheme.Solid("#1C2027");

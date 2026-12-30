@@ -75,14 +75,17 @@ public sealed class ScriptEditorWindow : Window
 
         var save = HudTheme.FlatButton("Save", () => _ = SaveAsync(), "login-primary");
         var find = HudTheme.FlatButton("Find", () => _search.Open(), "login-secondary");
-        var bar = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,Auto,Auto,*,Auto"), ColumnSpacing = 8, Margin = new Thickness(8, 6) };
+        var bar = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,Auto,Auto,Auto,*,Auto"), ColumnSpacing = 8, Margin = new Thickness(8, 6) };
         var compile = HudTheme.FlatButton("Compile", Compile, "login-secondary");
         compile.IsVisible = CSharpScripts.IsOne(path);
         ToolTip.SetTip(compile, "Checks the whole script without running it (Ctrl+B)");
         var help = HudTheme.FlatButton("Help", () => HelpAsked?.Invoke(), "login-secondary");
         help.IsVisible = compile.IsVisible;
         ToolTip.SetTip(help, "The guide to C# scripts");
-        Control[] cells = [save, compile, find, help, _note, _place];
+        var form = HudTheme.FlatButton("Form", () => _ = BuildFormAsync(), "login-secondary");
+        form.IsVisible = compile.IsVisible || IsRuby(path);
+        ToolTip.SetTip(form, "Draw a form for this script, or change the one it has");
+        Control[] cells = [save, compile, form, find, help, _note, _place];
         for (var i = 0; i < cells.Length; i++)
         {
             Grid.SetColumn(cells[i], i);
@@ -171,6 +174,75 @@ public sealed class ScriptEditorWindow : Window
 
         _mistakes.Child = new ScrollViewer { Content = rows, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
         _mistakes.IsVisible = problems.Count > 0;
+    }
+
+    private static bool IsRuby(string path) => Path.GetExtension(path).ToLowerInvariant() is ".lic" or ".rb";
+
+    /// <summary>For tests: the form builder, while it is open.</summary>
+    internal FormBuilderWindow? Builder { get; private set; }
+
+    /// <summary>Opens the form the caret is in, the first one, or a new one.</summary>
+    internal async Task BuildFormAsync()
+    {
+        if (_editor.IsReadOnly || Builder is not null)
+        {
+            return;
+        }
+
+        var script = _editor.Text;
+        var (forms, problems) = FormText.Read(script, IsRuby(FilePath));
+        if (problems.Count > 0)
+        {
+            // The builder would lose what it can't read.
+            GoTo(problems[0].Start);
+            _note.Text = $"Line {problems[0].Line}: {problems[0].Message} Fix this first, then press Form again.";
+            _note.Foreground = HudTheme.Solid("#FF8A7A");
+            return;
+        }
+
+        var here = forms.Find(form => _editor.CaretOffset >= form.Start && _editor.CaretOffset <= form.End);
+        Builder = new FormBuilderWindow(script, IsRuby(FilePath), here?.Name);
+        Builder.Saved += (text, at) =>
+        {
+            Replace(text);
+            if (at is { } place)
+            {
+                GoTo(place);
+            }
+
+            _note.Text = "The form is in your script. Save the script to keep it.";
+            _note.Foreground = HudTheme.Dim;
+        };
+        try
+        {
+            await Builder.ShowDialog(this);
+        }
+        finally
+        {
+            Builder = null;
+        }
+    }
+
+    /// <summary>Only what is different, so the rest keeps its place, and one Ctrl+Z takes it back.</summary>
+    private void Replace(string text)
+    {
+        var now = _editor.Text;
+        var most = Math.Min(now.Length, text.Length);
+        var (same, end) = (0, 0);
+        while (same < most && now[same] == text[same])
+        {
+            same++;
+        }
+
+        while (end < most - same && now[^(end + 1)] == text[^(end + 1)])
+        {
+            end++;
+        }
+
+        if (same + end < now.Length || same + end < text.Length)
+        {
+            _editor.Document.Replace(same, now.Length - same - end, text[same..^end]);
+        }
     }
 
     private void GoTo(int at)
