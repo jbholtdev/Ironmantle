@@ -115,6 +115,9 @@ public sealed partial class GameStreamReader(GameState state)
     /// <summary>Offered every line of the main text, blank ones too; true keeps it out of the story.</summary>
     public Func<string, bool>? Quiet { get; set; }
 
+    /// <summary>The same, for those who need the links in the line. Not asked about blank lines.</summary>
+    public Func<IReadOnlyList<FeedSegmentViewModel>, bool>? QuietLine { get; set; }
+
     private string Stream => _streams.Count == 0 ? string.Empty : _streams[^1];
 
     public void Reset()
@@ -275,7 +278,7 @@ public sealed partial class GameStreamReader(GameState state)
             return;
         }
 
-        if (Stream.Length == 0 && Quiet?.Invoke(string.Concat(segments.Select(segment => segment.Text))) == true)
+        if (Stream.Length == 0 && (QuietLine?.Invoke(segments) == true || Quiet?.Invoke(string.Concat(segments.Select(segment => segment.Text))) == true))
         {
             return;
         }

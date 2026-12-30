@@ -98,6 +98,10 @@ internal sealed class ScriptHost
             case "describe":
                 _ = HelpAsync(message, helper => helper.DescribeAsync(message));
                 break;
+            case "compile":
+                // The very thing a start does first.
+                _ = HelpAsync(message, _ => Task.FromResult(new FromHost { Say = "compiled", Id = message.Id, Problems = Compiled.Get(message.Name, message.Code).Problems }));
+                break;
             case "check":
                 _ = HelpAsync(message, helper => helper.CheckAsync(message));
                 break;
@@ -122,7 +126,7 @@ internal sealed class ScriptHost
     {
         try
         {
-            var (code, symbols, problems) = ScriptCompiler.Compile(message.Name, message.Code);
+            var (code, symbols, problems) = Compiled.Get(message.Name, message.Code);
             if (code is null)
             {
                 Tell(new FromHost { Say = "ended", Id = message.Id, Failed = true, Text = string.Join("\n", problems.Take(5).Select(problem => $"line {problem.Line}: {problem.Message}")) });

@@ -58,7 +58,7 @@ done:
 They're new, and off until you want them:
 
 1. Tick **C# scripts** under **Menu > Game menu > Advanced**.
-2. Open **Menu > Scripts > Built-in scripts** and press **Add script**. Leave **C#** ticked, type a name and press **Create**.
+2. Press **Add a C# script...** right below it, type a name and press **Create**.
 3. Save it, then type `#name` in the game. `#kill name` stops it.
 
 ```csharp
@@ -71,7 +71,7 @@ foreach (var gem in GameObj.Loot.Where(item => item.IsType("gem")))
 
 ![The script editor suggesting words](images/script-editor.png)
 
-The editor suggests words as you type and underlines mistakes.
+The editor suggests words as you type, underlines mistakes, and lists every error when you press **Compile**.
 
 **A C# script can do anything on your PC that you can. Only run ones you trust.**
 

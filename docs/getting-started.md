@@ -44,6 +44,8 @@ Press **Get artwork** on the login screen to download the pictures for the Battl
 - **Click a wound** on the Injuries panel to send `CURE` for it.
 - **Right-click an action button** to change what it sends and give it a key.
 - **Pick a look** under **Menu > Game menu > Themes**.
+- **Sort your bags** with **Menu > Inventory**. Find things in every container, and move, drop or give away many at once.
+- **Look something up** with **Menu > Help**. It has all these guides, and you can search them. Right-click a tab and pick **Help** to read about that panel.
 
 ## Keys to know
 

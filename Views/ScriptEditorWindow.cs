@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,6 +17,7 @@ using AvaloniaEdit.Highlighting;
 using AvaloniaEdit.Highlighting.Xshd;
 using AvaloniaEdit.Search;
 using Ironmantle.Controls;
+using Ironmantle.Scripting;
 using Ironmantle.Services;
 
 namespace Ironmantle.Views;
@@ -28,6 +30,7 @@ public sealed class ScriptEditorWindow : Window
     private readonly TextBlock _note = new() { Foreground = HudTheme.Dim, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly TextBlock _place = new() { Foreground = HudTheme.Dim, VerticalAlignment = VerticalAlignment.Center };
     private readonly Border _question = new() { IsVisible = false, Background = HudTheme.Solid("#3A2A14"), BorderBrush = HudTheme.Brass, BorderThickness = new Thickness(0, 1), Padding = new Thickness(10, 6) };
+    private readonly Border _mistakes = new() { IsVisible = false, Background = HudTheme.Solid("#12161B"), BorderBrush = HudTheme.Brass, BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(6, 4), MaxHeight = 190 };
     private CodeAssist? _assist;
     private string? _wrong;
     private Encoding _encoding = new UTF8Encoding(false);
@@ -72,18 +75,25 @@ public sealed class ScriptEditorWindow : Window
 
         var save = HudTheme.FlatButton("Save", () => _ = SaveAsync(), "login-primary");
         var find = HudTheme.FlatButton("Find", () => _search.Open(), "login-secondary");
-        var bar = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*,Auto"), ColumnSpacing = 8, Margin = new Thickness(8, 6) };
-        Control[] cells = [save, find, _note, _place];
+        var bar = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,Auto,Auto,*,Auto"), ColumnSpacing = 8, Margin = new Thickness(8, 6) };
+        var compile = HudTheme.FlatButton("Compile", Compile, "login-secondary");
+        compile.IsVisible = CSharpScripts.IsOne(path);
+        ToolTip.SetTip(compile, "Checks the whole script without running it (Ctrl+B)");
+        var help = HudTheme.FlatButton("Help", () => HelpAsked?.Invoke(), "login-secondary");
+        help.IsVisible = compile.IsVisible;
+        ToolTip.SetTip(help, "The guide to C# scripts");
+        Control[] cells = [save, compile, find, help, _note, _place];
         for (var i = 0; i < cells.Length; i++)
         {
             Grid.SetColumn(cells[i], i);
             bar.Children.Add(cells[i]);
         }
 
-        var root = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,*") };
+        var root = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,*,Auto") };
         Grid.SetRow(_question, 1);
         Grid.SetRow(_editor, 2);
-        root.Children.AddRange([bar, _question, _editor]);
+        Grid.SetRow(_mistakes, 3);
+        root.Children.AddRange([bar, _question, _editor, _mistakes]);
         Content = root;
 
         AddHandler(KeyDownEvent, OnKey, RoutingStrategies.Tunnel);
@@ -92,29 +102,88 @@ public sealed class ScriptEditorWindow : Window
         if (CSharpScripts.IsOne(path))
         {
             _editor.TextArea.IndentationStrategy = new AvaloniaEdit.Indentation.CSharp.CSharpIndentationStrategy(_editor.Options);
-            Opened += (_, _) => _assist = new CodeAssist(_editor, ShowWrong);
+            Opened += (_, _) =>
+            {
+                _assist = new CodeAssist(_editor, ShowWrong);
+                _assist.Checked += OnChecked;
+            };
             Closed += (_, _) => _assist?.Dispose();
         }
     }
 
     public string FilePath { get; }
 
+    public event Action? HelpAsked;
+
     public TextEditor Editor => _editor;
 
     internal CodeAssist? Assist => _assist;
 
-    /// <summary>The first error in a C# script, in place of whatever the note said.</summary>
-    private void ShowWrong(string? problem)
+    /// <summary>The first error in a C# script, or what may go wrong, in place of whatever the note said.</summary>
+    private void ShowWrong(string? problem, bool hint = false)
     {
         if (problem is not null || _wrong is not null)
         {
             _note.Text = problem ?? FilePath;
-            _note.Foreground = problem is null ? HudTheme.Dim : HudTheme.Solid("#FF8A7A");
+            _note.Foreground = problem is null ? HudTheme.Dim : HudTheme.Solid(hint ? "#F2CF5B" : "#FF8A7A");
             ToolTip.SetTip(_note, problem);
         }
 
         _wrong = problem;
     }
+
+    private void Compile()
+    {
+        ShowWrong(null);
+        _note.Text = "Compiling...";
+        _note.Foreground = HudTheme.Dim;
+        _assist?.Compile();
+    }
+
+    /// <summary>The list opens when you compile, and from then on follows what you type until nothing is wrong.</summary>
+    private void OnChecked(IReadOnlyList<CodeProblem> problems, bool compiled)
+    {
+        if (compiled)
+        {
+            ShowWrong(problems.Count == 0 ? null : problems.Count == 1 ? "1 error" : $"{problems.Count} errors");
+            if (problems.Count == 0)
+            {
+                _note.Text = _editor.IsModified ? "No errors. Save it before you run it." : "No errors.";
+                _note.Foreground = HudTheme.Solid("#7FE3CD");
+            }
+        }
+        else if (!_mistakes.IsVisible)
+        {
+            return;
+        }
+
+        var rows = new StackPanel();
+        foreach (var problem in problems)
+        {
+            var row = new Button
+            {
+                Classes = { "hud-row" },
+                Content = new TextBlock { Text = $"Line {problem.Line}: {problem.Message}", Foreground = HudTheme.Ink, TextWrapping = TextWrapping.Wrap }
+            };
+            row.Click += (_, _) => GoTo(problem.Start);
+            rows.Children.Add(row);
+        }
+
+        _mistakes.Child = new ScrollViewer { Content = rows, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
+        _mistakes.IsVisible = problems.Count > 0;
+    }
+
+    private void GoTo(int at)
+    {
+        _editor.CaretOffset = Math.Min(at, _editor.Document.TextLength);
+        _editor.ScrollTo(_editor.TextArea.Caret.Line, _editor.TextArea.Caret.Column);
+        _editor.TextArea.Focus();
+    }
+
+    /// <summary>For tests.</summary>
+    internal Border Mistakes => _mistakes;
+
+    internal string? Note => _note.Text;
 
     /// <summary>The file was written.</summary>
     public event Action? Saved;
@@ -155,6 +224,7 @@ public sealed class ScriptEditorWindow : Window
             }
 
             _editor.Text = text;
+            _editor.Document.FileName = FilePath;
             _editor.Document.UndoStack.ClearAll();
             _editor.IsModified = false;
             _note.Text = FilePath;
@@ -179,6 +249,11 @@ public sealed class ScriptEditorWindow : Window
         {
             e.Handled = true;
             _ = SaveAsync();
+        }
+        else if (e.Key == Key.B && e.KeyModifiers == KeyModifiers.Control && CSharpScripts.IsOne(FilePath))
+        {
+            e.Handled = true;
+            Compile();
         }
     }
 

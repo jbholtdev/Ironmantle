@@ -38,6 +38,7 @@ public partial class MainWindow : Window
 
     private readonly PlaceKeeper _place;
     private readonly List<ScriptEditorWindow> _editors = [];
+    private HelpWindow? _help;
 
     /// <summary>Tests put something else here.</summary>
     internal Action<nint> Flash { get; set; } = TaskbarFlash.Start;
@@ -67,6 +68,8 @@ public partial class MainWindow : Window
             }
         };
         viewModel.EditorRequested += path => OpenEditor(viewModel, path);
+        viewModel.HelpRequested += place => ShowHelp(viewModel, place);
+        viewModel.InventoryRequested += () => ShowInventory(viewModel);
         viewModel.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName is nameof(MainWindowViewModel.IsLoginOverlayVisible) or nameof(MainWindowViewModel.IsProfileOverlayVisible) or nameof(MainWindowViewModel.IsImportOverlayVisible) && PlayingNow)
@@ -159,6 +162,47 @@ public partial class MainWindow : Window
         }
     }
 
+    internal HelpWindow? Help => _help;
+
+    private void ShowInventory(MainWindowViewModel viewModel)
+    {
+        var inventory = new InventoryWindow(viewModel.Packs, viewModel.Game, viewModel.Shop) { WindowStartupLocation = WindowStartupLocation.CenterOwner };
+        if (Screens.ScreenFromWindow(this) is { } screen)
+        {
+            inventory.Width = Math.Clamp((screen.WorkingArea.Width / screen.Scaling) - 60, inventory.MinWidth, inventory.Width);
+            inventory.Height = Math.Clamp((screen.WorkingArea.Height / screen.Scaling) - 60, inventory.MinHeight, inventory.Height);
+        }
+
+        _ = inventory.ShowDialog(this);
+    }
+
+    private void ShowHelp(MainWindowViewModel viewModel, string place)
+    {
+        if (_help is null)
+        {
+            _help = new HelpWindow(viewModel.OpenPage);
+            if (Screens.ScreenFromWindow(this) is { } screen)
+            {
+                _help.Height = Math.Clamp((screen.WorkingArea.Height / screen.Scaling) - 60, _help.MinHeight, _help.Height);
+            }
+
+            _help.Closed += (_, _) => _help = null;
+            Closed += (_, _) => _help?.Close();
+            _help.Show();
+        }
+        else
+        {
+            if (_help.WindowState == WindowState.Minimized)
+            {
+                _help.WindowState = WindowState.Normal;
+            }
+
+            _help.Activate();
+        }
+
+        _help.Show(place);
+    }
+
     private void OpenEditor(MainWindowViewModel viewModel, string path)
     {
         if (_editors.Find(open => open.FilePath.Equals(path, StringComparison.OrdinalIgnoreCase)) is { } existing)
@@ -169,6 +213,7 @@ public partial class MainWindow : Window
 
         var editor = new ScriptEditorWindow(path);
         editor.Saved += viewModel.LoadScripts;
+        editor.HelpAsked += () => ShowHelp(viewModel, "csharp-scripts.md");
         editor.Closed += (_, _) => _editors.Remove(editor);
         _editors.Add(editor);
         editor.Show();

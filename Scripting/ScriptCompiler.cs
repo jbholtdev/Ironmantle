@@ -75,6 +75,24 @@ internal static class ScriptCompiler
         return problems.OrderBy(problem => problem.Start).ToList();
     }
 
+    /// <summary>Where something is used that can be null, such as the target when there is none. These never stop a script from running.</summary>
+    public static List<CodeProblem> Hints(Compilation compilation, SyntaxTree script)
+    {
+        var careful = compilation.WithOptions(Options.WithNullableContextOptions(NullableContextOptions.Warnings).WithWarningLevel(1));
+        return careful.GetSemanticModel(script).GetDiagnostics()
+            .Where(problem => problem.Id is "CS8602" or "CS8629")
+            .Select(problem => Tell(problem.Location, CanBeNull(problem, script)))
+            .OrderBy(problem => problem.Start)
+            .ToList();
+    }
+
+    private static string CanBeNull(Diagnostic problem, SyntaxTree script)
+    {
+        var what = script.GetRoot().FindNode(problem.Location.SourceSpan, getInnermostNodeForTie: true).ToString();
+        what = what.Length > 40 || what.Contains('\n') ? "This" : what;
+        return problem.Id == "CS8629" ? $"{what} can be null here. Check it first, or use ?? to say what to use instead." : $"{what} can be null here. Use ?. or check it first.";
+    }
+
     // Without await, "Pause(5);" does nothing and "Game.Send" may come after what follows it.
     private static IEnumerable<CodeProblem> Unawaited(SemanticModel model) =>
         from statement in model.SyntaxTree.GetRoot().DescendantNodes().OfType<ExpressionStatementSyntax>()
@@ -86,7 +104,12 @@ internal static class ScriptCompiler
 
     private static bool IsError(Diagnostic problem) => problem.Severity == DiagnosticSeverity.Error;
 
-    private static CodeProblem Tell(Diagnostic problem) => Tell(problem.Location, problem.GetMessage());
+    private static CodeProblem Tell(Diagnostic problem) => Tell(problem.Location, IsMaybe(problem)
+        ? "With ?. this can be null as well as true or false. Write == true after it."
+        : problem.GetMessage());
+
+    /// <summary>if (GameObj.Target?.IsDead) and the like. The compiler's own words are about converting types.</summary>
+    private static bool IsMaybe(Diagnostic problem) => problem.Id is "CS0266" or "CS0029" && problem.GetMessage(System.Globalization.CultureInfo.InvariantCulture).Contains("'bool?' to 'bool'", StringComparison.Ordinal);
 
     private static CodeProblem Tell(Location where, string message) =>
         new(where.GetLineSpan().StartLinePosition.Line + 1, where.SourceSpan.Start, where.SourceSpan.End, message);

@@ -138,6 +138,9 @@ public sealed class HudDock : Grid
     /// <summary>A panel in its own window was moved or resized.</summary>
     public Action? WindowMoved { get; set; }
 
+    /// <summary>Opens what the guides say about a panel.</summary>
+    public Action<HudPanel>? HelpAsked { get; set; }
+
     /// <summary>
     /// Docks built while another window was in front lose the place you were typing. Puts you back there, unless
     /// something else has the keyboard.
@@ -639,7 +642,7 @@ public sealed class HudDock : Grid
     }
 
     /// <summary>What a panel adds to its strip: what there is to read, then the menu button.</summary>
-    private static StackPanel Tools(HudPanel panel)
+    private StackPanel Tools(HudPanel panel)
     {
         var tools = new StackPanel { Orientation = Orientation.Horizontal };
         if (panel.HeaderTools is not null)
@@ -658,6 +661,7 @@ public sealed class HudDock : Grid
                     flyout.Items.Add(item);
                 }
 
+                AddHelp(flyout.Items, panel);
                 flyout.ShowAt(button);
             });
             tools.Children.Add(button);
@@ -893,6 +897,7 @@ public sealed class HudDock : Grid
             items.Add(Item("Close this panel", () => Close(panel.Id)));
         }
 
+        AddHelp(items, panel);
         if (items.Count == 0)
         {
             return;
@@ -908,6 +913,23 @@ public sealed class HudDock : Grid
             item.Click += (_, _) => action();
             return item;
         }
+    }
+
+    private void AddHelp(System.Collections.IList items, HudPanel panel)
+    {
+        if (HelpAsked is not { } help)
+        {
+            return;
+        }
+
+        if (items.Count > 0)
+        {
+            items.Add(new Separator());
+        }
+
+        var item = new MenuItem { Header = "Help" };
+        item.Click += (_, _) => help(panel);
+        items.Add(item);
     }
 
     private void MakeHandle(Control handle, string id, Action? click = null)

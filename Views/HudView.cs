@@ -68,7 +68,11 @@ public sealed partial class HudView : Grid, ILinkClicks
         _panelsButton = HudTheme.FlatButton("Panels", TogglePicker, "hud-plate");
         _leftDock = new DockButton(true, () => _dock!.ToggleSide(true));
         _rightDock = new DockButton(false, () => _dock!.ToggleSide(false));
-        _dock = new HudDock(_panels, vm.Hud.Layout, BuildFooter(), OnLayoutChanged) { WindowMoved = vm.QueueHudSave };
+        _dock = new HudDock(_panels, vm.Hud.Layout, BuildFooter(), OnLayoutChanged) 
+        {
+            WindowMoved = vm.QueueHudSave,
+            HelpAsked = panel => vm.ShowHelpCommand.Execute(HelpLibrary.ForPanel(panel.Id, panel.Shelf))
+        };
         Grid.SetRow(_dock, 1);
         Children.Add(BuildHeader());
         Children.Add(_dock);
@@ -257,6 +261,8 @@ public sealed partial class HudView : Grid, ILinkClicks
                 _dock?.AddUnread(id);
             }
         };
+
+    internal IEnumerable<HudPanel> Panels => _panels.Values;
 
     private void Send(string command) => _ = _vm.SendFromHudAsync(command);
 
@@ -463,6 +469,7 @@ public sealed partial class HudView : Grid, ILinkClicks
             {
                 Item("Sign in...", _vm.ShowLoginCommand),
                 Item("Refresh room", _vm.RefreshSessionCommand),
+                Item("Inventory...", _vm.OpenInventoryCommand),
                 new Separator(),
                 Item("Scripts...", _vm.OpenProfileScriptsCommand),
                 Item("Key bindings...", _vm.OpenProfileKeyBindingsCommand),
@@ -471,6 +478,7 @@ public sealed partial class HudView : Grid, ILinkClicks
                 new Separator(),
                 new MenuItem { Header = "Import", Items = { Item("Wrayth...", _vm.OpenWraythImportCommand) } },
                 new Separator(),
+                Item("Help...", _vm.ShowHelpCommand),
                 updates,
                 exit
             }

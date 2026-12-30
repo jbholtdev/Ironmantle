@@ -595,9 +595,10 @@ public sealed partial class ShopKeeper
             }
 
             await PromptAsync();
-            if (!await AskAsync($"_drag #{_pulledId ?? each.Id} #{intoId}", text => text?.StartsWith("You put ", StringComparison.Ordinal) == true))
+            var held = _pulledId ?? each.Id;
+            if (!await AskAsync($"_drag #{held} #{intoId}", text => text is null && !Holds(held)))
             {
-                return $"Pulled the {item.Name}, but the game did not say it was put away.";
+                return $"Pulled the {item.Name}, but it is still in your hand.";
             }
         }
 
@@ -672,22 +673,26 @@ public sealed partial class ShopKeeper
             return string.Empty;
         }
 
-        if (_game.RightHand.Length > 0)
+        if (_game.RightHand.Length > 0 && _game.LeftHand.Length > 0)
         {
-            return $"{verb} needs it in your hand. Empty your right hand first.";
+            return $"{verb} needs it in your hand. Empty one first.";
         }
 
         await PromptAsync();
-        if (!await AskAsync($"get #{item.Id}", text => text is null && _game.RightHand.Length > 0))
+        if (!await AskAsync($"get #{item.Id}", text => text is null && Holds(item.Id)))
         {
-            return $"The {item.Name} did not get into your right hand.";
+            return $"The {item.Name} did not get into your hand.";
         }
 
         await AboutAsync(item, verb, hidden: false);
-        return await AskAsync($"_drag #{item.Id} #{bagId}", text => text?.StartsWith("You put ", StringComparison.Ordinal) == true)
+        await PromptAsync();
+        return await AskAsync($"_drag #{item.Id} #{bagId}", text => text is null && !Holds(item.Id))
             ? string.Empty
-            : $"The game did not say the {item.Name} was put back.";
+            : $"The {item.Name} did not go back: it is still in your hand.";
     }, anywhere: true);
+
+    // The words for putting something away differ: "You put", "You slip a ring beneath your robe". The hand does not lie.
+    private bool Holds(string id) => _game.RightItem?.Id == id || _game.LeftItem?.Id == id;
 
     /// <summary>For the tip that shows over an item: asked once, out of sight. Null when busy with something else.</summary>
     public async Task<string?> PeekAsync(ShopItem item, string verb)
@@ -1006,7 +1011,9 @@ public sealed partial class ShopKeeper
         if (_waiting is { } waiting && waiting.Heard(text))
         {
             _waiting = null;
-            _answeredAt = _prompts;
+
+            // A prompt is the end of an answer. After a line, one is still to come.
+            _answeredAt = text is null ? _prompts - 1 : _prompts;
             waiting.Done.TrySetResult();
         }
     }

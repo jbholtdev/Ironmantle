@@ -68,6 +68,12 @@
                 <Border Classes="login-rail" Padding="24">
                     <Grid RowDefinitions="Auto,Auto,*" RowSpacing="18">
                         <TextBlock Text="Game Menu" Classes="title" />
+                        <Button Classes="iron"
+                                Content="Help"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                ToolTip.Tip="The guide to this page"
+                                Command="{Binding ShowPageHelpCommand}" />
 
                         <StackPanel Grid.Row="1" Spacing="8">
                             <ToggleButton Classes="window-chip"
@@ -289,6 +295,12 @@
                                                FontWeight="SemiBold" />
                                     <CheckBox Content="C# scripts"
                                               IsChecked="{Binding CSharpScriptsOn}" />
+                                    <Button Classes="login-primary"
+                                            Content="Add a C# script..."
+                                            HorizontalAlignment="Left"
+                                            IsVisible="{Binding CSharpScriptsOn}"
+                                            Command="{Binding AddCSharpScriptCommand}"
+                                            ToolTip.Tip="The same as Menu > Scripts > Built-in scripts > Add script" />
                                     <TextBlock Text="Off unless you tick this. New, so expect rough edges. Your #name scripts run in a second Ironmantle process for each character, started when you first use one. They can do anything on this PC that you can, so only run ones you trust. Turning this off ends the ones that are running."
                                                Foreground="{hud:Themed #D9DFE7}"
                                                TextWrapping="Wrap" />

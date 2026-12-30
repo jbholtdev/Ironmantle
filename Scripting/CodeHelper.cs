@@ -58,6 +58,7 @@ internal sealed class CodeHelper
     {
         var document = With(question.Code);
         var compilation = await document.Project.GetCompilationAsync();
-        return new FromHost { Say = "problems", Id = question.Id, Problems = ScriptCompiler.Problems(compilation!, (await document.GetSyntaxTreeAsync())!) };
+        var script = (await document.GetSyntaxTreeAsync())!;
+        return new FromHost { Say = "problems", Id = question.Id, Problems = ScriptCompiler.Problems(compilation!, script), Hints = ScriptCompiler.Hints(compilation!, script) };
     }
 }

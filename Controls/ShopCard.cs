@@ -368,7 +368,7 @@ public sealed class ShopCard : UserControl
                 _ = tick.IsChecked == true ? _ticked.Add(lot.Ids[0]) : _ticked.Remove(lot.Ids[0]);
                 ticksChanged?.Invoke();
             };
-            About(tick, new ShopItem(lot.Ids[0], lot.Name), _bag, "Recall");
+            About(tick, new ShopItem(lot.Ids[0], lot.Name), _bag);
             ticks.Add((tick, lot.Name));
             page.Children.Add(tick);
         }
@@ -419,7 +419,7 @@ public sealed class ShopCard : UserControl
             var name = Line(page, lot.Name, string.Empty, Button("Leave out", () => _shop.LeaveOut(lot)));
             if (lot.Ids.Count > 0)
             {
-                About(name, new ShopItem(lot.Ids[0], lot.Name), lot.BagId, "Recall");
+                About(name, new ShopItem(lot.Ids[0], lot.Name), lot.BagId);
             }
 
             var says = new TextBlock { FontSize = 13, Foreground = HudTheme.Gold, VerticalAlignment = VerticalAlignment.Center };
@@ -598,8 +598,7 @@ public sealed class ShopCard : UserControl
         Fill();
     }, "hud-choice");
 
-    /// <summary>Shows what the game says about an item when you point at it, and asks for more from a right-click menu.</summary>
-    private void About(Control part, ShopItem item, string? bagId, string first)
+    private void About(Control part, ShopItem item, string? bagId, string first = "Recall")
     {
         if (part is TextBlock text)
         {
@@ -607,22 +606,7 @@ public sealed class ShopCard : UserControl
             text.Background = Brushes.Transparent;
         }
 
-        // A scroll's spells are what matters about it.
-        first = ShopKeeper.IsScroll(item.Name) ? "Read" : first;
-        const string Hint = "Right-click for Recall, Inspect, Analyze and Read";
-        var tip = new TextBlock { Text = _shop.Told(item) ?? Hint, TextWrapping = TextWrapping.Wrap, MaxWidth = 420 };
-        ToolTip.SetTip(part, tip);
-        ToolTip.SetShowDelay(part, 600);
-        ToolTip.AddToolTipOpeningHandler(part, async (_, _) => tip.Text = await _shop.PeekAsync(item, first) ?? Hint);
-        var menu = new MenuFlyout { Placement = PlacementMode.Pointer };
-        foreach (var verb in new[] { "Recall", "Inspect", "Analyze", "Read" })
-        {
-            var entry = new MenuItem { Header = verb };
-            entry.Click += (_, _) => _ = _shop.AskAboutAsync(item, verb, bagId);
-            menu.Items.Add(entry);
-        }
-
-        part.ContextFlyout = menu;
+        ItemAbout.Attach(part, _shop, item, bagId, first);
     }
 
     private static Button Act(string text, Func<Task> click, string tip)

@@ -56,7 +56,17 @@ public sealed partial class MainWindowViewModel
 
     public IRelayCommand CancelPendingKeyBindingCommand { get; private set; } = null!;
 
-    public IRelayCommand ShowHelpPlaceholderCommand { get; private set; } = null!;
+    /// <summary>Opens the guides, at the place given or at the first one.</summary>
+    public IRelayCommand<string?> ShowHelpCommand { get; private set; } = null!;
+
+    /// <summary>Opens the guide for the page of the Game menu that is showing.</summary>
+    public IRelayCommand ShowPageHelpCommand { get; private set; } = null!;
+
+    public event Action<string>? HelpRequested;
+
+    public IRelayCommand OpenInventoryCommand { get; private set; } = null!;
+
+    public event Action? InventoryRequested;
 
     public bool IsProfileOverlayVisible
     {
@@ -186,7 +196,9 @@ public sealed partial class MainWindowViewModel
         RemoveSelectedKeyBindingCommand = new RelayCommand<IList?>(RemoveSelectedKeyBinding);
         SavePendingKeyBindingCommand = new RelayCommand(SavePendingKeyBinding);
         CancelPendingKeyBindingCommand = new RelayCommand(CancelPendingKeyBinding);
-        ShowHelpPlaceholderCommand = new RelayCommand(ShowHelpPlaceholder);
+        OpenInventoryCommand = new RelayCommand(() => InventoryRequested?.Invoke());
+        ShowHelpCommand = new RelayCommand<string?>(ShowHelp);
+        ShowPageHelpCommand = new RelayCommand(() => ShowHelp(HelpFor(_profileSection)));
 
         InitializeKeyBindingSets();
         RefreshKeyBindings();
@@ -356,11 +368,21 @@ public sealed partial class MainWindowViewModel
         }
     }
 
-    private void ShowHelpPlaceholder()
+    private void ShowHelp(string? place) => HelpRequested?.Invoke(place ?? HelpLibrary.Start);
+
+    internal static string HelpFor(ProfileSection section) => section switch
     {
-        AppendLines(StatusLines, DimTextBrush, "Help placeholder ready. Add About, docs, and release notes here next.");
-        StatusLine = "Help placeholder ready.";
-    }
+        ProfileSection.Scripts => "docs/scripts.md",
+        ProfileSection.Highlights => "docs/customize.md#highlights",
+        ProfileSection.KeyBindings => "docs/customize.md#key-bindings",
+        ProfileSection.Aliases => "docs/customize.md#aliases",
+        ProfileSection.Game => "docs/customize.md#fonts-and-story-colors",
+        ProfileSection.Themes => "docs/customize.md#themes",
+        ProfileSection.Logging => "docs/saving.md#keep-a-log",
+        ProfileSection.Backups => "docs/saving.md#back-up-automatically",
+        ProfileSection.Flags => "docs/customize.md#flags",
+        _ => "docs/customize.md#advanced"
+    };
 
     private void CloseProfileOverlay()
     {
