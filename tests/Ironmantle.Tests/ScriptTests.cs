@@ -395,6 +395,46 @@ public class ScriptTests
         Assert.Contains("turned off. Ended: #try", Story(vm));
     }
 
+    [AvaloniaFact]
+    public async Task Forms_are_panels_and_go_with_their_script()
+    {
+        using var vm = new MainWindowViewModel([]);
+        var path = Path.Combine(Setup.Folder("scripts"), "ask.cs");
+        File.WriteAllText(path, "/* form ask \"Ask\" popup width=450\n  field who \"Who\"\n  button go \"Go\"\n*/\nvar form = Form.Open(\"ask\");\nform[\"go\"].Clicked += () => Echo(\"hello \" + form[\"who\"].Text);");
+        vm.CSharpScriptsOn = true;
+        try
+        {
+            vm.LaunchCSharp("ask", string.Empty, path);
+            await UntilAsync(() => vm.ScriptPanels.Count == 1, Story(vm));
+            var panel = vm.ScriptPanels[0];
+            Assert.Equal(("script:#ask/ask", "Ask", "#ask", true, 450), (panel.Id, panel.Title, panel.Script, panel.PopUp, panel.Width));
+            panel.Tell("who", "Alaric");
+            panel.Tell("go", null);
+            await UntilAsync(() => Story(vm).Contains("hello Alaric"), Story(vm));
+
+            // Closed by you: the script ends too.
+            panel.ClosedByPlayer!();
+            Assert.Empty(vm.ScriptPanels);
+            await UntilAsync(() => Log(vm).Contains("[#ask ended.]"), Log(vm));
+
+            // Killed: the form goes as well.
+            vm.LaunchCSharp("ask", string.Empty, path);
+            await UntilAsync(() => vm.ScriptPanels.Count == 1, Story(vm));
+            await vm.SubmitAsync("#kill ask");
+            await UntilAsync(() => vm.ScriptPanels.Count == 0, Log(vm));
+
+            // Turned off with a form open.
+            vm.LaunchCSharp("ask", string.Empty, path);
+            await UntilAsync(() => vm.ScriptPanels.Count == 1, Story(vm));
+        }
+        finally
+        {
+            vm.CSharpScriptsOn = false;
+        }
+
+        Assert.Empty(vm.ScriptPanels);
+    }
+
     [Fact]
     public async Task A_compiled_script_is_kept_until_its_source_changes()
     {

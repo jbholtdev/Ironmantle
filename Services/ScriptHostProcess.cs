@@ -109,7 +109,12 @@ internal sealed class ScriptHostProcess : IDisposable
 
         if (Volatile.Read(ref _disposed) == 0)
         {
-            await Task.Delay(100);
+            await HearOutAsync();
+            if (Volatile.Read(ref _disposed) != 0)
+            {
+                return;
+            }
+
             string why;
             lock (_errors)
             {
@@ -119,6 +124,19 @@ internal sealed class ScriptHostProcess : IDisposable
             ended(why.Contains("Stack overflow", StringComparison.OrdinalIgnoreCase) ? "a script called itself without end"
                 : why.Contains("OutOfMemory", StringComparison.OrdinalIgnoreCase) || why.Contains("Out of memory", StringComparison.OrdinalIgnoreCase) ? "the scripts used too much memory"
                 : why.Length > 0 ? why : "it closed");
+        }
+    }
+
+    /// <summary>What it said about its end may arrive after the end itself, later still on a busy computer.</summary>
+    private async Task HearOutAsync()
+    {
+        try
+        {
+            await _process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(5));
+        }
+        catch (Exception ex) when (ex is TimeoutException or InvalidOperationException)
+        {
+            // Then with what there is.
         }
     }
 

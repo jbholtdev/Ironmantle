@@ -77,6 +77,14 @@ The editor suggests words as you type, underlines mistakes, and lists every erro
 
 The [C# guide](../csharp-scripts.md) covers the rest.
 
+## Forms for your scripts
+
+Press **Form** in the script editor to draw a panel for your script: drag on buttons, fields, lists, tabs and groups, then double-click a button to write what it does. It works for C# and Lich scripts, and the form is kept inside the script's own file.
+
+![The form builder](images/form-builder.png)
+
+How to use it: [in C#](../csharp-scripts.md#forms), [in Lich scripts](../lich-scripts.md#draw-a-form).
+
 ## Write Lich scripts that use Ironmantle
 
 With `libironmantle.lic`, a Lich script can add its own panel, read the health and wounds of all your characters, and send messages to scripts on the others.

@@ -15,6 +15,19 @@ namespace Ironmantle.Tests;
 
 public class InventoryTests
 {
+    [Avalonia.Headless.XUnit.AvaloniaTheory]
+    [InlineData("!im inventory", 1)]
+    [InlineData("!im INV", 1)]
+    [InlineData("!im inv look", 0)]
+    public async Task A_command_opens_the_window(string command, int times)
+    {
+        using var vm = new Ironmantle.ViewModels.MainWindowViewModel([]);
+        var opened = 0;
+        vm.InventoryRequested += () => opened++;
+        await vm.SubmitAsync(command);
+        Assert.Equal(times, opened);
+    }
+
     /// <summary>Answers the way the game does: a pack and a robe worn, a locked kit, and a bin and a sack in the room.</summary>
     internal sealed class Pack
     {

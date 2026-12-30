@@ -6,7 +6,7 @@ namespace Ironmantle.Scripting;
 /// <summary>What the game window tells its script host, one line of JSON each.</summary>
 internal sealed record ToHost
 {
-    /// <summary>start, stop, feed, answer, complete, describe or check.</summary>
+    /// <summary>start, stop, feed, answer, form, complete, describe or check.</summary>
     public string Do { get; init; } = string.Empty;
 
     /// <summary>The script, or the number of the question.</summary>
@@ -18,7 +18,7 @@ internal sealed record ToHost
 
     public string[] Args { get; init; } = [];
 
-    /// <summary>For complete: where the caret is. For describe: which item. For answer: the number of the question to Lich.</summary>
+    /// <summary>For complete: where the caret is. For describe: which item. For answer: the number of the question to Lich. For form: its number, with the control in Name and its value in Code; no name says the form was closed.</summary>
     public int At { get; init; }
 
     /// <summary>For complete: the character just typed, or empty when asked for by key.</summary>
@@ -40,7 +40,7 @@ internal sealed record ToHost
 /// <summary>What a script host tells its game window.</summary>
 internal sealed record FromHost
 {
-    /// <summary>ready, started, send, echo, lich, ended, items, about or problems.</summary>
+    /// <summary>ready, started, send, echo, lich, form, ended, items, about or problems.</summary>
     public string Say { get; init; } = string.Empty;
 
     public int Id { get; init; }
@@ -53,8 +53,21 @@ internal sealed record FromHost
     /// <summary>For ended: the wrapper had to break it off.</summary>
     public bool Forced { get; init; }
 
-    /// <summary>For items: where the word being completed starts. For lich: the number of the question.</summary>
+    /// <summary>For items: where the word being completed starts. For lich: the number of the question. For form: which of the script's.</summary>
     public int Start { get; init; }
+
+    /// <summary>For form: open, set or close.</summary>
+    public string Act { get; init; } = string.Empty;
+
+    /// <summary>For opening a form.</summary>
+    public string Name { get; init; } = string.Empty;
+
+    public bool PopUp { get; init; }
+
+    public int Width { get; init; }
+
+    /// <summary>For form: those that are new or changed.</summary>
+    public List<WireControl>? Controls { get; init; }
 
     public List<CodeItem>? Items { get; init; }
 
@@ -63,6 +76,50 @@ internal sealed record FromHost
     /// <summary>For problems: what runs, but fails when something turns out to be null.</summary>
     public List<CodeProblem>? Hints { get; init; }
 }
+
+/// <summary>One control of a form, whole.</summary>
+internal sealed record WireControl
+{
+    public string Id { get; init; } = string.Empty;
+
+    public string Type { get; init; } = string.Empty;
+
+    /// <summary>The group, row, tab or tabs it is in.</summary>
+    public string? In { get; init; }
+
+    public string? Text { get; init; }
+
+    /// <summary>In JSON.</summary>
+    public string? Value { get; init; }
+
+    public double Max { get; init; } = 100;
+
+    public string? Note { get; init; }
+
+    public string? Color { get; init; }
+
+    public string? Hint { get; init; }
+
+    public int Width { get; init; } = 1;
+
+    public int Across { get; init; } = 1;
+
+    public int Rows { get; init; }
+
+    public List<string>? Choices { get; init; }
+
+    public List<string>? Columns { get; init; }
+
+    public bool Click { get; init; }
+
+    public bool Disabled { get; init; }
+
+    public bool Hidden { get; init; }
+
+    public static string Json<T>(T value) => JsonSerializer.Serialize(value);
+}
+
+internal sealed record WireCell(string Text, string? Color = null);
 
 internal sealed record CodeItem(string Text, string Shown, string Kind);
 
@@ -135,6 +192,7 @@ internal sealed record Snapshot
 
 [JsonSerializable(typeof(ToHost))]
 [JsonSerializable(typeof(FromHost))]
+[JsonSerializable(typeof(List<List<WireCell>>))]
 [JsonSourceGenerationOptions(DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault)]
 internal sealed partial class Wire : JsonSerializerContext
 {

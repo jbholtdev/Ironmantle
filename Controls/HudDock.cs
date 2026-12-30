@@ -8,6 +8,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Ironmantle.Models;
 
@@ -68,6 +69,9 @@ public sealed class HudPanel(string id, string title, string shelf, string about
 
     /// <summary>How big it is when it pops up over the game. No height means as high as its contents.</summary>
     public Size? PopUpSize { get; init; }
+
+    /// <summary>The player closed it, in the dock or by its own window.</summary>
+    public Action? Closed { get; init; }
 
     /// <summary>Lines that arrived while the panel was behind another tab.</summary>
     public int Unread { get; set; }
@@ -202,6 +206,7 @@ public sealed class HudDock : Grid
         }
 
         Commit();
+        _panels.GetValueOrDefault(id)?.Closed?.Invoke();
     }
 
     /// <summary>Shows a panel, bringing it to the front if it is already docked somewhere.</summary>
@@ -1330,6 +1335,7 @@ public sealed class HudDock : Grid
                 if (bounds.PopUp)
                 {
                     Commit();
+                    Dispatcher.UIThread.Post(() => panel.Closed?.Invoke());
                 }
                 else
                 {

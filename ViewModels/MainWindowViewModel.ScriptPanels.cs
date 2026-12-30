@@ -29,19 +29,21 @@ public sealed partial class MainWindowViewModel
     private void StartScriptDoor()
     {
         _scriptDoor.PanelsAsked = async (id, act) => await Dispatcher.UIThread.InvokeAsync(() => PanelsAsked(id, act));
-        _scriptDoor.PanelOpened += panel => Dispatcher.UIThread.Post(() =>
-        {
-            // A script that restarted can be back before its old connection is seen to be gone.
-            if (_scriptPanels.Find(old => old.Id == panel.Id) is { } before)
-            {
-                CloseScriptPanel(before);
-            }
-
-            _scriptPanels.Add(panel);
-            ScriptPanelOpened?.Invoke(panel);
-        });
+        _scriptDoor.PanelOpened += panel => Dispatcher.UIThread.Post(() => OpenScriptPanel(panel));
         _scriptDoor.PanelClosed += panel => Dispatcher.UIThread.Post(() => CloseScriptPanel(panel));
         _scriptDoor.Start();
+    }
+
+    private void OpenScriptPanel(ScriptPanel panel)
+    {
+        // A script that restarted can be back before its old connection is seen to be gone.
+        if (_scriptPanels.Find(old => old.Id == panel.Id) is { } before)
+        {
+            CloseScriptPanel(before);
+        }
+
+        _scriptPanels.Add(panel);
+        ScriptPanelOpened?.Invoke(panel);
     }
 
     private void CloseScriptPanel(ScriptPanel panel)

@@ -7,7 +7,7 @@ using Ironmantle.Models;
 
 namespace Ironmantle.Views;
 
-/// <summary>Panels that running Lich scripts put here.</summary>
+/// <summary>Panels that running scripts put here.</summary>
 public sealed partial class HudView
 {
     private const string ScriptShelf = "From scripts";
@@ -68,7 +68,7 @@ public sealed partial class HudView
 
     private void OnScriptPanelOpened(ScriptPanel panel)
     {
-        _dock.AddPanel(new HudPanel(panel.Id, panel.Title, ScriptShelf, panel.Script.Length > 0 ? $"From ;{panel.Script}" : "From a script", PanelShape.Fit, () => new ScriptPanelView(panel)) { PopUpSize = new Size(380, 0) }, panel.PopUp || _vm.Hud.PopUpPanels);
+        _dock.AddPanel(new HudPanel(panel.Id, panel.Title, ScriptShelf, panel.Script.Length == 0 ? "From a script" : panel.Script[0] == '#' ? $"From {panel.Script}" : $"From ;{panel.Script}", PanelShape.Fit, () => new ScriptPanelView(panel)) { PopUpSize = new Size(panel.Width, 0), Closed = panel.ClosedByPlayer }, panel.PopUp || _vm.Hud.PopUpPanels);
         RefreshPicker();
     }
 

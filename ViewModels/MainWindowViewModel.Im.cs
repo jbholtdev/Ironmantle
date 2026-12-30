@@ -18,6 +18,7 @@ public sealed partial class MainWindowViewModel
     [
         "!im who                          characters you can reach",
         "!im <character> <command>        one character (the start of the name is enough)",
+        "!im inventory                    opens this character's Inventory window (or !im inv)",
         "!im injured                      who is hurt, and where",
         "!im state [character]            everyone in one short line each, for scripts",
         "!im state help                   what those lines mean, and how a script gets them",
@@ -51,6 +52,11 @@ public sealed partial class MainWindowViewModel
 
                 case "who":
                     Im(GroupMembers.Count == 0 ? "no other characters are playing." : $"reaches {Names(GroupMembers)}.");
+                    return;
+
+                // With more after it, it is somebody whose name starts like that.
+                case "inventory" or "inv" when rest.Length == 0:
+                    OpenInventoryCommand.Execute(null);
                     return;
 
                 case "injured" or "hurt":

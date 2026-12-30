@@ -164,8 +164,17 @@ public partial class MainWindow : Window
 
     internal HelpWindow? Help => _help;
 
+    private InventoryWindow? _inventory;
+
     private void ShowInventory(MainWindowViewModel viewModel)
     {
+        // A key or another character can ask for it while it is open.
+        if (_inventory is not null)
+        {
+            _inventory.Activate();
+            return;
+        }
+
         var inventory = new InventoryWindow(viewModel.Packs, viewModel.Game, viewModel.Shop) { WindowStartupLocation = WindowStartupLocation.CenterOwner };
         if (Screens.ScreenFromWindow(this) is { } screen)
         {
@@ -173,6 +182,8 @@ public partial class MainWindow : Window
             inventory.Height = Math.Clamp((screen.WorkingArea.Height / screen.Scaling) - 60, inventory.MinHeight, inventory.Height);
         }
 
+        _inventory = inventory;
+        inventory.Closed += (_, _) => _inventory = null;
         _ = inventory.ShowDialog(this);
     }
 

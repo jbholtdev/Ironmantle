@@ -54,6 +54,7 @@ If you save your password, it's encrypted and stays on your computer.
 - **[Lich scripts](docs/scripts.md#lich-scripts)** run the way they always have. You can also edit and update them from the menu, and their windows become panels.
 - **[Wrayth and Wizard scripts](docs/scripts.md#built-in-scripts)** run without Lich.
 - **[C# scripts](csharp-scripts.md).** New: write your own, with word suggestions in the editor. Off until you turn them on.
+- **[Form builder](docs/scripts.md#forms-for-your-scripts).** New: draw a panel for your script with the mouse, for C# and Lich scripts.
 - **[For Lich script writers](lich-scripts.md).** Add your own panels, read the health and wounds of all your characters, and send messages between them.
 
 ![A panel made by a Lich script](docs/images/script-panel.png)
