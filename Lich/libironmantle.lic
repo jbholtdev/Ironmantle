@@ -4,7 +4,7 @@
             author: jbholtdev
               game: GemStone
               tags: ironmantle, library, group, healing
-           version: 0.5
+           version: 0.6
 
   Lets scripts read the state of every character playing in Ironmantle on this PC (wounds, scars,
   health, mana, conditions, roundtime and room), put their own panels in Ironmantle, and send
@@ -118,6 +118,7 @@
     v0.4 - Works in private places such as a major sanctuary, where the game's room number is below zero.
            One character there made it look as if nobody was in Ironmantle
     v0.5 - Forms: panels written down in the script itself, with groups and tabs
+    v0.6 - A form asks again when a busy computer is slow to answer
 =end
 
 require 'json'
@@ -576,10 +577,15 @@ module Ironmantle
       at = text.index(/^=begin[ \t]+form[ \t]+#{Regexp.escape(name.to_s)}[ \t]+"/i)
       raise ArgumentError, "there is no form called #{name} in this script" unless at
 
+      # A busy computer can take longer than one wait for its first answer.
       about = nil
-      with_window(character) do |socket|
-        socket.puts(JSON.generate(form: text[at..][/\A.*?^=end\b/m] || text[at..]))
-        about = JSON.parse(read_line(socket) || 'null')
+      5.times do |turn|
+        sleep 0.3 if turn.positive?
+        with_window(character) do |socket|
+          socket.puts(JSON.generate(form: text[at..][/\A.*?^=end\b/m] || text[at..]))
+          about = JSON.parse(read_line(socket) || 'null')
+        end
+        break if about
       end
       raise 'a form needs an Ironmantle, 1.2.11 or later' unless about&.key?('controls')
 
