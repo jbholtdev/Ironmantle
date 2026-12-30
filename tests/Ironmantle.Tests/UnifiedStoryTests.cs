@@ -170,10 +170,10 @@ public class UnifiedStoryTests
         vm.TakeBlock(Block("Ann", "", "A wolf howls."));
         vm.TakeBlock(Block("Cid", "", "You feel sick.", "  Really."));
         vm.TakeBlock(Block("Cid", "9", "A cat purrs."));
-        Assert.Equal(["[Ann, Cid] You feel sick.", "  Really.", "A wolf howls.", "[Cid] A cat purrs."], Enumerable.Range(0, 4).Select(Line));
+        Assert.Equal(["[Ann, Cid] You feel sick.", "  Really.", ">", "A wolf howls.", ">", "[Cid] A cat purrs.", ">"], Enumerable.Range(0, 7).Select(Line));
         vm.SetInUnified("Cid", false);
         vm.TakeBlock(Block("Cid", "", "You sneeze."));
-        Assert.Equal(4, vm.StreamLines(MainWindowViewModel.UnifiedPanel).Count);
+        Assert.Equal(7, vm.StreamLines(MainWindowViewModel.UnifiedPanel).Count);
     }
 
     [AvaloniaFact]
@@ -218,6 +218,64 @@ public class UnifiedStoryTests
         {
             vm.LogUnified = false;
         }
+    }
+
+    [AvaloniaFact]
+    public void Your_own_window_has_all_that_its_story_has()
+    {
+        using var vm = new MainWindowViewModel([]) { IsPanelOpen = id => id == MainWindowViewModel.UnifiedPanel };
+        vm.ActivateCharacter("Ann");
+        typeof(MainWindowViewModel).GetProperty(nameof(vm.CharacterName))!.SetValue(vm, "Ann");
+        vm.UnifiedMoved();
+        var lines = vm.StreamLines(MainWindowViewModel.UnifiedPanel);
+        lines.Clear();
+        List<string> Shown() => lines.Select(line => string.Concat(line.Segments.Select(segment => segment.Text)).TrimEnd()).ToList();
+        const string prompt = "<prompt time=\"1\">&gt;</prompt>\r\n";
+
+        vm.TakeBlock(Block("Bob", "7", "Zed just arrived."));
+        vm.ReceiveText("Zed just arrived.\r\n" + prompt);
+        Assert.Equal(["Zed just arrived.", ">"], Shown().Select(line => line.Replace("[Bob] ", "")));
+
+        // A room somebody has just walked into is not described again.
+        string[] room = ["[Town Square, East]", "A fountain splashes here.", "Obvious paths: north"];
+        vm.TakeBlock(Block("Bob", "7", room));
+        lines.Clear();
+        vm.ReceiveText(string.Join("\r\n", room) + "\r\n" + prompt);
+        Assert.DoesNotContain(Shown(), line => line.Contains("fountain"));
+
+        // A table, with its empty lines, right behind the command.
+        vm.FeedLines.Add(new FeedLineViewModel(string.Empty, "> exp", FeedColors.Text) { IsCommand = true });
+        vm.ReceiveText("<output class=\"mono\"/>\r\n  Level: 100\r\n \r\n  Deeds: 19\r\n<output class=\"\"/>\r\n" + prompt);
+        vm.ReceiveText("[go2]>north\r\n--- Lich: go2 active.\r\n" + prompt);
+        vm.FeedLines.Add(new FeedLineViewModel(string.Empty, "[IM] to Bob: join ann", FeedColors.Text));
+        var shown = Shown();
+        Assert.Equal(["> exp", "  Level: 100"], shown.SkipWhile(line => line != "> exp").Where(line => line.Length > 0).Take(2));
+        // Line for line what the Story has, but for the first prompts.
+        Assert.Equal(vm.FeedLines.Select(line => string.Concat(line.Segments.Select(segment => segment.Text)).TrimEnd()).SkipWhile(line => line != "> exp"), shown.SkipWhile(line => line != "> exp"));
+        Assert.Contains("  Deeds: 19", shown);
+        Assert.Contains("[go2]>north", shown);
+        Assert.Contains("--- Lich: go2 active.", shown);
+        Assert.Equal("[IM] to Bob: join ann", shown[^1]);
+        Assert.DoesNotContain(shown.Zip(shown.Skip(1)), pair => pair is (">", ">"));
+
+        // "You" without a name is this window's character.
+        vm.ReceiveText("You sneeze.\r\n" + prompt);
+        vm.TakeBlock(Block("Bob", "7", "You cough."));
+        Assert.Contains("You sneeze.", Shown());
+        Assert.Contains("[Bob] You cough.", Shown());
+
+        // The answer comes right under the command.
+        vm.FeedLines.Add(new FeedLineViewModel(string.Empty, "> attack", FeedColors.Text) { IsCommand = true });
+        vm.ReceiveText("You swing.\r\n" + prompt);
+        vm.FeedLines.Add(new FeedLineViewModel(string.Empty, "> cast", FeedColors.Text) { IsCommand = true });
+        vm.TakeBlock(Block("Bob", "7", "You cast."));
+        Assert.Equal(["> attack", "You swing.", ">", "> cast", ">", "[Bob] You cast.", ">"], Shown().TakeLast(7));
+
+        // What you ask for is shown even if another window has just told it.
+        vm.TakeBlock(Block("Bob", "8", room));
+        vm.FeedLines.Add(new FeedLineViewModel(string.Empty, "> look", FeedColors.Text) { IsCommand = true });
+        vm.ReceiveText(string.Join("\r\n", room) + "\r\n" + prompt);
+        Assert.Contains(Shown().SkipWhile(line => line != "> look"), line => line.Contains("fountain"));
     }
 
     [AvaloniaFact]

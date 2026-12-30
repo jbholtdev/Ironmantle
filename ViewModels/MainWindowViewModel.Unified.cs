@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Linq;
 using Avalonia.Media;
 using Avalonia.Threading;
@@ -11,7 +12,8 @@ namespace Ironmantle.ViewModels;
 
 /// <summary>
 /// The Unified Story panel: the stories of all your characters on this PC as one. Each window sends what the game tells it,
-/// and only while some window has the panel. Nothing here waits: people act on what they read.
+/// and only while some window has the panel. Nothing here waits: people act on what they read. This window's own
+/// character has everything in it that their Story has, so it can be played from.
 /// </summary>
 public sealed partial class MainWindowViewModel
 {
@@ -20,16 +22,34 @@ public sealed partial class MainWindowViewModel
     /// <summary>The game ends all it says with a prompt. Should one stay out, this is how long lines wait for it.</summary>
     private static readonly TimeSpan PromptWait = TimeSpan.FromMilliseconds(100);
 
+    /// <summary>The answer to a command comes within this time.</summary>
+    private static readonly TimeSpan AnswerTime = TimeSpan.FromSeconds(1.5);
+
     private readonly List<ToldLine> _told = [];
+    private readonly HashSet<string> _silentWindows = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<(MergedBlock Block, FeedLineViewModel Line)> _shownBlocks = [];
     private readonly StoryMerger _merger = new();
     private DispatcherTimer? _overdue;
     private bool _toldQueued;
     private bool _readsUnified;
+    private bool _fromGame;
+    private bool _afterPrompt = true;
+    private bool _afterLocal;
+    private DateTime _askedAt;
 
     private void InitializeUnified()
     {
         _merger.MoreTold += Retag;
+        FeedLines.CollectionChanged += (_, e) =>
+        {
+            if (e.Action == NotifyCollectionChangedAction.Add)
+            {
+                foreach (FeedLineViewModel line in e.NewItems!)
+                {
+                    OnOwnLine(line);
+                }
+            }
+        };
         _group.StoryReceived += story => Dispatcher.UIThread.Post(() => OnStory(story));
         _overdue = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
         _overdue.Tick += (_, _) =>
@@ -47,6 +67,22 @@ public sealed partial class MainWindowViewModel
         {
             _readsUnified = open;
             QueueGroupStatus();
+            NameSilentWindows();
+        }
+    }
+
+    /// <summary>Says once whose story is missing because their window is an older Ironmantle.</summary>
+    private void NameSilentWindows()
+    {
+        if (!_readsUnified)
+        {
+            return;
+        }
+
+        var silent = _members.Values.Where(member => member.Name.Length > 0 && !member.TellsStories && _silentWindows.Add(member.Name)).Select(member => member.Name).Order(StringComparer.OrdinalIgnoreCase).ToList();
+        if (silent.Count > 0)
+        {
+            AddUnified(new FeedLineViewModel(string.Empty, $"* No story comes from {string.Join(", ", silent)}: an older Ironmantle is open there. Close it and start this version.", WarningBrush));
         }
     }
 
@@ -73,10 +109,61 @@ public sealed partial class MainWindowViewModel
 
     private List<string> StoryReaders() => _members.Values.Where(member => member.ReadsStories).Select(member => member.Id).ToList();
 
-    /// <summary>A line of this window's own story.</summary>
-    private void TellUnified(FeedLineViewModel line)
+    /// <summary>
+    /// A line of this window's Story. What the game tells goes to everybody; the rest is only for the one who plays here:
+    /// commands, prompts, tables, and what scripts and Ironmantle say.
+    /// </summary>
+    private void OnOwnLine(FeedLineViewModel line)
     {
-        if ((!_readsUnified && !_members.Values.Any(member => member.ReadsStories)) || StoryFeed.Keep(line) is not { } told)
+        if (_fromGame && StoryFeed.Keep(line) is { } told)
+        {
+            TellUnified(told);
+            return;
+        }
+
+        if (!_readsUnified || !IsInUnified(CharacterName))
+        {
+            return;
+        }
+
+        // What came before it is shown before it.
+        SendTold();
+        if (line.IsCommand)
+        {
+            _askedAt = DateTime.UtcNow;
+        }
+
+        if (StoryFeed.IsPrompt(line))
+        {
+            AddUnifiedPrompt(line);
+        }
+        else if (_afterLocal || !line.Segments.All(segment => string.IsNullOrWhiteSpace(segment.Text)))
+        {
+            AddUnified(line);
+            _afterLocal = true;
+        }
+    }
+
+    private void AddUnified(FeedLineViewModel line)
+    {
+        AddLine(StreamLines(UnifiedPanel), line);
+        LogUnifiedLine(line);
+        _afterPrompt = _afterLocal = false;
+    }
+
+    /// <summary>One between any two things that happen, as in the Story.</summary>
+    private void AddUnifiedPrompt(FeedLineViewModel? line = null)
+    {
+        if (!_afterPrompt)
+        {
+            AddLine(StreamLines(UnifiedPanel), line ?? new FeedLineViewModel(string.Empty, ">", FeedColors.Dim));
+            (_afterPrompt, _afterLocal) = (true, false);
+        }
+    }
+
+    private void TellUnified(ToldLine told)
+    {
+        if (!_readsUnified && !_members.Values.Any(member => member.ReadsStories))
         {
             return;
         }
@@ -114,7 +201,10 @@ public sealed partial class MainWindowViewModel
 
         if (_readsUnified)
         {
+            _merger.Asked = DateTime.UtcNow - _askedAt < AnswerTime;
             TakeBlock(block);
+            _askedAt = _merger.Asked ? _askedAt : default;
+            _merger.Asked = false;
         }
     }
 
@@ -147,17 +237,24 @@ public sealed partial class MainWindowViewModel
 
     private void ShowBlock(MergedBlock block)
     {
+        // It never runs on from the last thing, unless that was your own command or table and this is the answer.
+        if (!_afterLocal || !IsMine(block))
+        {
+            AddUnifiedPrompt();
+        }
+
         var lines = StreamLines(UnifiedPanel);
         for (var i = 0; i < block.Lines.Count; i++)
         {
             var line = (FeedLineViewModel)block.Lines[i].Source!;
-            AddLine(lines, i == 0 ? Tagged(block) : line);
-            LogUnifiedLine(lines[^1]);
+            AddUnified(i == 0 ? Tagged(block) : line);
             if (i == 0)
             {
                 _shownBlocks.Add((block, lines[^1]));
             }
         }
+
+        AddUnifiedPrompt();
 
         // Only the newest can still get another name.
         if (_shownBlocks.Count > 60)
@@ -188,11 +285,11 @@ public sealed partial class MainWindowViewModel
         }
     }
 
-    /// <summary>"[Ann] You swing": who "you" is, and who sees it when that is not here.</summary>
+    /// <summary>"[Ann] You swing": who "you" is, and who sees it when that is not here. Without a name it is this window's own character.</summary>
     private FeedLineViewModel Tagged(MergedBlock block)
     {
         var line = (FeedLineViewModel)block.Lines[0].Source!;
-        if (!block.SaysYou && block.Room == Game.RoomId)
+        if (IsMine(block) || (!block.SaysYou && block.Room == Game.RoomId))
         {
             return line;
         }
@@ -211,6 +308,9 @@ public sealed partial class MainWindowViewModel
         tag.Add(new FeedTextSegmentViewModel("] ", DimTextBrush));
         return new FeedLineViewModel(line.Prefix, [.. tag, .. line.Segments], line.Foreground);
     }
+
+    /// <summary>Only this window was told. It goes by the window, never by the words.</summary>
+    private bool IsMine(MergedBlock block) => block.Who.Count == 1 && block.Who[0].Equals(CharacterName, StringComparison.OrdinalIgnoreCase);
 
     private static readonly string[] NameColors = ["#7FC8F8", "#F6C667", "#8FD694", "#F29E9E", "#C7A6F5", "#6FD6C9", "#F2A65A", "#E58FC1", "#B7C66B", "#A9B8D0"];
 

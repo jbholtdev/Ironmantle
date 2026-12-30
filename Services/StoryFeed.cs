@@ -19,6 +19,11 @@ public static partial class StoryFeed
         return line.Mono || line.IsCommand || string.IsNullOrWhiteSpace(text) || Noise().IsMatch(text) ? null : new ToldLine(text, line);
     }
 
+    public static bool IsPrompt(FeedLineViewModel line) => !line.IsCommand && Prompt().IsMatch(string.Concat(line.Segments.Select(segment => segment.Text)));
+
+    [GeneratedRegex(@"^\s*[A-Za-z!]{0,10}>\s*$")]
+    private static partial Regex Prompt();
+
     /// <summary>A connection ends at a longer line than 16 KB, and some leave less room.</summary>
     internal const int Longest = 12_000;
 

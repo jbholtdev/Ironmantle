@@ -79,6 +79,9 @@ public sealed record GroupMember
     /// <summary>The Unified Story panel is open there, so it wants to hear everybody's story.</summary>
     public bool ReadsStories { get; init; }
 
+    /// <summary>It can send its story. Windows before 1.2.13 cannot.</summary>
+    public bool TellsStories { get; init; }
+
     /// <summary>The window closed.</summary>
     public bool Gone { get; init; }
 }

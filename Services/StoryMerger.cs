@@ -87,6 +87,9 @@ public sealed partial class StoryMerger
     /// <summary>Leaves out what rooms look like.</summary>
     public bool HidesRooms { get; set; }
 
+    /// <summary>What comes next can be the answer to a command, so it is shown even if it was told before. Goes off once that was needed.</summary>
+    public bool Asked { get; set; }
+
     /// <summary>The characters whose stories come in.</summary>
     public HashSet<string> Names { get; } = new(StringComparer.OrdinalIgnoreCase);
 
@@ -96,6 +99,7 @@ public sealed partial class StoryMerger
         Names.Add(block.Who);
         _heard[block.Who] = now;
         _recent.RemoveAll(happening => happening.LeftTo is null && now - happening.Since >= Memory);
+        var asked = Asked;
         block = WithoutKnownRoom(block, now);
         if (block.Lines.Count == 0)
         {
@@ -136,6 +140,12 @@ public sealed partial class StoryMerger
             if (own && now - same.Since > Together)
             {
                 return new MergedBlock(block.Who, block.Room, block.Lines, true);
+            }
+
+            if (asked && about is null)
+            {
+                Asked = false;
+                return new MergedBlock(block.Who, block.Room, block.Lines, telling.SaysYou);
             }
 
             if (shown.SaysYou && telling.SaysYou && same.Tellings[0].Text == telling.Text)
@@ -231,6 +241,11 @@ public sealed partial class StoryMerger
         var walkedIn = last.Who != block.Who && now - last.At < RoomMemory;
         _rooms[name] = (walkedIn ? last.Who : block.Who, now);
         var known = walkedIn || HidesRooms;
+        if (known && Asked)
+        {
+            (known, Asked) = (false, false);
+        }
+
         foreach (var old in _rooms.Where(room => now - room.Value.At >= RoomMemory).Select(room => room.Key).ToList())
         {
             _rooms.Remove(old);

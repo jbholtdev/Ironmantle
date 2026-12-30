@@ -72,6 +72,7 @@ public sealed partial class MainWindowViewModel
         }
 
         GroupMembers = _members.Values.OrderBy(other => other.Name, StringComparer.OrdinalIgnoreCase).ToList();
+        NameSilentWindows();
         GroupChanged?.Invoke();
     }
 
@@ -162,7 +163,7 @@ public sealed partial class MainWindowViewModel
 
         if (_client?.IsConnected != true)
         {
-            _group.Publish(new GroupMember { ReadsStories = _readsUnified });
+            _group.Publish(new GroupMember { ReadsStories = _readsUnified, TellsStories = true });
             return;
         }
 
@@ -197,7 +198,8 @@ public sealed partial class MainWindowViewModel
             Help = _help,
             Disarms = _disarms.Missing,
             Bounty = OwnBounty(),
-            ReadsStories = _readsUnified
+            ReadsStories = _readsUnified,
+            TellsStories = true
         };
     }
 }

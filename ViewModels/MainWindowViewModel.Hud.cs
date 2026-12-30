@@ -317,8 +317,9 @@ public sealed partial class MainWindowViewModel
         line = _highlighter.Apply(WebLinks.Mark(line));
         if (stream.Length == 0)
         {
+            _fromGame = true;
             AddLine(FeedLines, line);
-            TellUnified(line);
+            _fromGame = false;
             return;
         }
 
