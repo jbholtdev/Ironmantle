@@ -26,7 +26,12 @@ public sealed class LichWindow
     private static readonly Dictionary<nint, nint> Hosts = [];
     private static nint _front;
 
-    private readonly PixelRect _before;
+    /// <summary>Let go, but Lich has not given it back its frame yet, which a busy one takes a while for.</summary>
+    private static readonly Dictionary<nint, LichWindow> Leaving = [];
+
+    private PixelRect _before;
+    private nint _style;
+    private nint _extra;
     private Task _styling = Task.CompletedTask;
     private Task _asking = Task.CompletedTask;
     private Task _cutting = Task.CompletedTask;
@@ -40,6 +45,7 @@ public sealed class LichWindow
         Id = id;
         Title = Win32.Title(handle);
         _before = Win32.Box(handle);
+        Size = Win32.InnerSize(handle);
     }
 
     public nint Handle { get; }
@@ -50,7 +56,7 @@ public sealed class LichWindow
     public string Title { get; internal set; }
 
     /// <summary>The size the script gave it, in pixels, without a frame.</summary>
-    public PixelSize Size { get; internal init; }
+    public PixelSize Size { get; private set; }
 
     /// <summary>It will not get smaller than this, whatever it is told.</summary>
     public PixelSize Least { get; private set; }
@@ -74,13 +80,37 @@ public sealed class LichWindow
     internal void Strip()
     {
         Hosts[Handle] = 0;
-        if (Win32.GetProp(Handle, OldStyle) == 0)
+        if (Leaving.Remove(Handle, out var last) && !last._styling.IsCompleted)
         {
-            Win32.SetProp(Handle, OldStyle, Win32.GetWindowLongPtr(Handle, Win32.Style));
-            Win32.SetProp(Handle, OldExtra, Win32.GetWindowLongPtr(Handle, Win32.ExtraStyle));
+            // It still looks the way it did in its panel, so what it was like before comes from there.
+            (_before, _style, _extra, Size) = (last._before, last._style, last._extra, last.Size);
+            _styling = TakeAgain(last._styling);
+            return;
+        }
+
+        _style = Win32.GetProp(Handle, OldStyle);
+        _extra = Win32.GetProp(Handle, OldExtra);
+        if (_style == 0)
+        {
+            _style = Win32.GetWindowLongPtr(Handle, Win32.Style);
+            _extra = Win32.GetWindowLongPtr(Handle, Win32.ExtraStyle);
+            Remember();
         }
 
         Restyle();
+    }
+
+    private void Remember()
+    {
+        Win32.SetProp(Handle, OldStyle, _style);
+        Win32.SetProp(Handle, OldExtra, _extra);
+    }
+
+    // Its frame is taken away again by the next Show, once this is done.
+    private async Task TakeAgain(Task leaving)
+    {
+        await leaving.ConfigureAwait(false);
+        Remember();
     }
 
     // Lich answers these itself, so a busy one would keep us waiting.
@@ -242,23 +272,29 @@ public sealed class LichWindow
             return;
         }
 
-        var (style, extra) = (Win32.GetProp(Handle, OldStyle), Win32.GetProp(Handle, OldExtra));
-        var after = _styling;
+        _cut = null;
+        Leaving[Handle] = this;
+        var before = Task.WhenAll(_styling, _cutting);
         _styling = Task.Run(async () =>
         {
-            await after;
+            await before;
             Win32.Cut(Handle, null);
-            if (style != 0)
-            {
-                Win32.SetWindowLongPtr(Handle, Win32.Style, style);
-                Win32.SetWindowLongPtr(Handle, Win32.ExtraStyle, extra);
-                Win32.RemoveProp(Handle, OldStyle);
-                Win32.RemoveProp(Handle, OldExtra);
-            }
-
-            Win32.SetWindowPos(Handle, (extra & Win32.Topmost) != 0 ? Win32.OnTop : 0, _before.X, _before.Y, _before.Width, _before.Height, Win32.FrameChanged | Win32.NoActivate | Win32.Async);
+            Win32.SetWindowLongPtr(Handle, Win32.Style, _style);
+            Win32.SetWindowLongPtr(Handle, Win32.ExtraStyle, _extra);
+            Win32.RemoveProp(Handle, OldStyle);
+            Win32.RemoveProp(Handle, OldExtra);
+            Win32.SetWindowPos(Handle, (_extra & Win32.Topmost) != 0 ? Win32.OnTop : 0, _before.X, _before.Y, _before.Width, _before.Height, Win32.FrameChanged | Win32.NoActivate | Win32.Async);
             Win32.JoinTaskbar(Handle);
         });
+    }
+
+    /// <summary>Those that have their frame back need no remembering.</summary>
+    internal static void ForgetLeft()
+    {
+        foreach (var done in Leaving.Where(pair => pair.Value._styling.IsCompleted).Select(pair => pair.Key).ToList())
+        {
+            Leaving.Remove(done);
+        }
     }
 
     internal Task Settled => _styling;
@@ -351,6 +387,7 @@ public sealed partial class LichWindows : IDisposable
 
         var open = Win32.TopWindows().Where(IsScriptWindow).ToHashSet();
         _loose.IntersectWith(open);
+        LichWindow.ForgetLeft();
         foreach (var gone in _here.Values.Where(window => !open.Contains(window.Handle)).ToList())
         {
             Drop(gone);
@@ -374,7 +411,7 @@ public sealed partial class LichWindows : IDisposable
                 continue;
             }
 
-            var window = new LichWindow(handle, id) { Size = Win32.InnerSize(handle) };
+            var window = new LichWindow(handle, id);
             _here[handle] = window;
             window.Strip();
             window.AskLeast();
