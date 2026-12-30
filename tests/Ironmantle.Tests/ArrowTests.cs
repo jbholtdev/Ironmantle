@@ -15,14 +15,14 @@ namespace Ironmantle.Tests;
 public class ArrowTests
 {
     [Fact]
-    public void Four_panels_have_the_arrow_until_you_say_otherwise()
+    public void Five_panels_have_the_arrow_until_you_say_otherwise()
     {
         var old = JsonSerializer.Deserialize<HudSettings>("{}")!.Repair();
-        Assert.Equal(["deaths", "speech", "story", "thoughts"], old.NewestArrows.Order());
+        Assert.Equal(["deaths", "speech", "story", "thoughts", "unified"], old.NewestArrows.Order());
         old.NewestArrows.Remove("story");
         old.NewestArrows.Add("loot");
         var kept = JsonSerializer.Deserialize<HudSettings>(JsonSerializer.Serialize(old))!.Repair();
-        Assert.Equal(["deaths", "loot", "speech", "thoughts"], kept.NewestArrows.Order());
+        Assert.Equal(["deaths", "loot", "speech", "thoughts", "unified"], kept.NewestArrows.Order());
     }
 
     [AvaloniaFact]

@@ -318,6 +318,7 @@ public sealed partial class MainWindowViewModel
         if (stream.Length == 0)
         {
             AddLine(FeedLines, line);
+            TellUnified(line);
             return;
         }
 
@@ -382,6 +383,7 @@ public sealed partial class MainWindowViewModel
 
     private void OnPrompt()
     {
+        SendTold();
         _typedScript?.OnPrompt();
         _promptForScripts = true;
         Battle.OnPrompt();

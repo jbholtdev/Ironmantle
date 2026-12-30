@@ -169,6 +169,13 @@ public sealed partial class HudView : Grid, ILinkClicks
         }
 
         AddText("story", "Story", "Streams", "Main game text", () => _story);
+        const string unified = MainWindowViewModel.UnifiedPanel;
+        _panels[unified] = new HudPanel(unified, "Unified Story", "Streams", "The stories of all your characters on this PC as one", PanelShape.Grow, () => Text(unified, _vm.StreamLines(unified), "What happens to your characters shows here."))
+        {
+            Menu = UnifiedOptions,
+            SmallOptions = () => ArrowOption(unified)
+        };
+        CountUnread(unified, _vm.StreamLines(unified));
         Stream("thoughts", "Thoughts", "Streams", "The thought net", "No thoughts yet.");
         Stream("speech", "Speech", "Streams", "Speech and whispers near you", "Nobody has spoken yet.");
         Stream("arrivals", "Arrivals", "Streams", "Players logging on and off", "No arrivals yet.");
@@ -230,7 +237,7 @@ public sealed partial class HudView : Grid, ILinkClicks
     private double TextSteps => _vm.Hud.StorySize - HudSettings.UsualTextSize;
 
     private StoryView Text(string id, ObservableCollection<FeedLineViewModel> lines, string? empty) =>
-        _texts[id] = new StoryView(lines, this, id == "story" ? GameFonts.Story : GameFonts.Tabs, TextSteps, empty) { HasArrow = _vm.Hud.NewestArrows.Contains(id) };
+        _texts[id] = new StoryView(lines, this, id is "story" or MainWindowViewModel.UnifiedPanel ? GameFonts.Story : GameFonts.Tabs, TextSteps, empty) { HasArrow = _vm.Hud.NewestArrows.Contains(id) };
 
     private Control BuildLoot()
     {
@@ -255,6 +262,17 @@ public sealed partial class HudView : Grid, ILinkClicks
         };
         DockPanel.SetDock(box, Avalonia.Controls.Dock.Top);
         return new DockPanel { Children = { box, text } };
+    }
+
+    private IEnumerable<Control> UnifiedOptions(Control from)
+    {
+        foreach (var name in _vm.GroupMembers.Select(member => member.Name).Append(_vm.CharacterName).Where(name => name.Length > 0).Order(StringComparer.OrdinalIgnoreCase))
+        {
+            yield return Tick(name, _vm.IsInUnified(name), on => _vm.SetInUnified(name, on));
+        }
+
+        yield return new Separator();
+        yield return Tick("Room descriptions", !_vm.Hud.UnifiedHidesRooms, _vm.SetUnifiedRooms, "Each room once, for whoever walks in first");
     }
 
     private IEnumerable<Control> ArrowOption(string id)
@@ -752,6 +770,7 @@ public sealed partial class HudView : Grid, ILinkClicks
 
         // The vitals row steps aside when the Vitals panel is showing the same bars.
         _vitals.IsVisible = !_dock.IsOpen("vitals");
+        _vm.UnifiedMoved();
         _vm.QueueHudSave();
     }
 

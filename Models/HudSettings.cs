@@ -298,6 +298,12 @@ public sealed class HudSettings
     /// <summary>Leaves the bounty circles out of the Group panel.</summary>
     public bool HideBounties { get; set; }
 
+    /// <summary>Characters whose story is left out of the Unified Story panel.</summary>
+    public HashSet<string> UnifiedWithout { get; set; } = [];
+
+    /// <summary>Leaves the descriptions of rooms out of the Unified Story panel.</summary>
+    public bool UnifiedHidesRooms { get; set; }
+
     /// <summary>Shuts the list of quests you could take, in the Quests panel.</summary>
     public bool HideOfferedQuests { get; set; }
 
@@ -319,7 +325,7 @@ public sealed class HudSettings
     /// <summary>Text panels that show an arrow back to the newest line while you are scrolled up.</summary>
     public HashSet<string> NewestArrows { get; set; } = UsualArrows();
 
-    private static HashSet<string> UsualArrows() => ["story", "deaths", "thoughts", "speech"];
+    private static HashSet<string> UsualArrows() => ["story", "unified", "deaths", "thoughts", "speech"];
 
     /// <summary>What clicking the left hand in the Hands panel sends while it holds something.</summary>
     public string LeftHandCommand { get; set; } = StowLeft;
@@ -441,6 +447,7 @@ public sealed class HudSettings
 
         HiddenHandRows ??= [];
         LooseWindows ??= [];
+        UnifiedWithout ??= [];
         NewestArrows ??= UsualArrows();
         KnownSpells ??= [];
         Figure ??= "male";

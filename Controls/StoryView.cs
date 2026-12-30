@@ -221,6 +221,10 @@ public sealed class StoryView : UserControl
 
                 break;
 
+            case NotifyCollectionChangedAction.Replace when e.NewItems!.Count == 1:
+                _page.Replace(e.NewStartingIndex, (FeedLineViewModel)e.NewItems[0]!);
+                break;
+
             default:
                 Rebuild();
                 break;
@@ -277,6 +281,14 @@ public sealed partial class StoryPage(ILinkClicks clicks, FontFamily family, dou
     public void Add(IEnumerable<FeedLineViewModel> lines)
     {
         _entries.AddRange(lines.Select(line => new Entry(line)));
+        InvalidateMeasure();
+        InvalidateVisual();
+    }
+
+    public void Replace(int index, FeedLineViewModel line)
+    {
+        _entries[index].Release();
+        _entries[index] = new Entry(line);
         InvalidateMeasure();
         InvalidateVisual();
     }

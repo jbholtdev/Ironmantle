@@ -35,6 +35,7 @@ public sealed partial class MainWindowViewModel
         InitializeBounty();
         _group.MemberChanged += member => Dispatcher.UIThread.Post(() => OnMember(member));
         _group.CommandReceived += command => Dispatcher.UIThread.Post(() => OnGroupCommand(command));
+        InitializeUnified();
         StartScriptDoor();
         _group.Start();
     }
@@ -45,6 +46,7 @@ public sealed partial class MainWindowViewModel
         {
             if (_members.Remove(member.Id, out var left))
             {
+                _merger.Forget(left.Name);
                 AppendLines(StatusLines, DimTextBrush, $"{left.Name}'s Ironmantle is no longer linked.");
             }
         }
@@ -160,7 +162,7 @@ public sealed partial class MainWindowViewModel
 
         if (_client?.IsConnected != true)
         {
-            _group.Publish(new GroupMember());
+            _group.Publish(new GroupMember { ReadsStories = _readsUnified });
             return;
         }
 
@@ -194,7 +196,8 @@ public sealed partial class MainWindowViewModel
             Assists = _assist.On && !_assist.Excludes(CharacterName),
             Help = _help,
             Disarms = _disarms.Missing,
-            Bounty = OwnBounty()
+            Bounty = OwnBounty(),
+            ReadsStories = _readsUnified
         };
     }
 }

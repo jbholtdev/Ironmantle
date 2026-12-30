@@ -43,6 +43,7 @@ Text panels have **Jump to Newest** there. When it's on, a round arrow appears w
 | Story | The main game text. This one is always open |
 | Thoughts | The thought net |
 | Speech | Speech and whispers near you |
+| Unified Story | The stories of all your characters on this PC as one. Everything shows once, and a name in front says who "you" is |
 | Arrivals | Who logs on and off |
 | Deaths | Death announcements |
 | Announcements | Gamewide announcements |

@@ -93,6 +93,9 @@ public sealed class LocalGroup : IAsyncDisposable
     /// <summary>Another window wants this one to run something. Raised off the UI thread.</summary>
     public event Action<GroupCommand>? CommandReceived;
 
+    /// <summary>What the game told another character. Raised off the UI thread.</summary>
+    public event Action<GroupStory>? StoryReceived;
+
     public bool IsHost { get; private set; }
 
     public void Start() => _running = Task.Run(RunAsync);
@@ -138,6 +141,32 @@ public sealed class LocalGroup : IAsyncDisposable
                 Broadcast(Line(message), except: null);
             }
         }
+    }
+
+    /// <summary>Tells other windows a piece of this one's story. One that cannot go out now is lost: old news helps nobody.</summary>
+    public void SendStory(GroupStory story)
+    {
+        if (IsHost)
+        {
+            Deliver(story);
+        }
+        else
+        {
+            Broadcast(Line(story), except: null);
+        }
+    }
+
+    /// <summary>Host only.</summary>
+    private void Deliver(GroupStory story)
+    {
+        var line = Line(story);
+        List<Peer> readers;
+        lock (_seats)
+        {
+            readers = _seats.Where(seat => story.To.Contains(seat.Id)).Select(seat => seat.Peer).ToList();
+        }
+
+        readers.ForEach(reader => reader.Send(line));
     }
 
     /// <summary>Host only: straight to the windows it is for, or kept for the ones still on their way back.</summary>
@@ -187,6 +216,10 @@ public sealed class LocalGroup : IAsyncDisposable
     }
 
     private static string Line(GroupCommand command) => JsonSerializer.Serialize(new GroupMessage(Command: command));
+
+    internal static string Line(GroupStory story) => JsonSerializer.Serialize(new GroupMessage(Story: story), Brief);
+
+    private static readonly JsonSerializerOptions Brief = new() { DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault };
 
     private static string Line(GroupMember status) => JsonSerializer.Serialize(new GroupMessage(status));
 
@@ -543,6 +576,12 @@ public sealed class LocalGroup : IAsyncDisposable
                     continue;
                 }
 
+                if (message.Story is { } story)
+                {
+                    Deliver(story);
+                    continue;
+                }
+
                 Broadcast(line, except: peer);
                 if (message.Status is { } status)
                 {
@@ -794,6 +833,16 @@ public sealed class LocalGroup : IAsyncDisposable
             if (command.To.Contains(_id))
             {
                 CommandReceived?.Invoke(command);
+            }
+
+            return message;
+        }
+
+        if (message?.Story is { Who: not null, Room: not null, To: not null, Lines: not null } story)
+        {
+            if (story.To.Contains(_id))
+            {
+                StoryReceived?.Invoke(story);
             }
 
             return message;
