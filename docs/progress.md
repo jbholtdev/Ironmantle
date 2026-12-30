@@ -8,7 +8,7 @@ The **Quests** panel keeps your bounty, society task and quests in one place, wi
 
 If you're in the Order of Voln, the panel also shows how much favor your next step still takes, and about how many undead that is, solo or in a group. After you've hunted a while, it uses your own pace.
 
-The game moves its meter 10% at a time and can run behind. Pray in a Voln monastery and the panel follows the vision you see.
+The game only tells how far along you are when you log in, in steps of 10%. In between, Ironmantle moves the bar itself with every undead you release. In a group that is an estimate, and it gets better as it learns your usual part. Your next login corrects it, and so does praying in a Voln monastery.
 
 ## Experience
 

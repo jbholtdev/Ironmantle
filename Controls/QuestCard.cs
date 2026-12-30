@@ -172,8 +172,8 @@ public sealed class QuestCard : UserControl
 
         foreach (var told in item.Tasks)
         {
-            // A vision can be ahead of the meter the game sent.
-            var task = told is { Percent: true, Max: 100 } && item.IsSociety && Voln.RankIn(item.Name) == _vm.Hud.Voln.Rank ? told with { Count = _vm.Hud.Voln.Percent } : told;
+            // The game only sends its meter when you log in. Ours goes on from there.
+            var task = told is { Percent: true, Max: 100 } && item.IsSociety && Voln.RankIn(item.Name) == _vm.Hud.Voln.Rank ? told with { Count = (int)_vm.Hud.Voln.Now(_level) } : told;
             if (task.Max > 0)
             {
                 if (task.Text.Length > 0)
@@ -184,7 +184,7 @@ public sealed class QuestCard : UserControl
                 body.Children.Add(new CountMeter(task) { Margin = new Thickness(0, 1, 0, 2) });
                 if (task.Percent && task.Count < task.Max && item.IsSociety && Voln.RankIn(item.Name) is { } rank && _level is { } level)
                 {
-                    AddVoln(body, rank, level, task.Count);
+                    AddVoln(body, rank, level);
                 }
             }
             else if (task.Text.Length > 0)
@@ -249,25 +249,25 @@ public sealed class QuestCard : UserControl
     }
 
     /// <summary>How much favor the step still takes, and about how many undead that is.</summary>
-    private void AddVoln(StackPanel body, int rank, int level, int percent)
+    private void AddVoln(StackPanel body, int rank, int level)
     {
         var pace = _vm.Hud.Voln;
         var cost = Voln.StepCost(rank, level);
-        var left = Voln.Left(cost, percent);
+        var left = Voln.Left(cost, pace.Now(level));
         var undead = pace.Undead ?? level;
         var alone = Voln.Kills(left, Voln.Alone(level, undead));
         var watching = Voln.Kills(left, Voln.Watching(level, undead));
-        Line("Favor left, up to", $"{left:N0} of {cost:N0}", "The game moves the meter 10% at a time, so it can be up to a tenth of the step less.\nThe cost goes up when you gain a level. Using symbols does not take any of this away.");
+        Line("Favor left, about", $"{left:N0} of {cost:N0}", "Counted from the undead you release. The cost goes up when you gain a level. Using symbols does not take any of this away.");
         Line($"Solo kills, level {undead}", $"{alone:N0}", $"A level {undead} undead you release by yourself gives {Voln.Alone(level, undead):N0} favor.");
         Line("Group kills", $"{alone:N0} to {watching:N0}", $"Depends on how much of the damage you do.\nOnly watching gives about a fifth: {Voln.Watching(level, undead):N0} favor.");
-        if (pace.Since > 0)
+        if (pace.ToGo(left) is { } more)
         {
-            Line("Released since", $"{pace.Since:N0}", "Undead released since the meter last moved. The numbers above do not count them yet.\nThe game's meter can be behind. Pray in a Voln monastery and the meter here follows your vision.");
+            Line("At your pace", $"{more:N0} more", "If the releases to come are worth as much as those counted so far.");
         }
 
-        if (pace.ToGo() is { } more)
+        if (pace.Since > 0)
         {
-            Line("At your pace", $"{more:N0} more", $"You released or saw released {(double)pace.Releases / pace.Tenths:N0} for each 10% so far.");
+            Line("Counted since", pace.Exact ? $"step start, {pace.Since:N0} released" : $"{pace.Percent}%, {pace.Since:N0} released", "The game only tells how far you are when you log in, in steps of 10%. Since then each release moves the bar here.\nThe next login puts it right, or pray in a Voln monastery and it follows your vision.");
         }
 
         void Line(string label, string value, string tip)
