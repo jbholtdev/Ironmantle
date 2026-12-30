@@ -7,7 +7,7 @@ New here? Download Ironmantle-1.2.11.msi and run it. That's the only file you ne
   - Double-click a button to go to the code it runs.
   - The form is kept inside the script's own file, and opens as a panel you can dock, tab or float.
   - Lich scripts need the new `libironmantle.lic` from this release. The guides show how it works [in C#](https://github.com/jbholtdev/Ironmantle/blob/main/csharp-scripts.md#forms) and [in Lich scripts](https://github.com/jbholtdev/Ironmantle/blob/main/lich-scripts.md#draw-a-form).
-- **An inventory window.** Menu > Inventory lists everything in the containers you carry.
+- **An inventory window.** Menu > Inventory lists everything in the containers you carry. Typing `!im inv` opens it too, and you can put that on a key or an action button.
   - Search by name, or pick a category or a container. Alike items share a row, and you choose how many of them you want.
   - Tick what you want, then drop it, sell it, move it to another container, throw it in the bin, or give it to someone. When you give several things, the next is offered once the last is accepted.
   - A warning lists the items before anything is dropped, sold or thrown away. Items you marked as unsellable are kept.

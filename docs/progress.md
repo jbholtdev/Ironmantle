@@ -23,7 +23,7 @@ You can also set your skill goals from here. It opens the game's page in your br
 
 ## Your inventory
 
-*From version 1.2.10.* **Menu > Inventory** opens a window with everything in the containers you carry.
+*From version 1.2.11.* **Menu > Inventory** opens a window with everything in the containers you carry. So does typing `!im inventory`, or `!im inv`, which you can put on a [key](customize.md#key-bindings) or an [action button](hunting.md#action-buttons).
 
 ![The Inventory window](images/inventory.png)
 

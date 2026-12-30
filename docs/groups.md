@@ -76,6 +76,7 @@ Type these in any window:
 | `!im others stand` | Everyone but this character |
 | `!im current hide` | Those in your in-game group now |
 | `!im currentall hide` | The same, and this character too |
+| `!im inventory` | Opens this character's [Inventory window](progress.md#your-inventory). `!im inv` for short |
 | `!im injured` | Who is hurt, and where |
 | `!im help` | The whole list |
 

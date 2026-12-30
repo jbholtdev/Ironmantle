@@ -23,6 +23,6 @@ New here? Start with [Getting started](getting-started.md). It takes you from th
 | [Lich scripts and Ironmantle](../lich-scripts.md) | Your own panels, other characters' health, messages between scripts |
 | [C# scripts](../csharp-scripts.md) | Scripts that run inside Ironmantle, with word suggestions in the editor |
 
-From version 1.2.10, you can read and search all of these inside Ironmantle too: **Menu > Help**.
+From version 1.2.11, you can read and search all of these inside Ironmantle too: **Menu > Help**.
 
 ![The Help window](images/help.png)
