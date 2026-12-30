@@ -30,7 +30,8 @@ public sealed class MergedBlock(string who, string room, IReadOnlyList<ToldLine>
 
 /// <summary>
 /// Makes one story out of the stories of several characters. The game tells each of them the same thing in other words:
-/// "You swing" to one, "Ann swings" to the rest. Only the telling of the one it is about is kept.
+/// "You swing" to one, "Ann swings" to the rest. Only the telling of the one it is about is kept, and what the others
+/// are told of themselves in it.
 /// People act on what they read here, so nothing ever waits for another window: a line is shown or left out the moment it
 /// comes. When in doubt it is shown, and now and then something is told twice.
 /// It goes by the text. The game's clock counts whole seconds, and windows run behind each other.
@@ -127,10 +128,10 @@ public sealed partial class StoryMerger
             if (about is not null)
             {
                 LeftOut?.Invoke(block.Who, block.Lines);
-                return null;
+                return OnlyForYou(block, now);
             }
 
-            return same.Shown = new MergedBlock(block.Who, block.Room, block.Lines, telling.SaysYou);
+            return same.Shown = Show(telling, now);
         }
 
         same.Tellings.Add(telling);
@@ -139,13 +140,13 @@ public sealed partial class StoryMerger
             // "You feel sick" to each of them: say to whom, instead of telling it again.
             if (own && now - same.Since > Together)
             {
-                return new MergedBlock(block.Who, block.Room, block.Lines, true);
+                return Show(telling, now);
             }
 
             if (asked && about is null)
             {
                 Asked = false;
-                return new MergedBlock(block.Who, block.Room, block.Lines, telling.SaysYou);
+                return Show(telling, now);
             }
 
             if (shown.SaysYou && telling.SaysYou && same.Tellings[0].Text == telling.Text)
@@ -158,17 +159,69 @@ public sealed partial class StoryMerger
                 Swallowed?.Invoke(block.Who, block.Lines, shown);
             }
 
-            return null;
+            return about is null ? null : OnlyForYou(block, now);
         }
 
         // So far only others told it.
         if (about is not null)
         {
-            return null;
+            return OnlyForYou(block, now);
         }
 
         same.LeftTo = null;
-        return same.Shown = new MergedBlock(block.Who, block.Room, block.Lines, telling.SaysYou);
+        return same.Shown = Show(telling, now);
+    }
+
+    private MergedBlock Show(Telling telling, DateTime now)
+    {
+        // Only a room that was shown is known. The first to tell of it can be a bystander, who is left out.
+        if (telling.Block.Lines.FirstOrDefault(line => RoomName().IsMatch(line.Text)) is { } room)
+        {
+            _rooms[room.Text.Trim()] = (telling.Block.Who, now);
+        }
+
+        return new MergedBlock(telling.Block.Who, telling.Block.Room, telling.Block.Lines, telling.SaysYou);
+    }
+
+    /// <summary>
+    /// What nobody else is told, out of a telling that is left to another window: "Ann swings", and in the same breath
+    /// "You are no longer stunned". With each comes what is set in below it, such as the damage.
+    /// </summary>
+    private MergedBlock? OnlyForYou(StoryBlock block, DateTime now)
+    {
+        var yours = new List<ToldLine>();
+        var (inRoom, below) = (false, false);
+        var roomEnds = block.Lines.ToList().FindLastIndex(line => line.Text.StartsWith("Obvious ", StringComparison.Ordinal));
+        for (var i = 0; i < block.Lines.Count; i++)
+        {
+            var line = block.Lines[i];
+            // In the dark a room has no exits, so nothing says where its description ends.
+            inRoom = i <= roomEnds && (inRoom || RoomName().IsMatch(line.Text));
+            if (inRoom)
+            {
+                inRoom = !line.Text.StartsWith("Obvious ", StringComparison.Ordinal);
+                below = false;
+                continue;
+            }
+
+            if (You().Match(line.Text) is { Success: true } you)
+            {
+                // "Ann pulls you to your feet": hers says so too.
+                below = !line.Text.EndsWith(" followed.", StringComparison.Ordinal) &&
+                    !Names.Any(name => !name.Equals(block.Who, StringComparison.OrdinalIgnoreCase) && FirstNamed(line.Text, name) < you.Index);
+            }
+            else
+            {
+                below &= line.Text.StartsWith("  ", StringComparison.Ordinal);
+            }
+
+            if (below)
+            {
+                yours.Add(line);
+            }
+        }
+
+        return yours.Count == 0 ? null : Add(block with { Lines = yours }, now);
     }
 
     /// <summary>What was left to a window that has gone silent, told by somebody else after all.</summary>
@@ -239,7 +292,11 @@ public sealed partial class StoryMerger
         var name = block.Lines[from].Text.Trim();
         var last = _rooms.GetValueOrDefault(name, (Who: block.Who, At: DateTime.MinValue));
         var walkedIn = last.Who != block.Who && now - last.At < RoomMemory;
-        _rooms[name] = (walkedIn ? last.Who : block.Who, now);
+        if (walkedIn)
+        {
+            _rooms[name] = (last.Who, now);
+        }
+
         var known = walkedIn || HidesRooms;
         if (known && Asked)
         {
@@ -328,7 +385,8 @@ public sealed partial class StoryMerger
     private static partial Regex You();
 
     // "[Icemule Trace, East Road - 2426] (u4042301)", the numbers being an option in the game.
-    [GeneratedRegex(@"^\[[^\]:]{3,}\](?: \(\w+\))?$")]
+    // Not "[You have 13 kills remaining.]", which is a sentence.
+    [GeneratedRegex(@"^\[[^\]:]{2,}[^\]:.!?]\](?: \(\w+\))?$")]
     private static partial Regex RoomName();
 
     private sealed class Telling(StoryBlock block, Dictionary<string, int> words)

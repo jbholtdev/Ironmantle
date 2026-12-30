@@ -80,6 +80,39 @@ public class UnifiedStoryTests
         Assert.Equal(1, told);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void What_only_you_are_told_is_never_lost_in_somebody_elses_story(bool first)
+    {
+        string[] own = ["You raise your hands.", "A storm rips through the room!", "  A kobold takes 20 damage!"];
+        if (first)
+        {
+            Tell("Ann", own);
+        }
+
+        var yours = Tell("Bob", "Ann raises her hands.", "A storm rips through the room!", "  A kobold takes 20 damage!", "A bolt hits you!", "   ... 40 points of damage!", "   Your arm is broken!", "A kobold falls over.", "[You have 13 kills remaining.]", "You are stunned!", "Your wolf followed.");
+        Assert.Equal(["Bob"], yours!.Who);
+        Assert.True(yours.SaysYou);
+        Assert.Equal(["A bolt hits you!", "   ... 40 points of damage!", "   Your arm is broken!", "[You have 13 kills remaining.]", "You are stunned!"], yours.Lines.Select(line => line.Text));
+        if (!first)
+        {
+            Assert.Equal(3, Tell("Ann", own)!.Lines.Count);
+        }
+
+        // Hers has it from her side.
+        Assert.Null(Tell("Cid", "Ann pulls you to your feet."));
+    }
+
+    [Fact]
+    public void A_room_is_described_even_if_a_follower_was_told_of_it_first()
+    {
+        string[] room = ["[Old Road, Bend]", "A mule greets you here.", "Obvious paths: north"];
+        Assert.Null(Tell("Bob", ["Ann's group just went north.", .. room, "Your wolf followed."]));
+        Assert.Equal(5, Tell("Ann", ["You walk north.", .. room, "Bob followed."])!.Lines.Count);
+        Assert.Null(Tell("Cid", ["Ann's group just went north.", .. room]));
+    }
+
     [Fact]
     public void A_silent_window_is_told_for()
     {
