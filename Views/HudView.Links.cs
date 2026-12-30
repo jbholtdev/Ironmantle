@@ -8,6 +8,7 @@ using Avalonia.Controls.Primitives.PopupPositioning;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Ironmantle.Controls;
+using Ironmantle.Scripting;
 using Ironmantle.Services;
 using Ironmantle.ViewModels;
 
@@ -67,7 +68,31 @@ public sealed partial class HudView
     private void ShowMenu(string objectId, string noun, string name, PointerEventArgs click)
     {
         var at = click.GetPosition(this);
-        _vm.AskForMenu(objectId, noun, items => OpenMenu(at, [Note(name), new Separator(), .. items.Count > 0 ? Arrange(items) : [Note("The game offers nothing for this.")]]));
+        var clicked = _vm.WhatIs(objectId, noun, name);
+        _vm.AskForMenu(objectId, noun, items =>
+        {
+            var own = ScriptItems(clicked);
+            OpenMenu(at, [Note(name), .. own, new Separator(), .. items.Count > 0 ? Arrange(items) : [Note("The game offers nothing for this.")]]);
+        });
+    }
+
+    /// <summary>What you added for this kind of thing, with a line above it.</summary>
+    private List<Control> ScriptItems(WireClicked clicked)
+    {
+        var own = new List<Control>();
+        foreach (var added in _vm.MenuItemsFor(clicked))
+        {
+            var item = Item(added.Text, () => _vm.RunMenuItem(added, clicked));
+            ToolTip.SetTip(item, $"Starts #{added.Script}");
+            own.Add(item);
+        }
+
+        if (own.Count > 0)
+        {
+            own.Insert(0, new Separator());
+        }
+
+        return own;
     }
 
     private void OpenMenu(Point at, IEnumerable<Control> items)

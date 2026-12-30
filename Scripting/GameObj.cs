@@ -28,8 +28,8 @@ public class GameObj : IEquatable<GameObj>
     /// <summary>What the game says about it, such as "dead" or "stunned". Often empty.</summary>
     public string Status { get; }
 
-    /// <summary>How a command points at exactly this one: "#" and its number.</summary>
-    public string Ref => "#" + Id;
+    /// <summary>How a command points at exactly this one: "#" and its number. For somebody in another room it is their name.</summary>
+    public string Ref => Id.Length > 0 ? "#" + Id : Name;
 
     /// <summary>What kind of thing it is, such as "gem", "skin" or "box". From Lich's data, so empty without Lich on this PC.</summary>
     public IReadOnlyList<string> Types => ItemTypes.Of(Name, Noun);
@@ -90,6 +90,22 @@ public class GameObj : IEquatable<GameObj>
 
     /// <summary>Its name. For a command use Ref.</summary>
     public override string ToString() => Name;
+
+    /// <summary>As it is now, or as much as is known of it when it is not here.</summary>
+    internal static GameObj Of(WireClicked clicked)
+    {
+        switch (clicked.Menu)
+        {
+            case Menu.OfPlayers:
+                var person = Now.People.Find(person => person.Id == clicked.Id || person.Name.Equals(clicked.Name, StringComparison.OrdinalIgnoreCase));
+                var mate = Now.Group.Find(member => member.Name.Equals(clicked.Name, StringComparison.OrdinalIgnoreCase));
+                return new Person(person ?? new WirePerson(clicked.Id, clicked.Name, mate?.Conditions ?? []));
+            case Menu.OfCreatures:
+                return new Creature(Now.Creatures.Find(creature => creature.Id == clicked.Id) ?? new WireCreature(clicked.Id, clicked.Name, string.Empty, 0, 0, [], false, false));
+            default:
+                return All.FirstOrDefault(thing => thing.Id == clicked.Id) ?? new GameObj(clicked.Id, clicked.Noun, clicked.Name, string.Empty);
+        }
+    }
 
     private static GameObj Make(WireThing thing) => new(thing.Id, thing.Noun, thing.Name, thing.Status);
 }

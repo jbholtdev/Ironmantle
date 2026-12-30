@@ -435,6 +435,89 @@ public class ScriptTests
         Assert.Empty(vm.ScriptPanels);
     }
 
+    [Theory]
+    [InlineData("players", "-7", "Bob", "Bob", "Person Bob #-7 True True")]
+    [InlineData("players", "", "Bob", "Bob", "Person Bob #-7 True True")]
+    [InlineData("players", "", "Cid", "Cid", "Person Cid Cid True False")]
+    [InlineData("players", "-9", "Dee", "Dee", "Person Dee #-9 False False")]
+    [InlineData("creatures", "5", "kobold", "big ugly kobold", "Creature big ugly kobold #5 10 True")]
+    [InlineData("creatures", "77", "troll", "troll", "Creature troll #77 0 False")]
+    [InlineData("items", "8", "ruby", "uncut ruby", "GameObj uncut ruby #8 ruby True")]
+    [InlineData("items", "88", "box", "iron box", "GameObj iron box #88 box False")]
+    public async Task A_script_knows_what_was_right_clicked(string menu, string id, string noun, string name, string expected)
+    {
+        using var host = new Host();
+        host.Feed(Here with { Group = [new("Cid", 50, 100, "9", ["STUNNED"])] });
+        host.Tell(new ToHost { Do = "start", Id = 1, Name = "test", Clicked = new WireClicked(menu, id, noun, name), Args = name.Split(' '), Code = """
+            var more = Clicked switch { Person who => $"{who.IsStunned}", Creature foe => $"{foe.Health}", _ => Clicked.Noun };
+            Echo($"{Clicked.GetType().Name} {string.Join(" ", args)} {Clicked.Ref} {more} {Clicked.IsHere}");
+            """ });
+        Assert.False((await host.EndAsync(1)).Failed);
+        Assert.Equal(expected, Assert.Single(host.Echoes));
+    }
+
+    [Theory]
+    [InlineData("Menus.Players.Add(\"\", \"heal\");", "characters long")]
+    [InlineData("Menus.All.Add(new string('x', 41), \"heal\");", "characters long")]
+    [InlineData("Menus.Items.Add(\"Heal\", \"heal now\");", "not the name of a script")]
+    [InlineData("Menus.Creatures.Remove(null);", "characters long")]
+    public async Task A_menu_item_needs_a_text_and_a_script(string code, string why)
+    {
+        using var host = new Host();
+        var end = await host.EndAsync(host.Start(code));
+        Assert.True(end.Failed);
+        Assert.Contains(why, end.Text);
+    }
+
+    [AvaloniaFact]
+    public void Characters_creatures_and_scenery_are_told_apart()
+    {
+        using var vm = new MainWindowViewModel([]);
+        vm.ReceiveText("<nav rm='7120'/>\n<component id='room objs'>You also see <pushBold/>a <a exist=\"31\" noun=\"troll\">forest troll</a><popBold/> and a <a exist=\"-48\" noun=\"wastebin\">bark wastebin</a>.</component>\n<component id='room players'>Also here: <a exist=\"-7\" noun=\"Bob\">Bob</a></component>\n<prompt time=\"1\">&gt;</prompt>\n");
+        Assert.Equal(new WireClicked("players", "-7", "Bob", "Bob"), vm.WhatIs("-7", "Bob", "his"));
+        Assert.Equal(new WireClicked("creatures", "31", "troll", "forest troll"), vm.WhatIs("31", "troll", "it"));
+        Assert.Equal(new WireClicked("items", "-48", "wastebin", "bark wastebin"), vm.WhatIs("-48", "wastebin", "bark wastebin"));
+        Assert.Equal(new WireClicked("players", "-7", "bob", "bob"), vm.WhoIs("bob"));
+        Assert.Equal(new WireClicked("players", "", "Eve", "Eve"), vm.WhoIs("Eve"));
+    }
+
+    [AvaloniaFact]
+    public async Task Scripts_add_to_the_right_click_menus()
+    {
+        using var vm = new MainWindowViewModel([]);
+        var bob = vm.WhoIs("Bob");
+        var folder = Setup.Folder("scripts");
+        var path = Path.Combine(folder, "adds.cs");
+        File.WriteAllText(path, "Menus.Players.Add(\"Heal\", \"wrong\");\nMenus.Players.Add(\"heal\", \"#heal\");\nMenus.All.Add(\"Look\", \"look2\");\nMenus.Items.Add(\"Sell\", \"sell\");\nMenus.Creatures.Add(\"Old\", \"old\");\nMenus.Creatures.Remove(\"OLD\");\nfor (var i = 0; i < 30; i++) Menus.Creatures.Add($\"Item {i}\", \"many\");");
+        vm.CSharpScriptsOn = true;
+        try
+        {
+            vm.LaunchCSharp("adds", string.Empty, path);
+            await UntilAsync(() => Log(vm).Contains("[#adds ended.]"), Story(vm));
+            Assert.Equal([new("players", "heal", "heal"), new("all", "Look", "look2")], vm.MenuItemsFor(bob));
+            Assert.Equal(["Look", "Sell"], vm.MenuItemsFor(vm.WhatIs("8", "ruby", "ruby")).Select(item => item.Text));
+            Assert.Equal(MainWindowViewModel.MostMenuItems, vm.Hud.MenuItems.Count(item => item.Menu == "creatures"));
+            Assert.Contains("already 20 items", Story(vm));
+
+            // What it starts knows who it was for.
+            path = Path.Combine(folder, "who.cs");
+            File.WriteAllText(path, "Echo($\"{args[0]} is {Clicked?.Name}\");");
+            vm.LaunchCSharp("who", bob.Name, path, bob);
+            await UntilAsync(() => Story(vm).Contains("Bob is Bob"), Story(vm));
+
+            // Kept with the character's settings, without what is broken.
+            var kept = System.Text.Json.JsonSerializer.Deserialize<Ironmantle.Models.HudSettings>(System.Text.Json.JsonSerializer.Serialize(vm.Hud).Replace("\"look2\"", "null"))!.Repair();
+            Assert.Equal(vm.Hud.MenuItems.Where(item => item.Text != "Look"), kept.MenuItems);
+        }
+        finally
+        {
+            vm.CSharpScriptsOn = false;
+        }
+
+        // Turned off, they are not shown.
+        Assert.Empty(vm.MenuItemsFor(bob));
+    }
+
     [Fact]
     public async Task A_compiled_script_is_kept_until_its_source_changes()
     {

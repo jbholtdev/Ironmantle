@@ -17,6 +17,12 @@ public static class Toolkit
     /// </summary>
     public static Task Start(Func<Task> job) => ScriptRun.Here.StartJob(job);
 
+    /// <summary>
+    /// What was right-clicked, when the script was started from a menu: a Person, a Creature or an item. Null when it was
+    /// started any other way. For what a script can add to the menus, see Menus.
+    /// </summary>
+    public static GameObj? Clicked => ScriptRun.Here.Clicked is { } clicked ? GameObj.Of(clicked) : null;
+
     /// <summary>Ends the script.</summary>
     public static void Exit() => ScriptRun.Here.Exit();
 }

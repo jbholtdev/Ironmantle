@@ -91,6 +91,47 @@ foreach (var gem in GameObj.Loot.Where(item => item.IsType("gem")))
 
 `IsType` uses Lich's own item lists, so it needs a character signed in through Lich.
 
+## Right-click menus
+
+Add an item to the right-click menu of players, and it starts a script on whoever you clicked:
+
+```csharp
+Menus.Players.Add("Raise", "raise");
+```
+
+You only need to run that once. The item stays for this character until you remove it. You can also add and remove items by hand: press **Right-click menus...** on the **Built-in scripts** tab.
+
+The script it starts, here `raise.cs`, finds who was clicked in `Clicked`:
+
+```csharp
+if (Clicked is not Person who)
+{
+    Echo("Right-click somebody and pick Raise.");
+    return;
+}
+
+if (!who.IsDead)
+{
+    Echo($"{who.Name} is not dead.");
+    return;
+}
+
+await Game.Send("prepare 318");
+await Game.Send($"cast {who.Ref}");
+```
+
+| Name | What it does |
+| --- | --- |
+| `Menus.Players`, `.Creatures`, `.Items`, `.All` | The menus. `Items` is for everything that isn't a player or a creature |
+| `.Add("Heal", "heal")` | Adds an item that starts `#heal`. Adding the same text again changes its script |
+| `.Remove("Heal")` | Takes it out |
+| `Clicked` | A `Person`, a `Creature` or an item. It's null when the script wasn't started from a menu |
+
+- The name is in `args` too, so a script made for `#heal Alaric` works from the menu as it is.
+- Your items are in the menus of names and things in the story and other text panels, and in the Room, Battlefield and Group panels.
+- Somebody in the Group panel can be in another room. Then `who.IsHere` is false.
+- Picking an item while its script is still running starts the script over.
+
 ## Forms
 
 A form is a panel of your own, with buttons, fields, lists and anything else you need. You draw it, and it's kept inside the script's own file.

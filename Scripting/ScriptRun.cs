@@ -45,13 +45,14 @@ internal sealed class ScriptRun
     private long _echoFreeAt;
     private long _sentAt = -1;
 
-    public ScriptRun(int id, string name, string source, Func<Snapshot> state, Action<FromHost> tell)
+    public ScriptRun(int id, string name, string source, Func<Snapshot> state, Action<FromHost> tell, WireClicked? clicked = null)
     {
         Id = id;
         Name = name;
         _source = source;
         _state = state;
         _tell = tell;
+        Clicked = clicked;
     }
 
     /// <summary>The script that is asking.</summary>
@@ -62,6 +63,9 @@ internal sealed class ScriptRun
     public int Id { get; }
 
     public string Name { get; }
+
+    /// <summary>What was right-clicked to start it.</summary>
+    public WireClicked? Clicked { get; }
 
     /// <summary>One for each run: it remembers the script's own types, and they must be able to go.</summary>
     public JsonSerializerOptions Json { get; } = new()
@@ -255,6 +259,12 @@ internal sealed class ScriptRun
         _forms.Add(made);
         made.Show(popup ?? design.PopUp, design.Width);
         return made;
+    }
+
+    public void TellMenu(FromHost message)
+    {
+        _stop.Token.ThrowIfCancellationRequested();
+        _tell(message with { Say = "menu", Id = Id });
     }
 
     public void TellForm(FromHost message) => _tell(message with { Say = "form", Id = Id });
