@@ -173,6 +173,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         _panels[unified] = new HudPanel(unified, "Unified Story", "Streams", "The stories of all your characters on this PC as one", PanelShape.Grow, () => Text(unified, _vm.StreamLines(unified), "What happens to your characters shows here."))
         {
             Menu = UnifiedOptions,
+            BesideStory = true,
             SmallOptions = () => ArrowOption(unified)
         };
         CountUnread(unified, _vm.StreamLines(unified));

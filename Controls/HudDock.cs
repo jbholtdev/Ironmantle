@@ -67,6 +67,9 @@ public sealed class HudPanel(string id, string title, string shelf, string about
     /// <summary>First opens at the bottom of the middle, under the story.</summary>
     public bool UnderStory { get; init; }
 
+    /// <summary>It opens as a tab next to the story.</summary>
+    public bool BesideStory { get; init; }
+
     /// <summary>How big it is when it pops up over the game. No height means as high as its contents.</summary>
     public Size? PopUpSize { get; init; }
 
@@ -234,6 +237,15 @@ public sealed class HudDock : Grid
         if (wide?.UnderStory == true)
         {
             _layout.Center.Add(DockGroup.Of(id));
+            Commit();
+            return;
+        }
+
+        if (wide?.BesideStory == true && _layout.Zones.SelectMany(zone => zone).FirstOrDefault(group => group.Tabs.Contains("story")) is { } home)
+        {
+            home.Tabs.Insert(home.Tabs.IndexOf("story") + 1, id);
+            home.Active = id;
+            home.Shut = false;
             Commit();
             return;
         }

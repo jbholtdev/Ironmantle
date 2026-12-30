@@ -1,9 +1,11 @@
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using Avalonia.Headless.XUnit;
+using Ironmantle.Controls;
 using Ironmantle.Models;
 using Ironmantle.Services;
 using Ironmantle.ViewModels;
+using Ironmantle.Views;
 
 namespace Ironmantle.Tests;
 
@@ -172,6 +174,19 @@ public class UnifiedStoryTests
         vm.SetInUnified("Cid", false);
         vm.TakeBlock(Block("Cid", "", "You sneeze."));
         Assert.Equal(4, vm.StreamLines(MainWindowViewModel.UnifiedPanel).Count);
+    }
+
+    [AvaloniaFact]
+    public void It_opens_as_a_tab_beside_the_story()
+    {
+        using var vm = new MainWindowViewModel([]);
+        var layout = new DockLayout { Left = [DockGroup.Of("room")], Center = [DockGroup.Of("story", "thoughts")] };
+        var panels = new HudView(vm).Panels.ToDictionary(panel => panel.Id);
+        var dock = new HudDock(panels, layout, new Avalonia.Controls.Border(), () => { });
+        dock.Open(MainWindowViewModel.UnifiedPanel);
+        Assert.Equal(["story", "unified", "thoughts"], layout.Center[0].Tabs);
+        Assert.Equal("unified", layout.Center[0].Active);
+        Assert.Equal(["room"], layout.Left[0].Tabs);
     }
 
     private static async Task Until(Func<bool> done)
