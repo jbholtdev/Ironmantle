@@ -65,8 +65,8 @@ public class VolnTests
     public void An_unknown_undead_does_not_keep_the_level_of_the_last_hunt()
     {
         var pace = new VolnPace();
-        pace.Release(49);
-        pace.Release(null);
+        pace.Release(49, 58, 1);
+        pace.Release(null, 58, 1);
         Assert.Null(pace.Undead);
     }
 
@@ -98,65 +98,165 @@ public class VolnTests
     [InlineData(null, "Alice says, \"a pool of clear water\"")]
     public void A_vision_tells_how_far_along_you_are(int? percent, string line) => Assert.Equal(percent, Voln.VisionIn(line));
 
+    // Level 58 at rank 22: the step costs 47,053, and a level 55 undead is worth 213.
+    private static VolnPace At(int percent, int rank = 22)
+    {
+        var pace = new VolnPace();
+        pace.Tell(rank, percent, 58);
+        return pace;
+    }
+
+    private static void Release(VolnPace pace, int times, int people = 1)
+    {
+        for (var i = 0; i < times; i++)
+        {
+            pace.Release(55, 58, people);
+        }
+    }
+
+    [Fact]
+    public void Each_release_moves_the_bar()
+    {
+        var pace = At(40);
+        Assert.Equal(40, pace.Now(58));
+        Release(pace, 100);
+        Assert.Equal(40 + (21_300 * 100.0 / 47_053), pace.Now(58), 6);
+        Assert.Equal(100, pace.Since);
+    }
+
+    [Fact]
+    public void Only_the_game_or_a_vision_says_it_is_done()
+    {
+        var pace = At(90);
+        Release(pace, 100);
+        Assert.Equal(99, pace.Now(58));
+        pace.Tell(22, 100, 58);
+        Assert.Equal(100, pace.Now(58));
+
+        // Between this step and the next nothing counts.
+        Release(pace, 5);
+        Assert.Equal(0, pace.Since);
+    }
+
+    [Fact]
+    public void A_new_step_starts_at_exactly_nothing()
+    {
+        var pace = At(100);
+        pace.Tell(23, 0, 58);
+        Assert.Equal((23, 0.0, true, 0), (pace.Rank, pace.Now(58), pace.Exact, pace.Since));
+        Release(pace, 10);
+        Assert.Equal(2_130 * 100.0 / Voln.StepCost(23, 58), pace.Now(58), 6);
+
+        // Somebody we never saw before can be anywhere in the first tenth.
+        Assert.False(At(0).Exact);
+    }
+
+    [Fact]
+    public void A_login_that_agrees_keeps_the_count()
+    {
+        var pace = At(40);
+        Release(pace, 30);
+        var before = pace.Now(58);
+        pace.Tell(22, 50, 58);
+        Assert.Equal((before, 30, 50), (pace.Now(58), pace.Since, pace.Percent));
+    }
+
+    [Theory]
+    [InlineData(80, 80)]
+    [InlineData(40, 49.9)]
+    public void A_login_that_does_not_agree_wins(int told, double now)
+    {
+        var pace = At(40);
+        Release(pace, 60);
+        pace.Tell(22, told, 58);
+        Assert.Equal(now, pace.Now(58), 6);
+        Assert.Equal(0, pace.Since);
+    }
+
+    [Fact]
+    public void It_learns_your_part_in_a_group()
+    {
+        var pace = At(100, 21);
+        pace.Tell(22, 0, 58);
+        Release(pace, 100, people: 2);
+        Assert.Equal(10_650 * 100.0 / 47_053, pace.Now(58), 6);
+
+        // It was at least 40%, so more than half was yours.
+        pace.Tell(22, 40, 58);
+        Assert.Equal(0.4 * 47_053 / 21_300, pace.Share!.Value, 6);
+
+        // And here at most 50%, though ours said more.
+        Release(pace, 100, people: 2);
+        pace.Tell(22, 40, 58);
+        Assert.Equal(0.1 * 47_053 / 21_300, pace.Share!.Value, 6);
+    }
+
+    [Fact]
+    public void In_a_big_group_a_release_gives_a_fifth_at_least()
+    {
+        var pace = At(40);
+        Release(pace, 10, people: 9);
+        Assert.Equal(40 + (426 * 100.0 / 47_053), pace.Now(58), 6);
+    }
+
+    [Fact]
+    public void A_new_level_makes_the_same_favor_less_of_the_step()
+    {
+        var pace = At(40);
+        Assert.Equal(40.0 * 47_053 / Voln.StepCost(22, 59), pace.Now(59), 6);
+        pace.Tell(22, 30, 59);
+        Assert.Equal(30, pace.Percent);
+        Assert.Null(pace.Share);
+    }
+
+    [Fact]
+    public void The_number_can_come_before_your_level()
+    {
+        var pace = new VolnPace();
+        pace.Tell(22, 40, null);
+        Assert.Equal(40, pace.Now(null));
+        Assert.Equal(40, pace.Now(58));
+        Release(pace, 100);
+        Assert.InRange(pace.Now(58), 85, 86);
+        pace.Tell(22, 80, null);
+        Assert.InRange(pace.Now(58), 85, 86);
+    }
+
+    [Fact]
+    public void Settings_from_before_go_on_from_their_number()
+    {
+        var pace = System.Text.Json.JsonSerializer.Deserialize<VolnPace>("""{"Rank":22,"Percent":90,"Told":90,"Started":true,"Since":7,"Releases":29,"Tenths":1,"Undead":55}""")!;
+        Assert.Equal(90, pace.Now(58));
+        Release(pace, 10);
+        Assert.InRange(pace.Now(58), 94, 95);
+    }
+
     [Fact]
     public void A_vision_is_not_undone_by_the_games_old_number()
     {
-        var pace = new VolnPace();
-        pace.Tell(22, 70);
-        Release(pace, 37);
-        Assert.True(pace.See(90));
-        Assert.Equal((90, 0), (pace.Percent, pace.Since));
+        var pace = At(70);
+        Release(pace, 3);
+        pace.See(90, 58);
+        Assert.Equal((90, 0, 90.0), (pace.Percent, pace.Since, pace.Now(58)));
 
-        Assert.False(pace.Tell(22, 70));
-        pace.Tell(22, 80);
+        pace.Tell(22, 70, 58);
+        pace.Tell(22, 80, 58);
         Assert.Equal(90, pace.Percent);
 
         // A new level makes the step cost more, and a new step starts over.
-        pace.Tell(22, 70);
+        pace.Tell(22, 70, 58);
         Assert.Equal(70, pace.Percent);
-        pace.Tell(23, 0);
+        pace.Tell(23, 0, 58);
         Assert.Equal((23, 0), (pace.Rank, pace.Percent));
     }
 
     [Fact]
-    public void The_pace_is_counted_only_over_whole_tenths()
+    public void The_pace_needs_a_few_releases()
     {
-        var pace = new VolnPace();
-        pace.Meter(22, 40);
-        Release(pace, 7);
-        pace.Meter(22, 50);
-        Assert.Null(pace.ToGo());
-
-        Release(pace, 20);
-        pace.Meter(22, 60);
-        Assert.Equal(80, pace.ToGo());
-
-        Release(pace, 5);
-        Assert.Equal(75, pace.ToGo());
-        Release(pace, 50);
-        Assert.Equal(60, pace.ToGo());
-    }
-
-    [Fact]
-    public void A_new_step_or_level_starts_the_count_again()
-    {
-        var pace = new VolnPace();
-        pace.Meter(22, 40);
-        pace.Meter(22, 50);
-        Release(pace, 20);
-        pace.Meter(22, 60);
-        pace.Meter(22, 50);
-        Assert.Null(pace.ToGo());
-
-        pace.Meter(23, 0);
-        Assert.Equal((0, false), (pace.Since, pace.Started));
-    }
-
-    private static void Release(VolnPace pace, int times)
-    {
-        for (var i = 0; i < times; i++)
-        {
-            pace.Release(50);
-        }
+        var pace = At(40);
+        Release(pace, 4);
+        Assert.Null(pace.ToGo(21_300));
+        Release(pace, 1);
+        Assert.Equal(100, pace.ToGo(21_300));
     }
 }
