@@ -125,7 +125,7 @@ public sealed partial class MainWindowViewModel
         StartCSharpScript(parts[0], rest);
     }
 
-    private void StartCSharpScript(string name, string arguments)
+    private void StartCSharpScript(string name, string arguments, WireClicked? clicked = null)
     {
         if (!CSharpScripts.Exists(name))
         {
@@ -139,10 +139,10 @@ public sealed partial class MainWindowViewModel
             return;
         }
 
-        LaunchCSharp(name, arguments, CSharpScripts.PathFor(name));
+        LaunchCSharp(name, arguments, CSharpScripts.PathFor(name), clicked);
     }
 
-    internal void LaunchCSharp(string name, string arguments, string path)
+    internal void LaunchCSharp(string name, string arguments, string path, WireClicked? clicked = null)
     {
         if (!CSharpScripts.On)
         {
@@ -178,7 +178,7 @@ public sealed partial class MainWindowViewModel
         _csharp.Add(started);
         _stateForScripts = true;
         FeedScripts();
-        _scriptHost.Tell(new ToHost { Do = "start", Id = started.Id, Name = name, Code = code, Args = arguments.Split(ArgumentBreaks, StringSplitOptions.RemoveEmptyEntries) });
+        _scriptHost.Tell(new ToHost { Do = "start", Id = started.Id, Name = name, Code = code, Args = arguments.Split(ArgumentBreaks, StringSplitOptions.RemoveEmptyEntries), Clicked = clicked });
         AppendLines(StatusLines, ScriptAccentBrush, $"[#{name} started. #kill {name} stops it.]");
         ShowRunning();
     }
@@ -258,6 +258,9 @@ public sealed partial class MainWindowViewModel
                 break;
             case "form":
                 OnForm(host!, script, message);
+                break;
+            case "menu":
+                OnMenu(script, message);
                 break;
             case "ended":
                 _csharp.Remove(script);

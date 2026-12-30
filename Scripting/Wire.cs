@@ -21,6 +21,9 @@ internal sealed record ToHost
     /// <summary>For complete: where the caret is. For describe: which item. For answer: the number of the question to Lich. For form: its number, with the control in Name and its value in Code; no name says the form was closed.</summary>
     public int At { get; init; }
 
+    /// <summary>For start: what was right-clicked, if it came from a menu.</summary>
+    public WireClicked? Clicked { get; init; }
+
     /// <summary>For complete: the character just typed, or empty when asked for by key.</summary>
     public string Typed { get; init; } = string.Empty;
 
@@ -40,7 +43,7 @@ internal sealed record ToHost
 /// <summary>What a script host tells its game window.</summary>
 internal sealed record FromHost
 {
-    /// <summary>ready, started, send, echo, lich, form, ended, items, about or problems.</summary>
+    /// <summary>ready, started, send, echo, lich, form, menu, ended, items, about or problems.</summary>
     public string Say { get; init; } = string.Empty;
 
     public int Id { get; init; }
@@ -56,11 +59,14 @@ internal sealed record FromHost
     /// <summary>For items: where the word being completed starts. For lich: the number of the question. For form: which of the script's.</summary>
     public int Start { get; init; }
 
-    /// <summary>For form: open, set or close.</summary>
+    /// <summary>For form: open, set or close. For menu: add or remove, with the menu in Name and the item in Text.</summary>
     public string Act { get; init; } = string.Empty;
 
     /// <summary>For opening a form.</summary>
     public string Name { get; init; } = string.Empty;
+
+    /// <summary>For adding to a menu: the script it starts.</summary>
+    public string Script { get; init; } = string.Empty;
 
     public bool PopUp { get; init; }
 
@@ -127,6 +133,9 @@ internal sealed record CodeItem(string Text, string Shown, string Kind);
 internal sealed record CodeProblem(int Line, int Start, int End, string Message);
 
 internal sealed record WireThing(string Id, string Noun, string Name, string Status = "");
+
+/// <summary>Something that was right-clicked. Menu says what kind of thing: players, creatures or items.</summary>
+internal sealed record WireClicked(string Menu, string Id, string Noun, string Name);
 
 internal sealed record WireCreature(string Id, string Name, string Status, int Health, int MaxHealth, List<string> Flags, bool Target, bool Current);
 

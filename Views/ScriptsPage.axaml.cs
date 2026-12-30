@@ -18,6 +18,13 @@ public partial class ScriptsPage : UserControl
                 viewModel.AddScriptFile(path);
             }
         };
+        MenuItems.Click += (_, _) =>
+        {
+            if (DataContext is MainWindowViewModel viewModel)
+            {
+                MenuItemsFlyout.For(viewModel).ShowAt(MenuItems);
+            }
+        };
         AddRow.PropertyChanged += (_, e) =>
         {
             if (e.Property == IsVisibleProperty && AddRow.IsVisible)

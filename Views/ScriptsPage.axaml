@@ -8,7 +8,7 @@
     <Grid RowDefinitions="Auto,Auto,*,Auto,Auto,Auto" RowSpacing="12">
         <TextBlock Text="Scripts" Classes="title" />
 
-        <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8" Margin="0,0,30,0">
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="8" Margin="0,0,30,0">
             <ToggleButton Classes="window-chip"
                           Content="Lich scripts"
                           IsVisible="{Binding HasLich}"
@@ -20,7 +20,10 @@
                           IsChecked="{Binding ShowTypedScripts, Mode=OneWay}"
                           Command="{Binding ShowTypedScriptsCommand}" />
             <TextBox Grid.Column="2" Watermark="Filter by name or description" Text="{Binding ScriptFilter}" />
-            <Button Grid.Column="3" Classes="login-secondary" Content="Refresh" Command="{Binding RefreshScriptsCommand}" />
+            <Panel Grid.Column="3" IsVisible="{Binding ShowTypedScripts}">
+                <Button x:Name="MenuItems" Classes="login-secondary" Content="Right-click menus..." IsVisible="{Binding CSharpScriptsOn}" ToolTip.Tip="Starts your C# scripts from the menu of a player, creature or item" />
+            </Panel>
+            <Button Grid.Column="4" Classes="login-secondary" Content="Refresh" Command="{Binding RefreshScriptsCommand}" />
         </Grid>
 
         <ListBox x:Name="LichList"

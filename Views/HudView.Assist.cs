@@ -160,6 +160,7 @@ public sealed partial class HudView
             items.Add(Item("Clear disarmed", () => _vm.ClearDisarms(member)));
         }
 
+        items.AddRange(ScriptItems(_vm.WhoIs(name)));
         OpenMenu(click.GetPosition(this), items);
     }
 }

@@ -136,7 +136,7 @@ internal sealed class ScriptHost
                 return;
             }
 
-            var run = new ScriptRun(message.Id, message.Name, message.Code, () => _state, Tell);
+            var run = new ScriptRun(message.Id, message.Name, message.Code, () => _state, Tell, message.Clicked);
             lock (_stopped)
             {
                 if (_stopped.Contains(message.Id))

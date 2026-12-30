@@ -254,6 +254,9 @@ public sealed class HotBar
     }
 }
 
+/// <summary>Something you added to a right-click menu. Menu is players, creatures, items or all.</summary>
+public sealed record ScriptMenuItem(string Menu, string Text, string Script);
+
 /// <summary>Everything about the HUD that is remembered for one character.</summary>
 public sealed class HudSettings
 {
@@ -340,6 +343,9 @@ public sealed class HudSettings
     /// <summary>Containers left out of the inventory window, by name.</summary>
     public HashSet<string> IgnoredBags { get; set; } = [];
 
+    /// <summary>What you added to the right-click menus. Each starts a C# script.</summary>
+    public List<ScriptMenuItem> MenuItems { get; set; } = [];
+
     /// <summary>The spells this character knows. The game lists them only at login, and a window may join later.</summary>
     public List<int> KnownSpells { get; set; } = [];
 
@@ -419,6 +425,7 @@ public sealed class HudSettings
         Voln ??= new VolnPace();
         ShopRooms ??= [];
         IgnoredBags ??= [];
+        (MenuItems ??= []).RemoveAll(item => item is not { Menu.Length: > 0, Text.Length: > 0, Script.Length: > 0 });
         (Bar ??= new HotBar()).Hold(Buttons);
         (SecondBar ??= new HotBar { Squares = true }).Hold(SecondButtons);
 
