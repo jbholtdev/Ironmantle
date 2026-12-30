@@ -30,6 +30,7 @@ public sealed partial class MainWindowViewModel
             ReloadAliases();
             LoadScripts();
             OnPropertyChanged(nameof(ClickableLinks));
+            OnPropertyChanged(nameof(StoryLinesIndex));
             ReadHud();
             ReadChangedSettings();
         });

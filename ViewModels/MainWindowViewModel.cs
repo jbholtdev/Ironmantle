@@ -28,6 +28,7 @@ namespace Ironmantle.ViewModels;
 
 public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
 {
+    /// <summary>What every text panel but the stories keeps.</summary>
     private const int MaxFeedLines = 1500;
     private static readonly IBrush PanelTextBrush = Themes.Find("#D9DFE7")!;
     private static readonly IBrush DimTextBrush = Themes.Find("#95A0AF")!;
@@ -831,13 +832,10 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
     private void Echo(string command)
     {
         FeedLines.Add(new FeedLineViewModel(string.Empty, $"> {command}", LinkBrush) { IsCommand = true });
-        while (FeedLines.Count > MaxFeedLines)
-        {
-            FeedLines.RemoveAt(0);
-        }
+        Trim(FeedLines);
     }
 
-    private static void AppendLines(ObservableCollection<FeedLineViewModel> target, IBrush brush, string text)
+    private void AppendLines(ObservableCollection<FeedLineViewModel> target, IBrush brush, string text)
     {
         foreach (var rawLine in DecodeEntities(text).Split('\n'))
         {
@@ -848,10 +846,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
             }
 
             target.Add(new FeedLineViewModel(string.Empty, line, brush));
-            while (target.Count > MaxFeedLines)
-            {
-                target.RemoveAt(0);
-            }
+            Trim(target);
         }
     }
 

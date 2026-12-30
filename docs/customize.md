@@ -57,6 +57,7 @@ To make your own, press **Make a copy to change** and pick a color for each part
 Under **Game settings**:
 
 - **Fonts** for the story, the other tabs and the room text, and their size.
+- **Story history**: how many lines the Story and the Unified Story keep for scrolling back, from 1,500 to 50,000.
 - **Story colors** for speech, whispers, room names, directions and more. Your highlights go on top.
 
 To change the text size for one character only, use **Text size** in the **Panels** list.

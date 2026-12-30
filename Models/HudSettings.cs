@@ -440,6 +440,9 @@ public sealed class HudSettings
     /// <summary>Text panels that show an arrow back to the newest line while you are scrolled up.</summary>
     public HashSet<string> NewestArrows { get; set; } = UsualArrows();
 
+    /// <summary>The Unified Story has had its arrow turned on. Layouts from before there was one do not list it, and turning it off has to last.</summary>
+    public bool KnowsUnifiedArrow { get; set; }
+
     private static HashSet<string> UsualArrows() => ["story", "unified", "deaths", "thoughts", "speech"];
 
     /// <summary>What clicking the left hand in the Hands panel sends while it holds something.</summary>
@@ -565,6 +568,12 @@ public sealed class HudSettings
         NewPanels ??= string.Empty;
         UnifiedWithout ??= [];
         NewestArrows ??= UsualArrows();
+        if (!KnowsUnifiedArrow)
+        {
+            NewestArrows.Add("unified");
+            KnowsUnifiedArrow = true;
+        }
+
         KnownSpells ??= [];
         Figure ??= "male";
         Look ??= string.Empty;

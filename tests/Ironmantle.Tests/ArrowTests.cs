@@ -25,6 +25,15 @@ public class ArrowTests
         Assert.Equal(["deaths", "loot", "speech", "thoughts", "unified"], kept.NewestArrows.Order());
     }
 
+    [Fact]
+    public void A_layout_from_before_the_unified_story_gets_its_arrow_once()
+    {
+        var old = JsonSerializer.Deserialize<HudSettings>("""{"NewestArrows":["story"]}""")!.Repair();
+        Assert.Equal(["story", "unified"], old.NewestArrows.Order());
+        old.NewestArrows.Remove("unified");
+        Assert.Equal(["story"], JsonSerializer.Deserialize<HudSettings>(JsonSerializer.Serialize(old))!.Repair().NewestArrows);
+    }
+
     [AvaloniaFact]
     public void It_shows_while_scrolled_up_and_goes_to_the_bottom()
     {

@@ -95,7 +95,11 @@ public sealed partial class HudView : Grid, ILinkClicks
         {
             if (TopLevel.GetTopLevel(this) is Window window)
             {
-                window.Activated += (_, _) => StoryLinks.Check();
+                window.Activated += (_, _) =>
+                {
+                    StoryLinks.Check();
+                    StoryHistory.Check();
+                };
             }
         };
         vm.FigureFound += () => SetFigure(_vm.Hud.Figure);
