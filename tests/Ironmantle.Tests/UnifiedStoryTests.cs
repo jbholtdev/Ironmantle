@@ -106,7 +106,7 @@ public class UnifiedStoryTests
         Assert.Null(Tell("Ann", "[Town Square, West] (u7122)", "A statue stands here.", "Obvious paths: north"));
     }
 
-    [Fact]
+    [AvaloniaFact]
     public void Lines_arrive_as_they_were_sent_and_never_too_long()
     {
         var line = new FeedLineViewModel(string.Empty, [new FeedTextSegmentViewModel("You see ", FeedColors.Text), new FeedLinkSegmentViewModel("a kobold", FeedColors.Creature, "31", "kobold", null) { Strong = true }], FeedColors.Text);
@@ -121,7 +121,7 @@ public class UnifiedStoryTests
         Assert.Equal(400, pieces.Sum(piece => piece.Lines.Count));
     }
 
-    [Fact]
+    [AvaloniaFact]
     public async Task Stories_reach_only_the_windows_that_read_them_and_at_once()
     {
         await using var host = new LocalGroup();
@@ -174,6 +174,50 @@ public class UnifiedStoryTests
         vm.SetInUnified("Cid", false);
         vm.TakeBlock(Block("Cid", "", "You sneeze."));
         Assert.Equal(4, vm.StreamLines(MainWindowViewModel.UnifiedPanel).Count);
+    }
+
+    [AvaloniaFact]
+    public void It_is_logged_with_exact_times_only_when_asked()
+    {
+        using var vm = new MainWindowViewModel([]);
+        vm.ActivateCharacter("Loggy");
+        void Type(string text)
+        {
+            vm.CommandText = text;
+            vm.SendCommandCommand.Execute(null);
+        }
+
+        string Said() => string.Concat(vm.FeedLines[^1].Segments.Select(segment => segment.Text));
+        var file = StoryLog.PathFor(vm.LogFolder, "Loggy", "unified", DateTime.Now, false);
+        try
+        {
+            vm.TakeBlock(Block("Ann", "", "You sneeze."));
+            Type("!im log unified_window maybe");
+            Assert.Contains("try !im log unified_window true", Said());
+            Type("!im log unified_window");
+            Assert.Contains("not logged", Said());
+            Assert.False(vm.LogUnified);
+
+            Type("!im log unified_window true");
+            Assert.Contains("Loggy unified.txt", Said());
+            Assert.True(LogSettings.Load().Unified);
+            Assert.False(vm.LogOn);
+            vm.TakeBlock(Block("Ann", "", "You feel sick.", "  Really."));
+            vm.TakeBlock(Block("Dan", "", "You feel sick.", "  Really."));
+            Type("!im log unified_window false");
+            Assert.False(LogSettings.Load().Unified);
+            vm.TakeBlock(Block("Ann", "", "You cough."));
+            vm.FlushLogs();
+
+            var lines = File.ReadAllLines(file).Where(line => line.StartsWith('[')).ToList();
+            Assert.Equal(["[Ann] You feel sick.", "  Really.", "(also Dan: You feel sick.)"], lines.Select(line => line[15..]));
+            Assert.All(lines, line => Assert.Matches(@"^\[\d\d:\d\d:\d\d\.\d{3}\] ", line));
+            Assert.False(File.Exists(StoryLog.PathFor(vm.LogFolder, "Loggy", string.Empty, DateTime.Now, false)));
+        }
+        finally
+        {
+            vm.LogUnified = false;
+        }
     }
 
     [AvaloniaFact]

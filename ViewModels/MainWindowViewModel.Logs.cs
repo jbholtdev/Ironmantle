@@ -125,6 +125,13 @@ public sealed partial class MainWindowViewModel
         }
     }
 
+    /// <summary>What the Unified Story panel shows, in a file of its own, whether or not the story is logged.</summary>
+    public bool LogUnified
+    {
+        get => _logs.Unified;
+        set => ChangeLogs(logs => logs.Unified = value);
+    }
+
     /// <summary>Null goes back to the usual folder. Logs that are already written stay where they are.</summary>
     public void SetLogFolder(string? folder)
     {
@@ -218,7 +225,7 @@ public sealed partial class MainWindowViewModel
         foreach (var name in new[]
         {
             nameof(LogOn), nameof(LogFolder), nameof(HasOwnLogFolder), nameof(LogAsText), nameof(LogAsPage), nameof(LogAsXml), nameof(LogTimes), nameof(LogCommands),
-            nameof(LogRoomNumbers), nameof(LogThoughts), nameof(LogArrivals), nameof(LogThoughtsFile), nameof(LogSpeechFile), nameof(LogTroubleshooting)
+            nameof(LogRoomNumbers), nameof(LogThoughts), nameof(LogArrivals), nameof(LogThoughtsFile), nameof(LogSpeechFile), nameof(LogTroubleshooting), nameof(LogUnified)
         })
         {
             OnPropertyChanged(name);
@@ -272,6 +279,15 @@ public sealed partial class MainWindowViewModel
         if (_hudCharacter is { Length: > 0 } character)
         {
             _storyLog.Add(_logs, character, kind, line, DateTime.Now, after);
+        }
+    }
+
+    /// <summary>A line as the Unified Story panel shows it, the moment it does.</summary>
+    private void LogUnifiedLine(FeedLineViewModel line)
+    {
+        if (_logs.Unified && _hudCharacter is { Length: > 0 } character)
+        {
+            _storyLog.Add(new LogSettings { Folder = _logs.Folder, Exact = true }, character, "unified", line, DateTime.Now);
         }
     }
 

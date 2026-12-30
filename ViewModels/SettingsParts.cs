@@ -418,7 +418,7 @@ internal static partial class SettingsParts
                     GameFonts.Save();
                     break;
                 case LogSettings logs:
-                    (logs.Folder, logs.Troubleshooting) = LogSettings.Load() is var mine ? (mine.Folder, mine.Troubleshooting) : default;
+                    (logs.Folder, logs.Troubleshooting, logs.Unified) = LogSettings.Load() is var mine ? (mine.Folder, mine.Troubleshooting, mine.Unified) : default;
                     logs.Save();
                     break;
                 case BackupSettings backups:

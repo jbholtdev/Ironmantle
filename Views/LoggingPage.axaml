@@ -61,6 +61,8 @@
                         <CheckBox Content="Keep everything the game sends" IsChecked="{Binding LogTroubleshooting}" />
                         <TextBlock Text="For tracking down a problem. It includes whispers, so look before you share it. At most 20 MB per window." Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" />
                         <Button Classes="login-secondary" Content="Open folder" Click="OpenTroubleshooting_OnClick" HorizontalAlignment="Left" />
+                        <CheckBox Content="Log the Unified Story panel" IsChecked="{Binding LogUnified}" />
+                        <TextBlock Text="What the panel shows while it is open, with the exact time on every line. It goes with the character's other logs, even if you keep no log of the game." Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
             </StackPanel>

@@ -8,6 +8,8 @@
 - **What goes in:** everything in the Story window. You can add the time, your commands, room numbers, thoughts, and arrivals and deaths.
 - **Files of their own** for Thoughts, and for speech and whispers.
 
+**Log the Unified Story panel**, under Troubleshooting there, keeps what that panel shows, with the exact time on every line. `!im log unified_window true` and `false` do the same. It's off at first.
+
 The files go to `Documents\Ironmantle Logs` unless you pick another folder. The XML includes whispers, so look before you share one.
 
 ## Back up automatically

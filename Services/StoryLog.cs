@@ -244,7 +244,7 @@ public sealed class StoryLog : IDisposable
                 return;
             }
 
-            var time = settings.Times && !blank ? now.ToString("HH:mm:ss", CultureInfo.InvariantCulture) : null;
+            var time = settings.Times && !blank ? now.ToString(settings.Exact ? "HH:mm:ss.fff" : "HH:mm:ss", CultureInfo.InvariantCulture) : null;
             if (page)
             {
                 AddMarkup(text, line, time, after);

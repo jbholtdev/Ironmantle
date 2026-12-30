@@ -610,7 +610,15 @@ public sealed partial class HudView : Grid, ILinkClicks
     private void FillPicker()
     {
         var options = new WrapPanel { Margin = new Thickness(0, 0, 0, 6) };
-        void Heading(string text) => options.Children.Add(new TextBlock { Text = text, Classes = { "caps-heading" }, Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center });
+        var together = new StackPanel();
+        void Heading(string text)
+        {
+            // A heading and its choices wrap as one.
+            together = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 4) };
+            together.Children.Add(new TextBlock { Text = text, Classes = { "caps-heading" }, Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center });
+            options.Children.Add(together);
+        }
+
         void Choice(string text, bool on, Action pick, bool last = false)
         {
             var button = HudTheme.FlatButton(text, () =>
@@ -620,7 +628,7 @@ public sealed partial class HudView : Grid, ILinkClicks
             }, "hud-choice");
             button.Classes.Set("on", on);
             button.Margin = new Thickness(0, 0, last ? 22 : 4, 0);
-            options.Children.Add(button);
+            together.Children.Add(button);
         }
 
         Heading("Paperdoll");
@@ -628,7 +636,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         Choice("Female", _vm.Hud.Figure == "female", () => SetFigure("female"), last: true);
         Heading("Text size");
         Choice("–", false, () => SetTextSize(_vm.Hud.StorySize - 1));
-        options.Children.Add(new TextBlock { Text = GameFonts.Story.SizeWith(TextSteps).ToString("0"), Width = 22, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center, FontWeight = FontWeight.SemiBold });
+        together.Children.Add(new TextBlock { Text = GameFonts.Story.SizeWith(TextSteps).ToString("0"), Width = 22, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center, FontWeight = FontWeight.SemiBold });
         Choice("+", false, () => SetTextSize(_vm.Hud.StorySize + 1), last: true);
         Heading("Start over with");
         Choice("Left dock", false, () => UsePreset("leftdock"));

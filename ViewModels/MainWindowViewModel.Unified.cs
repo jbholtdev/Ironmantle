@@ -152,6 +152,7 @@ public sealed partial class MainWindowViewModel
         {
             var line = (FeedLineViewModel)block.Lines[i].Source!;
             AddLine(lines, i == 0 ? Tagged(block) : line);
+            LogUnifiedLine(lines[^1]);
             if (i == 0)
             {
                 _shownBlocks.Add((block, lines[^1]));
@@ -181,6 +182,7 @@ public sealed partial class MainWindowViewModel
             {
                 lines[at] = Tagged(block);
                 _shownBlocks[known] = (block, lines[at]);
+                LogUnifiedLine(new FeedLineViewModel(string.Empty, $"(also {block.Who[^1]}: {string.Concat(((FeedLineViewModel)block.Lines[0].Source!).Segments.Select(segment => segment.Text))})", DimTextBrush));
                 return;
             }
         }
