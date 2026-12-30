@@ -71,6 +71,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         _dock = new HudDock(_panels, vm.Hud.Layout, BuildFooter(), OnLayoutChanged) 
         {
             WindowMoved = vm.QueueHudSave,
+            NewPanels = () => vm.Hud.NewPanels,
             HelpAsked = panel => vm.ShowHelpCommand.Execute(HelpLibrary.ForPanel(panel.Id, panel.Shelf))
         };
         Grid.SetRow(_dock, 1);
@@ -633,6 +634,10 @@ public sealed partial class HudView : Grid, ILinkClicks
         Choice("Left dock", false, () => UsePreset("leftdock"));
         Choice("Two docks", false, () => UsePreset("twodocks"));
         Choice("Right dock", false, () => UsePreset("rightdock"), last: true);
+        Heading("New panels");
+        Choice("Usual place", _vm.Hud.NewPanels is not ("largest" or "popup"), () => SetNewPanels(string.Empty));
+        Choice("Largest box", _vm.Hud.NewPanels == "largest", () => SetNewPanels("largest"));
+        Choice("Pop up", _vm.Hud.NewPanels == "popup", () => SetNewPanels("popup"), last: true);
         Heading("New script panels");
         Choice("Docked", !_vm.Hud.PopUpPanels, () => SetPopUp(false));
         Choice("Pop up", _vm.Hud.PopUpPanels, () => SetPopUp(true), last: true);
@@ -733,6 +738,12 @@ public sealed partial class HudView : Grid, ILinkClicks
             _doll.Female = figure == "female";
         }
 
+        _vm.QueueHudSave();
+    }
+
+    private void SetNewPanels(string place)
+    {
+        _vm.Hud.NewPanels = place;
         _vm.QueueHudSave();
     }
 

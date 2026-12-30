@@ -210,4 +210,95 @@ public class DockTests
         Assert.Equal(height, layout.Center[0].Height);
         Assert.Equal(800 - 30 - 5 - height - 22, story.Bounds.Height);
     }
+
+    private static string Look(DockLayout layout) => string.Join(" / ", layout.Zones.Select(zone => string.Join(" ", zone.Select(group => $"{(group.Beside ? "+" : "")}{string.Join(",", group.Tabs)}:{group.Height}"))));
+
+    [AvaloniaTheory]
+    [InlineData("map")]
+    [InlineData("loot")]
+    [InlineData("board")]
+    [InlineData("speech")]
+    [InlineData("one")]
+    [InlineData("two")]
+    [InlineData("notes")]
+    public void A_panel_opens_again_where_it_was_closed(string id)
+    {
+        var layout = new DockLayout
+        {
+            Left = [DockGroup.Sized(200, "board"), DockGroup.Sized(190, "map", "loot", "xp")],
+            Center = [DockGroup.Sized(150, "one"), DockGroup.Of("two"), DockGroup.Of("story", "speech")],
+            Right = [DockGroup.Of("notes")],
+            HideRight = true
+        };
+        layout.Center[1].Beside = true;
+        var before = Look(layout);
+        layout.Close(id);
+        Assert.False(layout.Contains(id));
+
+        // It has to outlast the window.
+        var later = System.Text.Json.JsonSerializer.Deserialize<DockLayout>(System.Text.Json.JsonSerializer.Serialize(layout))!;
+        Assert.True(later.Reopen(id));
+        Assert.Equal(before, Look(later));
+        Assert.False(later.Reopen("never"));
+        Assert.Equal(id != "notes", later.HideRight);
+    }
+
+    [AvaloniaFact]
+    public void A_panel_goes_with_its_old_neighbors_if_they_have_moved()
+    {
+        var layout = new DockLayout { Left = [DockGroup.Of("map", "loot")], Center = [DockGroup.Of("story")] };
+        layout.Close("loot");
+        layout.Remove("map");
+        layout.Left.Add(DockGroup.Of("board"));
+        layout.Left.Add(DockGroup.Of("map"));
+        Assert.True(layout.Reopen("loot"));
+        Assert.Equal(["map", "loot"], layout.Left[1].Tabs);
+        Assert.Equal("loot", layout.Left[1].Active);
+    }
+
+    [AvaloniaTheory]
+    [InlineData("")]
+    [InlineData("largest")]
+    [InlineData("popup")]
+    public void New_panels_open_where_you_want_them(string place)
+    {
+        _dock.NewPanels = () => place;
+        _dock.AddPanel(new HudPanel("other", "Other", "", "", PanelShape.Grow, () => new Border()));
+        // Scripts have a choice of their own, and never pop up by this one.
+        Assert.Empty(_dock.Layout.Floating);
+        _dock.Layout.Remove("other");
+        Settle();
+        _dock.Open("other");
+        Settle();
+        Assert.Equal(place == "popup", _dock.Layout.Floating.ContainsKey("other"));
+        Assert.Equal(place == "largest", _dock.Layout.Center[0].Tabs.Contains("other"));
+        Assert.Equal(place.Length == 0, _dock.Layout.Left[0].Tabs.Contains("other"));
+        if (place == "popup")
+        {
+            _dock.DockAgain("other");
+            Settle();
+            Assert.Empty(_dock.Layout.Floating);
+        }
+
+        // What has a place goes back to it.
+        _dock.Toggle("notes");
+        _dock.Toggle("notes");
+        Assert.Contains("notes", _dock.Layout.Left[0].Tabs);
+    }
+
+    [AvaloniaFact]
+    public void Closing_and_opening_brings_a_panel_back_to_its_dock()
+    {
+        _dock.AddPanel(Script("own"));
+        var before = Look(_dock.Layout);
+        _dock.Toggle("notes");
+        _dock.Toggle("notes");
+        Settle();
+        Assert.Equal(before, Look(_dock.Layout));
+        _dock.PopUp("notes");
+        Settle();
+        _dock.DockAgain("notes");
+        Settle();
+        Assert.Equal(before, Look(_dock.Layout));
+    }
 }

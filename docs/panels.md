@@ -6,13 +6,14 @@ Everything around the story is a panel. Each character has their own layout, and
 
 ![The Panels list](images/panels.png)
 
-Click **Panels** at the top. A gold diamond marks the panels you have open. Click a name to show or hide that panel.
+Click **Panels** at the top. A gold diamond marks the panels you have open. Click a name to show or hide that panel. A panel you closed opens again where it was.
 
 In the same list you can:
 
 - change **Text size** for this character
 - pick a male or female **Paperdoll**
 - **Start over with** a ready-made layout: left dock, two docks or right dock
+- choose where **New panels** open: their usual place, as a tab in the largest box, or as a pop-up over the game
 - choose whether new **script panels** open docked or as pop-ups
 
 The two small icons at the top right hide and show a whole dock.
