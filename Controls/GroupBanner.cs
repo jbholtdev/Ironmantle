@@ -26,6 +26,11 @@ public sealed class GroupBanner : HudWidget
     private static readonly Geometry DownArrow = Geometry.Parse("M-1.5,-4.5 H1.5 V0 H4 L0,4.5 L-4,0 H-1.5 Z");
     private static readonly Geometry[] BurdenRing = Enumerable.Range(0, BurdenLevels).Select(Segment).ToArray();
 
+    private static readonly IBrush BountyWaiting = HudTheme.Solid("#A4A9B0");
+    private static readonly IBrush BountyActive = HudTheme.Solid("#5AA9FF");
+    private static readonly IBrush BountyDone = HudTheme.Solid("#4FD07F");
+    private static readonly IBrush BountyFailed = HudTheme.Solid("#FF6B6B");
+
     private const double IconSize = 20;
     private const double RoundtimeSize = 22;
 
@@ -150,6 +155,8 @@ public sealed class GroupBanner : HudWidget
         right -= RoundtimeSize + 6;
         var states = StateStrip.InEffect(member.Indicators);
         var icons = (states.Count * (IconSize + 2)) + (member.Burden > 0 ? BurdenWidth : 0);
+        var bounty = _vm.Hud.HideBounties ? null : member.Bounty;
+        icons += bounty is null ? 0 : BurdenWidth;
         var lost = disarms.Count == 0 ? null : HudTheme.Label(RoomText(disarms[^1].RoomId), HudTheme.Semi, 14, Lost);
         if (lost is not null)
         {
@@ -189,6 +196,12 @@ public sealed class GroupBanner : HudWidget
         if (member.Burden > 0 && x + BurdenWidth <= right + 2)
         {
             DrawBurden(context, member.Burden, x + 2, mid);
+            x += BurdenWidth;
+        }
+
+        if (bounty is not null && x + BurdenWidth <= right + 2)
+        {
+            DrawBounty(context, bounty, x + 2, mid);
         }
 
         if (member.Guest)
@@ -271,6 +284,58 @@ public sealed class GroupBanner : HudWidget
         }
     }
 
+    /// <summary>A B in a ring that fills up in blue as the bounty goes on, and closes in green when it is done.</summary>
+    private static void DrawBounty(DrawingContext context, GroupBounty bounty, double x, double mid)
+    {
+        const double radius = 8.5;
+        var ink = bounty.State switch
+        {
+            BountyState.Done => BountyDone,
+            BountyState.Failed => BountyFailed,
+            BountyState.Active => BountyActive,
+            _ => BountyWaiting
+        };
+        var center = new Point(x + 10, mid);
+        var part = BountyPart(bounty);
+        var lit = new Pen(ink, 2.5);
+        context.DrawEllipse(null, part >= 1 ? lit : Unlit, center, radius, radius);
+        if (part is > 0 and < 1)
+        {
+            var end = part * 2 * Math.PI;
+            var arc = new StreamGeometry();
+            using (var draw = arc.Open())
+            {
+                draw.BeginFigure(center + new Point(0, -radius), isFilled: false);
+                draw.ArcTo(center + new Point(radius * Math.Sin(end), -radius * Math.Cos(end)), new Size(radius, radius), 0, isLargeArc: part > 0.5, SweepDirection.Clockwise);
+                draw.EndFigure(isClosed: false);
+            }
+
+            context.DrawGeometry(null, lit, arc);
+        }
+
+        var letter = HudTheme.Label("B", HudTheme.Bold, 11, ink);
+        context.DrawText(letter, new Point(center.X - (letter.Width / 2), center.Y - (letter.Height / 2)));
+    }
+
+    /// <summary>How much of the ring is lit, from 0 to 1. A bounty with one thing to do has nothing in between.</summary>
+    internal static double BountyPart(GroupBounty bounty) => bounty.State switch
+    {
+        BountyState.Done or BountyState.Failed => 1,
+        BountyState.Active when bounty.Total > 1 => Math.Clamp((double)bounty.Done / bounty.Total, 0, 0.97),
+        _ => 0
+    };
+
+    internal static string BountyText(GroupBounty bounty)
+    {
+        var target = bounty.Target.Length == 0 ? string.Empty : $", {bounty.Target}";
+        return bounty.State switch
+        {
+            BountyState.Active => $"Bounty: {bounty.Kind}{target}{(bounty.Total > 1 ? $", {bounty.Done:N0} of {bounty.Total:N0}" : string.Empty)}",
+            BountyState.Assigned => $"Bounty: {bounty.Kind}, not started",
+            _ => $"{bounty.Kind}{target}"
+        };
+    }
+
     /// <summary>In a different room from this window's character.</summary>
     private bool IsApart(GroupMember member) =>
         member.Guest ? member.RoomId.Length == 0 && Game.HiddenPeople == 0 : member.RoomId.Length > 0 && Game.RoomId.Length > 0 && member.RoomId != Game.RoomId;
@@ -344,6 +409,11 @@ public sealed class GroupBanner : HudWidget
         if (member.Burden > 0)
         {
             lines.Add($"Encumbrance: {member.BurdenText} ({member.Burden} of 9)");
+        }
+
+        if (member.Bounty is { } bounty && !_vm.Hud.HideBounties)
+        {
+            lines.Add(BountyText(bounty));
         }
 
         lines.AddRange(Worst(member).Select(injury => $"{Paperdoll.ShortName(injury.Area)}: rank {injury.Rank} {(injury.Scar ? "scar" : "wound")}"));

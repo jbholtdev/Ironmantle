@@ -85,7 +85,7 @@ A number on a tab in the background counts the lines you haven't seen.
 | Map | The map around you |
 | Quests | Bounty, society task and quests |
 | Shop, Shop prices | Your player shop |
-| Loot | Loot messages |
+| Loot | Loot messages. Type at the top to show only the lines with those words |
 | Container | What's in your stow container |
 
 ### Tools

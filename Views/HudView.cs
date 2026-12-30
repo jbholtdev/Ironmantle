@@ -205,7 +205,8 @@ public sealed partial class HudView : Grid, ILinkClicks
         CountUnread("bounty", _vm.StreamLines("bounty"));
         Add("shop", "Shop", "World", "Run your player shop: stock, prices, silver, sign and partners", PanelShape.Grow, () => Scroll(new ShopCard(_vm, ShowShopPrices)));
         _panels["shop-prices"] = new HudPanel("shop-prices", "Shop prices", "World", "The things you picked to sell: how many, for how much and where", PanelShape.Grow, () => Scroll(new ShopCard(_vm))) { PopUpSize = new Size(480, 420) };
-        Stream("loot", "Loot", "World", "Loot messages", "Nothing yet.");
+        AddText("loot", "Loot", "World", "Loot messages, with a search", BuildLoot);
+        CountUnread("loot", _vm.StreamLines("loot"));
         AddText("container", "Container", "World", "Contents of your stow container", () => Text("container", _game.ContainerLines, "No container open."));
 
         Add("running", "Running scripts", "Tools", "Scripts running now, with Restart and Kill", PanelShape.Grow, () => new RunningScriptList(_vm),
@@ -230,6 +231,31 @@ public sealed partial class HudView : Grid, ILinkClicks
 
     private StoryView Text(string id, ObservableCollection<FeedLineViewModel> lines, string? empty) =>
         _texts[id] = new StoryView(lines, this, id == "story" ? GameFonts.Story : GameFonts.Tabs, TextSteps, empty) { HasArrow = _vm.Hud.NewestArrows.Contains(id) };
+
+    private Control BuildLoot()
+    {
+        const string none = "Nothing yet.";
+        var search = new LineSearch(_vm.StreamLines("loot"));
+        var text = Text("loot", search.Found, none);
+        var box = new TextBox { Watermark = "Find loot", Classes = { "form-field" }, Margin = new Thickness(4, 3) };
+        Avalonia.Automation.AutomationProperties.SetName(box, "Find loot");
+        ToolTip.SetTip(box, "Shows only the lines with every word you type. Esc clears it.");
+        box.TextChanged += (_, _) =>
+        {
+            text.EmptyText = string.IsNullOrWhiteSpace(box.Text) ? none : "No lines match.";
+            search.Find(box.Text);
+        };
+        box.KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Escape && !string.IsNullOrEmpty(box.Text))
+            {
+                box.Clear();
+                e.Handled = true;
+            }
+        };
+        DockPanel.SetDock(box, Avalonia.Controls.Dock.Top);
+        return new DockPanel { Children = { box, text } };
+    }
 
     private IEnumerable<Control> ArrowOption(string id)
     {
@@ -503,6 +529,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         }
 
         yield return Tick("Show me in group", _vm.Hud.ShowMe, _vm.SetShowMe, "Puts this window's own character at the top of the list");
+        yield return Tick("Show bounties", !_vm.Hud.HideBounties, on => _vm.SetHideBounties(!on), "A circled B that fills up in blue, and is green when the bounty is done");
         yield return new Separator();
         yield return Show("Show everyone", string.Empty, "All your characters on this PC, and the rest of your group");
         yield return Show("Show my group", MainWindowViewModel.MyGroup, "Only those in your group in the game");

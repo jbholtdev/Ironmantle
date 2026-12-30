@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Ironmantle.Services;
 
 namespace Ironmantle.Models;
 
@@ -58,6 +59,9 @@ public sealed record GroupMember
     /// <summary>What was knocked out of their hands and is not back yet, the latest last.</summary>
     public List<GroupDisarm> Disarms { get; init; } = [];
 
+    /// <summary>Their bounty, or null without one.</summary>
+    public GroupBounty? Bounty { get; init; }
+
     /// <summary>In your group without an Ironmantle here, known only from what the game says. Never sent.</summary>
     [JsonIgnore]
     public bool Guest { get; init; }
@@ -81,6 +85,9 @@ public sealed record GroupCast(string Effect, string Target, DateTime At);
 
 /// <summary>Help given to somebody, and when others may try the same. Kind is an AssistKind; for a whole group Patient is empty.</summary>
 public sealed record GroupHelp(string Patient, string Kind, DateTime At, DateTime Until);
+
+/// <summary>A bounty and how far along it is. Total is 0 when there is nothing to count.</summary>
+public sealed record GroupBounty(BountyState State, string Kind, string Target, int Done, int Total);
 
 /// <summary>Something knocked out of a hand, and the game's number for the room it happened in. No name if the game did not say.</summary>
 public sealed record GroupDisarm(string Item, string RoomId, DateTime At);

@@ -112,6 +112,12 @@ public sealed class StoryView : UserControl
         }
     }
 
+    /// <summary>What it says while there are no lines.</summary>
+    public string EmptyText
+    {
+        set => _empty?.Text = value;
+    }
+
     /// <summary>For tests.</summary>
     internal Button Arrow => _toEnd;
 
