@@ -309,8 +309,8 @@ public sealed partial class MainWindowViewModel
         return new FeedLineViewModel(line.Prefix, [.. tag, .. line.Segments], line.Foreground);
     }
 
-    /// <summary>Only this window was told. It goes by the window, never by the words.</summary>
-    private bool IsMine(MergedBlock block) => block.Who.Count == 1 && block.Who[0].Equals(CharacterName, StringComparison.OrdinalIgnoreCase);
+    /// <summary>This window was told, whoever else was. It goes by the window, never by the words.</summary>
+    private bool IsMine(MergedBlock block) => block.Who.Contains(CharacterName, StringComparer.OrdinalIgnoreCase);
 
     private static readonly string[] NameColors = ["#7FC8F8", "#F6C667", "#8FD694", "#F29E9E", "#C7A6F5", "#6FD6C9", "#F2A65A", "#E58FC1", "#B7C66B", "#A9B8D0"];
 

@@ -311,6 +311,24 @@ public class UnifiedStoryTests
         Assert.Contains(Shown().SkipWhile(line => line != "> look"), line => line.Contains("fountain"));
     }
 
+    [AvaloniaTheory]
+    [InlineData("Ann", "Bob", "Dan")]
+    [InlineData("Bob", "Ann", "Dan")]
+    [InlineData("Bob", "Dan", "Ann")]
+    public void What_this_character_was_told_too_has_no_names(params string[] order)
+    {
+        using var vm = new MainWindowViewModel([]);
+        typeof(MainWindowViewModel).GetProperty(nameof(vm.CharacterName))!.SetValue(vm, "Ann");
+        foreach (var who in order)
+        {
+            vm.TakeBlock(Block(who, "", "Cid exclaims, \"Thank you!\""));
+        }
+
+        vm.TakeBlock(Block("Bob", "", "You cast."));
+        var shown = vm.StreamLines(MainWindowViewModel.UnifiedPanel).Select(line => string.Concat(line.Segments.Select(segment => segment.Text))).ToList();
+        Assert.Equal(["Cid exclaims, \"Thank you!\"", "[Bob] You cast."], shown.Where(line => line.Length > 1));
+    }
+
     [AvaloniaFact]
     public void It_opens_as_a_tab_beside_the_story()
     {
