@@ -147,7 +147,13 @@ internal sealed record WireEffect(string Name, string Group, DateTime? Ends);
 
 internal sealed record WireWound(string Area, int Rank, bool Scar);
 
-internal sealed record WireMember(string Name, double Health, double Mana, string RoomId, List<string> Conditions);
+internal sealed record WireMember(string Name, double Health, double Mana, string RoomId, List<string> Conditions)
+{
+    /// <summary>Such as "120/150". Empty when the game has not said.</summary>
+    public string HealthText { get; init; } = string.Empty;
+
+    public List<WireWound> Wounds { get; init; } = [];
+}
 
 /// <summary>Everything scripts can see, as of one moment.</summary>
 internal sealed record Snapshot
@@ -197,6 +203,9 @@ internal sealed record Snapshot
     public Dictionary<string, List<WireThing>> Containers { get; init; } = [];
 
     public List<WireMember> Group { get; init; } = [];
+
+    /// <summary>The names of those in the in-game group, without this character.</summary>
+    public List<string> Grouped { get; init; } = [];
 }
 
 [JsonSerializable(typeof(ToHost))]

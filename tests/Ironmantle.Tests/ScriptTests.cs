@@ -435,6 +435,39 @@ public class ScriptTests
         Assert.Empty(vm.ScriptPanels);
     }
 
+    [Fact]
+    public async Task Scripts_see_the_wounds_of_other_characters_and_who_is_grouped()
+    {
+        using var host = new Host();
+        host.Feed(Here with
+        {
+            Group = [new("Bob", 80, 100, "7120", ["OVEREXERTED"]) { HealthText = "120/150", Wounds = [new("nsys", 2, false), new("head", 1, true)] }, new("Cid", 0, 0, "9", [])],
+            Grouped = ["Bob", "Dee"]
+        });
+        Assert.Equal(
+            "120/150 nsys 2 False,head 1 True True True\n0/0 0 False False\nBob,Dee True False",
+            await host.RunAsync("""
+                foreach (var mate in Group.Members)
+                {
+                    var wounds = string.Join(",", mate.Wounds.Select(wound => $"{wound.Area} {wound.Rank} {wound.IsScar}"));
+                    Echo($"{mate.Health}/{mate.MaxHealth} {(wounds.Length > 0 ? wounds : "0")} {mate.IsOverexerted} {mate.IsGrouped}");
+                }
+
+                Echo($"{string.Join(",", Group.Names)} {Group.Has("dee")} {Group.Has("Cid")}");
+                """));
+    }
+
+    [AvaloniaFact]
+    public void Who_is_grouped_comes_from_the_game()
+    {
+        using var vm = new MainWindowViewModel([]);
+        vm.ReceiveText("You are leading Bob and Great Lord Cid.\n<prompt time=\"1\">&gt;</prompt>\n");
+        Assert.Equal(["Bob", "Cid"], vm.TakeSnapshot().Grouped);
+        // Out of sight they were left behind, and a group no more.
+        vm.ReceiveText("You are leading Cid.\n<prompt time=\"2\">&gt;</prompt>\n");
+        Assert.Equal(["Cid"], vm.TakeSnapshot().Grouped);
+    }
+
     [Theory]
     [InlineData("players", "-7", "Bob", "Bob", "Person Bob #-7 True True")]
     [InlineData("players", "", "Bob", "Bob", "Person Bob #-7 True True")]

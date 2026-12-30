@@ -448,7 +448,12 @@ public sealed partial class MainWindowViewModel
                 .Where(link => link.ObjectId is { Length: > 0 } id && !creatures.Contains(id))
                 .Select(link => new WireThing(link.ObjectId!, link.Noun ?? string.Empty, link.Text.Trim())).ToList() ?? [],
             Containers = Game.Containers.ToDictionary(container => container.Key, container => container.Value.Select(item => new WireThing(item.Id, item.Name.Split(' ')[^1], item.Name)).ToList()),
-            Group = GroupMembers.Select(member => new WireMember(member.Name, member.Health, member.Mana, member.RoomId, [.. member.Indicators])).ToList()
+            Group = GroupMembers.Select(member => new WireMember(member.Name, member.Health, member.Mana, member.RoomId, [.. member.Indicators])
+            {
+                HealthText = member.HealthText,
+                Wounds = member.Injuries.Select(injury => new WireWound(injury.Area, injury.Rank, injury.Scar)).ToList()
+            }).ToList(),
+            Grouped = _party.Where(name => !IsMe(name) && !_leftBehind.ContainsKey(name)).Order(StringComparer.OrdinalIgnoreCase).ToList()
         };
     }
 }
