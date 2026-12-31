@@ -82,6 +82,12 @@ public sealed record GroupMember
     /// <summary>Where this window takes panels and messages from scripts; 0 for nowhere.</summary>
     public int ScriptPort { get; init; }
 
+    /// <summary>The Unified Story panel is open there, so it wants to hear everybody's story.</summary>
+    public bool ReadsStories { get; init; }
+
+    /// <summary>It can send its story. Windows before 1.2.13 cannot.</summary>
+    public bool TellsStories { get; init; }
+
     /// <summary>The window closed.</summary>
     public bool Gone { get; init; }
 }
@@ -110,8 +116,30 @@ public sealed record GroupInjury(string Area, int Rank, bool Scar);
 /// <summary>A command one window asks others to run. To holds window ids.</summary>
 public sealed record GroupCommand(string From, List<string> To, string Text);
 
+/// <summary>What the game told a character, for the windows in To. Stamp is the game's clock in seconds, or 0.</summary>
+public sealed record GroupStory(string Who, List<string> To, string Room, long Stamp, List<List<GroupWords>> Lines);
+
+/// <summary>Some words of a line that look alike. Color is left out where it is that of plain text.</summary>
+public sealed record GroupWords(string Text)
+{
+    public string? Color { get; init; }
+
+    public string? Back { get; init; }
+
+    public bool Strong { get; init; }
+
+    /// <summary>For a link: what it points at.</summary>
+    public string? Id { get; init; }
+
+    public string? Noun { get; init; }
+
+    public string? Command { get; init; }
+
+    public string? Url { get; init; }
+}
+
 /// <summary>
 /// One line between windows: a status, a command, or from the host, who takes over if it goes: window ids,
 /// its own first. An empty one only says the host is alive.
 /// </summary>
-public sealed record GroupMessage(GroupMember? Status = null, GroupCommand? Command = null, List<string>? Line = null);
+public sealed record GroupMessage(GroupMember? Status = null, GroupCommand? Command = null, List<string>? Line = null, GroupStory? Story = null);

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using CommunityToolkit.Mvvm.Input;
@@ -128,6 +129,35 @@ public sealed partial class MainWindowViewModel
 
     public bool IsGameSectionVisible => _profileSection == ProfileSection.Game;
 
+    public string[] StoryLinesOptions { get; } = [.. StoryHistory.Choices.Select(lines => lines.ToString("N0", CultureInfo.InvariantCulture))];
+
+    /// <summary>How far back the stories go, for every character.</summary>
+    public int StoryLinesIndex
+    {
+        get => Array.IndexOf(StoryHistory.Choices, StoryHistory.Lines);
+        set
+        {
+            if (value < 0 || value == StoryLinesIndex)
+            {
+                return;
+            }
+
+            try
+            {
+                StoryHistory.Set(StoryHistory.Choices[value]);
+                Trim(FeedLines);
+                Trim(StreamLines(UnifiedPanel));
+                GameSettingsNote = "Saved.";
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                GameSettingsNote = $"Could not save: {ex.Message}";
+            }
+
+            OnPropertyChanged();
+        }
+    }
+
     public string GameSettingsNote
     {
         get => _gameSettingsNote;
@@ -151,6 +181,8 @@ public sealed partial class MainWindowViewModel
         GameFonts.Load();
         _alerts = AlertSettings.Load();
         ShowAlerts();
+        StoryHistory.Check();
+        OnPropertyChanged(nameof(StoryLinesIndex));
         GameSettingsNote = string.Empty;
         foreach (var row in GameFontRows)
         {

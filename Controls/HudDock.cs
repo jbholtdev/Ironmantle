@@ -67,6 +67,9 @@ public sealed class HudPanel(string id, string title, string shelf, string about
     /// <summary>First opens at the bottom of the middle, under the story.</summary>
     public bool UnderStory { get; init; }
 
+    /// <summary>It opens as a tab next to the story.</summary>
+    public bool BesideStory { get; init; }
+
     /// <summary>How big it is when it pops up over the game. No height means as high as its contents.</summary>
     public Size? PopUpSize { get; init; }
 
@@ -142,6 +145,9 @@ public sealed class HudDock : Grid
     /// <summary>A panel in its own window was moved or resized.</summary>
     public Action? WindowMoved { get; set; }
 
+    /// <summary>Where you want panels that have no place yet: "largest", "popup", or anything else for the usual one.</summary>
+    public Func<string>? NewPanels { get; set; }
+
     /// <summary>Opens what the guides say about a panel.</summary>
     public Action<HudPanel>? HelpAsked { get; set; }
 
@@ -199,7 +205,7 @@ public sealed class HudDock : Grid
             return;
         }
 
-        _layout.Remove(id);
+        _layout.Close(id);
         if (_windows.Remove(id, out var window))
         {
             window.Close();
@@ -209,8 +215,19 @@ public sealed class HudDock : Grid
         _panels.GetValueOrDefault(id)?.Closed?.Invoke();
     }
 
-    /// <summary>Shows a panel, bringing it to the front if it is already docked somewhere.</summary>
+    /// <summary>Shows a panel where it was last time, bringing it to the front if it is already docked somewhere.</summary>
     public void Open(string id)
+    {
+        if (NewPanels?.Invoke() == "popup" && !_layout.Contains(id) && !_layout.Closed.ContainsKey(id) &&
+            _panels.TryGetValue(id, out var fresh) && ShowPopUp(fresh))
+        {
+            return;
+        }
+
+        Dock(id);
+    }
+
+    private void Dock(string id)
     {
         if (_layout.Contains(id))
         {
@@ -220,6 +237,12 @@ public sealed class HudDock : Grid
                 group.Shut = false;
             }
 
+            Commit();
+            return;
+        }
+
+        if (_layout.Reopen(id))
+        {
             Commit();
             return;
         }
@@ -234,6 +257,23 @@ public sealed class HudDock : Grid
         if (wide?.UnderStory == true)
         {
             _layout.Center.Add(DockGroup.Of(id));
+            Commit();
+            return;
+        }
+
+        if (wide?.BesideStory == true && _layout.Zones.SelectMany(zone => zone).FirstOrDefault(group => group.Tabs.Contains("story")) is { } home)
+        {
+            home.Tabs.Insert(home.Tabs.IndexOf("story") + 1, id);
+            home.Active = id;
+            home.Shut = false;
+            Commit();
+            return;
+        }
+
+        if (NewPanels?.Invoke() == "largest" && wide?.Shape != PanelShape.Slim && Largest() is { } roomy)
+        {
+            roomy.Tabs.Add(id);
+            roomy.Active = id;
             Commit();
             return;
         }
@@ -267,6 +307,15 @@ public sealed class HudDock : Grid
         Commit();
     }
 
+    /// <summary>The group that takes up most of the window. Just after a change nothing has a size yet; the story's is the best guess then.</summary>
+    private DockGroup? Largest() => _zones
+        .Where(zone => zone.View.IsVisible)
+        .SelectMany(zone => zone.Rows.SelectMany(row => row))
+        .Where(cell => !cell.Group.Shut && Visible(cell.Group).Any() && !IsSlim(cell.Group))
+        .OrderByDescending(cell => cell.View.Bounds.Width * cell.View.Bounds.Height)
+        .ThenByDescending(cell => cell.Group.Tabs.Contains("story"))
+        .FirstOrDefault().Group;
+
     /// <summary>
     /// A panel that comes and goes. It returns to where it was last time, or opens like any other, or in the middle
     /// over the game if it is to pop up.
@@ -281,7 +330,7 @@ public sealed class HudDock : Grid
         }
         else if (!popUp || !ShowPopUp(panel))
         {
-            Open(panel.Id);
+            Dock(panel.Id);
         }
     }
 
@@ -304,7 +353,7 @@ public sealed class HudDock : Grid
             middle = middle.WithX(Math.Max(room.X, Math.Min(middle.X, room.Right - (int)(width * game.RenderScaling))));
         }
 
-        _layout.Remove(panel.Id);
+        _layout.Close(panel.Id);
         _layout.Floating[panel.Id] = new FloatBounds { X = middle.X, Y = middle.Y, Width = width, Height = height, PopUp = true };
         Commit();
         ShowWindow(panel, _layout.Floating[panel.Id]);
@@ -330,7 +379,7 @@ public sealed class HudDock : Grid
         }
         else
         {
-            Open(id);
+            Dock(id);
         }
     }
 
@@ -1238,7 +1287,7 @@ public sealed class HudDock : Grid
         using var hold = new Held([panel]);
         var size = panel.Content.Bounds.Size;
         var corner = at ?? this.PointToScreen(new Point(Bounds.Width / 3, Bounds.Height / 4));
-        _layout.Remove(id);
+        _layout.Close(id);
         _layout.Floating[id] = new FloatBounds
         {
             X = corner.X,
@@ -1339,7 +1388,7 @@ public sealed class HudDock : Grid
                 }
                 else
                 {
-                    Open(panel.Id);
+                    Dock(panel.Id);
                 }
             }
         };

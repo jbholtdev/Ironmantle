@@ -53,8 +53,120 @@ public sealed class FloatBounds
     public bool PopUp { get; set; }
 }
 
+/// <summary>Where a panel was when you closed it or popped it out.</summary>
+public sealed class ClosedPlace
+{
+    /// <summary>0 for the left dock, 1 for the middle, 2 for the right one.</summary>
+    public int Zone { get; set; }
+
+    /// <summary>Its group's place in the dock.</summary>
+    public int At { get; set; }
+
+    /// <summary>Its place among the tabs.</summary>
+    public int Tab { get; set; }
+
+    /// <summary>The tabs it shared a group with.</summary>
+    public List<string> With { get; set; } = [];
+
+    public double? Height { get; set; }
+
+    public bool Beside { get; set; }
+
+    public double Share { get; set; } = 1;
+
+    /// <summary>The group after it shared its row.</summary>
+    public bool Leads { get; set; }
+}
+
 public sealed class DockLayout
 {
+    /// <summary>Scripts can bring any number of panels, so only this many closed ones are remembered.</summary>
+    private const int MostClosed = 100;
+
+    public Dictionary<string, ClosedPlace> Closed { get; set; } = [];
+
+    /// <summary>Takes a panel out and remembers where in the docks it was.</summary>
+    public void Close(string id)
+    {
+        var zones = Zones.ToList();
+        for (var zone = 0; zone < zones.Count; zone++)
+        {
+            var groups = zones[zone];
+            var at = groups.FindIndex(group => group.Tabs.Contains(id));
+            if (at < 0)
+            {
+                continue;
+            }
+
+            if (Closed.Count >= MostClosed && !Closed.ContainsKey(id))
+            {
+                Closed.Remove(Closed.Keys.First());
+            }
+
+            var group = groups[at];
+            Closed[id] = new ClosedPlace
+            {
+                Zone = zone,
+                At = at,
+                Tab = group.Tabs.IndexOf(id),
+                With = group.Tabs.Where(tab => tab != id).ToList(),
+                Height = group.Height,
+                Beside = group.Beside,
+                Share = group.Share,
+                Leads = at + 1 < groups.Count && groups[at + 1].Beside
+            };
+            break;
+        }
+
+        Remove(id);
+    }
+
+    /// <summary>Puts a panel back where it was closed: with its old neighbours, or else in a box of its own. False if it never was.</summary>
+    public bool Reopen(string id)
+    {
+        if (!Closed.Remove(id, out var place) || place is null || place.Zone is < 0 or > 2)
+        {
+            return false;
+        }
+
+        var groups = Zones.ElementAt(place.Zone);
+        var home = groups.Where(group => group.Tabs.Any(place.With.Contains)).MaxBy(group => group.Tabs.Count(place.With.Contains));
+        if (home is not null)
+        {
+            home.Tabs.Insert(Math.Clamp(place.Tab, 0, home.Tabs.Count), id);
+            home.Active = id;
+            home.Shut = false;
+        }
+        else
+        {
+            var at = Math.Clamp(place.At, 0, groups.Count);
+            var next = at < groups.Count ? groups[at] : null;
+            var group = DockGroup.Of(id);
+            group.Height = place.Height;
+            group.Share = place.Share;
+            group.Beside = at > 0 && (place.Beside || next?.Beside == true);
+            groups.Insert(at, group);
+
+            // It led a row that its neighbour has taken over.
+            if (place.Leads && next is not null)
+            {
+                next.Beside = true;
+                next.Height = null;
+            }
+        }
+
+        if (place.Zone == 0)
+        {
+            HideLeft = false;
+        }
+        else if (place.Zone == 2)
+        {
+            HideRight = false;
+        }
+
+        return true;
+    }
+
     public List<DockGroup> Left { get; set; } = [];
 
     public List<DockGroup> Center { get; set; } = [];
@@ -305,8 +417,17 @@ public sealed class HudSettings
     /// <summary>Leaves the bounty circles out of the Group panel.</summary>
     public bool HideBounties { get; set; }
 
+    /// <summary>Characters whose story is left out of the Unified Story panel.</summary>
+    public HashSet<string> UnifiedWithout { get; set; } = [];
+
+    /// <summary>Leaves the descriptions of rooms out of the Unified Story panel.</summary>
+    public bool UnifiedHidesRooms { get; set; }
+
     /// <summary>Shuts the list of quests you could take, in the Quests panel.</summary>
     public bool HideOfferedQuests { get; set; }
+
+    /// <summary>Where a panel opens that has no place to go back to: "" for the usual one, "largest" or "popup".</summary>
+    public string NewPanels { get; set; } = string.Empty;
 
     /// <summary>Panels from scripts open over the game instead of in a dock.</summary>
     public bool PopUpPanels { get; set; }
@@ -326,7 +447,10 @@ public sealed class HudSettings
     /// <summary>Text panels that show an arrow back to the newest line while you are scrolled up.</summary>
     public HashSet<string> NewestArrows { get; set; } = UsualArrows();
 
-    private static HashSet<string> UsualArrows() => ["story", "deaths", "thoughts", "speech"];
+    /// <summary>The Unified Story has had its arrow turned on. Layouts from before there was one do not list it, and turning it off has to last.</summary>
+    public bool KnowsUnifiedArrow { get; set; }
+
+    private static HashSet<string> UsualArrows() => ["story", "unified", "deaths", "thoughts", "speech"];
 
     /// <summary>What clicking the left hand in the Hands panel sends while it holds something.</summary>
     public string LeftHandCommand { get; set; } = StowLeft;
@@ -448,7 +572,15 @@ public sealed class HudSettings
 
         HiddenHandRows ??= [];
         LooseWindows ??= [];
+        NewPanels ??= string.Empty;
+        UnifiedWithout ??= [];
         NewestArrows ??= UsualArrows();
+        if (!KnowsUnifiedArrow)
+        {
+            NewestArrows.Add("unified");
+            KnowsUnifiedArrow = true;
+        }
+
         KnownSpells ??= [];
         Figure ??= "male";
         Look ??= string.Empty;
@@ -459,6 +591,12 @@ public sealed class HudSettings
         Layout.Center ??= [];
         Layout.Right ??= [];
         Layout.Floating ??= [];
+        Layout.Closed ??= [];
+        foreach (var place in Layout.Closed.Values.Where(place => place is not null))
+        {
+            place.With ??= [];
+        }
+
         foreach (var gone in Layout.Floating.Where(panel => panel.Value is null).Select(panel => panel.Key).ToList())
         {
             Layout.Floating.Remove(gone);

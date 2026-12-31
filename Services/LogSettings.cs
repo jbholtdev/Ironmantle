@@ -41,6 +41,13 @@ public sealed class LogSettings
     /// <summary>Everything the game sends, for finding out what went wrong. Only for this computer, like the folder.</summary>
     public bool Troubleshooting { get; set; }
 
+    /// <summary>The Unified Story panel in a file of its own, for finding out what went wrong. Needs no other log. Only for this computer.</summary>
+    public bool Unified { get; set; }
+
+    /// <summary>Times to the millisecond.</summary>
+    [JsonIgnore]
+    public bool Exact { get; init; }
+
     [JsonIgnore]
     public string Home => Folder is { } folder && Path.IsPathFullyQualified(folder) ? folder : UsualFolder;
 

@@ -15,14 +15,23 @@ namespace Ironmantle.Tests;
 public class ArrowTests
 {
     [Fact]
-    public void Four_panels_have_the_arrow_until_you_say_otherwise()
+    public void Five_panels_have_the_arrow_until_you_say_otherwise()
     {
         var old = JsonSerializer.Deserialize<HudSettings>("{}")!.Repair();
-        Assert.Equal(["deaths", "speech", "story", "thoughts"], old.NewestArrows.Order());
+        Assert.Equal(["deaths", "speech", "story", "thoughts", "unified"], old.NewestArrows.Order());
         old.NewestArrows.Remove("story");
         old.NewestArrows.Add("loot");
         var kept = JsonSerializer.Deserialize<HudSettings>(JsonSerializer.Serialize(old))!.Repair();
-        Assert.Equal(["deaths", "loot", "speech", "thoughts"], kept.NewestArrows.Order());
+        Assert.Equal(["deaths", "loot", "speech", "thoughts", "unified"], kept.NewestArrows.Order());
+    }
+
+    [Fact]
+    public void A_layout_from_before_the_unified_story_gets_its_arrow_once()
+    {
+        var old = JsonSerializer.Deserialize<HudSettings>("""{"NewestArrows":["story"]}""")!.Repair();
+        Assert.Equal(["story", "unified"], old.NewestArrows.Order());
+        old.NewestArrows.Remove("unified");
+        Assert.Equal(["story"], JsonSerializer.Deserialize<HudSettings>(JsonSerializer.Serialize(old))!.Repair().NewestArrows);
     }
 
     [AvaloniaFact]

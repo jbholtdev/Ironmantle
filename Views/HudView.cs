@@ -71,6 +71,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         _dock = new HudDock(_panels, vm.Hud.Layout, BuildFooter(), OnLayoutChanged) 
         {
             WindowMoved = vm.QueueHudSave,
+            NewPanels = () => vm.Hud.NewPanels,
             HelpAsked = panel => vm.ShowHelpCommand.Execute(HelpLibrary.ForPanel(panel.Id, panel.Shelf))
         };
         Grid.SetRow(_dock, 1);
@@ -94,7 +95,11 @@ public sealed partial class HudView : Grid, ILinkClicks
         {
             if (TopLevel.GetTopLevel(this) is Window window)
             {
-                window.Activated += (_, _) => StoryLinks.Check();
+                window.Activated += (_, _) =>
+                {
+                    StoryLinks.Check();
+                    StoryHistory.Check();
+                };
             }
         };
         vm.FigureFound += () => SetFigure(_vm.Hud.Figure);
@@ -169,6 +174,14 @@ public sealed partial class HudView : Grid, ILinkClicks
         }
 
         AddText("story", "Story", "Streams", "Main game text", () => _story);
+        const string unified = MainWindowViewModel.UnifiedPanel;
+        _panels[unified] = new HudPanel(unified, "Unified Story", "Streams", "The stories of all your characters on this PC as one", PanelShape.Grow, () => Text(unified, _vm.StreamLines(unified), "What happens to your characters shows here."))
+        {
+            Menu = UnifiedOptions,
+            BesideStory = true,
+            SmallOptions = () => ArrowOption(unified)
+        };
+        CountUnread(unified, _vm.StreamLines(unified));
         Stream("thoughts", "Thoughts", "Streams", "The thought net", "No thoughts yet.");
         Stream("speech", "Speech", "Streams", "Speech and whispers near you", "Nobody has spoken yet.");
         Stream("arrivals", "Arrivals", "Streams", "Players logging on and off", "No arrivals yet.");
@@ -230,7 +243,7 @@ public sealed partial class HudView : Grid, ILinkClicks
     private double TextSteps => _vm.Hud.StorySize - HudSettings.UsualTextSize;
 
     private StoryView Text(string id, ObservableCollection<FeedLineViewModel> lines, string? empty) =>
-        _texts[id] = new StoryView(lines, this, id == "story" ? GameFonts.Story : GameFonts.Tabs, TextSteps, empty) { HasArrow = _vm.Hud.NewestArrows.Contains(id) };
+        _texts[id] = new StoryView(lines, this, id is "story" or MainWindowViewModel.UnifiedPanel ? GameFonts.Story : GameFonts.Tabs, TextSteps, empty) { HasArrow = _vm.Hud.NewestArrows.Contains(id) };
 
     private Control BuildLoot()
     {
@@ -255,6 +268,17 @@ public sealed partial class HudView : Grid, ILinkClicks
         };
         DockPanel.SetDock(box, Avalonia.Controls.Dock.Top);
         return new DockPanel { Children = { box, text } };
+    }
+
+    private IEnumerable<Control> UnifiedOptions(Control from)
+    {
+        foreach (var name in _vm.GroupMembers.Select(member => member.Name).Append(_vm.CharacterName).Where(name => name.Length > 0).Order(StringComparer.OrdinalIgnoreCase))
+        {
+            yield return Tick(name, _vm.IsInUnified(name), on => _vm.SetInUnified(name, on));
+        }
+
+        yield return new Separator();
+        yield return Tick("Room descriptions", !_vm.Hud.UnifiedHidesRooms, _vm.SetUnifiedRooms, "Each room once, for whoever walks in first");
     }
 
     private IEnumerable<Control> ArrowOption(string id)
@@ -637,6 +661,9 @@ public sealed partial class HudView : Grid, ILinkClicks
         string SizeLabel(double size) => GameFonts.Story.SizeWith(size - HudSettings.UsualTextSize).ToString("0");
         Dropdown("Text size", SizeLabel(_vm.Hud.StorySize), Enumerable.Range(11, 10)
             .Select(size => (SizeLabel(size), (Action)(() => SetTextSize(size)))).DistinctBy(option => option.Item1).ToArray());
+        Dropdown("New panels", _vm.Hud.NewPanels switch { "largest" => "Largest box", "popup" => "Pop up", _ => "Usual place" },
+            ("Usual place", () => SetNewPanels(string.Empty)), ("Largest box", () => SetNewPanels("largest")),
+            ("Pop up", () => SetNewPanels("popup")));
         Dropdown("New script panels", _vm.Hud.PopUpPanels ? "Pop up" : "Docked",
             ("Docked", () => SetPopUp(false)), ("Pop up", () => SetPopUp(true)));
         if (OperatingSystem.IsWindows())
@@ -738,6 +765,12 @@ public sealed partial class HudView : Grid, ILinkClicks
         _vm.QueueHudSave();
     }
 
+    private void SetNewPanels(string place)
+    {
+        _vm.Hud.NewPanels = place;
+        _vm.QueueHudSave();
+    }
+
     private void SetTextSize(double size)
     {
         _vm.Hud.StorySize = Math.Clamp(size, 11, 20);
@@ -773,6 +806,7 @@ public sealed partial class HudView : Grid, ILinkClicks
 
         // The vitals row steps aside when the Vitals panel is showing the same bars.
         _vitals.IsVisible = !_dock.IsOpen("vitals");
+        _vm.UnifiedMoved();
         _vm.QueueHudSave();
     }
 

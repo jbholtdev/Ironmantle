@@ -78,6 +78,9 @@ public sealed partial class GameStreamReader(GameState state)
 
     public event Action? PromptSeen;
 
+    /// <summary>The game's clock at the last prompt, in seconds.</summary>
+    public long PromptTime { get; private set; }
+
     /// <summary>The container whose contents are being read.</summary>
     private string _containerId = string.Empty;
 
@@ -387,6 +390,7 @@ public sealed partial class GameStreamReader(GameState state)
                     if (long.TryParse(Attr("time"), out var time))
                     {
                         state.SyncClock(time);
+                        PromptTime = time;
                     }
 
                     StartCapture("prompt");

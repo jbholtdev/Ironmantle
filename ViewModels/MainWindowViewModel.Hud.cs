@@ -317,7 +317,9 @@ public sealed partial class MainWindowViewModel
         line = _highlighter.Apply(WebLinks.Mark(line));
         if (stream.Length == 0)
         {
+            _fromGame = true;
             AddLine(FeedLines, line);
+            _fromGame = false;
             return;
         }
 
@@ -382,6 +384,7 @@ public sealed partial class MainWindowViewModel
 
     private void OnPrompt()
     {
+        SendTold();
         _typedScript?.OnPrompt();
         _promptForScripts = true;
         Battle.OnPrompt();
@@ -397,12 +400,19 @@ public sealed partial class MainWindowViewModel
         AskForSex();
     }
 
-    private static void AddLine(ObservableCollection<FeedLineViewModel> target, FeedLineViewModel line)
+    private void AddLine(ObservableCollection<FeedLineViewModel> target, FeedLineViewModel line)
     {
         target.Add(line);
-        while (target.Count > MaxFeedLines)
+        Trim(target);
+    }
+
+    /// <summary>Forgets the oldest lines.</summary>
+    private void Trim(ObservableCollection<FeedLineViewModel> lines)
+    {
+        var most = ReferenceEquals(lines, FeedLines) || ReferenceEquals(lines, StreamLines(UnifiedPanel)) ? StoryHistory.Lines : MaxFeedLines;
+        while (lines.Count > most)
         {
-            target.RemoveAt(0);
+            lines.RemoveAt(0);
         }
     }
 

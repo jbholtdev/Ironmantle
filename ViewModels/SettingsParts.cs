@@ -44,8 +44,8 @@ internal static partial class SettingsParts
         ["layout"] =
         [
             nameof(HudSettings.Layout), nameof(HudSettings.Figure), nameof(HudSettings.Look), nameof(HudSettings.MapTravel), nameof(HudSettings.HideFriendlies),
-            nameof(HudSettings.HideSpirits), nameof(HudSettings.HideDead), nameof(HudSettings.GroupTargeting), nameof(HudSettings.GroupFilter), nameof(HudSettings.ShowMe), nameof(HudSettings.GroupLayout), nameof(HudSettings.HideBounties), nameof(HudSettings.HideOfferedQuests), nameof(HudSettings.PopUpPanels),
-            nameof(HudSettings.WrapWindows), nameof(HudSettings.LooseWindows), nameof(HudSettings.StorySize), nameof(HudSettings.NewestArrows), nameof(HudSettings.HiddenHandRows)
+            nameof(HudSettings.HideSpirits), nameof(HudSettings.HideDead), nameof(HudSettings.GroupTargeting), nameof(HudSettings.GroupFilter), nameof(HudSettings.ShowMe), nameof(HudSettings.GroupLayout), nameof(HudSettings.HideBounties), nameof(HudSettings.HideOfferedQuests), nameof(HudSettings.PopUpPanels), nameof(HudSettings.NewPanels),
+            nameof(HudSettings.WrapWindows), nameof(HudSettings.LooseWindows), nameof(HudSettings.StorySize), nameof(HudSettings.NewestArrows), nameof(HudSettings.KnowsUnifiedArrow), nameof(HudSettings.HiddenHandRows), nameof(HudSettings.UnifiedWithout), nameof(HudSettings.UnifiedHidesRooms)
         ],
         ["buttons"] = [nameof(HudSettings.Buttons), nameof(HudSettings.Bar), nameof(HudSettings.SecondButtons), nameof(HudSettings.SecondBar), nameof(HudSettings.LeftHandCommand), nameof(HudSettings.RightHandCommand), nameof(HudSettings.LeftEquipCommand), nameof(HudSettings.RightEquipCommand)],
         ["notes"] = [nameof(HudSettings.Notes)]
@@ -154,6 +154,8 @@ internal static partial class SettingsParts
 
         StoryLinks.Check();
         Add("game", null, "Clickable links", StoryLinks.On);
+        StoryHistory.Check();
+        Add("game", null, "Story lines", StoryHistory.Lines);
         Add("game", null, "Highlight sounds", !Sounds.Muted);
 
         foreach (var quick in LoginSettings.Load().Quick)
@@ -278,6 +280,8 @@ internal static partial class SettingsParts
                 return data.Deserialize<BackupSettings>()?.Repair();
             case "game" when entry.Name is "Clickable links" or "Highlight sounds":
                 return data.GetBoolean();
+            case "game" when entry.Name == "Story lines":
+                return StoryHistory.Fit(data.GetInt32());
             case "quick":
                 return data.Deserialize<QuickLogin>() is { AccountName.Length: > 0, CharacterName.Length: > 0, GameCode.Length: > 0 } quick ? quick : null;
             case "group":
@@ -418,7 +422,7 @@ internal static partial class SettingsParts
                     GameFonts.Save();
                     break;
                 case LogSettings logs:
-                    (logs.Folder, logs.Troubleshooting) = LogSettings.Load() is var mine ? (mine.Folder, mine.Troubleshooting) : default;
+                    (logs.Folder, logs.Troubleshooting, logs.Unified) = LogSettings.Load() is var mine ? (mine.Folder, mine.Troubleshooting, mine.Unified) : default;
                     logs.Save();
                     break;
                 case BackupSettings backups:
@@ -433,6 +437,9 @@ internal static partial class SettingsParts
                     break;
                 case AlertSettings alerts:
                     alerts.Save();
+                    break;
+                case int lines when entry.Name == "Story lines":
+                    StoryHistory.Set(lines);
                     break;
                 case bool on when entry.Name == "Clickable links":
                     StoryLinks.Set(on);

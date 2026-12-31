@@ -31,6 +31,7 @@ public sealed partial class MainWindowViewModel
         "!im group who <group>",
         "!im group join <group> [name]",
         "!im group leave <group> [name]",
+        "!im log unified_window true      logs the Unified Story panel, with times (false stops it)",
         "!im alias add <name>=<command>   an alias for this character",
         "!im alias remove <name>",
         "!im alias list",
@@ -93,6 +94,11 @@ public sealed partial class MainWindowViewModel
                     RunImAlias(rest);
                     return;
 
+                // Otherwise it is somebody whose name starts like that.
+                case "log" when rest.Length == 0 || rest.StartsWith("unified", StringComparison.OrdinalIgnoreCase):
+                    RunImLog(rest);
+                    return;
+
                 case "send":
                     (word, rest) = Cut(rest);
                     break;
@@ -127,6 +133,35 @@ public sealed partial class MainWindowViewModel
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
             Im($"that did not work: {ex.Message}");
+        }
+    }
+
+    private void RunImLog(string rest)
+    {
+        var (what, value) = Cut(rest);
+        var on = value.ToLowerInvariant() switch { "true" or "on" => true, "false" or "off" => false, _ => (bool?)null };
+        if (!what.Equals("unified_window", StringComparison.OrdinalIgnoreCase) || (on is null && value.Length > 0))
+        {
+            Im("try !im log unified_window true, or false.");
+            return;
+        }
+
+        if (on is { } wanted)
+        {
+            LogUnified = wanted;
+        }
+
+        if (on is { } asked && LogUnified != asked)
+        {
+            Im(LogNote);
+        }
+        else if (!LogUnified)
+        {
+            Im("the Unified Story is not logged.");
+        }
+        else
+        {
+            Im($"the Unified Story is logged with times, in {(_hudCharacter is { Length: > 0 } character ? StoryLog.PathFor(_logs.Home, character, "unified", DateTime.Now, false) : _logs.Home)}.{(_readsUnified ? string.Empty : " It starts when you open the Unified Story panel.")}");
         }
     }
 

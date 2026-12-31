@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using System.Diagnostics;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
@@ -12,6 +13,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Avalonia.Utilities;
 using Ironmantle.Services;
 using Ironmantle.ViewModels;
@@ -72,6 +74,15 @@ public sealed class StoryView : UserControl
         _drag = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(40) };
         _drag.Tick += (_, _) => FollowDrag();
         _page.DragChanged += OnDragChanged;
+        _page.GrownAbove += height =>
+        {
+            // Hold the text you are reading still while the lines above it get their real height.
+            if (!_pinned)
+            {
+                _scroll.UpdateLayout();
+                _scroll.Offset = _scroll.Offset.WithY(Math.Max(0, _scroll.Offset.Y + height));
+            }
+        };
         var root = new Panel();
         if (emptyText is not null)
         {
@@ -221,6 +232,10 @@ public sealed class StoryView : UserControl
 
                 break;
 
+            case NotifyCollectionChangedAction.Replace when e.NewItems!.Count == 1:
+                _page.Replace(e.NewStartingIndex, (FeedLineViewModel)e.NewItems[0]!);
+                break;
+
             default:
                 Rebuild();
                 break;
@@ -253,14 +268,24 @@ public sealed class StoryView : UserControl
 
 /// <summary>
 /// The lines themselves, as one control. Only the rows on screen are drawn, and a new line measures
-/// just itself, so a full history costs no more than a short one.
+/// just itself, so a full history costs no more than a short one. Wrapping it all again for a new width would take
+/// seconds, so only the newest lines and those on screen are done at once. The rest get a guessed height, and are done
+/// a few at a time in between.
 /// </summary>
 public sealed partial class StoryPage(ILinkClicks clicks, FontFamily family, double size) : Control
 {
     private static readonly Typeface MonoFace = new(HudTheme.Mono);
     private static readonly Typeface MonoStrong = new(HudTheme.Mono, weight: FontWeight.SemiBold);
 
+    /// <summary>This many of the newest lines are never guessed.</summary>
+    private const int Exact = 300;
+
+    /// <summary>How long the rest may take at a time.</summary>
+    private static readonly TimeSpan Slice = TimeSpan.FromMilliseconds(4);
+
     private readonly List<Entry> _entries = [];
+    private bool _guessed;
+    private bool _refining;
     private Typeface _face = new(family);
     private Typeface _strong = new(family, weight: FontWeight.SemiBold);
     private double _size = size;
@@ -269,6 +294,12 @@ public sealed partial class StoryPage(ILinkClicks clicks, FontFamily family, dou
     private double _viewport;
 
     public int Count => _entries.Count;
+
+    /// <summary>Lines above the screen turned out this much higher than guessed.</summary>
+    public event Action<double>? GrownAbove;
+
+    /// <summary>How many heights are still guessed. For tests.</summary>
+    internal int Guessed => _entries.Count(entry => entry.Guessed);
 
     public double TextSize => _size;
 
@@ -279,6 +310,28 @@ public sealed partial class StoryPage(ILinkClicks clicks, FontFamily family, dou
         _entries.AddRange(lines.Select(line => new Entry(line)));
         InvalidateMeasure();
         InvalidateVisual();
+    }
+
+    public void Replace(int index, FeedLineViewModel line)
+    {
+        _entries[index].Release();
+        _entries[index] = new Entry(line);
+        InvalidateMeasure();
+        InvalidateVisual();
+    }
+
+    /// <summary>The line at the top of the screen.</summary>
+    internal int FirstShown
+    {
+        get
+        {
+            var at = 0;
+            for (var y = 0.0; at < _entries.Count && (y += _entries[at].Height) <= _top; at++)
+            {
+            }
+
+            return at;
+        }
     }
 
     /// <summary>Forgets the oldest lines and returns how much height went with them.</summary>
@@ -315,6 +368,7 @@ public sealed partial class StoryPage(ILinkClicks clicks, FontFamily family, dou
         {
             entry.Release();
             entry.Height = 0;
+            entry.NaturalWidth = null;
         }
 
         InvalidateMeasure();
@@ -326,6 +380,11 @@ public sealed partial class StoryPage(ILinkClicks clicks, FontFamily family, dou
     {
         _top = top;
         _viewport = height;
+        if (_guessed && LayoutShown())
+        {
+            InvalidateMeasure();
+        }
+
         InvalidateVisual();
     }
 
@@ -334,6 +393,7 @@ public sealed partial class StoryPage(ILinkClicks clicks, FontFamily family, dou
         base.OnAttachedToVisualTree(e);
         StoryLinks.Changed += Repaint;
         Repaint();
+        RefineSoon();
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -357,18 +417,117 @@ public sealed partial class StoryPage(ILinkClicks clicks, FontFamily family, dou
             Remeasure();
         }
 
-        var total = 0.0;
-        foreach (var entry in _entries)
+        for (var i = _entries.Count - 1; i >= 0; i--)
         {
-            if (entry.Height == 0)
+            var entry = _entries[i];
+            if (i >= _entries.Count - Exact && (entry.Height == 0 || entry.Guessed))
             {
                 Layout(entry);
             }
+            else if (entry.Height == 0)
+            {
+                Guess(entry);
+            }
+        }
 
+        if (_guessed)
+        {
+            LayoutShown();
+            RefineSoon();
+        }
+
+        var total = 0.0;
+        foreach (var entry in _entries)
+        {
             total += entry.Height;
         }
 
         return new Size(double.IsFinite(availableSize.Width) ? availableSize.Width : 0, total);
+    }
+
+    private void Guess(Entry entry)
+    {
+        var letters = entry.Line.Segments.Sum(segment => segment.Text.Length);
+        var rows = double.IsFinite(_width) && _width > 0 ? Math.Max(1, Math.Ceiling(letters * _size * 0.5 / _width)) : 1;
+        entry.Height = rows * LineHeight;
+        entry.Guessed = _guessed = true;
+    }
+
+    /// <summary>What is on screen is never guessed. True if that changed a height.</summary>
+    private bool LayoutShown()
+    {
+        var changed = false;
+        var y = 0.0;
+        foreach (var entry in _entries)
+        {
+            if (y > _top + _viewport + 20)
+            {
+                break;
+            }
+
+            if (entry.Guessed && y + entry.Height >= _top - 20)
+            {
+                var guess = entry.Height;
+                Layout(entry);
+                changed |= entry.Height != guess;
+            }
+
+            y += entry.Height;
+        }
+
+        return changed;
+    }
+
+    private void RefineSoon()
+    {
+        if (_guessed && !_refining && this.IsAttachedToVisualTree())
+        {
+            _refining = true;
+            Dispatcher.UIThread.Post(Refine, DispatcherPriority.Background);
+        }
+    }
+
+    /// <summary>Gives a few more lines their real height, the newest first.</summary>
+    private void Refine()
+    {
+        _refining = false;
+        if (!this.IsAttachedToVisualTree())
+        {
+            return;
+        }
+
+        var shown = FirstShown;
+        var started = Stopwatch.GetTimestamp();
+        var (above, changed) = (0.0, false);
+        var i = _entries.Count - 1;
+        for (; i >= 0 && Stopwatch.GetElapsedTime(started) < Slice; i--)
+        {
+            var entry = _entries[i];
+            if (!entry.Guessed)
+            {
+                continue;
+            }
+
+            var guess = entry.Height;
+            Layout(entry);
+            entry.Release();
+            changed |= entry.Height != guess;
+            above += i < shown ? entry.Height - guess : 0;
+        }
+
+        _guessed = i >= 0;
+        if (changed)
+        {
+            InvalidateMeasure();
+            InvalidateVisual();
+        }
+
+        if (above != 0)
+        {
+            GrownAbove?.Invoke(above);
+        }
+
+        RefineSoon();
     }
 
     public override void Render(DrawingContext context)
@@ -459,6 +618,7 @@ public sealed partial class StoryPage(ILinkClicks clicks, FontFamily family, dou
             textStyleOverrides: styles);
         entry.Text = layout;
         entry.Height = layout.Height;
+        entry.Guessed = false;
         entry.NaturalWidth = layout.TextLines.Count == 1 ? layout.WidthIncludingTrailingWhitespace : null;
         return layout;
     }
@@ -471,6 +631,9 @@ public sealed partial class StoryPage(ILinkClicks clicks, FontFamily family, dou
 
         /// <summary>Zero until it has been laid out at the current width.</summary>
         public double Height { get; set; }
+
+        /// <summary>The height is a guess, until there is time to lay it out.</summary>
+        public bool Guessed { get; set; }
 
         /// <summary>Set only for a line that fits on one row.</summary>
         public double? NaturalWidth { get; set; }
