@@ -264,6 +264,8 @@ public sealed class BattleScene : Control
             actor.LeftAt ??= now;
         }
 
+        if (_hover is not null && !seen.Contains(_hover)) SetHover(null);
+
         // The last place stays up until a fight starts here, so walking about does not flicker.
         // A room with a scene of its own shows it at once.
         _scene = ArtLibrary.RoomFor(_game.RoomTitle, _game.RoomId);
@@ -990,21 +992,22 @@ public sealed class BattleScene : Control
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
-        var over = At(e.GetPosition(this));
-        if (over != _hover)
-        {
-            _hover = over;
-            ToolTip.SetTip(this, over?.ConditionTip);
-            Cursor = over is null || (over.Ours && over.Id != BattleReader.Me) ? Cursor.Default : HudTheme.Hand;
-            InvalidateVisual();
-        }
+        SetHover(At(e.GetPosition(this)));
     }
 
     protected override void OnPointerExited(PointerEventArgs e)
     {
         base.OnPointerExited(e);
-        _hover = null;
-        ToolTip.SetTip(this, null);
+        SetHover(null);
+    }
+
+    private void SetHover(Actor? over)
+    {
+        if (over == _hover) return;
+        _hover = over;
+        if (over is null) ToolTip.SetIsOpen(this, false);
+        ToolTip.SetTip(this, over?.ConditionTip);
+        Cursor = over is null || (over.Ours && over.Id != BattleReader.Me) ? Cursor.Default : HudTheme.Hand;
         InvalidateVisual();
     }
 

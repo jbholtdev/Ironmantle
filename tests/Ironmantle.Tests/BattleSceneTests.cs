@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
+using Avalonia.Input;
 using Ironmantle.Controls;
 using Ironmantle.ViewModels;
 
@@ -32,9 +33,9 @@ public class BattleSceneTests
     }
 
     [AvaloniaTheory]
-    [InlineData(630, 275, 2)]
-    [InlineData(286, 160, 7)]
-    public void Battlefield_draws_conditions_on_full_and_narrow_panels(int width, int height, int count)
+    [InlineData(630, 275, 2, "<component id='room objs'>You see nothing.</component>")]
+    [InlineData(286, 160, 7, "<nav rm='8'/>")]
+    public void Battlefield_draws_conditions_and_clears_hover_when_creatures_leave(int width, int height, int count, string change)
     {
         using var vm = new MainWindowViewModel([]);
         vm.ActivateCharacter("Selvi");
@@ -47,19 +48,29 @@ public class BattleSceneTests
         vm.ReceiveText($"<dialogData id='combat'><dropDownBox id='dDBTarget' content_value='#{string.Join(",#", ids)}'/></dialogData>\n");
         var field = new BattleScene(vm, (_, _) => { });
         var window = new Window { Content = field, Width = width, Height = height };
-        window.Show();
+        var theme = new Avalonia.Themes.Fluent.FluentTheme();
+        Application.Current!.Styles.Add(theme);
         try
         {
+            window.Show();
             using var frame = window.CaptureRenderedFrame();
             Assert.NotNull(frame);
             if (Environment.GetEnvironmentVariable("IRONMANTLE_BATTLE_PICTURES") is { Length: > 0 } folder)
                 frame.Save(Path.Combine(folder, $"battle-{width}.png"));
             window.MouseMove(new Point(width * 0.64, height * (count > 2 ? 0.4 : 0.26)));
             Assert.Equal("Lying down, Stunned, Bleeding, Webbed", ToolTip.GetTip(field));
+            Assert.Same(HudTheme.Hand, field.Cursor);
+            ToolTip.SetIsOpen(field, true);
+            Assert.True(ToolTip.GetIsOpen(field));
+            vm.ReceiveText(change + "\n");
+            Assert.False(ToolTip.GetIsOpen(field));
+            Assert.Null(ToolTip.GetTip(field));
+            Assert.Same(Cursor.Default, field.Cursor);
         }
         finally
         {
             window.Close();
+            Application.Current.Styles.Remove(theme);
         }
     }
 }

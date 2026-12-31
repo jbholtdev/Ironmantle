@@ -12,6 +12,31 @@ namespace Ironmantle.Tests;
 public class GroupTests
 {
     [AvaloniaFact]
+    public void A_named_incantation_keeps_both_the_spell_and_its_recipient()
+    {
+        var previous = Environment.GetEnvironmentVariable("IRONMANTLE_LIBRARY");
+        try
+        {
+            Environment.SetEnvironmentVariable("IRONMANTLE_LIBRARY", Path.Combine(HelpTests.Repository, "Library"));
+            ArtLibrary.Reload();
+            using var vm = new MainWindowViewModel([]);
+            vm.ActivateCharacter("Arlen");
+            vm.Game.RoomId = "7";
+            vm.OnMember(new GroupMember { Name = "Mallow", Id = "ally", RoomId = "7" });
+            var acts = new List<BattleAct>();
+            vm.Battle.Acted += acts.Add;
+            vm.ReceiveText("<castTime value='123'/>You cast Spirit Warding I on Mallow...\n<prompt>&gt;</prompt>\n");
+            Assert.Equal(new BattleAct(BattleReader.Me, "ally", "101"), Assert.Single(acts));
+            Assert.Equal("ally", vm.OwnStatus().Cast?.Target);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("IRONMANTLE_LIBRARY", previous);
+            ArtLibrary.Reload();
+        }
+    }
+
+    [AvaloniaFact]
     public void One_buff_shows_the_same_caster_and_recipient_in_three_windows()
     {
         using var caster = new MainWindowViewModel([]);

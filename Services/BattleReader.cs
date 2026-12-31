@@ -129,10 +129,12 @@ public sealed partial class BattleReader(GameState state)
             return;
         }
 
+        var casting = CastRegex().IsMatch(text);
         if (_castTime && _spell is null && sides.Count > 0 && sides[0].Id == Me && ArtLibrary.SpellNamedIn(text) is { } incanted)
         {
             _spell = incanted;
-            return;
+            // "You cast Spirit Warding I on Mallow..." also names the recipient.
+            if (!casting) return;
         }
 
         if (FailedCastRegex().IsMatch(text))
@@ -141,7 +143,7 @@ public sealed partial class BattleReader(GameState state)
             return;
         }
 
-        if (CastRegex().IsMatch(text))
+        if (casting)
         {
             if (_castTime) _spell ??= Unlisted;
             if (_aim is null && AimRegex().Match(text) is { Success: true } aim)
