@@ -27,6 +27,11 @@ public sealed partial class BattleReader(GameState state)
     private string? _target;
     private SpellEntry? _spell;
     private bool _castTime;
+    private bool _failed;
+
+    // Keep an explicit direction even if nobody here matches it. An unknown recipient
+    // must not turn into a self cast when the next line describes the spell's effect.
+    private (string? Id, string? Name, string Room)? _aim;
 
     /// <summary>Who this block's spell has been shown reaching. It can hurt the same one several times over.</summary>
     private readonly HashSet<string> _reached = [];
@@ -56,6 +61,8 @@ public sealed partial class BattleReader(GameState state)
         _target = null;
         _spell = null;
         _castTime = false;
+        _failed = false;
+        _aim = null;
         _reached.Clear();
         _pendingFlares.Clear();
         _holyFire.Clear();
@@ -128,9 +135,33 @@ public sealed partial class BattleReader(GameState state)
             return;
         }
 
-        if (_castTime && _spell is null && CastRegex().IsMatch(text))
+        if (FailedCastRegex().IsMatch(text))
         {
-            _spell = Unlisted;
+            _failed = true;
+            return;
+        }
+
+        if (CastRegex().IsMatch(text))
+        {
+            if (_castTime) _spell ??= Unlisted;
+            if (_aim is null && AimRegex().Match(text) is { Success: true } aim)
+            {
+                var name = aim.Groups[1].Value.Trim();
+                var side = sides.FirstOrDefault(side => side.At >= aim.Groups[1].Index && side.At < aim.Index + aim.Length);
+                if (side.Id is { } id && IsCreature(id) &&
+                    text[aim.Groups[1].Index..side.At].Trim() is "" or "a" or "an" or "the" or "some")
+                {
+                    _aim = (id, null, state.RoomId);
+                    _guess = (Me, id);
+                }
+                else
+                {
+                    // A window id is stable across the group. A player's game link id isn't.
+                    _aim = name is "yourself" or "your self" ? (Me, null, state.RoomId) : (FindMember(name), name, state.RoomId);
+                    _guess = null;
+                }
+                return;
+            }
         }
 
         if (sides.Count == 0) return;
@@ -182,10 +213,9 @@ public sealed partial class BattleReader(GameState state)
             Flared?.Invoke(_waveFallback, "flarerusalkan");
 
         // Plenty of spells never roll, but they were still cast. One that is ready now was only prepared.
-        if (_castTime && _reached.Count == 0 && _spell is not null && state.PreparedSpell.Length == 0)
+        if (_castTime && !_failed && _reached.Count == 0 && _spell is not null && state.PreparedSpell.Length == 0)
         {
-            var aimed = _guess is { From: Me } guess ? guess.To : null;
-            var to = aimed ?? (_spell.Type == "Attack" ? state.CurrentTargetId : Me);
+            var to = SpellTarget(_spell);
             if (to is not null)
             {
                 Acted?.Invoke(new BattleAct(Me, to, ArtLibrary.EffectOf(_spell)));
@@ -199,6 +229,21 @@ public sealed partial class BattleReader(GameState state)
         }
 
         EndBlock();
+    }
+
+    private string? SpellTarget(SpellEntry spell)
+    {
+        if (_aim is { } aim)
+        {
+            if (aim.Room != state.RoomId || aim.Id is null) return null;
+            if (aim.Name is not null) return FindMember(aim.Name) == aim.Id ? aim.Id : null;
+            return aim.Id == Me || IsCreature(aim.Id) ? aim.Id : null;
+        }
+
+        if ((spell == Unlisted || spell.Type == "Attack") && _guess is { From: Me } guess && IsCreature(guess.To))
+            return guess.To;
+        if (spell.Type != "Attack") return Me;
+        return state.CurrentTargetId is { } target && IsCreature(target) ? target : null;
     }
 
     /// <summary>The game's own health for a creature. Anything the text has not accounted for is shown now.</summary>
@@ -253,7 +298,7 @@ public sealed partial class BattleReader(GameState state)
         _flareVictim = null;
 
         // Each creature a spell reaches shows it.
-        var effect = _castTime && (guess.From is null or Me) ? _spell : null;
+        var effect = _castTime && !_failed && _aim?.Name is null && (guess.From is null or Me) ? _spell : null;
         if (effect is not null && !_reached.Add(guess.To))
         {
             return;
@@ -306,8 +351,14 @@ public sealed partial class BattleReader(GameState state)
     [GeneratedRegex(@"^\s*(?:AS|CS|UAF|UDF|MB): |^\s*\[S[MS]R result")]
     private static partial Regex RollRegex();
 
-    [GeneratedRegex(@"^\s*You (?:gesture|channel)\b")]
+    [GeneratedRegex(@"^\s*You (?:gesture|channel|cast)\b")]
     private static partial Regex CastRegex();
+
+    [GeneratedRegex(@"^[^.!?]*?\b(?:at|towards?|on|upon)\s+([^.!?,]+)")]
+    private static partial Regex AimRegex();
+
+    [GeneratedRegex(@"^\s*(?:Your spell (?:fails|fizzles)|You (?:lose your concentration|fail to cast|cannot cast|can't cast|are unable to cast))\b", RegexOptions.IgnoreCase)]
+    private static partial Regex FailedCastRegex();
 
     [GeneratedRegex(@"\b(?:clean miss|close miss|nowhere close|warded off|evades?|dodges?|blocks?|parry|parries)\b", RegexOptions.IgnoreCase)]
     private static partial Regex MissRegex();

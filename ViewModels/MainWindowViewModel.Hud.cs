@@ -208,6 +208,7 @@ public sealed partial class MainWindowViewModel
 
         _reader.Reset();
         Battle.Reset();
+        _lastCast = null;
         ForgetForms();
         ForgetFlags();
         ForgetInfo();
@@ -239,7 +240,7 @@ public sealed partial class MainWindowViewModel
         _reader.PageRequested += OpenPage;
         _reader.ScriptListRead += OnScriptList;
         _reader.GameNamed += LichMapStore.Use;
-        Battle = new BattleReader(Game) { FindMember = name => GroupMembers.FirstOrDefault(member => member.Name.Equals(name, StringComparison.OrdinalIgnoreCase))?.Id };
+        Battle = new BattleReader(Game) { FindMember = BattleMember };
         _reader.CreatureRead += Battle.OnHealth;
         Game.Changed += OnExperience;
         Game.Changed += OnObjectives;
@@ -254,7 +255,11 @@ public sealed partial class MainWindowViewModel
         Shop = new ShopKeeper(Game, () => Hud, command => SendRawCommandAsync(command, appendLocalEcho: true), QueueHudSave) { SendQuietly = command => SendRawCommandAsync(command, appendLocalEcho: false) };
         Packs = new PackKeeper(Game, () => Hud, command => SendRawCommandAsync(command, appendLocalEcho: true), command => SendRawCommandAsync(command, appendLocalEcho: false), QueueHudSave);
         _reader.QuietLine = Packs.TakeLine;
-        _reader.RoomChanged += () => _typedScript?.OnRoomChanged();
+        _reader.RoomChanged += () =>
+        {
+            _lastCast = null;
+            _typedScript?.OnRoomChanged();
+        };
         _reader.Intercept = TakeLichLine;
         _reader.Quiet = text => TakeFlagLine(text) || TakeInfoLine(text) || TakePartyLine(text) || Shop.TakeLine(text);
         _reader.StreamCleared += stream =>
