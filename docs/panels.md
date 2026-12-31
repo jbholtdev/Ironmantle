@@ -13,8 +13,8 @@ In the same list you can:
 - change **Text size** for this character
 - pick a male or female **Paperdoll**
 - choose where **New panels** open, in their usual place, in the largest box or as a pop-up over the game
-- choose whether new **script panels** open docked or as pop-ups
-- choose whether **Lich script windows** open in panels or on their own
+- choose whether new **Script panels** open docked or as pop-ups
+- choose whether **Lich windows** open in panels or on their own
 
 To replace this character's panel arrangement, open **Menu > Reset UI** and choose **Left dock**, **Two docks** or **Right dock**. Your button commands and key bindings stay as they are.
 

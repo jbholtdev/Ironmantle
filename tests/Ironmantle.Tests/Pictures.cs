@@ -200,7 +200,7 @@ public class Pictures
 
         Call(window.Hud, "TogglePicker");
         await SettleAsync(4);
-        Save(window, "panels", new Rect(488, 0, 912, 506));
+        Save(window, "panels", new Rect(488, 0, 912, 517));
         Call(window.Hud, "TogglePicker");
 
         Call(window.Hud, "ShowAssist", Panel("group"));

@@ -664,11 +664,11 @@ public sealed partial class HudView : Grid, ILinkClicks
         Dropdown("New panels", _vm.Hud.NewPanels switch { "largest" => "Largest box", "popup" => "Pop up", _ => "Usual place" },
             ("Usual place", () => SetNewPanels(string.Empty)), ("Largest box", () => SetNewPanels("largest")),
             ("Pop up", () => SetNewPanels("popup")));
-        Dropdown("New script panels", _vm.Hud.PopUpPanels ? "Pop up" : "Docked",
+        Dropdown("Script panels", _vm.Hud.PopUpPanels ? "Pop up" : "Docked",
             ("Docked", () => SetPopUp(false)), ("Pop up", () => SetPopUp(true)));
         if (OperatingSystem.IsWindows())
         {
-            Dropdown("Lich script windows", _vm.Hud.WrapWindows ? "In panels" : "On their own",
+            Dropdown("Lich windows", _vm.Hud.WrapWindows ? "In panels" : "On their own",
                 ("In panels", () => SetWrap(true)), ("On their own", () => SetWrap(false)));
         }
 

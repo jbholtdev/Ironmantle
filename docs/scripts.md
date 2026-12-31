@@ -10,6 +10,8 @@ There are three kinds. You can use them all at once.
 
 Open **Menu > Scripts...** to see, edit, run and add them. The tabs at the top switch between **Lich scripts** and **Built-in scripts**. The built-in tab has both `.name` and C# scripts.
 
+Ironmantle includes [InvDB](../csharp-scripts.md#search-saved-inventory). With C# scripts enabled, type `#invdb` to browse Lich's saved inventory or `#invdb katana` to search for an item.
+
 ## Lich scripts
 
 They run the way they always have. The Scripts page can also:
@@ -31,7 +33,7 @@ You can also make an [action button](hunting.md#action-buttons) that starts and 
 If a Lich script opens a window of its own, Ironmantle turns it into a panel. You can dock it, stack it or float it like any other.
 
 - **Let go**, the icon at its top right, makes it an ordinary window again.
-- To keep them all separate, click **Panels** and choose **On their own** under **Lich script windows**.
+- To keep them all separate, click **Panels** and choose **On their own** under **Lich windows**.
 
 ## Built-in scripts
 
