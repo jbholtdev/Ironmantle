@@ -127,7 +127,7 @@ public sealed partial class MainWindowViewModel
 
     private void StartCSharpScript(string name, string arguments, WireClicked? clicked = null)
     {
-        if (!CSharpScripts.Exists(name))
+        if (CSharpScripts.Find(name) is not { } path)
         {
             AppendLines(FeedLines, WarningBrush, $"There is no #{name} script. Add one on the Scripts page.");
             return;
@@ -139,7 +139,7 @@ public sealed partial class MainWindowViewModel
             return;
         }
 
-        LaunchCSharp(name, arguments, CSharpScripts.PathFor(name), clicked);
+        LaunchCSharp(name, arguments, path, clicked);
     }
 
     internal void LaunchCSharp(string name, string arguments, string path, WireClicked? clicked = null)

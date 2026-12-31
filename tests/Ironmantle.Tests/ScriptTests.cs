@@ -79,6 +79,49 @@ public class ScriptTests
     };
 
     [Fact]
+    public async Task Bundled_invdb_opens_without_a_personal_install_or_game_commands()
+    {
+        var file = Assert.Single(CSharpScripts.List(), item => item.Display == "#invdb");
+        Assert.Equal(CSharpScripts.BundledInvDb, file.Path);
+        Assert.Equal(file.Path, CSharpScripts.Find("InvDB"));
+        using var host = new Host(Setup.Folder("empty-lich-data"));
+        host.Feed(Here);
+        var id = host.Start(File.ReadAllText(file.Path), "invdb", "katana");
+        var opened = await host.HearAsync(m => m.Id == id && (m.Act == "open" || m.Say == "ended"));
+        Assert.False(opened.Failed, opened.Text);
+        Assert.Equal("InvDB", opened.Text);
+        Assert.Equal(0, host.Sent);
+    }
+
+    [AvaloniaFact]
+    public void Editing_invdb_makes_a_personal_override_and_deleting_it_restores_the_bundle()
+    {
+        using var vm = new MainWindowViewModel([]);
+        vm.ShowTypedScriptsCommand.Execute(null);
+        vm.SelectedTypedScript = Assert.Single(CSharpScripts.List(), item => item.Display == "#invdb");
+        Assert.False(vm.CanDeleteTypedScript);
+        var personal = CSharpScripts.PathFor("invdb");
+        Assert.False(File.Exists(personal));
+        string? edited = null;
+        vm.EditorRequested += path => edited = path;
+        try
+        {
+            vm.EditScriptCommand.Execute(null);
+            Assert.Equal(personal, edited);
+            Assert.Equal(File.ReadAllText(CSharpScripts.BundledInvDb), File.ReadAllText(personal));
+            Assert.True(vm.CanDeleteTypedScript);
+            Assert.Equal(personal, CSharpScripts.Find("invdb"));
+            Assert.Equal(personal, Assert.Single(CSharpScripts.List(), item => item.Display == "#invdb").Path);
+            vm.DeleteTypedScriptCommand.Execute(null);
+            Assert.Equal(CSharpScripts.BundledInvDb, CSharpScripts.Find("invdb"));
+        }
+        finally
+        {
+            File.Delete(personal);
+        }
+    }
+
+    [Fact]
     public async Task Scripts_see_the_character_the_room_and_the_objects_in_it()
     {
         using var host = new Host();

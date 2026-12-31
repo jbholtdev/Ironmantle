@@ -84,7 +84,7 @@
             <Button Classes="login-primary" Content="Edit" Command="{Binding EditScriptCommand}" IsEnabled="{Binding CanEditScript}" />
             <Button Classes="login-secondary" Content="Run" Command="{Binding RunTypedScriptCommand}" IsEnabled="{Binding CanRunTypedScript}" />
             <Button Classes="login-secondary" Content="Add script" Command="{Binding AddScriptCommand}" />
-            <Button Classes="login-danger" Content="Delete" Command="{Binding DeleteTypedScriptCommand}" IsEnabled="{Binding CanEditScript}" />
+            <Button Classes="login-danger" Content="Delete" Command="{Binding DeleteTypedScriptCommand}" IsEnabled="{Binding CanDeleteTypedScript}" />
             <TextBlock Text="{Binding BuiltInScriptsTip}" Foreground="{hud:Themed #A4A9B0}" VerticalAlignment="Center" Margin="8,0,0,0" />
         </StackPanel>
 

@@ -30,9 +30,11 @@
     <EmbeddedResource Include="docs\*.md" LogicalName="help/docs/%(Filename)%(Extension)" />
     <EmbeddedResource Include="docs\images\*.png" LogicalName="help/docs/images/%(Filename)%(Extension)" />
     <EmbeddedResource Include="csharp-scripts.md;lich-scripts.md" LogicalName="help/%(Filename)%(Extension)" />
-    <None Include="Tools\**">
+    <None Include="Tools\**" Exclude="Tools\invdb.csx">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Tools\invdb.csx" TargetPath="Tools\invdb.cs"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Update="CombatReport\report.rb;CombatReport\dashboard.html;CombatReport\Today.cmd;CombatReport\README.md"
           CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>

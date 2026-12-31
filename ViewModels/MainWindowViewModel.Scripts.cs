@@ -153,6 +153,8 @@ public sealed partial class MainWindowViewModel : IScriptHost
 
     public bool CanEditScript => ShowTypedScripts ? SelectedTypedScript is not null : SelectedLichScript is not null;
 
+    public bool CanDeleteTypedScript => SelectedTypedScript is { } script && script.Path != CSharpScripts.BundledInvDb;
+
     public bool CanRunLichScript => SelectedLichScript is not null && IsThroughLich;
 
     public bool CanUpdateLichScript => SelectedLichScript is { CanUpdate: true } && IsThroughLich && !IsUpdatingAll;
@@ -192,6 +194,24 @@ public sealed partial class MainWindowViewModel : IScriptHost
         {
             if ((ShowTypedScripts ? SelectedTypedScript?.Path : SelectedLichScript?.Path) is { } path)
             {
+                if (path == CSharpScripts.BundledInvDb)
+                {
+                    // The install folder may be read-only. Edit a private override instead.
+                    path = CSharpScripts.PathFor("invdb");
+                    try
+                    {
+                        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                        if (!File.Exists(path)) File.Copy(CSharpScripts.BundledInvDb, path);
+                    }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                    {
+                        ScriptsNote = $"Could not create a personal copy of #invdb: {ex.Message}";
+                        return;
+                    }
+
+                    FilterScripts();
+                    SelectedTypedScript = TypedScriptList.FirstOrDefault(script => script.Path == path);
+                }
                 EditorRequested?.Invoke(path);
             }
         });
@@ -212,6 +232,7 @@ public sealed partial class MainWindowViewModel : IScriptHost
     private void OnScriptButtonsChanged()
     {
         OnPropertyChanged(nameof(CanEditScript));
+        OnPropertyChanged(nameof(CanDeleteTypedScript));
         OnPropertyChanged(nameof(CanRunLichScript));
         OnPropertyChanged(nameof(CanRunTypedScript));
         OnPropertyChanged(nameof(CanUpdateLichScript));
@@ -362,7 +383,7 @@ public sealed partial class MainWindowViewModel : IScriptHost
 
     private void DeleteTypedScript()
     {
-        if (SelectedTypedScript is not { } script)
+        if (!CanDeleteTypedScript || SelectedTypedScript is not { } script)
         {
             return;
         }

@@ -23,7 +23,7 @@ The editor suggests words as you type, or when you press Ctrl+Space. Errors are 
 
 ### Search saved inventory
 
-To use the [InvDB example](Tools/invdb.csx), create a C# script named `invdb`, replace the starter text with the example and save. You can also copy the file to `%LOCALAPPDATA%\Ironmantle\scripts\invdb.cs`. Ironmantle loads it without a client rebuild.
+Ironmantle includes `#invdb`. Enable C# scripts under **Menu > Game menu > Advanced** to use it. Editing the bundled script creates a personal copy in `%LOCALAPPDATA%\Ironmantle\scripts\invdb.cs`. Your own copy takes priority across updates. Deleting the personal copy brings back the bundled version.
 
 Type `#invdb` to browse saved inventory and lockers across characters, or `#invdb katana` to start with a search. Press Enter to apply search terms. **Locations** groups the matches by game, owner and location. **Show** opens that group's items. **Changed** is the date the record last changed.
 
