@@ -327,6 +327,23 @@ public class FormTests
     }
 
     [Fact]
+    public async Task Lich_popups_can_choose_their_initial_width()
+    {
+        await RunRubyAsync("""
+            panel = Ironmantle.panel('bag', popup: true, width: 640)
+            panel.button(:done, 'Done') { panel.close }
+            panel.wait
+            """,
+            (panel, _) =>
+            {
+                Assert.True(panel.PopUp);
+                Assert.Equal(640, panel.Width);
+                panel.Tell("done", null);
+                return Task.CompletedTask;
+            });
+    }
+
+    [Fact]
     public async Task A_Lich_script_shows_a_form_of_its_own()
     {
         var controls = new Dictionary<string, ScriptControl>();

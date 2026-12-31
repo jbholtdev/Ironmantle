@@ -19,6 +19,8 @@ public class ScriptPanelTests
     [InlineData("tick", "foes=shield-maiden", "tick=True")]
     [InlineData("close", "foes=shield-maiden")]
     [InlineData("enter", "foes=shield-maiden")]
+    [InlineData("unchanged", "done=")]
+    [InlineData("refresh", "foes=shield-maiden", "done=")]
     public void What_you_typed_reaches_the_script_first(string how, params string[] expected)
     {
         var styles = Avalonia.Application.Current!.Styles;
@@ -42,10 +44,16 @@ public class ScriptPanelTests
 
         T Find<T>() where T : Control => window.GetVisualDescendants().OfType<T>().First(control => control.GetType() == typeof(T));
         Click(Find<TextBox>());
-        window.KeyTextInput("shield-maiden");
+        if (how != "unchanged") window.KeyTextInput("shield-maiden");
+        if (how == "refresh")
+        {
+            panel.Put("news", new ScriptControl { Id = "news", Type = "label", Value = JsonSerializer.SerializeToElement("News") });
+            Dispatcher.UIThread.RunJobs();
+            Assert.Empty(told);
+        }
         switch (how)
         {
-            case "done": Click(Find<Button>()); break;
+            case "done" or "unchanged" or "refresh": Click(Find<Button>()); break;
             case "tick": Click(Find<CheckBox>()); break;
             case "enter": window.KeyPress(Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null); break;
             default: window.Content = null; Dispatcher.UIThread.RunJobs(); break;

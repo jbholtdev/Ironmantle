@@ -62,6 +62,7 @@
   wait, which waits until the panel is closed.
 
   Ironmantle.panel('ask', title: 'Pick one', popup: true) opens over the game instead of in the dock.
+  Add width: 640 to give a new pop-up an initial width. Ironmantle remembers later changes.
   It does not stop the game or take the typing, and the player can still dock it. Needs Ironmantle 1.1.2.
 
   The panel is in the window of the character running the script (or character: 'Alice'), stays where
@@ -566,8 +567,8 @@ module Ironmantle
     end
 
     # Puts a panel in the window of the character running this script. See the top of this file.
-    def panel(id, title: id.to_s, character: nil, popup: false)
-      Panel.new(id.to_s, title.to_s, character || my_name, my_script, popup ? true : false)
+    def panel(id, title: id.to_s, character: nil, popup: false, width: nil)
+      Panel.new(id.to_s, title.to_s, character || my_name, my_script, popup ? true : false, **{ width: width }.compact)
     end
 
     # Shows a form that is written down in the running script. See the top of this file.

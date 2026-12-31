@@ -116,6 +116,8 @@ To open the panel as a pop-up instead of docking it, add `popup: true`:
 panel = Ironmantle.panel('group', title: 'Group Heal', popup: true)
 ```
 
+Add `width: 640` to give the pop-up an initial width of 640 pixels. The default is 380. Ironmantle remembers the size you choose afterward.
+
 ## Draw a form
 
 Instead of building a panel step by step, you can draw it. Open your script in Ironmantle's editor (**Menu > Scripts**) and press **Form**. The form is kept in your script as a comment, which Lich skips:
@@ -192,4 +194,4 @@ echo 'Nobody is listening' unless Ironmantle.tell('Alice', 'heal me')
 
 ## Scripts with their own windows
 
-On Windows, Ironmantle 1.1.2 automatically turns windows opened by Lich scripts into panels, with no changes to the script. Prefer separate windows? Click **Panels** at the top and choose **On their own** under **Lich script windows**.
+On Windows, Ironmantle turns windows opened by Lich scripts into panels automatically. To keep separate windows, click **Panels** at the top and choose **On their own** under **Lich windows**.
