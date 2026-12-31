@@ -32,6 +32,7 @@ public sealed partial class MainWindowViewModel
     private DispatcherTimer? _overdue;
     private bool _toldQueued;
     private bool _readsUnified;
+    private bool _toldQuiet;
     private bool _fromGame;
     private bool _afterPrompt = true;
     private bool _afterLocal;
@@ -51,12 +52,27 @@ public sealed partial class MainWindowViewModel
             }
         };
         _group.StoryReceived += story => Dispatcher.UIThread.Post(() => OnStory(story));
+        _group.Quiet += quiet => Dispatcher.UIThread.Post(() => OnLinkQuiet(quiet));
         _overdue = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
         _overdue.Tick += (_, _) =>
         {
             _merger.Overdue(DateTime.UtcNow).ForEach(ShowBlock);
             _overdue.IsEnabled = _merger.Waits;
         };
+    }
+
+    /// <summary>A story that stops for want of a link looks just like a quiet moment, so say it.</summary>
+    internal void OnLinkQuiet(bool quiet)
+    {
+        if (_readsUnified && quiet != _toldQuiet)
+        {
+            _toldQuiet = quiet;
+            AddUnifiedPrompt();
+            AddUnified(new FeedLineViewModel(string.Empty, quiet
+                ? "* Nothing is coming in from your other characters. Watch their own windows until this says they are back."
+                : "* Your other characters' stories are coming in again.", WarningBrush));
+            AddUnifiedPrompt();
+        }
     }
 
     /// <summary>The panel was opened or closed, so the others must start or stop sending.</summary>

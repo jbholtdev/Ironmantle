@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -31,10 +32,19 @@ public sealed class LocalGroup : IAsyncDisposable
     private const int MaxLine = 16 * 1024;
     private const int MaxPeers = 40;
     private static readonly TimeSpan GreetingWait = TimeSpan.FromSeconds(3);
-    private static readonly TimeSpan PingEvery = TimeSpan.FromSeconds(4);
+    private static readonly TimeSpan PingEvery = TimeSpan.FromSeconds(1);
+
+    /// <summary>How often a host on a fallback port looks whether an earlier one can be used.</summary>
+    private static readonly TimeSpan LookEvery = TimeSpan.FromSeconds(4);
+
+    /// <summary>A host this quiet may have frozen, which people have to know: nobody's story comes in.</summary>
+    private static readonly TimeSpan QuietNotice = TimeSpan.FromSeconds(2.5);
+
+    /// <summary>How long a host that has just frozen gets to answer after all.</summary>
+    private static readonly TimeSpan FrozenWait = TimeSpan.FromSeconds(1);
 
     /// <summary>A host this quiet has frozen.</summary>
-    private static readonly TimeSpan QuietLimit = TimeSpan.FromSeconds(15);
+    private static readonly TimeSpan QuietLimit = TimeSpan.FromSeconds(5);
 
     /// <summary>How long each window gives the one ahead of it in line.</summary>
     private static readonly TimeSpan TurnWait = TimeSpan.FromMilliseconds(500);
@@ -48,7 +58,11 @@ public sealed class LocalGroup : IAsyncDisposable
     private static readonly int FirstPort =
         int.TryParse(Environment.GetEnvironmentVariable("IRONMANTLE_GROUP_PORT"), out var custom) ? custom : 47116;
 
+    private static readonly DebugLog Log = new("link");
+
     private readonly CancellationTokenSource _stop = new();
+    private bool _quiet;
+    private DateTime _frozenAt;
     private readonly ConcurrentDictionary<string, string> _known = new();
     private readonly ConcurrentDictionary<Peer, byte> _peers = new();
 
@@ -96,7 +110,13 @@ public sealed class LocalGroup : IAsyncDisposable
     /// <summary>What the game told another character. Raised off the UI thread.</summary>
     public event Action<GroupStory>? StoryReceived;
 
+    /// <summary>True when nothing has come from the host for a moment, false once there is a link again. Raised off the UI thread.</summary>
+    public event Action<bool>? Quiet;
+
     public bool IsHost { get; private set; }
+
+    /// <summary>For tests: keeps its port and its connections, and does nothing with them.</summary>
+    internal bool Frozen { get; set; }
 
     public void Start() => _running = Task.Run(RunAsync);
 
@@ -166,7 +186,10 @@ public sealed class LocalGroup : IAsyncDisposable
             readers = _seats.Where(seat => story.To.Contains(seat.Id)).Select(seat => seat.Peer).ToList();
         }
 
-        readers.ForEach(reader => reader.Send(line));
+        if (!Frozen)
+        {
+            readers.ForEach(reader => reader.Send(line));
+        }
     }
 
     /// <summary>Host only: straight to the windows it is for, or kept for the ones still on their way back.</summary>
@@ -445,9 +468,11 @@ public sealed class LocalGroup : IAsyncDisposable
     {
         using var hosting = CancellationTokenSource.CreateLinkedTokenSource(_stop.Token);
         IsHost = true;
+        Log.Write($"Passes on for the others, on port {port}.");
+        SetQuiet(false);
         SendOutbox();
         _ = DropMissingAsync();
-        var upkeep = LookAfterAsync(port, hosting);
+        var upkeep = Task.WhenAll(LookAfterAsync(hosting.Token), LookEarlierAsync(port, hosting));
         try
         {
             while (true)
@@ -484,22 +509,45 @@ public sealed class LocalGroup : IAsyncDisposable
         }
     }
 
-    /// <summary>
-    /// Tells the others this host is alive. One on a fallback port also goes back to an earlier port when
-    /// it can, so windows that were ever split up find each other again.
-    /// </summary>
-    private async Task LookAfterAsync(int port, CancellationTokenSource hosting)
+    /// <summary>Tells the others this host is alive.</summary>
+    private async Task LookAfterAsync(CancellationToken hosting)
     {
         try
         {
             while (true)
             {
-                await Task.Delay(PingEvery, hosting.Token);
+                var started = Stopwatch.GetTimestamp();
+                await Task.Delay(PingEvery, hosting);
+                if (Stopwatch.GetElapsedTime(started) is { TotalSeconds: > 2.5 } held)
+                {
+                    Log.Write($"Was held up for {held.TotalSeconds:0.0} seconds. Threads: {ThreadPool.ThreadCount}, waiting for one: {ThreadPool.PendingWorkItemCount}, spent collecting memory so far: {GC.GetTotalPauseDuration().TotalSeconds:0.0} s.");
+                }
+
                 Broadcast("{}", except: null);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // No longer the host.
+        }
+    }
+
+    /// <summary>
+    /// A host on a fallback port goes back to an earlier port when it can, so windows that were ever split up find
+    /// each other again.
+    /// </summary>
+    private async Task LookEarlierAsync(int port, CancellationTokenSource hosting)
+    {
+        try
+        {
+            while (true)
+            {
+                await Task.Delay(LookEvery, hosting.Token);
                 for (var earlier = FirstPort; earlier < port; earlier++)
                 {
                     if (await IsUsableAsync(earlier))
                     {
+                        Log.Write($"Goes back to port {earlier}.");
                         hosting.Cancel();
                         return;
                     }
@@ -531,6 +579,11 @@ public sealed class LocalGroup : IAsyncDisposable
         using var peer = new Peer(client, hosting);
         try
         {
+            while (Frozen)
+            {
+                await Task.Delay(50, hosting);
+            }
+
             // Guests speak first, and so do scripts, which only ever get to read.
             if (await peer.ReadSoonAsync() is not { } hello)
             {
@@ -764,7 +817,7 @@ public sealed class LocalGroup : IAsyncDisposable
             return (null, ex is TimeoutException ? JoinResult.Stranger : JoinResult.Nobody);
         }
 
-        var host = new Peer(client, _stop.Token);
+        var host = new Peer(client, _stop.Token) { Patience = DateTime.UtcNow - _frozenAt < CommandLife ? FrozenWait : GreetingWait };
         if (await ShakeHandsAsync(host, Key, Greeting, "guest", "host"))
         {
             return (host, JoinResult.Joined);
@@ -794,13 +847,14 @@ public sealed class LocalGroup : IAsyncDisposable
             }
 
             _ = DropMissingAsync();
-
-            // Versions before 1.0.5 neither keep a line nor say they are alive.
-            while (await host.ReadAsync().WaitAsync(_line.Count > 0 ? QuietLimit : Timeout.InfiniteTimeSpan, _stop.Token) is { } line)
+            Log.Write($"Joined the window on port {port}.");
+            while (await ReadFromHostAsync(host) is { } line)
             {
                 Take(line);
+                SetQuiet(false);
             }
 
+            Log.Write("The window that passes on has gone.");
             return JoinResult.Joined;
         }
         finally
@@ -813,6 +867,48 @@ public sealed class LocalGroup : IAsyncDisposable
 
             // Everyone will introduce themselves again to whoever listens next.
             ExpectReturns();
+        }
+    }
+
+    /// <summary>Throws when the host has been quiet for too long.</summary>
+    private async Task<string?> ReadFromHostAsync(Peer host)
+    {
+        var reading = host.ReadAsync();
+
+        // Versions before 1.0.5 neither keep a line nor say they are alive.
+        if (_line.Count == 0)
+        {
+            return await reading.WaitAsync(_stop.Token);
+        }
+
+        try
+        {
+            return await reading.WaitAsync(QuietNotice, _stop.Token);
+        }
+        catch (TimeoutException)
+        {
+            SetQuiet(true);
+        }
+
+        try
+        {
+            return await reading.WaitAsync(QuietLimit - QuietNotice, _stop.Token);
+        }
+        catch (TimeoutException)
+        {
+            Log.Write($"The window that passes on has said nothing for {QuietLimit.TotalSeconds:0} seconds. Going on without it.");
+            _frozenAt = DateTime.UtcNow;
+            throw;
+        }
+    }
+
+    private void SetQuiet(bool quiet)
+    {
+        if (quiet != _quiet)
+        {
+            _quiet = quiet;
+            Log.Write(quiet ? "The window that passes on is quiet." : "There is a link again.");
+            Quiet?.Invoke(quiet);
         }
     }
 
@@ -882,7 +978,7 @@ public sealed class LocalGroup : IAsyncDisposable
     {
         foreach (var peer in _peers.Keys)
         {
-            if (peer != except)
+            if (peer != except && !Frozen)
             {
                 peer.Send(line);
             }
@@ -918,6 +1014,9 @@ public sealed class LocalGroup : IAsyncDisposable
             _writing = WriteAsync();
         }
 
+        /// <summary>How long the other end gets to answer in the handshake.</summary>
+        public TimeSpan Patience { get; init; } = GreetingWait;
+
         public void Send(string line) => _outgoing.Writer.TryWrite(line);
 
         /// <summary>Waits until everything queued has gone out.</summary>
@@ -935,7 +1034,7 @@ public sealed class LocalGroup : IAsyncDisposable
         {
             try
             {
-                var line = await ReadAsync().WaitAsync(GreetingWait, _token);
+                var line = await ReadAsync().WaitAsync(Patience, _token);
                 HungUp = line is null;
                 return line;
             }

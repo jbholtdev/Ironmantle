@@ -46,6 +46,48 @@ public class GroupTests
         Assert.Equal("stand", await received.Task.WaitAsync(TimeSpan.FromSeconds(10)));
     }
 
+    [Fact]
+    public async Task A_frozen_window_does_not_keep_the_stories_from_the_others()
+    {
+        await using var frozen = new LocalGroup();
+        await using var teller = new LocalGroup();
+        await using var reader = new LocalGroup();
+        var (heard, quiet, back) = (0, new TaskCompletionSource(), new TaskCompletionSource());
+        reader.StoryReceived += _ => Interlocked.Increment(ref heard);
+        reader.Quiet += on => (on ? quiet : back).TrySetResult();
+        frozen.Start();
+        await UntilAsync(() => frozen.IsHost);
+        teller.Start();
+        reader.Start();
+        teller.Publish(new GroupMember { Name = "Ann" });
+        reader.Publish(new GroupMember { Name = "Bob" });
+        await UntilAsync(() => reader.Everyone().Count == 2 && teller.Everyone().Count == 2 && frozen.Everyone().Count == 2);
+
+        // Alive, a host is never quiet for long.
+        await Task.Delay(3000);
+        Assert.False(quiet.Task.IsCompleted);
+
+        frozen.Frozen = true;
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        await quiet.Task.WaitAsync(TimeSpan.FromSeconds(6));
+        var told = clock.Elapsed.TotalSeconds;
+        Interlocked.Exchange(ref heard, 0);
+        while (Volatile.Read(ref heard) == 0 && clock.Elapsed.TotalSeconds < 20)
+        {
+            teller.SendStory(new GroupStory("Ann", [reader.Id], "1", 0, [[new GroupWords("You swing.")]]));
+            await Task.Delay(100);
+        }
+
+        Console.WriteLine($"a frozen window: noticed after {told:0.0} s, stories again after {clock.Elapsed.TotalSeconds:0.0} s");
+        Assert.True(clock.Elapsed.TotalSeconds < 11, $"{clock.Elapsed.TotalSeconds:0.0} s");
+        await back.Task.WaitAsync(TimeSpan.FromSeconds(3));
+
+        // Awake again, all of them find each other.
+        frozen.Publish(new GroupMember { Name = "Cid" });
+        frozen.Frozen = false;
+        await UntilAsync(() => new[] { frozen, teller, reader }.All(one => one.Everyone().Count == 3));
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]

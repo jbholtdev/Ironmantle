@@ -44,7 +44,7 @@ Text panels have **Jump to Newest** there. When it's on, a round arrow appears w
 | Story | The main game text. This one is always open |
 | Thoughts | The thought net |
 | Speech | Speech and whispers near you |
-| Unified Story | The stories of all your characters on this PC as one. Everything shows once, and a name in front says who "you" is. No name means the character of this window was told it, maybe with others. That character also has their commands, tables and script messages here, so you can play from it |
+| Unified Story | The stories of all your characters on this PC as one. Everything shows once, and a name in front says who "you" is. No name means the character of this window was told it, maybe with others. That character also has their commands, tables and script messages here, so you can play from it. If the link between your windows ever stops, it says so there |
 | Arrivals | Who logs on and off |
 | Deaths | Death announcements |
 | Announcements | Gamewide announcements |
