@@ -305,6 +305,12 @@ internal static partial class SettingsParts
         foreach (var name in HudParts[entry.Kind].Where(name => part[name] is not null))
         {
             whole[name] = part[name]!.DeepClone();
+            if (name == nameof(HudSettings.Layout))
+            {
+                // A settings transfer replaces the working arrangement independently of the local library.
+                whole.Remove(nameof(HudSettings.LayoutName));
+            }
+
             found = true;
         }
 

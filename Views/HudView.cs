@@ -657,6 +657,7 @@ public sealed partial class HudView : Grid, ILinkClicks
             options.Children.Add(button);
         }
 
+        options.Children.Add(LayoutButton());
         Dropdown("Paperdoll", _vm.Hud.Figure == "female" ? "Female" : "Male",
             ("Male", () => SetFigure("male")), ("Female", () => SetFigure("female")));
         string SizeLabel(double size) => GameFonts.Story.SizeWith(size - HudSettings.UsualTextSize).ToString("0");
@@ -714,6 +715,7 @@ public sealed partial class HudView : Grid, ILinkClicks
 
         var body = new StackPanel();
         body.Children.Add(options);
+        body.Children.Add(_layoutMessage);
         body.Children.Add(new Border { Height = 1, Background = HudTheme.BrassDark });
         body.Children.Add(columns);
         _picker.Width = width;
@@ -789,13 +791,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         _fillRoomText?.Invoke();
     }
 
-    private void UsePreset(string name)
-    {
-        _vm.Hud.Layout = DockLayout.Preset(name);
-        _dock.SetLayout(_vm.Hud.Layout);
-        PlaceScriptPanels();
-        OnLayoutChanged();
-    }
+    private void UsePreset(string name) => ApplyLayout(DockLayout.Preset(name), null);
 
     // ---- events ---------------------------------------------------------------------------
 
@@ -803,7 +799,10 @@ public sealed partial class HudView : Grid, ILinkClicks
     {
         _leftDock.Show(!_dock.Layout.HideLeft);
         _rightDock.Show(!_dock.Layout.HideRight);
-        CloseLichWindows();
+        if (!_placingPanels)
+        {
+            CloseLichWindows();
+        }
 
         // The vitals row steps aside when the Vitals panel is showing the same bars.
         _vitals.IsVisible = !_dock.IsOpen("vitals");
@@ -823,9 +822,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         }
 
         _scriptHosts.Clear();
-        _dock.SetLayout(_vm.Hud.Layout);
-        PlaceScriptPanels();
-        OnLayoutChanged();
+        ApplyLayout(_vm.Hud.Layout, _vm.Hud.LayoutName);
     }
 
     private void OnGameChanged(HudTopic topics)

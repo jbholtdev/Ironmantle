@@ -383,6 +383,9 @@ public sealed class HudSettings
 
     public DockLayout Layout { get; set; } = DockLayout.Preset("leftdock");
 
+    /// <summary>Which shared snapshot this character started from. Layout is always their own working copy.</summary>
+    public string? LayoutName { get; set; }
+
     public string Figure { get; set; } = "male";
 
     /// <summary>What the game says this character is, male or female. Empty until it has been asked.</summary>
