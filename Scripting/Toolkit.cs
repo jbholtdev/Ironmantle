@@ -217,9 +217,12 @@ public static class Me
 
     private static double Percent(string vital) => Now.Vitals.GetValueOrDefault(vital)?.Percent ?? 0;
 
-    private static (int Now, int Most) Amount(string vital)
+    private static (int Now, int Most) Amount(string vital) => Amounts(Now.Vitals.GetValueOrDefault(vital)?.Text ?? string.Empty);
+
+    /// <summary>"120/150" as two numbers, or 0 and 0.</summary>
+    internal static (int Now, int Most) Amounts(string text)
     {
-        var parts = (Now.Vitals.GetValueOrDefault(vital)?.Text ?? string.Empty).Split('/');
+        var parts = text.Split('/');
         return parts.Length == 2 && int.TryParse(parts[0], out var now) && int.TryParse(parts[1], out var most) ? (now, most) : (0, 0);
     }
 }
@@ -287,14 +290,20 @@ public static class Room
     }
 }
 
-/// <summary>Your group: the characters with an Ironmantle open on this PC.</summary>
+/// <summary>Your other characters with an Ironmantle open on this PC, and who is in your in-game group.</summary>
 public static class Group
 {
-    /// <summary>Everyone but you.</summary>
+    /// <summary>Your other characters with an Ironmantle open on this PC, in your in-game group or not.</summary>
     public static IReadOnlyList<GroupMate> Members => ScriptRun.Here.State.Group.Select(member => new GroupMate(member)).ToList();
 
     /// <summary>One of them by name, or null.</summary>
     public static GroupMate? Find(string name) => Members.FirstOrDefault(member => member.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>The names of everyone else in your in-game group, with an Ironmantle here or not.</summary>
+    public static IReadOnlyList<string> Names => ScriptRun.Here.State.Grouped;
+
+    /// <summary>Somebody with this name is in your in-game group.</summary>
+    public static bool Has(string name) => Names.Contains(name, StringComparer.OrdinalIgnoreCase);
 }
 
 /// <summary>One of your other characters.</summary>
@@ -309,6 +318,15 @@ public sealed class GroupMate
 
     /// <summary>Health, from 0 to 100.</summary>
     public double HealthPercent => _member.Health;
+
+    /// <summary>Health they have now. 0 when the game has not said, and then MaxHealth is 0 too.</summary>
+    public int Health => Me.Amounts(_member.HealthText).Now;
+
+    /// <summary>Health when they are well, or 0 when the game has not said.</summary>
+    public int MaxHealth => Me.Amounts(_member.HealthText).Most;
+
+    /// <summary>Their wounds and scars.</summary>
+    public IReadOnlyList<Wound> Wounds => _member.Wounds.Select(wound => new Wound(wound.Area, wound.Rank, wound.Scar)).ToList();
 
     /// <summary>Mana, from 0 to 100.</summary>
     public double ManaPercent => _member.Mana;
@@ -333,6 +351,12 @@ public sealed class GroupMate
 
     /// <summary>They are bleeding.</summary>
     public bool IsBleeding => _member.Conditions.Contains("BLEEDING");
+
+    /// <summary>They are overexerted.</summary>
+    public bool IsOverexerted => _member.Conditions.Contains("OVEREXERTED");
+
+    /// <summary>They are in your in-game group.</summary>
+    public bool IsGrouped => Group.Has(Name);
 
     /// <summary>Their name.</summary>
     public override string ToString() => Name;

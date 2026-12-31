@@ -84,7 +84,7 @@ await Game.WaitFor("never mind");
 | --- | --- |
 | `Me` | Health, mana, roundtime, stance, hands, conditions, effects, wounds |
 | `Room` | Id, title, description, exits, creatures, people, loot |
-| `Group` | Your group, with their health, room and conditions |
+| `Group` | `Members` are your characters with an Ironmantle open on this PC, with their health, wounds, room and conditions. `Names` is everyone in your in-game group |
 | `GameObj` | `Npcs`, `Targets`, `Target`, `Pcs`, `Loot`, `RightHand`, `LeftHand`, `Find("ruby")` |
 
 These are always up to date, so ask again instead of keeping an old list. Use `Ref` to name one exact thing to the game:
