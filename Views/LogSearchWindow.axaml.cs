@@ -32,14 +32,20 @@ public sealed partial class LogSearchWindow : Window
 {
     public required MainWindowViewModel Model { get; init; }
     private CancellationTokenSource? _running;
+    private bool _hasSearch;
 
     public LogSearchWindow()
     {
         InitializeComponent();
         All.Click += (_, _) => Files.SelectAll();
         Clear.Click += (_, _) => Files.UnselectAll();
-        Files.SelectionChanged += (_, _) => UpdateSelection();
-        Query.TextChanged += (_, _) => UpdateSelection();
+        Files.SelectionChanged += (_, _) => CriteriaChanged();
+        CaseSensitive.IsCheckedChanged += (_, _) => CriteriaChanged();
+        // TextChanged is deferred and can arrive after the user has already started the next search.
+        Query.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == TextBox.TextProperty) CriteriaChanged();
+        };
         Query.KeyDown += (_, e) =>
         {
             if (e.Key != Key.Enter || !Search.IsEnabled) return;
@@ -86,6 +92,27 @@ public sealed partial class LogSearchWindow : Window
         if (e.PropertyName == nameof(Model.LogFolder) && Folder.Text != Model.LogFolder) _ = RefreshAsync();
     }
 
+    private void CriteriaChanged()
+    {
+        UpdateSelection();
+        if (!_hasSearch) return; // Leave folder discovery and its status alone.
+
+        _hasSearch = false;
+        _running?.Cancel();
+        _running = null;
+        CancelSearch.IsVisible = false;
+        ClearResults();
+        Status.Text = "Choose files and enter text to search.";
+    }
+
+    private void ClearResults()
+    {
+        Problems.IsVisible = false;
+        Errors.Text = null;
+        Results.ItemsSource = null;
+        ShowLine();
+    }
+
     private void UpdateSelection()
     {
         var selected = Files.SelectedItems!.Count;
@@ -107,6 +134,7 @@ public sealed partial class LogSearchWindow : Window
 
     private Task RefreshAsync()
     {
+        _hasSearch = false;
         var root = Model.LogFolder;
         Folder.Text = root;
         ToolTip.SetTip(Folder, root);
@@ -127,6 +155,7 @@ public sealed partial class LogSearchWindow : Window
         if (string.IsNullOrWhiteSpace(query) || Files.SelectedItems is not { Count: > 0 } selected)
             return Task.CompletedTask;
 
+        _hasSearch = true;
         var files = selected.Cast<LogFile>().OrderByDescending(file => file.Day).ToArray();
         var sensitive = CaseSensitive.IsChecked == true;
         var count = files.Length == 1 ? "1 file" : $"{files.Length:N0} files";
@@ -151,9 +180,7 @@ public sealed partial class LogSearchWindow : Window
         using var stop = new CancellationTokenSource();
         _running = stop;
         Status.Text = message;
-        Problems.IsVisible = false;
-        Results.ItemsSource = null;
-        ShowLine();
+        ClearResults();
         CancelSearch.IsVisible = true;
         try
         {

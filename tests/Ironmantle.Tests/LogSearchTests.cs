@@ -115,6 +115,8 @@ public class LogSearchTests
         try
         {
             window.Show();
+            window.Query.Text = "while loading";
+            window.Query.Text = "";
             await WaitForIdle();
             Assert.Equal(2, window.Files.ItemCount);
             Assert.True(Assert.IsType<LogFile>(Assert.Single(window.Files.SelectedItems!.Cast<object>())).IsToday("Mirabel"));
@@ -132,6 +134,7 @@ public class LogSearchTests
             Assert.Equal("red [gem].", window.FullLine.Text);
 
             Click(window.Clear);
+            AssertCleared();
             Assert.False(window.Search.IsEnabled);
             Click(window.All);
             Assert.Equal(2, window.Files.SelectedItems!.Count);
@@ -140,13 +143,31 @@ public class LogSearchTests
             await WaitForIdle();
             Assert.Equal(2, window.Results.ItemCount);
 
+            window.CaseSensitive.IsChecked = false;
+            AssertCleared();
+            Click(window.Search);
+            await WaitForIdle();
+            Assert.Equal(3, window.Results.ItemCount);
+
+            window.Query.Text = "Red gem!";
+            AssertCleared();
             Click(window.Search);
             window.Query.Text = "never found";
+            AssertCleared();
             Click(window.Search);
             await WaitForIdle();
             Assert.Contains("No matches", window.Status.Text);
             Assert.Empty(window.Results.Items);
             Assert.False(window.CopyLine.IsEnabled);
+
+            File.Delete(StoryLog.PathFor(_root, "Sorren", "", _today.AddDays(-1), false));
+            window.Query.Text = Query;
+            Click(window.Search);
+            await WaitForIdle();
+            Assert.True(window.Problems.IsVisible);
+            Assert.Equal(2, window.Results.ItemCount);
+            Click(window.Clear);
+            AssertCleared();
 
             vm.SetLogFolder(Setup.Folder("Empty"));
             await WaitForIdle();
@@ -161,6 +182,18 @@ public class LogSearchTests
         }
 
         static void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+        void AssertCleared()
+        {
+            Assert.Empty(window.Results.Items);
+            Assert.True(string.IsNullOrEmpty(window.FullLine.Text));
+            Assert.Equal("Complete line", window.SourceLine.Text);
+            Assert.False(window.CopyLine.IsEnabled);
+            Assert.False(window.Problems.IsVisible);
+            Assert.True(string.IsNullOrEmpty(window.Errors.Text));
+            Assert.False(window.CancelSearch.IsVisible);
+            Assert.Equal("Choose files and enter text to search.", window.Status.Text);
+        }
 
         async Task WaitForIdle()
         {
