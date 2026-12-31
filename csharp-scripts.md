@@ -21,6 +21,14 @@ The editor suggests words as you type, or when you press Ctrl+Space. Errors are 
 
 **Compile** (Ctrl+B) checks the whole script without running it, and lists everything that's wrong. Click an error to go to its line. Starting a script uses the file as you last saved it. It's only compiled again if it changed since the last time, no matter which editor you changed it in.
 
+### Search saved inventory
+
+To use the [InvDB example](Tools/invdb.csx), create a C# script named `invdb`, replace the starter text with the example and save. You can also copy the file to `%LOCALAPPDATA%\Ironmantle\scripts\invdb.cs`. Ironmantle loads it without a client rebuild.
+
+Type `#invdb` to browse saved inventory and lockers across characters, or `#invdb katana` to start with a search. Press Enter to apply search terms. **Locations** groups the matches by game, owner and location. **Show** opens that group's items. **Changed** is the date the record last changed.
+
+Search and **Reload** read Lich's `data\inv.db3` locally. The scan buttons under **Update** run Lich's `invdb` for the current window's character, regardless of the selected owner. Scan while idle because Lich may open and close containers.
+
 ## Sending and waiting
 
 Put `await` in front of anything that takes time.

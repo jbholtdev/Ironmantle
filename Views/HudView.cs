@@ -194,7 +194,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         Stream("spellbook", "Spells", "Character", "Spells you know", "No spells sent yet.");
 
         Add("group", "Group", "Combat", "Your other characters on this PC, and the rest of your group", PanelShape.Fit, () => Scroll(GroupList()), GroupOptions, AssistSwitch);
-        Add("board", "Room", "Combat", "People, hazards and creatures here; click one to target it", PanelShape.Grow, () => Scroll(new RoomList(_vm, Send, (foe, click) => ShowMenu(foe.Id, foe.Name.Split(' ')[^1], foe.Name, click))), RoomOptions);
+        Add("board", "Room", "Combat", "People, hazards and creatures here; click one to target it", PanelShape.Grow, () => Scroll(new RoomList(_vm, (foe, click) => ShowMenu(foe.Id, foe.Name.Split(' ')[^1], foe.Name, click))), RoomOptions);
         _panels["battle"] = new HudPanel("battle", "Battlefield", "Combat", "The fight drawn out; click a creature to target it", PanelShape.Grow, BuildBattle) { Menu = BattleOptions, TopHeight = 340 };
         Add(MainWindowViewModel.FirstBar, "Action buttons", "Combat", "Buttons and keys you set yourself", PanelShape.Whole, () => BuildActions(MainWindowViewModel.FirstBar, hud => hud.Bar));
         _panels[MainWindowViewModel.SecondBar] = new HudPanel(MainWindowViewModel.SecondBar, "Action buttons 2", "Combat", "A second bar, under the story at first", PanelShape.Whole, () => BuildActions(MainWindowViewModel.SecondBar, hud => hud.SecondBar)) { UnderStory = true };
@@ -488,6 +488,11 @@ public sealed partial class HudView : Grid, ILinkClicks
         exit.Click += (_, _) => (TopLevel.GetTopLevel(this) as Window)?.Close();
         var updates = new MenuItem { Header = "Check for updates..." };
         updates.Click += (_, _) => AskForUpdates(_updateButton.IsVisible ? _updateButton : from);
+        var reset = new MenuItem { Header = "Reset UI" };
+        reset.Items.Add(Note("Replace this character's panel layout"));
+        reset.Items.Add(HudView.Item("Left dock", () => UsePreset("leftdock")));
+        reset.Items.Add(HudView.Item("Two docks", () => UsePreset("twodocks")));
+        reset.Items.Add(HudView.Item("Right dock", () => UsePreset("rightdock")));
         return new MenuFlyout
         {
             Placement = PlacementMode.BottomEdgeAlignedRight,
@@ -496,11 +501,13 @@ public sealed partial class HudView : Grid, ILinkClicks
                 Item("Sign in...", _vm.ShowLoginCommand),
                 Item("Refresh room", _vm.RefreshSessionCommand),
                 Item("Inventory...", _vm.OpenInventoryCommand),
+                ReportMenu(),
                 new Separator(),
                 Item("Scripts...", _vm.OpenProfileScriptsCommand),
                 Item("Key bindings...", _vm.OpenProfileKeyBindingsCommand),
                 Item("Aliases...", _vm.OpenProfileAliasesCommand),
                 Item("Game menu...", _vm.OpenGameMenuCommand),
+                reset,
                 new Separator(),
                 new MenuItem { Header = "Import", Items = { Item("Wrayth...", _vm.OpenWraythImportCommand) } },
                 new Separator(),
@@ -528,6 +535,19 @@ public sealed partial class HudView : Grid, ILinkClicks
             return item;
         }
 
+        var layout = new MenuItem { Header = "Group layout" };
+        foreach (var (mode, name, tip) in new[]
+        {
+            (GroupLayout.Party, "Expanded Group - Narrow", "Smaller portraits with paired vital bars"),
+            (GroupLayout.Portraits, "Expanded Group - Wide", "Large portraits with stacked vital bars"),
+            (GroupLayout.Compact, "Compressed Group", "Two lines per character")
+        })
+        {
+            var option = Tick(name, _vm.Hud.GroupLayout == mode, _ => _vm.SetGroupLayout(mode), tip);
+            option.ToggleType = MenuItemToggleType.Radio;
+            layout.Items.Add(option);
+        }
+        yield return layout;
         yield return Tick("Show me in group", _vm.Hud.ShowMe, _vm.SetShowMe, "Puts this window's own character at the top of the list");
         yield return Tick("Show bounties", !_vm.Hud.HideBounties, on => _vm.SetHideBounties(!on), "A circled B that fills up in blue, and is green when the bounty is done");
         yield return new Separator();
@@ -538,6 +558,8 @@ public sealed partial class HudView : Grid, ILinkClicks
             yield return Show("Show @" + name, name, "A group saved with !im group join");
         }
 
+        yield return new Separator();
+        foreach (var option in TargetingOptions()) yield return option;
         yield return new Separator();
         yield return Item(_vm.Assist.On ? "Group Assist (on)..." : "Group Assist (off)...", () => ShowAssist(from));
     }
@@ -590,38 +612,37 @@ public sealed partial class HudView : Grid, ILinkClicks
     private void FillPicker()
     {
         var options = new WrapPanel { Margin = new Thickness(0, 0, 0, 6) };
-        void Heading(string text) => options.Children.Add(new TextBlock { Text = text, Classes = { "caps-heading" }, Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center });
-        void Choice(string text, bool on, Action pick, bool last = false)
+        void Dropdown(string label, string current, params (string Text, Action Apply)[] choices)
         {
-            var button = HudTheme.FlatButton(text, () =>
+            var flyout = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedLeft };
+            foreach (var (text, apply) in choices)
             {
-                pick();
-                FillPicker();
-            }, "hud-choice");
-            button.Classes.Set("on", on);
-            button.Margin = new Thickness(0, 0, last ? 22 : 4, 0);
+                var item = Tick(text, text == current, _ =>
+                {
+                    apply();
+                    FillPicker();
+                });
+                item.ToggleType = MenuItemToggleType.Radio;
+                flyout.Items.Add(item);
+            }
+
+            var button = HudTheme.FlatButton($"{label}  {current}  ▾", () => { }, "hud-choice");
+            button.Flyout = flyout;
+            button.Margin = new Thickness(0, 0, 6, 2);
             options.Children.Add(button);
         }
 
-        Heading("Paperdoll");
-        Choice("Male", _vm.Hud.Figure != "female", () => SetFigure("male"));
-        Choice("Female", _vm.Hud.Figure == "female", () => SetFigure("female"), last: true);
-        Heading("Text size");
-        Choice("–", false, () => SetTextSize(_vm.Hud.StorySize - 1));
-        options.Children.Add(new TextBlock { Text = GameFonts.Story.SizeWith(TextSteps).ToString("0"), Width = 22, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center, FontWeight = FontWeight.SemiBold });
-        Choice("+", false, () => SetTextSize(_vm.Hud.StorySize + 1), last: true);
-        Heading("Start over with");
-        Choice("Left dock", false, () => UsePreset("leftdock"));
-        Choice("Two docks", false, () => UsePreset("twodocks"));
-        Choice("Right dock", false, () => UsePreset("rightdock"), last: true);
-        Heading("New script panels");
-        Choice("Docked", !_vm.Hud.PopUpPanels, () => SetPopUp(false));
-        Choice("Pop up", _vm.Hud.PopUpPanels, () => SetPopUp(true), last: true);
+        Dropdown("Paperdoll", _vm.Hud.Figure == "female" ? "Female" : "Male",
+            ("Male", () => SetFigure("male")), ("Female", () => SetFigure("female")));
+        string SizeLabel(double size) => GameFonts.Story.SizeWith(size - HudSettings.UsualTextSize).ToString("0");
+        Dropdown("Text size", SizeLabel(_vm.Hud.StorySize), Enumerable.Range(11, 10)
+            .Select(size => (SizeLabel(size), (Action)(() => SetTextSize(size)))).DistinctBy(option => option.Item1).ToArray());
+        Dropdown("New script panels", _vm.Hud.PopUpPanels ? "Pop up" : "Docked",
+            ("Docked", () => SetPopUp(false)), ("Pop up", () => SetPopUp(true)));
         if (OperatingSystem.IsWindows())
         {
-            Heading("Lich script windows");
-            Choice("In panels", _vm.Hud.WrapWindows, () => SetWrap(true));
-            Choice("On their own", !_vm.Hud.WrapWindows, () => SetWrap(false), last: true);
+            Dropdown("Lich script windows", _vm.Hud.WrapWindows ? "In panels" : "On their own",
+                ("In panels", () => SetWrap(true)), ("On their own", () => SetWrap(false)));
         }
 
         var width = Math.Min(900, Math.Max(420, Bounds.Width - 12));

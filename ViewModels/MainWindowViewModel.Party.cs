@@ -85,6 +85,23 @@ public sealed partial class MainWindowViewModel
         return _peopleHere;
     }
 
+    public void SetGroupTargeting(bool enabled)
+    {
+        Hud.GroupTargeting = enabled;
+        QueueHudSave();
+    }
+
+    // Only direct clicks are shared. A received command must never fan out again.
+    public void TargetFromHud(string id)
+    {
+        var command = $"target #{id}";
+        _ = SendFromHudAsync(command);
+        if (!Hud.GroupTargeting) return;
+
+        var others = ShownMembers.Where(member => !member.Me && !member.Guest).Select(member => member.Id).ToList();
+        if (others.Count > 0) _group.SendCommand(CharacterName, others, command);
+    }
+
     public void SetGroupFilter(string filter)
     {
         Hud.GroupFilter = filter;

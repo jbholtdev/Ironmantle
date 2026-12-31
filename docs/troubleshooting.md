@@ -20,7 +20,7 @@ Press **Reconnect** on the login screen.
 Click **Panels** at the top and click its name. If a whole side is missing, press the dock icon at the top right.
 
 **My layout is a mess.**
-Click **Panels** and pick one under **Start over with**.
+Open **Menu > Reset UI** and pick a panel layout.
 
 **My window doesn't open where I left it.**
 The first time a character logs in there's nothing saved yet. Put the window in place once, and it comes back there. Also check **Remember window positions** under **Menu > Game menu > Advanced**. If the screen it was on is no longer connected, it isn't used.

@@ -66,7 +66,6 @@ public sealed class BattleScene : Control
 
     private readonly MainWindowViewModel _vm;
     private readonly GameState _game;
-    private readonly Action<string> _send;
     private readonly Action<Foe, PointerEventArgs> _menu;
     private readonly DispatcherTimer _timer;
     private readonly List<Actor> _actors = [];
@@ -84,11 +83,10 @@ public sealed class BattleScene : Control
     private Actor? _hover;
     private long _idleFrame;
 
-    public BattleScene(MainWindowViewModel vm, Action<string> send, Action<Foe, PointerEventArgs> menu)
+    public BattleScene(MainWindowViewModel vm, Action<Foe, PointerEventArgs> menu)
     {
         _vm = vm;
         _game = vm.Game;
-        _send = send;
         _menu = menu;
         _timer = new DispatcherTimer(Fast, DispatcherPriority.Background, (_, _) => OnTick());
         _timer.Stop();
@@ -125,6 +123,7 @@ public sealed class BattleScene : Control
         public DateTime HurtAt = DateTime.MinValue;
         public DateTime? LeftAt;
         public Rect Body;
+        public Rect Label;
 
         public bool Is(string flag) => Flags.Contains(flag);
     }
@@ -509,35 +508,53 @@ public sealed class BattleScene : Control
         var width = StageWidth(size);
         var start = (size.Width - width) / 2;
         var person = Person(size);
-        Stand(_actors.Where(actor => actor.Ours).ToList(), size, start + (width * 0.01), start + (width * 0.36), person, jump);
-        Stand(_actors.Where(actor => !actor.Ours).OrderBy(actor => actor.Bystander).ToList(), size, start + (width * 0.38), start + (width * 0.99), person, jump);
+        var party = _actors.Where(actor => actor.Ours).ToList();
+        var others = _actors.Where(actor => !actor.Ours).OrderBy(actor => actor.Bystander).ToList();
+        var ours = MeasureSide(party, person);
+        var theirs = MeasureSide(others, person);
+        var (left, right) = SideWidths(width, ours);
+        Stand(party, size, start + width * 0.01, left, ours, jump);
+        Stand(others, size, start + width * 0.99 - right, right, theirs, jump);
     }
 
-    private static void Stand(List<Actor> actors, Size size, double left, double right, double person, bool jump)
+    // Keep the same party formation as creatures arrive and leave, even between fights.
+    internal static (double Party, double Creatures) SideWidths(double width, double ours)
     {
-        if (actors.Count == 0)
-        {
-            return;
-        }
+        // Sprites overhang their slots. Keep 14% clear between slots, plus 1% at each edge.
+        var available = width * 0.84;
+        var party = Math.Clamp(ours, width * 0.35, available / 2);
+        return (party, available - party);
+    }
 
-        var rows = actors.Count switch { 1 or 2 => 1, <= 6 => 2, _ => 3 };
+    internal static int Rows(int count) => count < 3 ? 1 : 3;
+
+    private static double MeasureSide(List<Actor> actors, double person)
+    {
+        var rows = Rows(actors.Count);
+        var overlap = actors.Count switch { < 3 => 0.85, <= 6 => 0.50, _ => 0.42 };
         for (var i = 0; i < actors.Count; i++)
         {
-            actors[i].Size = person * Tallness(actors[i]) * (1 - (0.12 * (i % rows)));
+            actors[i].Size = person * Tallness(actors[i]) * (1 - (0.10 * (i % rows)));
+            actors[i].Slot = actors[i].Size * overlap;
         }
+        return actors.Sum(actor => actor.Slot);
+    }
 
+    private static void Stand(List<Actor> actors, Size size, double left, double space, double natural, bool jump)
+    {
+        if (actors.Count == 0) return;
         // They stand side by side in turn, each a step further back than the last, so that nobody is
         // right behind anybody else. The deeper the crowd, the more neighbours may overlap.
-        var overlap = rows switch { 1 => 0.85, 2 => 0.6, _ => 0.42 };
-        var fit = Math.Min(1, (right - left) / actors.Sum(actor => actor.Size * overlap));
-        var spare = ((right - left) - actors.Sum(actor => actor.Size * overlap * fit)) / (actors.Count + 1);
+        var rows = Rows(actors.Count);
+        var fit = Math.Min(1, space / natural);
+        var spare = (space - natural * fit) / (actors.Count + 1);
         var x = left + spare;
         for (var i = 0; i < actors.Count; i++)
         {
             var actor = actors[i];
             actor.Size *= fit;
-            actor.Slot = actor.Size * overlap;
-            actor.Goal = new Point(x + (actor.Slot / 2), size.Height * (0.95 - (0.11 * (i % rows))));
+            actor.Slot *= fit;
+            actor.Goal = new Point(x + (actor.Slot / 2), size.Height * (0.95 - (0.13 * (i % rows))));
             x += actor.Slot + spare;
             if (jump || actor.Place == default)
             {
@@ -857,6 +874,7 @@ public sealed class BattleScene : Control
         var height = (name?.Height ?? 0) + (words?.Height ?? 0) + (bar ? 14 : 0);
         if (height == 0)
         {
+            actor.Label = default;
             return;
         }
 
@@ -873,7 +891,8 @@ public sealed class BattleScene : Control
             y = 2;
         }
 
-        taken.Add(new Rect(middle - (reach / 2), y, reach, height));
+        actor.Label = new Rect(middle - (reach / 2), y, reach, height);
+        taken.Add(actor.Label);
         foreach (var label in new[] { words, name })
         {
             if (label is null)
@@ -898,9 +917,10 @@ public sealed class BattleScene : Control
 
     // ---- pointer --------------------------------------------------------------------------
 
-    private Actor? At(Point point) => _actors
-        .Where(actor => actor.LeftAt is null && (actor.Body.Contains(point) || new Rect(actor.Place.X - (actor.Slot / 2), actor.Body.Y - 30, actor.Slot, 30).Contains(point)))
-        .MaxBy(actor => actor.Place.Y);
+    // Labels are painted over the front row, including when shifted to avoid another name.
+    private Actor? At(Point point) =>
+        _actors.FirstOrDefault(actor => actor.LeftAt is null && actor.Label.Contains(point)) ??
+        _actors.Where(actor => actor.LeftAt is null && actor.Body.Contains(point)).MaxBy(actor => actor.Place.Y);
 
     protected override void OnPointerMoved(PointerEventArgs e)
     {
@@ -936,7 +956,7 @@ public sealed class BattleScene : Control
         }
         else if (actor.Foe is { } foe && button.IsLeftButtonPressed)
         {
-            _send($"target #{foe.Id}");
+            _vm.TargetFromHud(foe.Id);
         }
         else if (actor.Foe is { } other && button.IsRightButtonPressed)
         {

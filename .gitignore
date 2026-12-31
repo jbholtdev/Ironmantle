@@ -1,6 +1,7 @@
 # Build output. The app also keeps its game logs and login data in here.
 bin/
 obj/
+CombatReport/output/
 
 # Your own character sprites stay on your computer. Only the instructions and the example are shared.
 /Library/custom/*

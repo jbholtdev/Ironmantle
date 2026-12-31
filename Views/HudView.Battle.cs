@@ -21,13 +21,28 @@ public sealed partial class HudView
 
     private Control BuildBattle()
     {
-        var scene = new BattleScene(_vm, Send, (foe, click) => ShowMenu(foe.Id, foe.Name.Split(' ')[^1], foe.Name, click));
+        var scene = new BattleScene(_vm, (foe, click) => ShowMenu(foe.Id, foe.Name.Split(' ')[^1], foe.Name, click));
         scene.LookRequested += () => ShowLooks(scene, PlacementMode.Pointer);
         return scene;
     }
 
+    private IEnumerable<Control> TargetingOptions()
+    {
+        MenuItem Choice(string title, bool group, string tip)
+        {
+            var item = Tick(title, _vm.Hud.GroupTargeting == group, _ => _vm.SetGroupTargeting(group), tip);
+            item.ToggleType = MenuItemToggleType.Radio;
+            return item;
+        }
+
+        yield return Choice("Single targeting", false, "Clicks in Battlefield and Room target for this character only.");
+        yield return Choice("Group targeting", true, "Also target for all linked characters shown in Group, including those in another room.");
+    }
+
     private IEnumerable<Control> BattleOptions(Control from) =>
     [
+        .. TargetingOptions(),
+        new Separator(),
         Tick("Hide friendlies", _vm.Hud.HideFriendlies, _vm.SetHideFriendlies, "Familiars, spirits, pets, escorts and shopkeepers"),
         Tick("Hide dead", _vm.Hud.HideDead, _vm.SetHideDead, "Dead creatures. While they are hidden, the corner shows how many there are."),
         new Separator(),
@@ -35,7 +50,7 @@ public sealed partial class HudView
     ];
 
     private IEnumerable<Control> RoomOptions(Control from) =>
-        [Tick("Hide friendlies", _vm.Hud.HideSpirits, _vm.SetHideSpirits, "Pets, familiars, spirits and anything else that will not fight you")];
+        [.. TargetingOptions(), new Separator(), Tick("Hide friendlies", _vm.Hud.HideSpirits, _vm.SetHideSpirits, "Pets, familiars, spirits and anything else that will not fight you")];
 
     private SpriteGuideWindow? _spriteGuide;
 

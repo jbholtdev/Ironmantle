@@ -47,7 +47,14 @@ public sealed partial class DisarmWatch
 
         if (Knocked().Match(text) is { Success: true } knocked)
         {
-            _lost.Add(new Loss(Named(knocked.Groups[1].Value, links), hands, roomId, now));
+            // The itchy curse empties both hands in one line: "You drop your mace and shield into the shadows!"
+            var name = knocked.Groups[1].Value;
+            var both = links.Where(link => link.Name.Length > 0 && name.Contains(link.Name, StringComparison.Ordinal)).DistinctBy(link => link.Id).ToList();
+            foreach (var item in both.Count > 0 ? both : [Named(name, links)])
+            {
+                _lost.Add(new Loss(item, hands, roomId, now));
+            }
+
             return true;
         }
 

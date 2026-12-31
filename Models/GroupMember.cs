@@ -22,6 +22,12 @@ public sealed record GroupMember
 
     public string ManaText { get; init; } = string.Empty;
 
+    // Older windows and guests may not have shared these.
+    public GroupGauge? Stamina { get; init; }
+    public GroupGauge? Spirit { get; init; }
+    public GroupGauge? Mind { get; init; }
+    public List<GroupEffect>? Effects { get; init; }
+
     /// <summary>Their picture in the Battlefield panel, as "class/variant".</summary>
     public string Look { get; init; } = string.Empty;
 
@@ -82,6 +88,10 @@ public sealed record GroupMember
 
 /// <summary>A spell's picture, and the creature or window id it went to: empty for the caster.</summary>
 public sealed record GroupCast(string Effect, string Target, DateTime At);
+
+public sealed record GroupGauge(double Percent, string Text);
+
+public sealed record GroupEffect(string Name, bool Harmful, DateTime? EndsAt);
 
 /// <summary>Help given to somebody, and when others may try the same. Kind is an AssistKind; for a whole group Patient is empty.</summary>
 public sealed record GroupHelp(string Patient, string Kind, DateTime At, DateTime Until);

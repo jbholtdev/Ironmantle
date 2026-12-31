@@ -8,7 +8,9 @@ These panels show what matters in a fight, so you don't have to pick it out of t
 
 The Battlefield draws the fight: your group on one side, creatures on the other, with health bars, damage, spells and weapon flares. You can see at a glance who is stunned, webbed, prone or dead.
 
-- **Click a creature** to target it.
+Your party keeps its formation as creatures arrive and leave. Each side spreads into three rows once it has three or more characters or creatures. When the fight gets crowded, you can target a creature by its name or health bar even if another creature stands in front of it.
+
+- **Click a creature** to target it. Choose [Group targeting](groups.md#group-targeting) in the ☰ menu to share clicks with the linked characters shown in Group.
 - **Right-click a creature** for everything the game lets you do with it.
 - **Click yourself** to pick how you look.
 
@@ -17,6 +19,16 @@ Its **☰** menu can **Hide friendlies** (familiars, spirits, pets, escorts and 
 It needs the artwork. If you see no pictures, press **Get artwork** on the login screen or use **Menu > Check for updates...**.
 
 **Want your own character in it?** Open **☰ > My look...** and press **How to make your own pictures...** for steps. If you already have a pack made for your character, press **Import a sprite pack...**.
+
+## Combat Reports
+
+Choose **Menu > Combat Reports** and pick **Today**, **Yesterday**, **Last 7 days**, or **Custom range**. For new hunts, turn on logging and **Raw game XML** in **Logging settings**. Reports use the XML files in your configured log folder, including those from characters who are offline.
+
+The report opens in your browser as a local snapshot. You can keep playing while it builds. Use **Saved reports** to revisit a snapshot or **Build report** to update it. Reports contain character names and combat data.
+
+Use **Compare** to put two characters, sessions, days or sets of held items side by side. Use the other filters to narrow both columns to the same hunting area, creature or attack. **Held gear** shows observed hand contents, with a question mark for an unknown hand. The daily chart opens a timeline when you select a day. **Export hits** saves the filtered hit log as CSV.
+
+Only recognized first-person attacks count. Kills are estimated, DPS uses active combat time, and damage per mana uses casts with a measured cost. Open **How the numbers are calculated** in the report for details.
 
 ## Room
 

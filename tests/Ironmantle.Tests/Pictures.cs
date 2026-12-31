@@ -144,9 +144,9 @@ public class Pictures
         }
 
         Directory.CreateDirectory(Folder);
-        var brielle = new GroupMember { Name = "Brielle", Health = 46, HealthText = "71/154", Mana = 80, ManaText = "240/300", RoomId = "7120", Look = "cleric/female_1", Injuries = [new("chest", 2, false)], Indicators = ["STANDING", "BLEEDING"], Burden = 2, BurdenText = "Light", Bounty = new(BountyState.Active, "Cull", "forest troll", 13, 20), Spells = [108, 113, 114, 209] };
-        var corwin = new GroupMember { Name = "Corwin", Health = 100, HealthText = "163/163", Mana = 35, ManaText = "42/120", RoomId = "7120", Look = "ranger/male_1", Indicators = ["STANDING"], RoundtimeEnds = DateTime.UtcNow.AddMinutes(1), Bounty = new(BountyState.Done, "Bounty done", "", 0, 0), Spells = [108] };
-        var daela = new GroupMember { Name = "Daela", Health = 88, HealthText = "139/158", Mana = 91, ManaText = "310/340", RoomId = "7118", Look = "wizard/female_1", Indicators = ["PRONE", "STUNNED"], Bounty = new(BountyState.Active, "Rescue", "kidnapped son", 0, 0), Disarms = [new("runestaff", "7118", DateTime.UtcNow)] };
+        var brielle = new GroupMember { Mind = new(38, ""), Stamina = new(57, "57/100"), Spirit = new(91, "10/11"), Effects = [.. Enumerable.Range(1, 9).Select(n => new GroupEffect("Buff " + n, false, null))], Name = "Brielle", Health = 46, HealthText = "71/154", Mana = 80, ManaText = "240/300", RoomId = "7120", Look = "cleric/female_1", Injuries = [new("chest", 2, false)], Indicators = ["STANDING", "BLEEDING"], Burden = 2, BurdenText = "Light", Bounty = new(BountyState.Active, "Cull", "forest troll", 13, 20), Spells = [108, 113, 114, 209] };
+        var corwin = new GroupMember { Mind = new(100, ""), Stamina = new(96, "96/100"), Spirit = new(91, "10/11"), Effects = [.. Enumerable.Range(1, 16).Select(n => new GroupEffect("Buff " + n, false, null)), new("Slow", true, DateTime.UtcNow.AddSeconds(67)), new("Poison", true, null)], Name = "Corwin", Health = 100, HealthText = "163/163", Mana = 35, ManaText = "42/120", RoomId = "7120", Look = "ranger/male_1", Indicators = ["STANDING"], RoundtimeEnds = DateTime.UtcNow.AddMinutes(1), Bounty = new(BountyState.Done, "Bounty done", "", 0, 0), Spells = [108] };
+        var daela = new GroupMember { Mind = new(72, ""), Stamina = new(84, "84/100"), Spirit = new(91, "10/11"), Effects = [.. Enumerable.Range(1, 12).Select(n => new GroupEffect("Buff " + n, false, null)), new("Dazed", true, DateTime.UtcNow.AddSeconds(28))], Name = "Daela", Health = 88, HealthText = "139/158", Mana = 91, ManaText = "310/340", RoomId = "7118", Look = "wizard/female_1", Indicators = ["PRONE", "STUNNED"], Bounty = new(BountyState.Active, "Rescue", "kidnapped son", 0, 0), Disarms = [new("runestaff", "7118", DateTime.UtcNow)] };
         using var vm = new MainWindowViewModel([]);
         var others = new[] { brielle, corwin, daela }.Select(member =>
         {
@@ -189,10 +189,18 @@ public class Pictures
         Save(window, "effects", Group(Panel("effects"), 172));
         Save(window, "group", Group(Panel("group"), 400));
         Save(window, "battlefield", Group(Panel("battle"), 400));
+        vm.SetGroupLayout(GroupLayout.Portraits);
+        await SettleAsync(10);
+        Save(window, "portraits", Group(Panel("group"), 400));
+        vm.SetGroupLayout(GroupLayout.Party);
+        await SettleAsync(5);
+        Save(window, "party", Group(Panel("group"), 400));
+        vm.SetGroupLayout(GroupLayout.Compact);
+        await SettleAsync(4);
 
         Call(window.Hud, "TogglePicker");
         await SettleAsync(4);
-        Save(window, "panels", new Rect(488, 0, 912, 536));
+        Save(window, "panels", new Rect(488, 0, 912, 506));
         Call(window.Hud, "TogglePicker");
 
         Call(window.Hud, "ShowAssist", Panel("group"));

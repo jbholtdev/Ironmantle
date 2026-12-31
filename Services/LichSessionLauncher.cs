@@ -200,7 +200,7 @@ public static class LichSessionLauncher
         throw new InvalidOperationException("Could not find Ruby to run Lich. Start Ironmantle with --ruby-path to point at rubyw.exe.");
     }
 
-    private static IEnumerable<string> RubyCandidates(string? overridePath)
+    internal static IEnumerable<string> RubyCandidates(string? overridePath)
     {
         if (!string.IsNullOrWhiteSpace(overridePath))
         {

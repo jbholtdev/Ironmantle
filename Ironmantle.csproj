@@ -33,6 +33,8 @@
     <None Include="Tools\**">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="CombatReport\report.rb;CombatReport\dashboard.html;CombatReport\Today.cmd;CombatReport\README.md"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

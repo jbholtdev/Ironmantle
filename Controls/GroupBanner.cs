@@ -13,10 +13,27 @@ using Ironmantle.ViewModels;
 namespace Ironmantle.Controls;
 
 /// <summary>A banner for each of your characters on this PC, this window's own only if you want it: health, state, roundtime and injuries.</summary>
-public sealed class GroupBanner : HudWidget
+public sealed partial class GroupBanner : HudWidget
 {
-    private const double Banner = 45;
-    private const double BurdenWidth = 22;
+    private double HeightOf(GroupMember member) => member.Guest ? 45 : _vm.Hud.GroupLayout switch
+    {
+        GroupLayout.Portraits => 120,
+        GroupLayout.Party => 83,
+        _ => 45
+    };
+
+    private GroupMember? MemberAt(double y)
+    {
+        if (y < 0) return null;
+        foreach (var member in _vm.ShownMembers)
+        {
+            y -= HeightOf(member) + 1;
+            if (y < 0) return member;
+        }
+        return null;
+    }
+
+    private const double RingWidth = 22;
     private const int BurdenLevels = 9;
 
     private static readonly IBrush LightLoad = HudTheme.Solid("#A4A9B0");
@@ -63,6 +80,8 @@ public sealed class GroupBanner : HudWidget
         base.OnAttachedToVisualTree(e);
         _vm.GroupChanged += Refresh;
         _vm.HudLoaded += Refresh;
+        ArtLibrary.Loaded += RefreshArt;
+        ArtLibrary.LooksChanged += ForgetPortraits;
         Refresh();
     }
 
@@ -70,6 +89,8 @@ public sealed class GroupBanner : HudWidget
     {
         _vm.GroupChanged -= Refresh;
         _vm.HudLoaded -= Refresh;
+        ArtLibrary.Loaded -= RefreshArt;
+        ArtLibrary.LooksChanged -= ForgetPortraits;
         base.OnDetachedFromVisualTree(e);
     }
 
@@ -99,11 +120,20 @@ public sealed class GroupBanner : HudWidget
         Redraw();
     }
 
-    protected override string TimeKey() =>
-        string.Join(',', _vm.ShownMembers.Select(member => GameState.SecondsLeft(member.RoundtimeEnds, DateTime.UtcNow)));
+    private void RefreshArt()
+    {
+        if (_vm.Hud.GroupLayout != GroupLayout.Compact) InvalidateVisual();
+    }
+
+    protected override string TimeKey()
+    {
+        var now = DateTime.UtcNow;
+        return string.Join(',', _vm.ShownMembers.Select(m =>
+            $"{GameState.SecondsLeft(m.RoundtimeEnds, now)}/{EffectKey(m, now)}"));
+    }
 
     protected override Size MeasureOverride(Size available) =>
-        new(Finite(available.Width, 240), Math.Max(22, _vm.ShownMembers.Count * (Banner + 1)));
+        new(Finite(available.Width, 240), Math.Max(22, _vm.ShownMembers.Sum(member => HeightOf(member) + 1)));
 
     private static bool IsDanger(GroupMember member) =>
         member.Health is > 0 and < 40 || member.Indicators.Contains("DEAD") || member.Indicators.Contains("BLEEDING");
@@ -125,9 +155,12 @@ public sealed class GroupBanner : HudWidget
             return;
         }
 
-        for (var i = 0; i < shown.Count; i++)
+        double top = 0;
+        foreach (var member in shown)
         {
-            Draw(context, shown[i], new Rect(0, i * (Banner + 1), Bounds.Width, Banner));
+            var height = HeightOf(member);
+            Draw(context, member, new Rect(0, top, Bounds.Width, height));
+            top += height + 1;
         }
     }
 
@@ -154,31 +187,45 @@ public sealed class GroupBanner : HudWidget
         // The circle's place is kept when it is empty, so the icons never move.
         right -= RoundtimeSize + 6;
         var states = StateStrip.InEffect(member.Indicators);
-        var icons = (states.Count * (IconSize + 2)) + (member.Burden > 0 ? BurdenWidth : 0);
         var bounty = _vm.Hud.HideBounties ? null : member.Bounty;
-        icons += bounty is null ? 0 : BurdenWidth;
-        var lost = disarms.Count == 0 ? null : HudTheme.Label(RoomText(disarms[^1].RoomId), HudTheme.Semi, 14, Lost);
-        if (lost is not null)
+        var rings = (bounty is null ? 0 : RingWidth) + (member.Mind is null ? 0 : RingWidth);
+        var lost = disarms.Count == 0 || disarms[^1].RoomId == Game.RoomId || disarms[^1].RoomId == member.RoomId
+            ? null : HudTheme.Label(RoomText(disarms[^1].RoomId), HudTheme.Semi, 14, Lost);
+
+        // Make the two long-lived rings easy to find when conditions come and go.
+        var space = Math.Max(18, right - 16 - rings);
+        var otherIcons = (states.Count * (IconSize + 2)) + (member.Burden > 0 ? RingWidth : 0)
+            + (disarms.Count == 0 ? 0 : IconSize + 3 + (lost is null ? 0 : lost.Width + 7));
+        var nameWidth = Math.Clamp(space - otherIcons, Math.Min(64, space), space);
+        var x = 10 + HudTheme.Text(context, member.Name, HudTheme.CapsHeavy, 16, HudTheme.Gold, 10, mid, nameWidth) + 6;
+        if (member.Mind is { } mind && x + RingWidth <= right + 2)
         {
-            icons += IconSize + lost.Width + 10;
+            DrawMind(context, mind.Percent, x + 2, mid);
+            x += RingWidth;
         }
 
-        var x = 10 + HudTheme.Text(context, member.Name, HudTheme.CapsHeavy, 16, HudTheme.Gold, 10, mid, Math.Max(40, right - 14 - icons)) + 6;
-        // Disarmed comes first, with the room to go back to.
-        if (lost is not null && x + IconSize <= right)
+        if (bounty is not null && x + RingWidth <= right + 2)
         {
+            DrawBounty(context, bounty, x + 2, mid);
+            x += RingWidth;
+        }
+
+        if (disarms.Count > 0 && x + IconSize <= right)
+        {
+            var sword = x;
             HudTheme.Art(context, HudArt.Disarmed, x, mid - (IconSize / 2), IconSize / 40);
             x += IconSize + 3;
-            if (x + lost.Width <= right)
+            var destination = disarms[^1].RoomId == Game.RoomId ? null : RoomOf(disarms[^1].RoomId);
+            if (lost is not null && x + lost.Width <= right)
             {
                 context.DrawText(lost, new Point(x, mid - (lost.Height / 2)));
-                if (RoomOf(disarms[^1].RoomId) is { } place)
-                {
-                    context.FillRectangle(Lost, new Rect(x, mid + 8, lost.Width, 1));
-                    _rooms.Add((new Rect(x - IconSize - 3, box.Y, IconSize + lost.Width + 6, 23), place, $"to where {member.Name} was disarmed", $"{DisarmText(disarms[^1])}\nClick to walk there"));
-                }
-
+                if (destination.HasValue) context.FillRectangle(Lost, new Rect(x, mid + 8, lost.Width, 1));
                 x += lost.Width + 7;
+            }
+
+            if (destination is { } place)
+            {
+                _rooms.Add((new Rect(sword, box.Y, x - sword, 23), place, $"to where {member.Name} was disarmed", $"{DisarmText(disarms[^1])}\nClick to walk there"));
             }
         }
 
@@ -193,15 +240,9 @@ public sealed class GroupBanner : HudWidget
             x += IconSize + 2;
         }
 
-        if (member.Burden > 0 && x + BurdenWidth <= right + 2)
+        if (member.Burden > 0 && x + RingWidth <= right + 2)
         {
             DrawBurden(context, member.Burden, x + 2, mid);
-            x += BurdenWidth;
-        }
-
-        if (bounty is not null && x + BurdenWidth <= right + 2)
-        {
-            DrawBounty(context, bounty, x + 2, mid);
         }
 
         if (member.Guest)
@@ -212,29 +253,39 @@ public sealed class GroupBanner : HudWidget
 
         // Second line: health and mana, the worst injuries that fit, and the room at the far right.
         // Narrow docks drop the labels: red is health, blue is mana.
-        var bar = Math.Round(Math.Clamp(box.Width * 0.2, 44, 96));
-        var labelled = bar >= 76;
-        var y = box.Y + 24;
-        HudTheme.Meter(context, new Rect(8, y, bar, 18), MeterStyle.Health, labelled ? "HP" : string.Empty, Now(member.HealthText), member.Health, labelled ? 24 : 0, showPercent: false);
-        HudTheme.Meter(context, new Rect(8 + bar + 3, y, bar, 18), MeterStyle.Mana, labelled ? "MP" : string.Empty, Now(member.ManaText), member.Mana, labelled ? 24 : 0, showPercent: false);
-        x = 8 + (bar * 2) + 11;
+        var y = box.Bottom - 21;
+        if (_vm.Hud.GroupLayout == GroupLayout.Compact)
+        {
+            var bar = Math.Round(Math.Clamp(box.Width * 0.2, 44, 96));
+            var labelled = bar >= 76;
+            HudTheme.Meter(context, new Rect(8, y, bar, 18), MeterStyle.Health, labelled ? "HP" : string.Empty, Now(member.HealthText), member.Health, labelled ? 24 : 0, showPercent: false);
+            HudTheme.Meter(context, new Rect(8 + bar + 3, y, bar, 18), MeterStyle.Mana, labelled ? "MP" : string.Empty, Now(member.ManaText), member.Mana, labelled ? 24 : 0, showPercent: false);
+            x = 8 + (bar * 2) + 11;
+        }
+        else
+        {
+            DrawVitals(context, member, box);
+            x = 10;
+        }
         mid = y + 9;
         right = box.Right - 6;
-        if (member.RoomId.Length > 0)
+        if (ShowRoom(member, Game.RoomId))
         {
             var number = RoomOf(member.RoomId);
-            var walk = number is not null && !member.Me;
             // A red banner is for danger or for somebody who is not with you. The number tells which.
-            var ink = apart ? Lost : walk ? Link : HudTheme.Dim;
+            var ink = apart ? Lost : number is not null ? Link : HudTheme.Dim;
             var wide = HudTheme.Text(context, RoomText(member.RoomId), HudTheme.Semi, 14, ink, right, mid, alignRight: true);
-            if (walk && number is { } room)
+            if (number is { } room)
             {
                 context.FillRectangle(ink, new Rect(right - wide, mid + 8, wide, 1));
-                _rooms.Add((new Rect(right - wide - 5, y - 1, wide + 10, box.Bottom - y + 1), room, $"to {member.Name}", $"Walk to {member.Name}, room {room}"));
+                _rooms.Add((new Rect(right - wide - 5, y - 1, wide + 10, 22), room, $"to {member.Name}", $"Walk to {member.Name}, room {room}"));
             }
 
             right -= wide + 8;
         }
+
+        if (_vm.Hud.GroupLayout != GroupLayout.Compact)
+            x = DrawEffects(context, member, x, mid, right);
 
         var hurt = Worst(member).ToList();
         for (var i = 0; i < hurt.Count; i++)
@@ -287,7 +338,6 @@ public sealed class GroupBanner : HudWidget
     /// <summary>A B in a ring that fills up in blue as the bounty goes on, and closes in green when it is done.</summary>
     private static void DrawBounty(DrawingContext context, GroupBounty bounty, double x, double mid)
     {
-        const double radius = 8.5;
         var ink = bounty.State switch
         {
             BountyState.Done => BountyDone,
@@ -296,7 +346,14 @@ public sealed class GroupBanner : HudWidget
             _ => BountyWaiting
         };
         var center = new Point(x + 10, mid);
-        var part = BountyPart(bounty);
+        DrawRing(context, center, ink, BountyPart(bounty));
+        var letter = HudTheme.Label("B", HudTheme.Bold, 11, ink);
+        context.DrawText(letter, new Point(center.X - (letter.Width / 2), center.Y - (letter.Height / 2)));
+    }
+
+    private static void DrawRing(DrawingContext context, Point center, IBrush ink, double part)
+    {
+        const double radius = 8.5;
         var lit = new Pen(ink, 2.5);
         context.DrawEllipse(null, part >= 1 ? lit : Unlit, center, radius, radius);
         if (part is > 0 and < 1)
@@ -312,9 +369,6 @@ public sealed class GroupBanner : HudWidget
 
             context.DrawGeometry(null, lit, arc);
         }
-
-        var letter = HudTheme.Label("B", HudTheme.Bold, 11, ink);
-        context.DrawText(letter, new Point(center.X - (letter.Width / 2), center.Y - (letter.Height / 2)));
     }
 
     /// <summary>How much of the ring is lit, from 0 to 1. A bounty with one thing to do has nothing in between.</summary>
@@ -335,6 +389,9 @@ public sealed class GroupBanner : HudWidget
             _ => $"{bounty.Kind}{target}"
         };
     }
+
+    internal static bool ShowRoom(GroupMember member, string here) =>
+        !member.Me && !member.Guest && member.RoomId.Length > 0 && member.RoomId != here;
 
     /// <summary>In a different room from this window's character.</summary>
     private bool IsApart(GroupMember member) =>
@@ -357,10 +414,9 @@ public sealed class GroupBanner : HudWidget
     {
         base.OnPointerPressed(e);
         var at = e.GetPosition(this);
-        var index = (int)(at.Y / (Banner + 1));
-        if (e.GetCurrentPoint(this).Properties.IsRightButtonPressed && index >= 0 && index < _vm.ShownMembers.Count)
+        if (e.GetCurrentPoint(this).Properties.IsRightButtonPressed && MemberAt(at.Y) is { } member)
         {
-            MenuRequested?.Invoke(_vm.ShownMembers[index].Name, e);
+            MenuRequested?.Invoke(member.Name, e);
             e.Handled = true;
             return;
         }
@@ -389,17 +445,18 @@ public sealed class GroupBanner : HudWidget
             return;
         }
 
-        var shown = _vm.ShownMembers;
-        var index = (int)(at.Y / (Banner + 1));
-        if (index < 0 || index >= shown.Count)
+        if (MemberAt(at.Y) is not { } member)
         {
             ToolTip.SetTip(this, null);
             return;
         }
 
-        var member = shown[index];
         var lines = new List<string> { member.Guest ? $"{member.Name}: {WhereIs(member)}" : $"{member.Name}: health {member.HealthText}, mana {member.ManaText}" };
         lines.AddRange(StateStrip.InEffect(member.Indicators).Select(state => state.Name));
+        if (member.Mind is { } mind)
+            lines.Add($"Mind {mind.Percent:0}%  {mind.Text}".TrimEnd());
+        if (_vm.Hud.GroupLayout != GroupLayout.Compact)
+            lines.AddRange(EffectTips(member));
         lines.AddRange(_vm.DisarmsOf(member).Select(DisarmText));
         if (IsApart(member) && !member.Guest)
         {

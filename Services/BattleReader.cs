@@ -86,10 +86,14 @@ public sealed partial class BattleReader(GameState state)
             var amount = int.Parse(damage.Groups[1].Success ? damage.Groups[1].Value : damage.Groups[2].Value);
             var named = sides.LastOrDefault(side => side.At < damage.Index);
 
-            // "You hit for 12" says who struck, not who was hurt.
-            var to = named.Id is null || (named.Id == Me && !HurtMeRegex().IsMatch(text)) ? _flareVictim ?? _target : named.Id;
+            // "Brielle hits for 12" says who struck, not who was hurt.
+            var to = named.Id;
+            if (to is null || (to == Me && !HurtMeRegex().IsMatch(text)) || DealerRegex().IsMatch(text.AsSpan(named.At)))
+                to = _flareVictim ?? _target;
             if (to is not null && amount > 0)
             {
+                // Critical damage can follow a named hit even when the flare artwork isn't loaded.
+                _flareVictim = to;
                 Explain(to, amount);
             }
 
@@ -129,10 +133,40 @@ public sealed partial class BattleReader(GameState state)
             _spell = Unlisted;
         }
 
-        if (sides.Count > 0 && (sides.Count > 1 || sides[0].Id != Me))
+        if (sides.Count == 0) return;
+
+        // A flare can hit a creature and then describe a benefit to its wielder.
+        // The second sentence must not move the hit back to the wielder.
+        if (text.AsSpan().TrimStart().StartsWith("**") && text.IndexOf('!') is > 0 and var end && sides[0].At < end)
         {
-            var from = sides[0].Id != sides[^1].Id ? sides[0].Id : null;
-            _guess = (from, sides[^1].Id);
+            while (sides[^1].At > end) sides.RemoveAt(sides.Count - 1);
+        }
+
+        var first = sides[0].Id;
+        var last = sides[^1].Id;
+        if (first != last)
+        {
+            // "A troll is struck in your flurry of sweeping strikes!"
+            _guess = last == Me && text.Contains(" is struck in your flurry", StringComparison.Ordinal)
+                ? (Me, first) : (first, last);
+        }
+        else if (IsCreature(first))
+        {
+            _guess = (null, first);
+        }
+        else if (text.EndsWith("again!", StringComparison.Ordinal))
+        {
+            // A follow-up names only the attacker. Across prompts the creature's health
+            // already shows the blow, even when the story never identifies the victim.
+            var victim = _guess?.To ?? _target;
+            if (victim is not null && IsCreature(victim))
+                _guess = (first, victim);
+        }
+        else if (PlayerVictimRegex().IsMatch(text.AsSpan(sides[0].At)) || DirectedAtRegex().IsMatch(text.AsSpan(0, sides[0].At)))
+        {
+            // A bonus may mention the attacker several times ("within you ... your attack").
+            // Only a line describing a player being hit can turn that player into the target.
+            _guess = (null, first);
         }
     }
 
@@ -229,6 +263,9 @@ public sealed partial class BattleReader(GameState state)
         FinishFlares(guess.To);
     }
 
+    // A killing blow can arrive after the room list has already dropped the creature.
+    private bool IsCreature(string id) => state.CreatureStates.ContainsKey(id) || state.Creatures.Any(foe => foe.Id == id);
+
     private (string Text, List<(string Id, int At)> Sides) Read(FeedLineViewModel line)
     {
         var text = new StringBuilder();
@@ -237,7 +274,7 @@ public sealed partial class BattleReader(GameState state)
         {
             if (segment is FeedLinkSegmentViewModel { ObjectId.Length: > 0 } link)
             {
-                var id = state.Creatures.Any(foe => foe.Id == link.ObjectId) ? link.ObjectId : FindMember(link.Text);
+                var id = IsCreature(link.ObjectId) ? link.ObjectId : FindMember(link.Text);
                 if (id is not null)
                 {
                     sides.Add((id, text.Length));
@@ -277,6 +314,15 @@ public sealed partial class BattleReader(GameState state)
 
     [GeneratedRegex(@"\byou\b.{0,40}\bfor \d|\byou (?:take|suffer|receive|are)\b|\bYou (?:take|suffer|receive|are)\b")]
     private static partial Regex HurtMeRegex();
+
+    [GeneratedRegex(@"^\w+ (?:hits? for|deals?) \d", RegexOptions.IgnoreCase)]
+    private static partial Regex DealerRegex();
+
+    [GeneratedRegex(@"^\w+ (?:is|are|takes?|suffers?|receives?)\b", RegexOptions.IgnoreCase)]
+    private static partial Regex PlayerVictimRegex();
+
+    [GeneratedRegex(@"\b(?:at|towards?|strikes?|hits?|engulfs?|reach(?:es)? for) $", RegexOptions.IgnoreCase)]
+    private static partial Regex DirectedAtRegex();
 
     [GeneratedRegex(@"\b[Yy]ou(?:r|rself)?\b")]
     private static partial Regex YouRegex();

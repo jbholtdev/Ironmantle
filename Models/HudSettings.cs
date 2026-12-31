@@ -10,6 +10,8 @@ using Ironmantle.ViewModels;
 
 namespace Ironmantle.Models;
 
+public enum GroupLayout { Compact, Portraits, Party }
+
 public sealed class DockGroup
 {
     public List<string> Tabs { get; set; } = [];
@@ -289,11 +291,16 @@ public sealed class HudSettings
     /// <summary>Leaves dead creatures out of the Battlefield panel and shows how many there are instead.</summary>
     public bool HideDead { get; set; }
 
+    /// <summary>Share clicks in Battlefield and Room with linked characters shown in Group.</summary>
+    public bool GroupTargeting { get; set; }
+
     /// <summary>Who the Group panel shows: empty for everyone, * for your in-game group, or a saved group's name.</summary>
     public string GroupFilter { get; set; } = string.Empty;
 
     /// <summary>The Group panel shows this character too, at the top.</summary>
     public bool ShowMe { get; set; }
+
+    public GroupLayout GroupLayout { get; set; }
 
     /// <summary>Leaves the bounty circles out of the Group panel.</summary>
     public bool HideBounties { get; set; }

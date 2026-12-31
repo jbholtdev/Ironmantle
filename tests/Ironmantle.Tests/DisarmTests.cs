@@ -84,6 +84,50 @@ public class DisarmTests
         Assert.Empty(watch.Missing);
     }
 
+    // The itchy curse. The hands are empty before the game says why.
+    [Theory]
+    [InlineData("mace", "shield")]
+    [InlineData("shield", "mace")]
+    public void One_line_can_empty_both_hands(string first, string second)
+    {
+        HeldItem mace = new("11", "mace", "mace"), shield = new("12", "shield", "shield");
+        var watch = new DisarmWatch();
+        watch.Look([mace, shield], Now);
+        Assert.True(watch.Read("You drop your mace and shield into the shadows!", [mace, shield], [], "77", Now));
+        Assert.False(watch.Read(Reminder, [], [], "77", Now));
+        Assert.Equal(["mace", "shield"], watch.Missing.Select(lost => lost.Item));
+
+        // They come back under new ids, one at a time.
+        Assert.True(watch.Look([new("21", first, "steel " + first)], Now.AddSeconds(5)));
+        watch.Look([new("21", first, "steel " + first)], Now.AddSeconds(60));
+        Assert.Equal(second, Assert.Single(watch.Missing).Item);
+        Assert.True(watch.Read($"You spy a steel {second} and recover it!", [new("22", second, "steel " + second)], [new("21", first, "steel " + first)], "77", Now.AddSeconds(61)));
+        Assert.Empty(watch.Missing);
+    }
+
+    [Fact]
+    public void Two_alike_dropped_at_once_need_two_back()
+    {
+        HeldItem one = new("11", "dagger", "dagger"), two = new("12", "dagger", "dagger");
+        var watch = new DisarmWatch();
+        watch.Read("You drop your dagger and dagger into the shadows!", [one, two], [], "77", Now);
+        Assert.Equal(2, watch.Missing.Count);
+        watch.Look([two], Now.AddSeconds(1));
+        Assert.Single(watch.Missing);
+        watch.Look([two, one], Now.AddSeconds(2));
+        Assert.Empty(watch.Missing);
+    }
+
+    [AvaloniaFact]
+    public void The_offhand_shows_from_the_games_own_line()
+    {
+        using var vm = new MainWindowViewModel([]);
+        vm.ReceiveText("<right exist=\"11\" noun=\"mace\">steel mace</right><left exist=\"12\" noun=\"pavis\">oak pavis</left>\n<right>Empty</right><left>Empty</left>\n" +
+            "You drop your <preset id='link'><a exist=\"11\" noun=\"mace\">mace</a></preset> and <preset id='link'><a exist=\"12\" noun=\"pavis\">pavis</a></preset> into the shadows!\n<prompt time=\"1\">&gt;</prompt>\n");
+        var watch = (DisarmWatch)typeof(MainWindowViewModel).GetField("_disarms", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(vm)!;
+        Assert.Equal(["mace", "pavis"], watch.Missing.Select(lost => lost.Item));
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]

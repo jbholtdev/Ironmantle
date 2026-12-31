@@ -1016,6 +1016,7 @@ public sealed partial class GameStreamReader(GameState state)
                 }
 
                 state.Mind = new Gauge(percent, numbers ? $"{now}/{max}" : string.Empty);
+                state.MindState = text;
                 state.Touch(HudTopic.Mind);
                 return;
 

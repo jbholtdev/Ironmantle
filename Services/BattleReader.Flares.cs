@@ -206,6 +206,9 @@ public sealed partial class BattleReader
                         _pendingFlares.Add(rule.Effect);
                         return true;
                     }
+                    // A preceding critical description can mention somebody else ("showering
+                    // you with gore"). Don't let Settle replace the flare's explicit victim.
+                    if (victim.Success && target is not null) _guess = null;
                     _flareVictim = target;
                 }
                 if (target is not null) Flared?.Invoke(target, rule.Effect);

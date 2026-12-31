@@ -101,6 +101,9 @@ public sealed class LocalGroup : IAsyncDisposable
     public void Publish(GroupMember member)
     {
         var line = Line(member with { Id = _id });
+        // Keep large buff lists from exceeding the line limit on older peers.
+        if (member.Effects is not null && Encoding.UTF8.GetByteCount(line) >= MaxLine)
+            line = Line(member with { Id = _id, Effects = null });
         if (_known.TryGetValue(_id, out var last) && last == line)
         {
             return;

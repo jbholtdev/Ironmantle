@@ -10,7 +10,7 @@ namespace Ironmantle.ViewModels;
 /// <summary>Your other characters on this PC, one Ironmantle window each.</summary>
 public sealed partial class MainWindowViewModel
 {
-    private const HudTopic SharedTopics = HudTopic.Vitals | HudTopic.Status | HudTopic.Injuries | HudTopic.Room | HudTopic.Timers | HudTopic.Effects | HudTopic.Encumbrance | HudTopic.Hands | HudTopic.Objectives;
+    private const HudTopic SharedTopics = HudTopic.Vitals | HudTopic.Mind | HudTopic.Status | HudTopic.Injuries | HudTopic.Room | HudTopic.Timers | HudTopic.Effects | HudTopic.Encumbrance | HudTopic.Hands | HudTopic.Objectives;
 
     private readonly LocalGroup _group = new();
     private readonly Dictionary<string, GroupMember> _members = [];
@@ -92,6 +92,13 @@ public sealed partial class MainWindowViewModel
         }
     }
 
+    public void SetGroupLayout(GroupLayout layout)
+    {
+        Hud.GroupLayout = layout;
+        QueueHudSave();
+        GroupChanged?.Invoke();
+    }
+
     public void SetLook(string look)
     {
         Hud.Look = look;
@@ -168,10 +175,12 @@ public sealed partial class MainWindowViewModel
     }
 
     /// <summary>This window's character as the others see it.</summary>
-    private GroupMember OwnStatus()
+    internal GroupMember OwnStatus()
     {
+        static GroupGauge? Share(Gauge gauge) => gauge == Gauge.Empty ? null : new(gauge.Percent, gauge.Text);
         var health = Game.Vitals.GetValueOrDefault("health", Gauge.Empty);
         var mana = Game.Vitals.GetValueOrDefault("mana", Gauge.Empty);
+        var now = DateTime.UtcNow;
         return new GroupMember
         {
             Name = CharacterName,
@@ -179,6 +188,11 @@ public sealed partial class MainWindowViewModel
             HealthText = health.Text,
             Mana = mana.Percent,
             ManaText = mana.Text,
+            Stamina = Share(Game.Vitals.GetValueOrDefault("stamina", Gauge.Empty)),
+            Spirit = Share(Game.Vitals.GetValueOrDefault("spirit", Gauge.Empty)),
+            Mind = Game.Mind == Gauge.Empty ? null : new GroupGauge(Game.Mind.Percent, $"{Game.MindState} {Game.Mind.Text}".Trim()),
+            Effects = Game.Combined(now).Where(e => e.Remaining(now) > 0)
+                .Select(e => new GroupEffect(e.Name, e.Harmful, e.EndsAt)).ToList(),
             Look = Hud.Look,
             RoomId = Game.RoomId,
             Indicators = Game.Indicators.Concat(IsOverexerted() ? [GroupState.Overexerted] : []).Order().ToList(),

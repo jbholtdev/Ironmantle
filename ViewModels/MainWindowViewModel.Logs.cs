@@ -3,6 +3,8 @@ using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.Input;
 using Ironmantle.Services;
@@ -31,6 +33,16 @@ public sealed partial class MainWindowViewModel
     }
 
     public string LogFolder => _logs.Home;
+
+    internal Task<string> BuildReportAsync(DateTime start, DateTime end, CancellationToken token)
+    {
+        var root = LogFolder;
+        return Task.Run(async () =>
+        {
+            _storyLog.Flush();
+            return await CombatReports.BuildAsync(root, start, end, _startupOptions.RubyPath, token);
+        }, token);
+    }
 
     public bool HasOwnLogFolder => _logs.Folder is not null;
 

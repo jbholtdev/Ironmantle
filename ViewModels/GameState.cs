@@ -73,6 +73,8 @@ public sealed class GameState
 
     public Gauge Mind { get; set; } = Gauge.Empty;
 
+    public string MindState { get; set; } = string.Empty;
+
     public Gauge Stance { get; set; } = Gauge.Empty;
 
     public Gauge Encumbrance { get; set; } = Gauge.Empty;
@@ -182,6 +184,7 @@ public sealed class GameState
     {
         Vitals.Clear();
         Mind = Stance = Encumbrance = Gauge.Empty;
+        MindState = string.Empty;
         Indicators.Clear();
         LeftHand = RightHand = PreparedSpell = string.Empty;
         LeftItem = RightItem = null;

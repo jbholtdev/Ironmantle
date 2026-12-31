@@ -44,7 +44,7 @@ internal static partial class SettingsParts
         ["layout"] =
         [
             nameof(HudSettings.Layout), nameof(HudSettings.Figure), nameof(HudSettings.Look), nameof(HudSettings.MapTravel), nameof(HudSettings.HideFriendlies),
-            nameof(HudSettings.HideSpirits), nameof(HudSettings.HideDead), nameof(HudSettings.GroupFilter), nameof(HudSettings.ShowMe), nameof(HudSettings.HideBounties), nameof(HudSettings.HideOfferedQuests), nameof(HudSettings.PopUpPanels),
+            nameof(HudSettings.HideSpirits), nameof(HudSettings.HideDead), nameof(HudSettings.GroupTargeting), nameof(HudSettings.GroupFilter), nameof(HudSettings.ShowMe), nameof(HudSettings.GroupLayout), nameof(HudSettings.HideBounties), nameof(HudSettings.HideOfferedQuests), nameof(HudSettings.PopUpPanels),
             nameof(HudSettings.WrapWindows), nameof(HudSettings.LooseWindows), nameof(HudSettings.StorySize), nameof(HudSettings.NewestArrows), nameof(HudSettings.HiddenHandRows)
         ],
         ["buttons"] = [nameof(HudSettings.Buttons), nameof(HudSettings.Bar), nameof(HudSettings.SecondButtons), nameof(HudSettings.SecondBar), nameof(HudSettings.LeftHandCommand), nameof(HudSettings.RightHandCommand), nameof(HudSettings.LeftEquipCommand), nameof(HudSettings.RightEquipCommand)],

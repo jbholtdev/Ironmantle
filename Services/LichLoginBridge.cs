@@ -265,7 +265,7 @@ public sealed class LichLoginBridge
         return OperatingSystem.IsWindows() ? "ruby.exe" : "ruby";
     }
 
-    private static string PromoteConsoleRuby(string rubyPath)
+    internal static string PromoteConsoleRuby(string rubyPath)
     {
         if (!OperatingSystem.IsWindows())
         {

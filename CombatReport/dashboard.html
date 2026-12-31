@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Ironmantle · Combat report</title>
+<style>
+:root{color-scheme:dark;--paper:#101b23;--edge:#293942;--low:#9eafb9;--gold:#eec780;--mint:#66d9bd}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0,#142b35,transparent 55%),#091117;color:#eef3f5;font:14px/1.45 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1480px;padding:0 3.5% 48px;margin:auto}
+header,.line,.tabs,.brand{display:flex;align-items:center;gap:12px}
+header,.line{justify-content:space-between;flex-wrap:wrap}
+header{padding:22px 0 18px;border-bottom:1px solid #39444a}
+.brand{font:600 18px Georgia;letter-spacing:3px;color:var(--gold)}
+.brand svg{width:28px;height:34px}
+.light,small,summary,footer{color:var(--low)}small{font-size:12px;display:block}
+h1,h2,p{margin:0}h1{font:normal clamp(30px,4vw,42px)/1.15 Georgia;margin:22px 0 5px}h2{font-size:17px;font-weight:600}
+button,select,input{font:inherit;color:inherit;background:#14232e;border:1px solid #354752;border-radius:6px;padding:8px 12px;cursor:pointer;min-width:0}
+button:hover,select:hover{border-color:var(--gold);color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.active,select.active{color:var(--gold);border-color:#987843;background:#302b23}
+#filters,#comparePick{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr)) auto;align-items:end;margin:20px 0 14px}
+#reset{grid-column:5;grid-row:1/3;align-self:stretch}
+#comparePick{grid-template-columns:1fr 2fr 2fr;margin:0 20px 16px}
+#compare td{max-width:38vw;white-space:normal;overflow-wrap:anywhere}
+#compare th:not(:first-child){text-transform:none;font-size:13px;letter-spacing:normal;white-space:normal;color:var(--gold);width:35%}
+#compare td.win{color:var(--mint);font-weight:600}
+#graph.daily button{justify-content:flex-start;border-bottom:2px solid #365462}
+@media(max-width:920px){#reset{grid-column:auto;grid-row:auto}#comparePick{grid-template-columns:1fr}}
+label,.upper,th{color:#adc0ca;text-transform:uppercase;letter-spacing:1.25px;font-size:11px;font-weight:600}
+select{display:block;width:100%;margin-top:5px;letter-spacing:normal;text-transform:none;font-size:14px;font-weight:400;text-overflow:ellipsis}
+section,.metrics{border:1px solid var(--edge);background:var(--paper);border-radius:10px;overflow:hidden;margin:14px 0}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr)}
+.metric{padding:18px 20px;border-left:1px solid var(--edge)}
+.metric:first-child{border:0}
+.metric strong{display:block;font-size:clamp(24px,2.4vw,36px);font-weight:600;letter-spacing:-1px;margin:1px 0 3px}
+.metric:first-child strong,.gold{color:var(--gold)}.mint{color:var(--mint)}
+.head{padding:16px 20px;gap:8px}
+.tabs{gap:4px;flex-wrap:wrap}
+.tabs button,th button{border-color:transparent;background:transparent;color:var(--low);padding:5px 9px;font-size:13px}
+th button{font:inherit;letter-spacing:inherit;text-transform:inherit;padding:5px 0}
+.tabs button.active{border-color:#4b6470;background:#223843;color:white}
+#graph{display:flex;align-items:end;gap:3px;height:142px;margin:0 20px 0;position:relative;background:repeating-linear-gradient(to top,var(--edge) 0 1px,transparent 1px 33.33%);border-bottom:1px solid #45555e}
+#graph button{display:flex;flex-direction:column-reverse;justify-content:flex-start;flex:1;height:100%;padding:0;overflow:hidden;border:0;border-radius:2px;background:none}
+#graph button:hover,#graph button:focus{background:#ffffff12}
+#graph i{display:block;width:100%;background:var(--mint)}#graph i+i{background:var(--gold)}
+#axis{display:flex;justify-content:space-between;font-size:12px;color:var(--low);margin:6px 20px 13px}
+#graph button.break{box-shadow:inset 1px 0 0 #8095a0;margin-left:4px}
+#legend{font-size:13px}#hover{margin:0 20px 12px;min-height:20px;color:#bfced5;font-size:13px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{text-align:right;padding:11px 17px;border-top:1px solid var(--edge)}
+th{background:#0d171e;padding-block:6px}th:first-child,td:first-child{text-align:left;padding-left:20px}
+tr:hover td{background:#162631}
+td button{background:none;border:none;font-size:14px;font-weight:600;padding:0;text-align:left}
+td .bar{height:4px;background:#31414a;border-radius:3px;margin-top:5px;width:100%;min-width:110px;display:flex;overflow:hidden}
+.bar b{background:var(--mint)}.bar b+b{background:var(--gold)}
+#ranking td:first-child{width:24%}
+#records{font-size:13px}
+details{border-top:1px solid var(--edge);padding:14px 0}summary{cursor:pointer}
+details p{max-width:1050px;margin:10px 0;color:#b6c7d0}
+#focus{color:var(--gold)}#time{font-size:15px}
+.empty{padding:30px;color:var(--low);text-align:center;width:100%}
+@media(max-width:920px){#filters{grid-template-columns:repeat(3,1fr)}.metrics{grid-template-columns:repeat(3,1fr)}.metric{padding:12px}.metric small{font-size:11px}}
+@media(max-width:600px){#filters,.metrics{grid-template-columns:repeat(2,1fr)}.head{padding:12px}.tabs button{padding:5px}#graph{gap:1px}#axis span:nth-child(even){display:none}.brand{font-size:15px}td,th{padding:8px 10px}}
+</style>
+<main>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 38"><path fill="#18524e" stroke="#eec780" stroke-width="2" d="M2 4L16 1L30 4V17Q30 27 16 36Q2 27 2 17Z"/><path fill="#eec780" d="M14 7H18V12H24V15H18V26L16 29L14 26V15H8V12H14Z"/></svg>IRONMANTLE</div>
+<div class="line"><span class="light" id="stamp"></span><button id="toggle" aria-expanded="false">Compare</button><button id="export">Export hits ↓</button></div></header>
+<div class="line"><div><h1>Combat report</h1><div id="time" class="light"></div></div><div id="focus"></div></div>
+<div id="filters"></div>
+<div class="metrics" id="metrics"></div>
+<section id="comparison" hidden>
+<div class="line head"><h2>Side by side</h2><small>Uses the current filters except the field being compared.</small></div>
+<div id="comparePick"><label>Compare by<select id="by"></select></label><label>First<select id="first"></select></label><label>Second<select id="second"></select></label></div>
+<div class="scroll"><table id="compare"></table></div>
+</section>
+<section><div class="line head"><h2 id="graphTitle">Damage over time</h2><div class="tabs" id="scale"><button id="byTime">Timeline</button><button id="byDay">Daily trend</button></div><div id="legend"><span class="mint">● Direct</span> &nbsp; <span class="gold">● Flare</span> &nbsp; <span id="peak" class="light"></span></div></div>
+<div id="graph"></div><div id="axis"></div><div id="hover"></div></section>
+<section><div class="line head"><h2>Breakdown</h2><div class="tabs" id="tabs"></div></div><div class="scroll"><table id="ranking"></table></div></section>
+<section><div class="line head"><div><h2>Hit log</h2><small id="count"></small></div><div class="tabs"><button id="prev" aria-label="Previous page">←</button><span id="page"></span><button id="next" aria-label="Next page">→</button></div></div><div class="scroll"><table id="records"></table></div></section>
+<details><summary>How the numbers are calculated</summary>
+<p><b>Scope.</b> One character's own XML log per day. Only recognized first-person actions are included. Damage comes from story lines and includes overkill. Separate observer accounts are excluded from attack attribution. Unrecognized actions, delayed damage, mixed prompts and attacks without a matching log can affect totals.</p>
+<p><b>Time.</b> Each server prompt with an attributed attack is one action, including multiple blows or targets in a single response. A gap over 15 seconds starts a new fight. Active time sums each fight's first-to-last action span plus three seconds for the final action. Overlapping party time counts once. Breakdown rows use their own active time. Click a chart column to zoom, then clear the time selection above.</p>
+<p><b>Mana.</b> Damage per mana uses only casts with a single observed mana decrease at cast time. Unmeasured costs are excluded from both sides of the ratio. Net mana changes can include recovery. A multi-target cast costs mana once, even when you filter its damage down to one target or flare. Missed recognized casts still cost mana in unfiltered totals.</p>
+<p><b>Flares and kills.</b> Flare counts include only triggers followed by attributed damage. A trigger can have several hits. Kill estimates require a new dead flag and matching damage in the same response. Each creature ID gets credit once across logs per day. Kills per hour uses active combat time.</p>
+<p><b>Sessions and gear.</b> A session starts after five minutes without a recognized attack across all included characters, or on a new log date. Held gear shows the last reported right and left hand at a prompt. A question mark means that hand was unknown. A named swing can identify a weapon when both hands are unknown. This does not capture worn items or prove that a specific item caused a flare. Daily trends include days with XML logs. Missing days are omitted.</p>
+</details>
+<footer>Offline snapshot · Local times · No connection to the game</footer>
+</main>
+<script>
+'use strict';
+const report=/*REPORT*/null;
+const $=id=>document.getElementById(id);
+const fmt=(n,places=0)=>n==null?'—':n.toLocaleString('en-US',{minimumFractionDigits:places,maximumFractionDigits:places});
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const multi=report.date!==report.through;
+const clock=t=>new Date(t*1000).toLocaleString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,...(multi?{day:'2-digit',month:'short'}:{})});
+const duration=s=>Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s';
+const actions=report.actions.map((a,i)=>({...a,a:i}));
+let last=null,session;
+for(const a of [...actions].sort((a,b)=>a.time-b.time)){
+ if(!last||a.time-last.time>=300||last.day!==a.day)session=clock(a.time);
+ a.session=session;last=a;
+}
+const hits=report.hits.map(h=>({...actions[h.a],...h,source:h.flare||'Direct'})).sort((a,b)=>b.time-a.time||b.a-a.a);
+const filters={player:'Character',area:'Area',skill:'Attack',foe:'Creature',day:'Day',session:'Session',gear:'Held gear',source:'Source'};
+const dimensions={player:'Character',skill:'Attack',foe:'Creature',source:'Source',area:'Area',day:'Day',session:'Session',gear:'Held gear'};
+const onAction=['player','area','skill','day','session','gear'];
+let dimension='player',order='damage',direction=-1,page=0,zoom=null,visible=[];
+const values={};
+$('stamp').textContent='Offline  /  Built '+report.generated;
+const displayDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+$('time').textContent=displayDate(report.date)+(multi?' – '+displayDate(report.through)+'   ·   '+report.days.length+' days logged':'')+'   ·   '+report.players.length+' characters';
+for(const [key,label] of Object.entries(filters)){
+ const entries=key==='foe'||key==='source'?hits:actions;
+ const names=[...new Set(entries.map(x=>x[key]))];
+ if(key!=='session')names.sort();
+ const el=document.createElement('label');
+ el.innerHTML=label+'<select id="'+key+'"><option value="">All '+(key==='gear'?'gear':label.toLowerCase()+'s')+'</option>'+names.map(n=>'<option>'+esc(n)+'</option>').join('')+'</select>';
+ $('filters').append(el);
+ values[key]='';
+ $(key).onchange=()=>{values[key]=$(key).value;resetView()};
+}
+$('filters').insertAdjacentHTML('beforeend','<button id="reset">Reset</button>');
+$('reset').onclick=()=>{for(const k in values) values[k]='';zoom=null;resetView()};
+function resetView(){page=0;render()}
+function stats(rows,attempts){
+ const times=attempts.map(x=>x.time).sort((a,b)=>a-b);
+ let secs=0,fights=0;
+ times.forEach((t,i)=>{const gap=t-times[i-1];if(!i||gap>15){secs+=3;fights++}else secs+=gap});
+ const sum=list=>list.reduce((n,x)=>n+x.damage,0);
+ const damage=sum(rows),bonus=sum(rows.filter(x=>x.flare));
+ const mana=attempts.reduce((n,x)=>n+(x.mana||0),0);
+ return {damage,bonus,secs,fights,mana,dps:secs?damage/secs:null,eff:mana?sum(rows.filter(x=>x.mana))/mana:null,
+  procs:new Set(rows.filter(x=>x.flare).map(x=>x.proc)).size,kills:rows.filter(x=>x.kill).length,
+  kph:secs?rows.filter(x=>x.kill).length*3600/secs:null,
+  count:attempts.length,measured:attempts.filter(x=>x.mana).length};
+}
+function selection(v){
+ const match=x=>(!zoom||x.time>=zoom[0]&&x.time<zoom[1])&&onAction.every(k=>!v[k]||x[k]===v[k]);
+ const rows=hits.filter(x=>match(x)&&(!v.foe||x.foe===v.foe)&&(!v.source||x.source===v.source));
+ const ids=new Set(rows.map(h=>h.a));
+ return [rows,actions.filter(x=>match(x)&&(!(v.foe||v.source)||ids.has(x.a)))];
+}
+function render(){
+ for(const k in values){$(k).value=values[k];$(k).classList.toggle('active',!!values[k])}
+ const [rows,attempts]=selection(values);visible=rows;
+ const s=stats(visible,attempts);
+ $('focus').innerHTML=zoom?'<button id="clearZoom">'+clock(zoom[0])+' – '+clock(zoom[1])+' &nbsp; ×</button>':'';
+ if(zoom)$('clearZoom').onclick=()=>{zoom=null;resetView()};
+ $('metrics').innerHTML=[
+ ['Total damage',fmt(s.damage),fmt(s.count)+' actions · '+fmt(visible.length)+' hits'],
+ ['Active DPS',fmt(s.dps,1),duration(s.secs)+' · '+s.fights+' fights'],
+ ['Damage / mana',fmt(s.eff,2),fmt(s.mana)+' mana · '+s.measured+' sampled casts'],
+ ['Damaging flares',fmt(s.procs),fmt(s.bonus)+' damage · '+fmt(s.damage?100*s.bonus/s.damage:0,1)+'%'],
+ ['Kills',fmt(s.kills),fmt(s.kph,1)+' per active hour · estimated']
+ ].map(([label,note,caption])=>'<div class="metric"><div class="upper">'+label+'</div><strong>'+note+'</strong><small>'+caption+'</small></div>').join('');
+ graph(visible);rank(visible,attempts);log();compare();
+ $('export').disabled=!visible.length;
+}
+for(const k of ['player','session','gear','day','skill','area','foe','source']){
+ $('by').add(new Option(dimensions[k],k));
+}
+$('toggle').onclick=()=>{
+ const open=$('comparison').hidden;
+ $('comparison').hidden=!open;
+ $('toggle').classList.toggle('active',open);
+ $('toggle').setAttribute('aria-expanded',String(open));
+ compare();
+};
+$('by').onchange=$('first').onchange=$('second').onchange=()=>compare();
+function compare(){
+ if($('comparison').hidden)return;
+ const k=$('by').value;
+ const [rows,attempts]=selection({...values,[k]:''});
+ const groups=[...new Set((onAction.includes(k)?attempts:rows).map(x=>x[k]))].sort();
+ const table=$('compare');
+ const a=$('first'),b=$('second');
+ for(const el of [a,b]){
+   const old=el.value;
+   el.replaceChildren(...groups.map(g=>new Option(g,g)));
+   if(groups.includes(old))el.value=old;
+   else if(el===b&&groups.length>1)el.selectedIndex=1;
+ }
+ if(groups.length<2){
+   table.innerHTML='<tbody><tr><td class="empty">Choose another comparison or clear some filters to find two matches.</td></tr></tbody>';
+   return;
+ }
+ if(a.value===b.value)b.value=groups.find(g=>g!==a.value);
+ const results=[a,b].map(el=>stats(...selection({...values,[k]:el.value})));
+ const metrics=[['damage','Damage'],['dps','Active DPS',1],['eff','Damage / mana',2],['kills','Kills'],['kph','Kills / active hour',1],['procs','Damaging flares'],['bonus','Flare damage'],['count','Actions'],['mana','Measured mana'],['secs','Active time']];
+ table.innerHTML='<thead><tr><th>Metric</th><th>'+esc(a.value)+'</th><th>'+esc(b.value)+'</th></tr></thead><tbody>'+
+  metrics.map(([key,label,digits])=>'<tr><td>'+label+'</td>'+results.map((s,i)=>{
+    const other=results[1-i][key];
+    const win=other!=null&&s[key]>other&&!['mana','secs','count'].includes(key);
+    return '<td class="'+(win?'win':'')+'">'+(key==='secs'?duration(s.secs):fmt(s[key],digits))+'</td>';
+  }).join('')+'</tr>').join('')+'</tbody>';
+}
+let daily=multi;
+$('scale').hidden=!multi;
+if(!multi)$('scale').style.display='none';
+$('byDay').onclick=()=>{daily=true;zoom=null;values.day='';resetView()};
+$('byTime').onclick=()=>{daily=false;graph(visible)};
+function graph(rows){
+ const el=$('graph');el.replaceChildren();$('axis').replaceChildren();$('peak').textContent='';$('hover').textContent='';
+ $('byDay').classList.toggle('active',daily);$('byTime').classList.toggle('active',!daily);
+ $('graphTitle').textContent=daily?'Damage by day':'Damage over time';
+ el.classList.toggle('daily',daily);
+ if(!rows.length){el.innerHTML='<div class="empty">No hits match this selection.</div>';return}
+ if(daily){
+   const days=report.days.filter(d=>!values.day||values.day===d);
+   const totals=new Map(days.map(d=>[d,[0,0]]));
+   for(const h of rows)totals.get(h.day)[h.flare?1:0]+=h.damage;
+   const peak=Math.max(1,...days.map(d=>totals.get(d)[0]+totals.get(d)[1]));
+   const hint='Select a day to inspect its timeline. Days without XML logs are omitted.';
+   $('hover').textContent=hint;
+   $('peak').textContent='Peak '+fmt(peak)+' / day';
+   days.forEach((day,i)=>{
+     const [direct,flare]=totals.get(day);
+     const button=document.createElement('button');
+     const caption=displayDate(day)+'   ·   '+fmt(direct+flare)+' damage   ·   '+fmt(direct)+' direct   ·   '+fmt(flare)+' flare';
+     button.setAttribute('aria-label',caption);
+     button.innerHTML='<i style="height:'+100*direct/peak+'%"></i><i style="height:'+100*flare/peak+'%"></i>';
+     button.onmouseenter=button.onfocus=()=>{$('hover').textContent=caption};
+     button.onmouseleave=button.onblur=()=>{$('hover').textContent=hint};
+     button.onclick=()=>{values.day=day;daily=false;resetView()};
+     el.append(button);
+     if(i%Math.ceil(days.length/6)===0)$('axis').insertAdjacentHTML('beforeend','<span>'+esc(displayDate(day))+'</span>');
+   });
+   return;
+ }
+ // Leave overnight travel and rest out of the chart while keeping every bin equally long.
+ const lo=rows.at(-1).time;
+ let step=1,byTime;
+ do{
+   byTime=new Map();
+   for(const h of rows){
+     const t=lo+Math.floor((h.time-lo)/step)*step;
+     if(!byTime.has(t))byTime.set(t,[0,0,0]);
+     const b=byTime.get(t);b[h.flare?1:0]+=h.damage;b[2]++;
+   }
+   if(byTime.size<=72)break;
+   step=step<5?step+1:step<30?step+5:step*2;
+ }while(true);
+ const bins=[...byTime.entries()].reverse();
+ const peak=Math.max(...bins.map(([,b])=>b[0]+b[1]));
+ $('peak').textContent='Peak '+fmt(peak)+' / '+step+'s';
+ const hint='Select a column to zoom in. Each column covers '+step+' second'+(step===1?'':'s')+'. Empty intervals are omitted.';
+ $('hover').textContent=hint;
+ bins.forEach(([start,[direct,flare,hits]],i)=>{
+   const end=start+step;
+   const button=document.createElement('button');
+   if(i&&start-bins[i-1][0]>step)button.className='break';
+   const caption=clock(start)+' – '+clock(end)+'   ·   '+fmt(direct+flare)+' damage   ·   '+fmt(direct)+' direct   ·   '+fmt(flare)+' flare   ·   '+hits+' hits';
+   button.setAttribute('aria-label',caption);button.disabled=!hits;
+   button.innerHTML='<i style="height:'+100*direct/peak+'%"></i><i style="height:'+100*flare/peak+'%"></i>';
+   button.onmouseenter=button.onfocus=()=>{$('hover').textContent=caption};
+   button.onmouseleave=button.onblur=()=>{$('hover').textContent=hint};
+   button.onclick=()=>{zoom=[start,end];resetView()};el.append(button);
+ });
+ const ticks=Math.min(6,bins.length-1);
+ for(let i=0;i<=ticks;i++)$('axis').insertAdjacentHTML('beforeend','<span>'+clock(bins[Math.round(i*(bins.length-1)/(ticks||1))][0])+'</span>');
+}
+function rank(rows,attempts){
+ $('tabs').replaceChildren();
+ for(const [k,v] of Object.entries(dimensions)){
+   const btn=document.createElement('button');btn.textContent=v;btn.classList.toggle('active',dimension===k);
+   btn.onclick=()=>{dimension=k;rank(rows,attempts)};$('tabs').append(btn);
+ }
+ const keys=['source','foe'].includes(dimension)?rows:attempts;
+ const groups=[...new Set(keys.map(x=>x[dimension]))].map(key=>{
+   const lines=rows.filter(x=>x[dimension]===key);
+   const ids=new Set(lines.map(x=>x.a));
+   const subset=attempts.filter(x=>['source','foe'].includes(dimension)?ids.has(x.a):x[dimension]===key);
+   return {key,...stats(lines,subset)};
+ });
+ const cols={key:dimensions[dimension],damage:'Damage',dps:'DPS',mana:'Mana',eff:'Dmg / mana',procs:'Flares',bonus:'Flare dmg',kills:'Kills',kph:'Kills / hr'};
+ groups.sort((a,b)=>a[order]==null?b[order]==null?0:1:b[order]==null?-1:direction*(order==='key'?a.key.localeCompare(b.key):a[order]-b[order]));
+ const max=Math.max(1,...groups.map(x=>x.damage));
+ const table=$('ranking');
+ table.innerHTML='<thead><tr>'+Object.entries(cols).map(([k,v])=>'<th><button data-sort="'+k+'">'+v+(order===k?(direction===1?' ↑':' ↓'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+
+ groups.map(g=>'<tr><td><button title="Filter to this row">'+esc(g.key)+'</button><div class="bar"><b style="width:'+100*(g.damage-g.bonus)/max+'%"></b><b style="width:'+100*g.bonus/max+'%"></b></div></td>'+
+ Object.keys(cols).slice(1).map(k=>'<td class="'+(k==='damage'?'mint':k==='kills'?'gold':'')+'">'+fmt(k==='mana'&&!g[k]?null:g[k],k==='eff'?2:k==='dps'||k==='kph'?1:0)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ table.querySelectorAll('th button').forEach(btn=>btn.onclick=()=>{const k=btn.dataset.sort;direction=order===k?-direction:k==='key'?1:-1;order=k;rank(rows,attempts)});
+ table.querySelectorAll('td button').forEach((btn,i)=>btn.onclick=()=>{values[dimension]=groups[i].key;resetView()});
+}
+function log(){
+ const pages=Math.max(1,Math.ceil(visible.length/12));
+ $('page').textContent=(page+1)+' / '+pages;$('prev').disabled=!page;$('next').disabled=page+1>=pages;
+ $('count').textContent=fmt(visible.length)+' hits · newest prompts first';
+ $('records').innerHTML='<thead><tr><th>Time</th><th>Character</th><th>Attack</th><th>Target</th><th>Source</th><th>Damage</th><th>Kill</th></tr></thead><tbody>'+
+ visible.slice(page*12,page*12+12).map(h=>'<tr><td>'+clock(h.time)+'</td><td>'+esc(h.player)+'</td><td>'+esc(h.skill)+'</td><td title="Object #'+esc(h.target)+'">'+esc(h.foe)+'</td><td class="'+(h.flare?'gold':'light')+'">'+esc(h.source)+'</td><td>'+fmt(h.damage)+'</td><td>'+(h.kill?'◆':'')+'</td></tr>').join('')+'</tbody>';
+}
+$('next').onclick=()=>{page++;log()};$('prev').onclick=()=>{page--;log()};
+$('export').onclick=()=>{
+ const cols=['day','session','time','player','area','gear','skill','foe','target','source','damage','kill','a'];
+ const csv=v=>{const s=String(v??'');return '"'+(/^[=+@-]/.test(s)?"'":'')+s.replaceAll('"','""')+'"'};
+ const lines=[cols.slice(0,-1).join(',')+',action_id',...visible.map(h=>cols.map(k=>csv(k==='time'?clock(h.time):h[k])).join(','))];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv'}));a.download='Combat-'+report.date+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+render();
+</script>
+</html>

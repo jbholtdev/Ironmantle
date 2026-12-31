@@ -33,15 +33,13 @@ public sealed class RoomList : HudWidget
     private static readonly Geometry HarmlessIcon = Geometry.Parse("F0 M7,2.5 L11.5,7 L7,11.5 L2.5,7 Z M7,4.9 L4.9,7 L7,9.1 L9.1,7 Z");
 
     private readonly MainWindowViewModel _vm;
-    private readonly Action<string> _send;
     private readonly Action<Foe, PointerEventArgs> _menu;
     private int _hover = -1;
 
-    public RoomList(MainWindowViewModel vm, Action<string> send, Action<Foe, PointerEventArgs> menu)
+    public RoomList(MainWindowViewModel vm, Action<Foe, PointerEventArgs> menu)
         : base(vm.Game, HudTopic.Foes | HudTopic.CreatureStates | HudTopic.Room)
     {
         _vm = vm;
-        _send = send;
         _menu = menu;
     }
 
@@ -207,7 +205,7 @@ public sealed class RoomList : HudWidget
         var button = e.GetCurrentPoint(this).Properties;
         if (button.IsLeftButtonPressed)
         {
-            _send($"target #{rows[row].Foe.Id}");
+            _vm.TargetFromHud(rows[row].Foe.Id);
             e.Handled = true;
         }
         else if (button.IsRightButtonPressed)

@@ -23,7 +23,8 @@ You only need this panel in **one** window. It shows, for each of your character
 - stunned, webbed, prone, bleeding, poisoned and so on
 - roundtime
 - their bounty, as a **B** in a circle: blue while they work on it, and green when it's done
-- the room they're in: click the number to walk there (needs Lich)
+- a brain with a ring showing how full their mind is. Gold means full or higher. Hover for the percentage and field experience when available.
+- a room number when they're elsewhere. Click a linked number to walk there with Lich.
 
 People in your in-game group who don't use Ironmantle on this computer show up too, with whether they're in the room and if they're down, stunned or webbed. The game doesn't send their health or mana.
 
@@ -34,13 +35,35 @@ The **☰** menu has:
 - **Show everyone**, **Show my group**, or one of your saved groups.
 - **Group Assist...:** see below.
 
+### Group layout
+
+Choose **☰ > Group layout**. Each character remembers the choice.
+
+- **Expanded Group - Narrow** pairs the four vital bars beside a small portrait.
+- **Expanded Group - Wide** stacks all four bars next to a larger portrait.
+- **Compressed Group** keeps the original two lines per character and is the default.
+
+![Expanded Group - Narrow](images/party.png)
+
+![Expanded Group - Wide](images/portraits.png)
+
+Both expanded layouts use the character's Battlefield look. HP, MP, ST and SP show health, mana, stamina and spirit. The green arrow counts active spells and buffs, with duplicates counted once. The red arrow counts debuffs and shows the next one to expire. Hover for more detail. A window running an older version may leave some values blank.
+
+### Group targeting
+
+Choose **Single targeting** (the default) or **Group targeting** from the ☰ menu in Group, Battlefield or Room. This setting belongs to the character whose window you click in.
+
+With **Group targeting**, clicking a creature in Battlefield or Room sends `target #` with its ID to you and every linked character listed by the Group panel's **Show** filter. Check the filter first. Even characters in a different room get the command, though the game may refuse it there. You always target once, even with **Show me in group** off. Guests without a linked window never receive commands.
+
+This only changes left-click targeting. It doesn't attack, and typed commands and scripts still work as before.
+
 ### Bounties
 
 The circle around the **B** fills up as the count goes, such as creatures killed or gems handed in. A bounty with one thing to do, such as finding a child or an heirloom, stays empty until it's done. Grey means it was assigned but not started, and red means it failed. Point at the character to see what the bounty is.
 
 ### Who was disarmed
 
-A crossed-out sword next to a name means that character lost a weapon, and the number is the room it happened in. Click the sword or the number to walk there. Point at the character to see what they lost. It clears when the weapon is back in their hand. If you've given up on it, right-click the character and pick **Clear disarmed**.
+A crossed-out sword next to a name means that character lost a weapon, shield or whatever else they held. Point at the character to see what they lost and where. A separate number appears beside the sword if the item is in a different room from both of you. Click the linked room number to walk there. The sword clears when everything they lost is back in their hands. If you've given up on it, right-click the character and pick **Clear disarmed**.
 
 ## Group Assist
 
