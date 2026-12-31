@@ -1,0 +1,19 @@
+<StackPanel xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vm="using:Ironmantle.ViewModels"
+            x:Class="Ironmantle.Views.UiScaleControl"
+            x:DataType="vm:MainWindowViewModel"
+            Orientation="Horizontal" Spacing="3" VerticalAlignment="Center">
+    <TextBlock Text="UI Scale" VerticalAlignment="Center" Margin="0,0,5,0" />
+    <Button Content="−" Classes="hud-choice" Click="Smaller" IsEnabled="{Binding CanShrinkUi}"
+            Width="28" Padding="0" HorizontalContentAlignment="Center"
+            ToolTip.Tip="Smaller interface" AutomationProperties.Name="Decrease UI Scale" />
+    <TextBlock Text="{Binding UiScale, StringFormat={}{0}%}" Width="44" TextAlignment="Center"
+               VerticalAlignment="Center" FontWeight="SemiBold" />
+    <Button Content="+" Classes="hud-choice" Click="Larger" IsEnabled="{Binding CanGrowUi}"
+            Width="28" Padding="0" HorizontalContentAlignment="Center"
+            ToolTip.Tip="Larger interface" AutomationProperties.Name="Increase UI Scale" />
+    <Button Content="100%" Classes="hud-choice" Click="Reset" IsEnabled="{Binding HasHudCharacter}"
+            Margin="4,0,0,0" Padding="7,0" ToolTip.Tip="Reset UI Scale to 100%"
+            AutomationProperties.Name="Reset UI Scale to 100%" />
+</StackPanel>

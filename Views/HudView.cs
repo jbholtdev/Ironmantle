@@ -33,6 +33,8 @@ public sealed partial class HudView : Grid, ILinkClicks
     private readonly Dictionary<string, StoryView> _texts = [];
     private readonly StoryView _story;
     private readonly HudDock _dock;
+    private readonly Grid _surface = new() { RowDefinitions = new RowDefinitions("26,*") };
+    private readonly LayoutTransformControl _zoom = new();
     private readonly MeterStack _vitals;
     private readonly Border _picker = new() { IsVisible = false, ZIndex = 60 };
     private readonly TextBlock _roomTitle;
@@ -48,8 +50,9 @@ public sealed partial class HudView : Grid, ILinkClicks
     {
         _vm = vm;
         _game = vm.Game;
-        RowDefinitions = new RowDefinitions("26,*");
         Background = HudTheme.Ground;
+        _zoom.Child = _surface;
+        Children.Add(_zoom);
 
         CommandBox = BuildCommandBox();
         _story = Text("story", vm.FeedLines, null);
@@ -75,13 +78,24 @@ public sealed partial class HudView : Grid, ILinkClicks
             HelpAsked = panel => vm.ShowHelpCommand.Execute(HelpLibrary.ForPanel(panel.Id, panel.Shelf))
         };
         Grid.SetRow(_dock, 1);
-        Children.Add(BuildHeader());
-        Children.Add(_dock);
+        _surface.Children.Add(BuildHeader());
+        _surface.Children.Add(_dock);
 
         _picker.HorizontalAlignment = HorizontalAlignment.Right;
         _picker.VerticalAlignment = VerticalAlignment.Top;
         Grid.SetRow(_picker, 1);
-        Children.Add(_picker);
+        _surface.Children.Add(_picker);
+        _surface.SizeChanged += (_, _) =>
+        {
+            if (!_picker.IsVisible) return;
+            if ((_picker.Width > 760) != (PickerWidth > 760)) FillPicker();
+            else _picker.Width = PickerWidth;
+        };
+        ApplyUiScale();
+        vm.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(vm.UiScale)) ApplyUiScale();
+        };
 
         InitializeForms();
         AddHandler(PointerPressedEvent, OnAnyPress, RoutingStrategies.Tunnel);
@@ -135,6 +149,14 @@ public sealed partial class HudView : Grid, ILinkClicks
     public TextBox CommandBox { get; }
 
     public HudDock Dock => _dock;
+
+    // Measure and hit-test in the same coordinates. Avalonia still handles each monitor's DPI.
+    private void ApplyUiScale()
+    {
+        var factor = _vm.UiScale / 100d;
+        _zoom.LayoutTransform = new ScaleTransform(factor, factor);
+        _dock.ScaleWindows(factor);
+    }
 
     /// <summary>Handles keys that belong to the HUD itself.</summary>
     public bool TryKey(Key key)
@@ -477,7 +499,7 @@ public sealed partial class HudView : Grid, ILinkClicks
     private Control BuildHeader()
     {
         var crest = new Crest { Width = 16, Height = 18, Margin = new Thickness(6, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
-        var name = new TextBlock { FontFamily = HudTheme.Caps, FontWeight = FontWeight.ExtraBold, FontSize = 18, Foreground = HudTheme.Gold, VerticalAlignment = VerticalAlignment.Center };
+        var name = new TextBlock { FontFamily = HudTheme.Caps, FontWeight = FontWeight.ExtraBold, FontSize = 18, Foreground = HudTheme.Gold, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
         name.Bind(TextBlock.TextProperty, new Binding(nameof(MainWindowViewModel.CharacterName)) { Source = _vm });
 
         var menu = HudTheme.FlatButton("Menu", () => { }, "hud-flat");
@@ -491,6 +513,8 @@ public sealed partial class HudView : Grid, ILinkClicks
         lich.Bind(IsVisibleProperty, new Binding(nameof(MainWindowViewModel.IsThroughLich)) { Source = _vm });
 
         var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*,0*,Auto,Auto,Auto,Auto,Auto,Auto") };
+        // On a narrow screen keep Menu and Panels accessible even during an update.
+        row.SizeChanged += (_, _) => name.MaxWidth = Math.Max(80, row.Bounds.Width - 410);
         var room = new DockPanel { HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(12, 0) };
         DockPanel.SetDock(_roomNumber, Avalonia.Controls.Dock.Right);
         room.Children.Add(_roomNumber);
@@ -634,6 +658,8 @@ public sealed partial class HudView : Grid, ILinkClicks
         }
     }
 
+    private double PickerWidth => Math.Clamp(_surface.Bounds.Width - 12, 420, 900);
+
     private void FillPicker()
     {
         var options = new WrapPanel { Margin = new Thickness(0, 0, 0, 6) };
@@ -658,6 +684,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         }
 
         options.Children.Add(LayoutButton());
+        options.Children.Add(new UiScaleControl { DataContext = _vm, Margin = new Thickness(0, 0, 8, 2) });
         Dropdown("Paperdoll", _vm.Hud.Figure == "female" ? "Female" : "Male",
             ("Male", () => SetFigure("male")), ("Female", () => SetFigure("female")));
         string SizeLabel(double size) => GameFonts.Story.SizeWith(size - HudSettings.UsualTextSize).ToString("0");
@@ -674,7 +701,7 @@ public sealed partial class HudView : Grid, ILinkClicks
                 ("In panels", () => SetWrap(true)), ("On their own", () => SetWrap(false)));
         }
 
-        var width = Math.Min(900, Math.Max(420, Bounds.Width - 12));
+        var width = PickerWidth;
         var columnCount = width > 760 ? 3 : 2;
         var columns = new Grid { ColumnDefinitions = new ColumnDefinitions(string.Join(",", Enumerable.Repeat("*", columnCount))), ColumnSpacing = 16 };
         var stacks = Enumerable.Range(0, columnCount).Select(_ => new StackPanel()).ToArray();

@@ -108,6 +108,7 @@ public sealed class HudDock : Grid
 
     private readonly Dictionary<string, TextBlock> _tabLabels = [];
     private readonly Dictionary<string, Window> _windows = [];
+    private double _scale = 1;
     private readonly List<(string Zone, Control View, List<List<(DockGroup Group, Control View)>> Rows)> _zones = [];
     private DockLayout _layout;
 
@@ -134,6 +135,7 @@ public sealed class HudDock : Grid
         Children.Add(_footer);
         AddHandler(GotFocusEvent, (_, e) => _typing = e.Source as Control, handledEventsToo: true);
         AttachedToVisualTree += (_, _) => RestoreWindows();
+        SizeChanged += (_, _) => FitSides();
         Rebuild();
     }
 
@@ -346,7 +348,7 @@ public sealed class HudDock : Grid
         var screen = game.Screens.ScreenFromWindow(game)?.WorkingArea;
         var most = screen is { } area ? area.Width / game.RenderScaling : 1400;
         var (width, height) = (Math.Clamp(size.Width, 220, Math.Max(220, Math.Min(1400, most))), Math.Clamp(size.Height, 0, 900));
-        var middle = this.PointToScreen(new Point((Bounds.Width - width) / 2, Math.Max(0, (Bounds.Height - Math.Max(height, 300)) / 2)));
+        var middle = this.PointToScreen(new Point((Bounds.Width - width / _scale) / 2, Math.Max(0, (Bounds.Height - Math.Max(height, 300) / _scale) / 2)));
         if (screen is { } room)
         {
             // Wider than the game, it could start off the side of the screen.
@@ -525,6 +527,41 @@ public sealed class HudDock : Grid
         Grid.SetColumnSpan(_overlay, ColumnDefinitions.Count);
         Grid.SetRowSpan(_overlay, 2);
         Children.Add(_overlay);
+        FitSides();
+    }
+
+    // A small window (or a large UI) can leave no room for Story and the command box.
+    // Constrain only the displayed columns so the saved widths return when there's room.
+    private void FitSides()
+    {
+        if (Bounds.Width <= 0) return;
+        var sides = _zones.Count - 1;
+        var center = _zones[0].Zone == "left" ? 2 : 0;
+        var middle = Bounds.Width - sides * Splitter;
+        var space = Math.Max(150 * sides, middle - 196);
+        if (_zones[0].Zone == "left")
+        {
+            ColumnDefinitions[0].MaxWidth = Math.Max(space / sides, space - _layout.RightWidth);
+            middle -= _layout.LeftWidth;
+        }
+
+        if (_zones[^1].Zone == "right")
+        {
+            ColumnDefinitions[^1].MaxWidth = Math.Max(space / sides, space - _layout.LeftWidth);
+            middle -= _layout.RightWidth;
+        }
+
+        // Below this width the compass crowds out the vitals and command line.
+        var across = sides > 0 && middle < 430;
+        Grid.SetColumn(_footer, across ? 0 : center);
+        Grid.SetColumnSpan(_footer, across ? ColumnDefinitions.Count : 1);
+        foreach (var child in Children)
+        {
+            if (child != _footer && child != _overlay && child != _parked && Grid.GetColumn(child) != center)
+            {
+                Grid.SetRowSpan(child, across ? 1 : 2);
+            }
+        }
     }
 
     private void AddColumn(Control view, GridLength width, int rows = 2)
@@ -584,6 +621,22 @@ public sealed class HudDock : Grid
         }
 
         _zones.Add((name, stack, built));
+        if (name != "center" && stack.HasWholePanels)
+        {
+            // A short side dock must still give access to every action button and panel.
+            var scroll = new ScrollViewer { Content = stack };
+            scroll.SizeChanged += (_, _) => stack.SetViewport(scroll.Bounds.Height);
+            // Bringing each active tab into view horizontally must not scroll down the dock.
+            stack.AddHandler(RequestBringIntoViewEvent, (_, e) =>
+            {
+                if (e.Source is Visual target && target.FindAncestorOfType<TabStrip>() is not null)
+                {
+                    e.Handled = true;
+                }
+            });
+            return scroll;
+        }
+
         return stack;
     }
 
@@ -762,7 +815,7 @@ public sealed class HudDock : Grid
         bar.PointerPressed += (_, e) =>
         {
             from = e.GetPosition(this).X;
-            width = left ? _layout.LeftWidth : _layout.RightWidth;
+            width = (left ? ColumnDefinitions[0] : ColumnDefinitions[^1]).ActualWidth;
             e.Pointer.Capture(bar);
         };
         bar.PointerMoved += (_, e) =>
@@ -773,7 +826,9 @@ public sealed class HudDock : Grid
             }
 
             var change = (e.GetPosition(this).X - from) * (left ? 1 : -1);
-            var next = Math.Round(Math.Clamp(width + change, 150, Math.Max(150, Bounds.Width * 0.45)));
+            var limit = Math.Min(Bounds.Width * 0.45, (left ? ColumnDefinitions[0] : ColumnDefinitions[^1]).MaxWidth);
+            if (limit <= 150) return;
+            var next = Math.Round(Math.Clamp(width + change, 150, limit));
             var now = left ? _layout.LeftWidth : _layout.RightWidth;
             if (next == now)
             {
@@ -798,6 +853,8 @@ public sealed class HudDock : Grid
                 _layout.RightWidth = next;
                 ColumnDefinitions[^1].Width = new GridLength(next);
             }
+
+            FitSides();
         }
     }
 
@@ -1277,6 +1334,18 @@ public sealed class HudDock : Grid
 
     // ---- floating -------------------------------------------------------------------------
 
+    internal void ScaleWindows(double factor)
+    {
+        _scale = factor;
+        foreach (var window in _windows.Values)
+        {
+            if (window.Content is LayoutTransformControl zoom)
+            {
+                zoom.LayoutTransform = new ScaleTransform(factor, factor);
+            }
+        }
+    }
+
     private void Float(string id, PixelPoint? at)
     {
         if (!_panels.TryGetValue(id, out var panel) || _windows.ContainsKey(id))
@@ -1359,7 +1428,11 @@ public sealed class HudDock : Grid
             ShowActivated = !bounds.PopUp
         };
         var frame = new Border { Child = panel.Content, Background = HudTheme.Dock };
-        window.Content = bounds.PopUp || panel.NeedsStrip ? WithStrip(panel, frame, bounds.PopUp) : frame;
+        window.Content = new LayoutTransformControl
+        {
+            LayoutTransform = new ScaleTransform(_scale, _scale),
+            Child = bounds.PopUp || panel.NeedsStrip ? WithStrip(panel, frame, bounds.PopUp) : frame
+        };
         if (bounds.Height > 0)
         {
             window.Height = bounds.Height;
@@ -1464,6 +1537,16 @@ internal sealed class ZoneStack : Panel
     private const double Least = 40;
 
     private readonly List<Item> _items = [];
+    private double _viewport = 800;
+
+    public bool HasWholePanels => _items.Any(item => item.Whole);
+
+    public void SetViewport(double height)
+    {
+        if (_viewport == height) return;
+        _viewport = height;
+        InvalidateMeasure();
+    }
 
     private sealed class Item(Control view, ZoneRole role, DockGroup? group, double size, bool whole)
     {
@@ -1495,7 +1578,7 @@ internal sealed class ZoneStack : Panel
     protected override Size MeasureOverride(Size available)
     {
         var width = double.IsFinite(available.Width) ? available.Width : 250;
-        var total = double.IsFinite(available.Height) ? available.Height : 800;
+        var total = double.IsFinite(available.Height) ? available.Height : _viewport;
         var free = new Size(width, double.PositiveInfinity);
 
         foreach (var item in _items)
@@ -1544,8 +1627,14 @@ internal sealed class ZoneStack : Panel
         }
 
         var fillers = _items.Where(item => item.Fills).ToList();
-        var spare = total - _items.Sum(item => item.Height);
         var wanted = fillers.Count * Least * 2;
+        if (double.IsInfinity(available.Height))
+        {
+            // Keep non-scrolling panels whole. The surrounding side dock scrolls only if necessary.
+            total = Math.Max(total, wanted + _items.Sum(item => item.Whole ? item.Height : Math.Min(item.Height, Least)));
+        }
+
+        var spare = total - _items.Sum(item => item.Height);
         foreach (var whole in new[] { false, true })
         {
             if (spare >= wanted)

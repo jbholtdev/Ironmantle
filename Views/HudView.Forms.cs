@@ -26,7 +26,7 @@ public sealed partial class HudView
     private void InitializeForms()
     {
         SetRow(_forms, 1);
-        Children.Add(_forms);
+        _surface.Children.Add(_forms);
         _forms.SizeChanged += (_, _) =>
         {
             foreach (var form in _forms.Children.OfType<Border>())

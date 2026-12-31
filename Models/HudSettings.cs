@@ -441,6 +441,35 @@ public sealed class HudSettings
     /// <summary>Windows of Lich scripts that were let go: they stay windows.</summary>
     public HashSet<string> LooseWindows { get; set; } = [];
 
+    public const int SmallestUiScale = 75;
+    public const int LargestUiScale = 150;
+    public const int UiScaleStep = 5;
+
+    /// <summary>Percent of the usual game interface size, on top of the screen's own scaling.</summary>
+    [JsonConverter(typeof(ScaleConverter))]
+    public int UiScale
+    {
+        get;
+        set => field = (Math.Clamp(value, SmallestUiScale, LargestUiScale) + UiScaleStep / 2) / UiScaleStep * UiScaleStep;
+    } = 100;
+
+    // A bad percentage must not make the rest of the character file unreadable.
+    private sealed class ScaleConverter : JsonConverter<int>
+    {
+        public override int Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
+        {
+            if (reader.TokenType == JsonTokenType.Number && reader.TryGetInt32(out var percent))
+            {
+                return percent;
+            }
+
+            reader.Skip();
+            return 100;
+        }
+
+        public override void Write(Utf8JsonWriter writer, int value, JsonSerializerOptions options) => writer.WriteNumberValue(value);
+    }
+
     /// <summary>Game text at the size chosen in Game settings.</summary>
     public const double UsualTextSize = 14;
 

@@ -3,14 +3,20 @@
              xmlns:hud="using:Ironmantle.Controls"
              xmlns:sys="using:System"
              xmlns:vm="using:Ironmantle.ViewModels"
+             xmlns:views="using:Ironmantle.Views"
              x:Class="Ironmantle.Views.GameSettingsPage"
              x:Name="Page"
              x:DataType="vm:MainWindowViewModel">
-    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
         <TextBlock Text="Game settings" Classes="title" />
-        <TextBlock Grid.Row="1" Text="Shared by all your characters." Foreground="{hud:Themed #A4A9B0}" />
-        <ScrollViewer Grid.Row="2">
+        <ScrollViewer Grid.Row="1">
             <StackPanel Spacing="8">
+                <WrapPanel>
+                    <views:UiScaleControl Margin="0,0,12,0" />
+                    <TextBlock Text="{Binding UiScaleScope}" VerticalAlignment="Center" Foreground="{hud:Themed #F6E3B4}" />
+                </WrapPanel>
+                <Border Height="1" Background="{hud:Themed #54482D}" Margin="0,4" />
+                <TextBlock Text="Settings below are shared by all your characters." Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" />
                 <TextBlock Text="Taskbar alerts" Classes="caps-title" />
                 <TextBlock Text="Flash Ironmantle on the taskbar when it's behind another window and:" Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" />
                 <WrapPanel>
@@ -102,6 +108,6 @@
                 </ItemsControl>
             </StackPanel>
         </ScrollViewer>
-        <TextBlock Grid.Row="3" Text="{Binding GameSettingsNote}" Foreground="{hud:Themed #F6E3B4}" TextWrapping="Wrap" MinHeight="19" />
+        <TextBlock Grid.Row="2" Text="{Binding GameSettingsNote}" Foreground="{hud:Themed #F6E3B4}" TextWrapping="Wrap" MinHeight="19" />
     </Grid>
 </UserControl>

@@ -83,14 +83,7 @@ public sealed partial class HudView
                 }
 
                 var copy = JsonSerializer.Deserialize<DockLayout>(JsonSerializer.Serialize(snapshot))!;
-                // Match the splitter limit when bringing a layout over from a larger screen.
-                if (_dock.Bounds.Width > 0)
-                {
-                    var most = Math.Max(150, _dock.Bounds.Width * 0.45);
-                    copy.LeftWidth = Math.Min(copy.LeftWidth, most);
-                    copy.RightWidth = Math.Min(copy.RightWidth, most);
-                }
-
+                // HudDock fits the visible columns without changing the saved arrangement.
                 ApplyLayout(copy, title);
             });
             option.ToggleType = MenuItemToggleType.Radio;
