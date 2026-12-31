@@ -526,6 +526,7 @@ public sealed partial class HudView : Grid, ILinkClicks
                 Item("Refresh room", _vm.RefreshSessionCommand),
                 Item("Inventory...", _vm.OpenInventoryCommand),
                 ReportMenu(),
+                HudView.Item("Search Logs...", ShowLogSearch),
                 new Separator(),
                 Item("Scripts...", _vm.OpenProfileScriptsCommand),
                 Item("Key bindings...", _vm.OpenProfileKeyBindingsCommand),
