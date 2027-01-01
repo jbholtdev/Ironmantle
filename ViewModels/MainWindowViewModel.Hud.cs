@@ -101,6 +101,9 @@ public sealed partial class MainWindowViewModel
     /// <summary>Set by the view: whether a panel is on screen or tabbed somewhere.</summary>
     public Func<string, bool> IsPanelOpen { get; set; } = _ => true;
 
+    /// <summary>Whether the player can see the panel's contents when a line arrives.</summary>
+    internal Func<string, bool>? IsPanelShowing { get; set; }
+
     /// <summary>A different character's layout and buttons were loaded.</summary>
     public event Action? HudLoaded;
 
@@ -379,9 +382,12 @@ public sealed partial class MainWindowViewModel
             return;
         }
 
+        var copyToStory = (panel is "thoughts" or "arrivals" or "deaths") && IsPanelShowing is not null
+            ? !IsPanelShowing(panel)
+            : !PanelOnly.Contains(panel) && !IsPanelOpen(panel);
         LogTab(panel, line);
         AddLine(StreamLines(panel), Timed.Contains(panel) ? WithTime(line) : line);
-        if (!PanelOnly.Contains(panel) && !IsPanelOpen(panel))
+        if (copyToStory)
         {
             _alreadyLogged = true;
             AddLine(FeedLines, line);

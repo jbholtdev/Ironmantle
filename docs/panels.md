@@ -53,6 +53,8 @@ Text panels have **Jump to Newest** there. When it's on, a round arrow appears w
 | Familiar | What your familiar sees |
 | Atmospherics | Ambient messages |
 
+When **Thoughts**, **Arrivals** or **Deaths** is closed, folded, behind another tab or in a hidden dock, new messages also appear in **Story**. You can still read them in the panel when you bring it back.
+
 A number on a tab in the background counts the lines you haven't seen.
 
 ### Character

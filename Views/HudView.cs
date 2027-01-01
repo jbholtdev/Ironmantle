@@ -100,6 +100,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         InitializeForms();
         AddHandler(PointerPressedEvent, OnAnyPress, RoutingStrategies.Tunnel);
         vm.IsPanelOpen = _dock.IsOpen;
+        vm.IsPanelShowing = _dock.IsShowing;
         vm.HudLoaded += OnHudLoaded;
         GameFonts.Changed += ApplyTextSize;
         vm.RoomNumbers = RoomNumber;
