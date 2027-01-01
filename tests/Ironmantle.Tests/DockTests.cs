@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -7,6 +8,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Ironmantle.Controls;
 using Ironmantle.Models;
+using Ironmantle.Services;
 
 namespace Ironmantle.Tests;
 
@@ -211,6 +213,173 @@ public class DockTests
         Assert.Equal(800 - 30 - 5 - height - 22, story.Bounds.Height);
     }
 
+    private void ShowSide(bool left, double width, params DockGroup[] groups)
+    {
+        _dock.AddPanel(new HudPanel("map", "Map", "", "", PanelShape.Grow, () => new Border()) { Menu = _ => [] });
+        _dock.AddPanel(new HudPanel("xp", "Exp", "", "", PanelShape.Grow, () => new Border()) { Menu = _ => [] });
+        var layout = new DockLayout { Center = [DockGroup.Of("story", "xp")], LeftWidth = width, RightWidth = width };
+        (left ? layout.Left : layout.Right).AddRange(groups);
+        _dock.SetLayout(layout);
+        Settle();
+    }
+
+    private Rect DragExp(Point to)
+    {
+        var tab = _window.GetVisualDescendants().OfType<TextBlock>().Single(text => text.Text == "Exp");
+        var from = tab.TranslatePoint(new Point(3, 5), _window)!.Value;
+        _window.MouseDown(from, MouseButton.Left);
+        _window.MouseMove(from + new Point(0, 25));
+        _window.MouseMove(to);
+        var mark = _dock.Children.OfType<Canvas>().Single().Children.Single();
+        Assert.True(mark.IsVisible);
+        var preview = new Rect(Canvas.GetLeft(mark), Canvas.GetTop(mark), mark.Width, mark.Height);
+        _window.MouseUp(to, MouseButton.Left);
+        Settle();
+        return preview;
+    }
+
+    [AvaloniaTheory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public void A_side_dock_splits_only_the_target_row_and_remembers_the_divider(bool leftDock, bool before)
+    {
+        const int width = 365;
+        ShowSide(leftDock, width, DockGroup.Sized(200, "map"), DockGroup.Of("notes"));
+        var x = leftDock ? 0 : _window.Bounds.Width - width;
+        var notes = _notes.TranslatePoint(default, _window);
+        var preview = DragExp(new Point(x + (before ? 10 : width - 10), 100));
+
+        List<DockGroup> Side() => leftDock ? _dock.Layout.Left : _dock.Layout.Right;
+        Assert.Equal(new Rect(x + (before ? 0 : width / 2.0), 0, width / 2.0, 200), preview);
+        string[] order = before ? ["xp", "map", "notes"] : ["map", "xp", "notes"];
+        Assert.Equal(order, Side().Select(group => group.Active));
+        Assert.Equal([false, true, false], Side().Select(group => group.Beside));
+        Assert.Equal(200, Side()[0].Height);
+        Assert.Equal(notes, _notes.TranslatePoint(default, _window));
+        Assert.Equal(width, leftDock ? _dock.Layout.LeftWidth : _dock.Layout.RightWidth);
+
+        var middle = new Point(x + width / 2.0, 100);
+        var moved = middle + new Point(30, 0);
+        _window.MouseDown(middle, MouseButton.Left);
+        _window.MouseMove(moved);
+        _window.MouseUp(moved, MouseButton.Left);
+        Settle();
+        Assert.Equal(210.0 / 360, Side()[0].Share, 6);
+
+        _dock.Close("xp");
+        var saved = JsonSerializer.Serialize(_dock.Layout);
+        _dock.SetLayout(JsonSerializer.Deserialize<DockLayout>(saved)!);
+        _dock.Open("xp");
+        Settle();
+        Assert.Equal("xp", Side()[before ? 0 : 1].Active);
+        Assert.True(Side()[1].Beside);
+        Assert.Equal(210.0 / 360, Side()[0].Share, 6);
+        Assert.Equal(notes, _notes.TranslatePoint(default, _window));
+
+        for (var i = 0; i < 2; i++)
+        {
+            _window.MouseDown(moved, MouseButton.Left);
+            _window.MouseUp(moved, MouseButton.Left);
+        }
+
+        Settle();
+        Assert.Equal(Side()[0].Share, Side()[1].Share);
+    }
+
+    [AvaloniaFact]
+    public void A_narrow_cell_in_a_wide_dock_still_accepts_tabs_at_its_edge()
+    {
+        var notes = DockGroup.Of("notes");
+        notes.Beside = true;
+        ShowSide(false, 453, DockGroup.Of("map"), notes);
+        var x = _window.Bounds.Width - 453;
+        var preview = DragExp(new Point(x + 10, 300));
+
+        Assert.Equal(new Rect(x, 0, 224, 600), preview);
+        Assert.Equal(2, _dock.Layout.Right.Count);
+        Assert.Equal(["map", "xp"], _dock.Layout.Right[0].Tabs);
+        Assert.Same(notes, _dock.Layout.Right[1]);
+    }
+
+    [AvaloniaFact]
+    public void A_cell_just_wide_enough_for_two_columns_can_split_again()
+    {
+        var notes = DockGroup.Of("notes");
+        notes.Beside = true;
+        ShowSide(false, 455, DockGroup.Of("map"), notes);
+        var x = _window.Bounds.Width - 455;
+        var preview = DragExp(new Point(x + 215, 300));
+
+        Assert.Equal(new Rect(x + 112.5, 0, 112.5, 600), preview);
+        Assert.Equal(["map", "xp", "notes"], _dock.Layout.Right.Select(group => group.Active));
+        Assert.Equal(225, _notes.GetVisualAncestors().OfType<DockPanel>().First().Bounds.Width);
+        Assert.Equal([false, true, true], _dock.Layout.Right.Select(group => group.Beside));
+    }
+
+    [AvaloniaTheory]
+    [InlineData(true, true)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(false, false)]
+    public void Repeatedly_moving_a_panel_or_returning_it_to_a_tab_keeps_a_shareable_layout(bool left, bool join)
+    {
+        const int width = 465;
+        ShowSide(left, width, DockGroup.Sized(200, "map"), DockGroup.Of("notes"));
+        var x = left ? 0 : _window.Bounds.Width - width;
+        var side = left ? _dock.Layout.Left : _dock.Layout.Right;
+        for (var i = 0; i < 8; i++)
+        {
+            var before = i % 2 == 1;
+            if (join && i > 0)
+            {
+                DragExp(new Point(x + (before ? 115 : 350), 100));
+                Assert.Equal(["map", "xp"], side[0].Tabs);
+            }
+
+            DragExp(new Point(x + (before ? 10 : width - 10), 100));
+            Assert.Equal("xp", side[before ? 0 : 1].Active);
+            Assert.Equal("map", side[before ? 1 : 0].Active);
+            Assert.Equal([false, true, false], side.Select(group => group.Beside));
+            Assert.Equal(200, side[0].Height);
+        }
+
+        var folder = Setup.Folder("docks");
+        var library = new LayoutLibrary(folder);
+        var file = Path.Combine(folder, "export.json");
+        library.Save("Saved", _dock.Layout);
+        library.Export(file, "Exported", _dock.Layout);
+        library.Import(file);
+        var saved = library.Read();
+        var expected = JsonSerializer.Serialize(_dock.Layout);
+        Assert.Equal(expected, JsonSerializer.Serialize(saved["Saved"]));
+        Assert.Equal(expected, JsonSerializer.Serialize(saved["Exported"]));
+    }
+
+    [AvaloniaTheory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void The_new_divider_takes_its_width_only_from_the_split_cell(bool left)
+    {
+        var notes = DockGroup.Of("notes");
+        notes.Beside = true;
+        notes.Share = 110.0 / 225;
+        ShowSide(left, 340, DockGroup.Of("map"), notes);
+        var x = left ? 0 : _window.Bounds.Width - 340;
+        double NotesWidth() => _notes.GetVisualAncestors().OfType<DockPanel>().First().Bounds.Width;
+
+        Assert.Equal(110, NotesWidth());
+        for (var i = 0; i < 3; i++)
+        {
+            DragExp(new Point(x + 10, 300));
+            var side = left ? _dock.Layout.Left : _dock.Layout.Right;
+            Assert.Equal(["xp", "map", "notes"], side.Select(group => group.Active));
+            Assert.Equal(110, NotesWidth());
+            DragExp(new Point(x + 170, 300));
+            Assert.Equal(["map", "xp"], side[0].Tabs);
+            Assert.Equal(110, NotesWidth());
+        }
+    }
+
     private static string Look(DockLayout layout) => string.Join(" / ", layout.Zones.Select(zone => string.Join(" ", zone.Select(group => $"{(group.Beside ? "+" : "")}{string.Join(",", group.Tabs)}:{group.Height}"))));
 
     [AvaloniaTheory]
@@ -236,7 +405,7 @@ public class DockTests
         Assert.False(layout.Contains(id));
 
         // It has to outlast the window.
-        var later = System.Text.Json.JsonSerializer.Deserialize<DockLayout>(System.Text.Json.JsonSerializer.Serialize(layout))!;
+        var later = JsonSerializer.Deserialize<DockLayout>(JsonSerializer.Serialize(layout))!;
         Assert.True(later.Reopen(id));
         Assert.Equal(before, Look(later));
         Assert.False(later.Reopen("never"));
