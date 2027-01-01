@@ -47,6 +47,30 @@ public class StoryDockTests
         Assert.Equal("story", layout.Center.Single().Active);
     }
 
+    [AvaloniaFact]
+    public void Saved_layout_with_missing_tab_ids_rebuilds_with_story_and_its_neighbors()
+    {
+        var layout = new DockLayout
+        {
+            Center = [null!, new DockGroup { Tabs = null! }, DockGroup.Of("story", null!, "speech")],
+            Left = [DockGroup.Of(" ", null!, "notes")],
+            Right = [DockGroup.Of("", " ", null!)]
+        };
+        new HudSettings { Layout = layout }.Save("Valira");
+        var restored = HudSettings.Load("Valira").Layout;
+        using var vm = new MainWindowViewModel([]);
+        var dock = new HudView(vm).Dock;
+        dock.SetLayout(restored);
+
+        Assert.Equal(["story", "speech"], restored.Center.Single().Tabs);
+        Assert.True(dock.IsShowing("story"));
+        Assert.Equal(["notes"], restored.Left.Single().Tabs);
+        Assert.True(dock.IsShowing("notes"));
+        Assert.Empty(restored.Right);
+        dock.Open("speech");
+        Assert.True(dock.IsShowing("speech"));
+    }
+
     private static void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 
     [AvaloniaFact]

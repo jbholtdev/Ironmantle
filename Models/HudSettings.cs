@@ -678,6 +678,11 @@ public sealed class HudSettings
 
         foreach (var zone in Layout.Zones)
         {
+            foreach (var group in zone)
+            {
+                group?.Tabs?.RemoveAll(string.IsNullOrWhiteSpace);
+            }
+
             DockLayout.DropEmpty(zone);
             foreach (var group in zone)
             {
