@@ -34,6 +34,48 @@ public class BattleSceneTests
         Assert.Equal("Bound, Rooted, Asleep", other.Words);
     }
 
+    [AvaloniaFact]
+    public void Room_counts_follow_players_group_and_hiding_independently_of_targeting()
+    {
+        using var vm = new MainWindowViewModel([]);
+        vm.ActivateCharacter("Lisven");
+        var field = new BattleScene(vm, (_, _) => { }, _ => { });
+        var window = new Window { Content = field, Width = 286, Height = 160 };
+        try
+        {
+            window.Show();
+            Assert.Equal((0, 0), field.People);
+            Assert.Equal(6, field.PeopleBounds.X);
+            vm.ReceiveText("<component id='room players'>Also here: <a exist='-1' noun='Lisven'>Lisven</a>, " +
+                "<a exist='-2' noun='Tirra'>Lady Tirra</a>, <a exist='-3' noun='Vern'>Vern</a>, " +
+                "<a exist='-3' noun='vern'>Vern</a></component>\n");
+            Assert.Equal((2, 0), field.People);
+            vm.ReceiveText("You are leading Tirra.\n<prompt time='1'>&gt;</prompt>\n");
+            Assert.Equal((1, 0), field.People);
+            vm.ReceiveText("You also see obvious signs of someone hiding and obvious signs of someone hiding.\n");
+            Assert.Equal((1, 2), field.People);
+            vm.SetGroupFilter("Absent");
+            vm.SetGroupTargeting(true);
+            vm.SetHideDead(true);
+            vm.SetShowBattleCompass(true);
+            using var frame = window.CaptureRenderedFrame();
+            Assert.Equal((1, 2), field.People);
+            var rose = Assert.Single(field.GetVisualDescendants().OfType<CompassRose>());
+            var right = rose.TranslatePoint(new Point(88, 0), window)!.Value.X;
+            Assert.InRange(field.PeopleBounds.Left, right + 2, right + 6);
+            Assert.True(field.PeopleBounds.Right < field.Bounds.Width / 2);
+            Assert.Same(field, window.InputHitTest(field.PeopleBounds.Center));
+            vm.ReceiveText("<nav rm='93'/>\n<component id='room players'></component>\n");
+            Assert.Equal((0, 0), field.People);
+            vm.SetShowBattleCompass(false);
+            Assert.Equal(6, field.PeopleBounds.X);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
     [AvaloniaTheory]
     [InlineData(630, 275)]
     [InlineData(286, 160)]
@@ -110,7 +152,7 @@ public class BattleSceneTests
             using var frame = window.CaptureRenderedFrame();
             Assert.NotNull(frame);
             if (Environment.GetEnvironmentVariable("IRONMANTLE_BATTLE_PICTURES") is { Length: > 0 } folder)
-                frame.Save(Path.Combine(folder, $"battle-{width}.png"));
+                frame.Save(Path.Combine(folder, $"battle-{width}{(compass ? "-compass" : "")}.png"));
             window.MouseMove(new Point(width * 0.64, height * (count > 2 ? 0.4 : 0.26)));
             Assert.Equal("Lying down, Stunned, Bleeding, Webbed", ToolTip.GetTip(field));
             Assert.Same(HudTheme.Hand, field.Cursor);

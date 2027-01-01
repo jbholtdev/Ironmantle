@@ -23,7 +23,7 @@ public sealed class RoomList : HudWidget
     private static readonly IBrush Head = HudTheme.Solid("#14181D");
     private static readonly IBrush Hostile = HudTheme.Solid("#FF9A9A");
     private static readonly IBrush Condition = HudTheme.Solid("#F3BD63");
-    private static readonly IBrush Warning = HudTheme.Solid("#FFC64D");
+    internal static readonly IBrush Warning = HudTheme.Solid("#FFC64D");
     private static readonly IBrush Harmless = HudTheme.Solid("#7F8B9B");
 
     // Each is drawn in a square of 14.

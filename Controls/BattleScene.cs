@@ -70,6 +70,8 @@ public sealed class BattleScene : Decorator
     private readonly Action<Foe, PointerEventArgs> _menu;
     private readonly DispatcherTimer _timer;
     private readonly Viewbox _compass;
+    private FormattedText _others = CountLabel("Others: ", 0, HudTheme.Gold);
+    private FormattedText _hidden = CountLabel("Hidden: ", 0, RoomList.Warning);
     private readonly List<Actor> _actors = [];
     private readonly List<Floater> _floaters = [];
     private readonly List<Burst> _bursts = [];
@@ -224,9 +226,25 @@ public sealed class BattleScene : Decorator
         _timer.Start();
     }
 
+    internal (int Others, int Hidden) People { get; private set; }
+
+    private static FormattedText CountLabel(string title, int count, IBrush warning)
+    {
+        var text = title + count;
+        var label = HudTheme.Label(text, HudTheme.Regular, 13, HudTheme.Dim);
+        label.SetFontWeight(FontWeight.Bold, title.Length, text.Length - title.Length);
+        if (count > 0) label.SetForegroundBrush(warning, title.Length, text.Length - title.Length);
+        return label;
+    }
+
     private void Refresh()
     {
         _compass.IsVisible = _vm.Hud.ShowBattleCompass;
+        var others = _vm.Strangers().Count;
+        if (People.Others != others) _others = CountLabel("Others: ", others, HudTheme.Gold);
+        if (People.Hidden != _game.HiddenPeople) _hidden = CountLabel("Hidden: ", _game.HiddenPeople, RoomList.Warning);
+        People = (others, _game.HiddenPeople);
+
         var now = DateTime.UtcNow;
         if (_room != _game.RoomId)
         {
@@ -651,6 +669,9 @@ public sealed class BattleScene : Decorator
         return (actor.Is("sitting") ? "sit" : actor.Is("kneeling") ? "kneel" : Sprite.Idle, false);
     }
 
+    internal Rect PeopleBounds => new(_compass.IsVisible ? _compass.Bounds.Right + 4 : 6, 6,
+        Math.Ceiling(Math.Max(_others.Width, _hidden.Width)) + 12, _others.Height + _hidden.Height + 4);
+
     public override void Render(DrawingContext context)
     {
         var now = DateTime.UtcNow;
@@ -676,6 +697,11 @@ public sealed class BattleScene : Decorator
         var crowded = _actors.Count(actor => !actor.Ours) > 6 || Bounds.Width < 420;
         var taken = new List<Rect>();
         if (_compass.IsVisible) taken.Add(_compass.Bounds);
+        var people = PeopleBounds;
+        taken.Add(people);
+        context.DrawRectangle(CountBack, null, people, 3, 3);
+        context.DrawText(_others, new Point(people.X + 6, people.Y + 2));
+        context.DrawText(_hidden, new Point(people.X + 6, people.Y + 2 + _others.Height));
         if (_hiddenDead > 0)
         {
             var count = HudTheme.Label($"Dead: {_hiddenDead}", HudTheme.Bold, 15, HudTheme.Gold);
@@ -955,7 +981,7 @@ public sealed class BattleScene : Decorator
             stripHeight = 0;
             y = Above(preferred);
         }
-        if (y < 2 && (!actor.Ours || _compass.IsVisible && _compass.Bounds.Intersects(new Rect(middle - reach / 2, 2, reach, height))))
+        if (y < 2 && (!actor.Ours || middle - reach / 2 < PeopleBounds.Right))
         {
             // No space above. Keep the selected and hovered labels readable instead
             // of stacking the rest of a crowd on top of them at the upper edge.
