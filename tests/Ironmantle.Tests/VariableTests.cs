@@ -1,8 +1,10 @@
+using System.Text.Json;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Ironmantle.Models;
 using Ironmantle.Views;
 using Ironmantle.Services;
 using Ironmantle.ViewModels;
@@ -27,7 +29,16 @@ public class VariableTests
             var controls = profile.GetVisualDescendants().ToList();
             var page = controls.OfType<VariablesPage>().Single();
             Assert.True(page.IsEffectivelyVisible);
-            Assert.True(page.GetVisualDescendants().OfType<ListBox>().Single().Bounds.Height > 30);
+            var list = page.GetVisualDescendants().OfType<ListBox>().Single();
+            Assert.True(list.Bounds.Height > 30);
+            var longValue = new string('a', 500);
+            vm.VariableKey = "$longvalue";
+            vm.VariableValue = longValue;
+            vm.SaveVariableCommand.Execute(null);
+            window.UpdateLayout();
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(longValue, CommandVariables.Expand("Rillven", "$longvalue"));
+            Assert.True(list.Bounds.Height > 30, $"After saving: {list.Bounds}");
             foreach (var title in new[] { "Aliases", "Variables" })
             {
                 var button = controls.OfType<ToggleButton>().Single(item => Equals(item.Content, title));
@@ -142,6 +153,42 @@ public class VariableTests
             "stowit stone", "look in $satchel"], link.Sent);
     }
 
+    [Fact]
+    public void Older_group_messages_are_player_commands()
+    {
+        const string legacy = """{"Command":{"From":"Oruna","To":["guest"],"Text":"say $packet"}}""";
+        Assert.True(JsonSerializer.Deserialize<GroupMessage>(legacy)!.Command!.PlayerCommand);
+    }
+
+    [AvaloniaFact]
+    public async Task Typed_and_CSharp_script_output_stays_literal_when_routed_to_self()
+    {
+        using var vm = new MainWindowViewModel([]);
+        var link = new GameLink();
+        await vm.UseLinkAsync(link, "Vellira", "test", 0);
+        await vm.SubmitAsync("!im variable $packet=redbag");
+        var wasOn = vm.CSharpScriptsOn;
+        try
+        {
+            TypedScripts.Save("literalroute", "", "PUT say $packet\nPUT !im Vellira say $packet");
+            await vm.SubmitAsync(".literalroute");
+            await UntilAsync(() => !vm.HasTypedScript);
+            vm.CSharpScriptsOn = true;
+            AppPaths.WriteWhole(CSharpScripts.PathFor("literalroute"),
+                """await Game.Send("say $packet"); await Game.Send("!im Vellira say $packet");""");
+            await vm.SubmitAsync("#literalroute");
+            await UntilAsync(() => link.Sent.Count >= 4);
+            await vm.SubmitAsync("!im Vellira say $packet");
+            Assert.Equal(["say $packet", "say $packet", "say $packet", "say $packet", "say redbag"], link.Sent);
+        }
+        finally
+        {
+            vm.CSharpScriptsOn = wasOn;
+            File.Delete(TypedScripts.PathFor("literalroute"));
+            File.Delete(CSharpScripts.PathFor("literalroute"));
+        }
+    }
+
     [AvaloniaFact]
     public async Task Each_window_expands_the_original_group_template_and_its_own_alias()
     {
@@ -178,6 +225,19 @@ public class VariableTests
         await UntilAsync(() => Story(other).Contains("cannot itself be an !im"));
         Assert.Equal(["put item in my blue backpack", "put gem in blue backpack", "group"], here.Sent);
         Assert.Equal(["put item in my cloak", "drop gem in red pack", "close red pack", "open red pack", "search red pack"], there.Sent);
+        // Both kinds of input wait for the same GROUP answer. Each keeps its own origin.
+        here.Sent.Clear();
+        there.Sent.Clear();
+        var script = (IScriptHost)leader;
+        await script.SendAsync("!im @gatherers stowgem $container");
+        await script.SendAsync("!im Torvin open $container");
+        await script.SendAsync("!im currentall check $container");
+        await leader.SubmitAsync("!im currentall inspect $container");
+        leader.ReceiveText("You are leading Torvin.\n<prompt>&gt;</prompt>\n");
+        await UntilAsync(() => there.Sent.Count >= 4);
+        Assert.Equal(["put gem in $container", "group", "check $container", "inspect blue backpack"], here.Sent);
+        Assert.Equal(["drop gem in $container", "open $container", "check $container", "inspect red pack"], there.Sent);
+
         await other.SubmitAsync("!im variable remove $container");
         Assert.Equal("cloak", CommandVariables.Expand("Torvin", "$container"));
         await leader.SubmitAsync("!im variable --global remove $container");

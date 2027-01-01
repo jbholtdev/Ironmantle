@@ -699,7 +699,7 @@ public sealed partial class MainWindowViewModel : IScriptHost
 
         if (command.StartsWith(ImPrefix, StringComparison.OrdinalIgnoreCase) && (command.Length == ImPrefix.Length || command[ImPrefix.Length] == ' '))
         {
-            RunImCommand(command[ImPrefix.Length..].Trim());
+            RunImCommand(command[ImPrefix.Length..].Trim(), playerCommand);
             return;
         }
 

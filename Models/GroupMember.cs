@@ -114,7 +114,11 @@ public sealed record HeldItem(string Id, string Noun, string Name);
 public sealed record GroupInjury(string Area, int Rank, bool Scar);
 
 /// <summary>A command one window asks others to run. To holds window ids.</summary>
-public sealed record GroupCommand(string From, List<string> To, string Text);
+public sealed record GroupCommand(string From, List<string> To, string Text)
+{
+    // Older windows send no origin. Treat those commands as player input.
+    public bool PlayerCommand { get; init; } = true;
+}
 
 /// <summary>What the game told a character, for the windows in To. Stamp is the game's clock in seconds, or 0.</summary>
 public sealed record GroupStory(string Who, List<string> To, string Room, long Stamp, List<List<GroupWords>> Lines);

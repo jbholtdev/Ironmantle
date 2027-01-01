@@ -56,6 +56,8 @@
             </Grid>
         </Border>
 
-        <TextBlock Grid.Row="4" Text="{Binding VariableNote}" Foreground="{hud:Themed #F6E3B4}" TextWrapping="Wrap" MinHeight="19" />
+        <TextBlock Grid.Row="4" Text="{Binding VariableNote}" Foreground="{hud:Themed #F6E3B4}"
+                   TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"
+                   ToolTip.Tip="{Binding VariableNote}" MinHeight="19" />
     </Grid>
 </UserControl>
