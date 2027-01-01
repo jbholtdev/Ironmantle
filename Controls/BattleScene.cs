@@ -4,6 +4,7 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Media.Immutable;
@@ -18,7 +19,7 @@ namespace Ironmantle.Controls;
 /// The fight drawn out: you and your other characters on the left, creatures on the right. It only
 /// redraws on a clock while something is moving.
 /// </summary>
-public sealed class BattleScene : Control
+public sealed class BattleScene : Decorator
 {
     private const double FeetLine = 700.0 / 768;
     private const double Human = 6;
@@ -68,6 +69,9 @@ public sealed class BattleScene : Control
     private readonly GameState _game;
     private readonly Action<Foe, PointerEventArgs> _menu;
     private readonly DispatcherTimer _timer;
+    private readonly Viewbox _compass;
+    private FormattedText _others = CountLabel("Others: ", 0, HudTheme.Gold);
+    private FormattedText _hidden = CountLabel("Hidden: ", 0, RoomList.Warning);
     private readonly List<Actor> _actors = [];
     private readonly List<Floater> _floaters = [];
     private readonly List<Burst> _bursts = [];
@@ -77,17 +81,30 @@ public sealed class BattleScene : Control
     private bool _placed;
     private RoomScene? _scene;
     private bool _fighting;
-    private int _hiddenDead;
+    private FormattedText? _deadCount;
+    private Foe[] _hazards = [];
+    private Rect _hazardSpace;
+    private readonly List<(Rect Box, FormattedText Label, string Tip)> _signs = [];
+    private string? _hazardTip;
     private DateTime _nextAct;
     private DateTime _hitAt;
     private Actor? _hover;
     private long _idleFrame;
 
-    public BattleScene(MainWindowViewModel vm, Action<Foe, PointerEventArgs> menu)
+    public BattleScene(MainWindowViewModel vm, Action<Foe, PointerEventArgs> menu, Action<string> send)
     {
         _vm = vm;
         _game = vm.Game;
         _menu = menu;
+        _compass = new Viewbox
+        {
+            Child = new CompassRose(_game, send),
+            StretchDirection = StretchDirection.DownOnly,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Top,
+            IsVisible = vm.Hud.ShowBattleCompass
+        };
+        Child = _compass;
         _timer = new DispatcherTimer(Fast, DispatcherPriority.Background, (_, _) => OnTick());
         _timer.Stop();
         ClipToBounds = true;
@@ -114,6 +131,8 @@ public sealed class BattleScene : Control
         public string HealthText = string.Empty;
         public List<string> Flags = [];
         public string Words = string.Empty;
+        public List<(string Name, ArtShape[] Art)> Icons = [];
+        public string? ConditionTip;
         public Point Place;
         public Point Goal;
         public double Size;
@@ -159,17 +178,27 @@ public sealed class BattleScene : Control
         ArtLibrary.Loaded -= Refresh;
         ArtLibrary.LooksChanged -= FindLooks;
         _timer.Stop();
+        SetHover(null);
         _actors.Clear();
         _floaters.Clear();
         _bursts.Clear();
         base.OnDetachedFromVisualTree(e);
     }
 
-    protected override Size MeasureOverride(Size available) =>
-        new(double.IsFinite(available.Width) ? available.Width : 480, double.IsFinite(available.Height) ? available.Height : 280);
+    // Only the rose takes input. The rest of the sky stays available to the scene.
+    private static Size CompassSpace(Size size) => new(size.Width * 0.30, size.Height * 0.25);
+
+    protected override Size MeasureOverride(Size available)
+    {
+        var size = new Size(double.IsFinite(available.Width) ? available.Width : 480, double.IsFinite(available.Height) ? available.Height : 280);
+        _compass.Measure(CompassSpace(size));
+        return size;
+    }
 
     protected override Size ArrangeOverride(Size size)
     {
+        _compass.Arrange(new Rect(new Point(4, 4), CompassSpace(size)));
+        ArrangeHazards(size.Width);
         Arrange(size, jump: true);
         return size;
     }
@@ -203,8 +232,25 @@ public sealed class BattleScene : Control
         _timer.Start();
     }
 
+    internal (int Others, int Hidden) People { get; private set; }
+
+    private static FormattedText CountLabel(string title, int count, IBrush warning)
+    {
+        var text = title + count;
+        var label = HudTheme.Label(text, HudTheme.Regular, 13, HudTheme.Dim);
+        label.SetFontWeight(FontWeight.Bold, title.Length, text.Length - title.Length);
+        if (count > 0) label.SetForegroundBrush(warning, title.Length, text.Length - title.Length);
+        return label;
+    }
+
     private void Refresh()
     {
+        _compass.IsVisible = _vm.Hud.ShowBattleCompass;
+        var others = _vm.Strangers().Count;
+        if (People.Others != others) _others = CountLabel("Others: ", others, HudTheme.Gold);
+        if (People.Hidden != _game.HiddenPeople) _hidden = CountLabel("Hidden: ", _game.HiddenPeople, RoomList.Warning);
+        People = (others, _game.HiddenPeople);
+
         var now = DateTime.UtcNow;
         if (_room != _game.RoomId)
         {
@@ -229,7 +275,7 @@ public sealed class BattleScene : Control
         }
 
         _hostile.UnionWith(_game.TargetIds);
-        _hiddenDead = 0;
+        var hiddenDead = 0;
         foreach (var foe in _game.Creatures)
         {
             var known = _actors.Find(actor => actor.Id == foe.Id);
@@ -238,7 +284,7 @@ public sealed class BattleScene : Control
             if (actor.Is("dead") && _vm.Hud.HideDead)
             {
                 // One that dies in view fades away; the rest never appear.
-                _hiddenDead++;
+                hiddenDead++;
                 actor.LeftAt = leaving ?? now;
                 if (known is null)
                 {
@@ -261,6 +307,10 @@ public sealed class BattleScene : Control
         {
             actor.LeftAt ??= now;
         }
+
+        if (_hover is not null && !seen.Contains(_hover)) SetHover(null);
+        _deadCount = hiddenDead > 0 ? HudTheme.Label($"Dead: {hiddenDead}", HudTheme.Bold, 15, HudTheme.Gold) : null;
+        ArrangeHazards(Bounds.Width);
 
         // The last place stays up until a fight starts here, so walking about does not flicker.
         // A room with a scene of its own shows it at once.
@@ -311,7 +361,8 @@ public sealed class BattleScene : Control
         actor.Health = percent;
         actor.HealthText = text;
         look = ArtLibrary.LookNamed(name) ?? look;
-        SetFlags(actor, indicators.Select(name => name.ToLowerInvariant()));
+        actor.Flags = indicators.Select(name => name.ToLowerInvariant()).ToList();
+        actor.Words = actor.Is("dead") ? "Dead" : string.Join(", ", Conditions.Where(item => actor.Is(item.Flag)).Select(item => item.Word));
         if (actor.Look != look || actor.Sprite.Poses.Count == 0)
         {
             actor.Look = look;
@@ -337,25 +388,43 @@ public sealed class BattleScene : Control
         actor.Health = vitals.Max > 0 ? 100.0 * vitals.Health / vitals.Max : -1;
         actor.HealthText = vitals.Max > 0 ? $"{Math.Max(0, vitals.Health)}/{vitals.Max}" : string.Empty;
 
-        // The room's own words fill in for a creature the game sends no conditions for.
-        var flags = vitals.Flags.Concat(Conditions.Where(item => foe.Status.Contains(item.Flag, StringComparison.OrdinalIgnoreCase)).Select(item => item.Flag));
-        if (foe.Status.Contains("lying", StringComparison.OrdinalIgnoreCase))
+        var flags = CreatureFlags(vitals.Flags, foe.Status);
+        if (!actor.Flags.SequenceEqual(flags))
         {
-            flags = flags.Append("prone");
+            actor.Flags = flags;
+            (actor.Icons, actor.Words) = CreatureConditions(flags);
+            var names = actor.Icons.Select(icon => icon.Name);
+            actor.ConditionTip = actor.Icons.Count == 0 && actor.Words.Length == 0 ? null
+                : string.Join(", ", actor.Words.Length > 0 ? names.Append(actor.Words) : names);
+            if (actor == _hover) ToolTip.SetTip(this, actor.ConditionTip);
         }
-
-        SetFlags(actor, flags);
 
         // Shopkeepers, pets and escorts are never on the game's list of targets.
         actor.Bystander = !_hostile.Contains(foe.Id) && !actor.Is("hostile") && !actor.Is("dead");
         return actor;
     }
 
-    private static void SetFlags(Actor actor, IEnumerable<string> flags)
+    // The room's own words fill in for a creature the game sends no conditions for.
+    // Whole words matter here: a flying creature isn't lying down.
+    internal static List<string> CreatureFlags(IEnumerable<string> flags, string status)
     {
-        actor.Flags = flags.Distinct().ToList();
-        var words = Conditions.Where(item => actor.Is(item.Flag)).Select(item => item.Word).ToList();
-        actor.Words = actor.Is("dead") ? "Dead" : string.Join(", ", words);
+        static string Normalize(string flag) => flag.ToLowerInvariant() switch
+        {
+            "lying" => "prone", "bound" => "immobile", "asleep" => "sleeping",
+            "dazed" => "disoriented", "calm" => "calmed", var other => other
+        };
+        var words = status.Split([' ', ',', '.', '(', ')'], StringSplitOptions.RemoveEmptyEntries).Select(Normalize);
+        return flags.Select(Normalize).Concat(words.Where(word => Conditions.Any(item => item.Flag == word))).Distinct().ToList();
+    }
+
+    internal static (List<(string Name, ArtShape[] Art)> Icons, string Words) CreatureConditions(List<string> flags)
+    {
+        if (flags.Contains("dead")) return (StateStrip.InEffect(["DEAD"]), string.Empty);
+        var icons = StateStrip.InEffect(flags.Select(flag => flag.ToUpperInvariant()).ToList());
+        // Keep the old descriptions for conditions without a Group icon.
+        var words = Conditions.Where(item => item.Flag is "immobile" or "rooted" or "sleeping" or "disoriented" or "calmed")
+            .Where(item => flags.Contains(item.Flag)).Select(item => item.Word);
+        return (icons, string.Join(", ", words));
     }
 
     // ---- what happens ---------------------------------------------------------------------
@@ -608,6 +677,70 @@ public sealed class BattleScene : Control
         return (actor.Is("sitting") ? "sit" : actor.Is("kneeling") ? "kneel" : Sprite.Idle, false);
     }
 
+    internal Rect PeopleBounds => new(_compass.IsVisible ? _compass.Bounds.Right + 4 : 6, 6,
+        Math.Ceiling(Math.Max(_others.Width, _hidden.Width)) + 12, _others.Height + _hidden.Height + 4);
+
+    internal Rect DeadBounds(double width)
+    {
+        if (_deadCount is not { } count) return default;
+        var box = new Rect(width - count.Width - 18, 6, count.Width + 12, count.Height + 4);
+        var people = PeopleBounds;
+        var compass = _compass.IsVisible ? _compass.Bounds : default;
+        return box.Intersects(people) || box.Intersects(compass)
+            ? box.WithY(Math.Max(people.Bottom, compass.Bottom) + 3) : box;
+    }
+
+    internal IReadOnlyList<(Rect Box, FormattedText Label, string Tip)> HazardSigns => _signs;
+
+    // Reuse the measured names while the fight animates. Equal names are still separate hazards.
+    private void ArrangeHazards(double width)
+    {
+        if (_game.Hazards.Count == 0 && _hazards.Length == 0) return;
+        var people = PeopleBounds;
+        var dead = DeadBounds(width);
+        var right = dead.Width > 0 && dead.Top < people.Bottom ? dead.Left - 4 : width - 6;
+        var space = new Rect(people.Right + 4, people.Top, right - people.Right - 4, people.Height);
+        if (width >= 40 && space.Width < 32)
+        {
+            // Very narrow docks may have room for just one sign on a second line beside Dead.
+            var top = Math.Max(people.Bottom, _compass.IsVisible ? _compass.Bounds.Bottom : 0) + 3;
+            right = dead.Bottom > top ? dead.Left - 4 : width - 6;
+            space = right >= 38 ? new Rect(6, top, right - 6, people.Height)
+                : new Rect(6, dead.Bottom + 3, width - 12, people.Height);
+        }
+        if (space == _hazardSpace && _game.Hazards.SequenceEqual(_hazards)) return;
+
+        if (_hazardTip is not null) SetHover(null);
+        _hazardSpace = space;
+        _hazards = _game.Hazards.ToArray();
+        _signs.Clear();
+        if (_hazards.Length == 0 || width < 40) return;
+
+        const int gap = 3, minimum = 56, more = 36;
+        var available = space.Width + gap;
+        var shown = _hazards.Length;
+        if (shown > 1 && shown * minimum > available)
+            shown = Math.Max(available >= 68 ? 1 : 0, (int)((available - more) / minimum));
+        var overflow = shown < _hazards.Length;
+        var slot = Math.Min(128, Math.Floor((available - (overflow ? more : 0)) / Math.Max(1, shown)));
+        var left = space.Left;
+        for (var i = 0; i < shown; i++)
+        {
+            var name = _hazards[i].Name;
+            Add(name, name, slot - gap);
+        }
+        if (overflow)
+            Add($"+{_hazards.Length - shown}", string.Join("\n", _hazards.Skip(shown).Select(hazard => hazard.Name)), space.Right - left);
+
+        void Add(string text, string tip, double room)
+        {
+            var label = HudTheme.Label(text, HudTheme.Semi, 13, RoomList.Warning, room - 6);
+            var box = new Rect(left, space.Top, Math.Min(room, Math.Max(28, Math.Ceiling(label.Width) + 8)), space.Height);
+            _signs.Add((box, label, tip));
+            left = box.Right + gap;
+        }
+    }
+
     public override void Render(DrawingContext context)
     {
         var now = DateTime.UtcNow;
@@ -632,17 +765,32 @@ public sealed class BattleScene : Control
         // Labels go on last so that no creature hides another's health.
         var crowded = _actors.Count(actor => !actor.Ours) > 6 || Bounds.Width < 420;
         var taken = new List<Rect>();
-        foreach (var actor in _actors.Where(actor => actor.LeftAt is null).OrderByDescending(actor => actor.Current || actor.Ours).ThenByDescending(actor => actor.Place.Y))
+        if (_compass.IsVisible) taken.Add(_compass.Bounds);
+        var people = PeopleBounds;
+        taken.Add(people);
+        context.DrawRectangle(CountBack, null, people, 3, 3);
+        context.DrawText(_others, new Point(people.X + 6, people.Y + 2));
+        context.DrawText(_hidden, new Point(people.X + 6, people.Y + 2 + _others.Height));
+        foreach (var (sign, label, _) in _signs)
         {
-            DrawLabel(context, actor, crowded, taken);
+            taken.Add(sign);
+            context.DrawRectangle(CountBack, null, sign, 3, 3);
+            using (context.PushTransform(Matrix.CreateTranslation(sign.Center.X - 7, sign.Y + 3)))
+                context.DrawGeometry(RoomList.Warning, null, RoomList.HazardIcon);
+            context.DrawText(label, new Point(sign.Center.X - label.Width / 2, sign.Bottom - label.Height - 2));
         }
-
-        if (_hiddenDead > 0)
+        if (_deadCount is { } count)
         {
-            var count = HudTheme.Label($"Dead: {_hiddenDead}", HudTheme.Bold, 15, HudTheme.Gold);
-            var box = new Rect(all.Width - count.Width - 18, 6, count.Width + 12, count.Height + 4);
+            var box = DeadBounds(all.Width);
+            taken.Add(box);
             context.DrawRectangle(CountBack, null, box, 3, 3);
             context.DrawText(count, new Point(box.X + 6, box.Y + 2));
+        }
+
+        foreach (var actor in _actors.Where(actor => actor.LeftAt is null).OrderByDescending(actor => actor.Current || actor.Ours)
+                     .ThenByDescending(actor => actor == _hover).ThenByDescending(actor => actor.Place.Y))
+        {
+            DrawLabel(context, actor, crowded, taken);
         }
 
         foreach (var floater in _floaters.Where(floater => now >= floater.At))
@@ -852,65 +1000,120 @@ public sealed class BattleScene : Control
             HudTheme.Art(context, HudArt.Web, body.Center.X - (width / 2), body.Center.Y - (width / 2), width / 40);
         }
 
-        if (actor.Is("stunned"))
+        if (actor.Ours && actor.Is("stunned"))
         {
             var width = Math.Clamp(actor.Size * 0.3, 24, 46);
-            HudTheme.Art(context, HudArt.Stun, body.X + (body.Width * (actor.Ours ? 0.62 : 0.3)) - (width / 2), body.Y - (width * 0.35), width / 40);
+            HudTheme.Art(context, HudArt.Stun, body.X + (body.Width * 0.62) - (width / 2), body.Y - (width * 0.35), width / 40);
         }
 
-        if (actor.Is("sleeping"))
+        if (actor.Ours && actor.Is("sleeping"))
         {
             HudTheme.Text(context, "z z z", HudTheme.CapsHeavy, 20, HudTheme.White, body.Right - 20, body.Y + 6);
         }
     }
 
+    internal Rect LabelBounds(string id) => _actors.Find(actor => actor.Id == id)?.Label ?? default;
+
     private void DrawLabel(DrawingContext context, Actor actor, bool crowded, List<Rect> taken)
     {
         var full = !crowded || actor.Current || actor == _hover || (actor.Ours && Bounds.Width >= 420);
-        var width = Math.Clamp(actor.Slot, 56, full ? 170 : 90);
-        var name = full ? HudTheme.Label(actor.Name, HudTheme.Semi, 13, actor.Ours ? HudTheme.Gold : actor.Bystander ? HudTheme.Muted : Hostile, Math.Max(width, 150)) : null;
-        var words = actor.Words.Length > 0 ? HudTheme.Label(actor.Words, HudTheme.Semi, 13, Condition, Math.Max(width, 90)) : null;
+        var limit = actor.Ours ? 180 : Math.Max(10, Bounds.Width / 2 - 4);
+        var width = Math.Min(limit, Math.Clamp(actor.Slot, !full && !actor.Ours && Bounds.Width < 340 ? 46 : 56, full ? 170 : 90));
+        var name = full ? HudTheme.Label(actor.Name, HudTheme.Semi, 13, actor.Ours ? HudTheme.Gold : actor.Bystander ? HudTheme.Muted : Hostile,
+            Math.Min(limit - 8, Math.Max(width, 150))) : null;
+        var step = full ? 21 : 17;
+        var room = Math.Min(limit - 8, full ? Math.Max(width, 150) : actor.Ours ? 90 : width - 8);
+        var count = Math.Min(actor.Icons.Count, (int)(room / step));
+        if (count < actor.Icons.Count) count = Math.Max(0, count - 1);
+        var caption = count < actor.Icons.Count ? $"+{actor.Icons.Count - count}" : actor.Words;
+        var words = caption.Length > 0 ? HudTheme.Label(caption, HudTheme.Semi, 13, Condition, Math.Min(room - count * step, Math.Max(width, 90))) : null;
+        var stripHeight = Math.Max(count > 0 ? step : 0, words?.Height ?? 0);
+        var stripWidth = count * step + (words?.Width ?? 0);
         var bar = actor.Health >= 0 && !actor.Bystander && !actor.Is("dead");
-        var height = (name?.Height ?? 0) + (words?.Height ?? 0) + (bar ? 14 : 0);
+        var height = (name?.Height ?? 0) + stripHeight + (bar ? 14 : 0);
         if (height == 0)
         {
             actor.Label = default;
             return;
         }
 
-        var middle = Math.Clamp(actor.Place.X, (width / 2) + 2, Math.Max((width / 2) + 2, Bounds.Width - (width / 2) - 2));
-        var y = Math.Clamp(actor.Body.Y - height - (actor.Is("stunned") ? 16 : 4), 2, Math.Max(2, Bounds.Height - height - 2));
-        var reach = Math.Max(width, Math.Max(words?.Width ?? 0, name?.Width ?? 0) + 8);
-        for (var tries = 0; tries < 8 && taken.FirstOrDefault(other => other.Intersects(new Rect(middle - (reach / 2), y, reach, height))) is { Height: > 0 } other; tries++)
+        var reach = Math.Max(width, Math.Max(stripWidth, name?.Width ?? 0) + 8);
+        var half = (actor.Ours ? width : reach) / 2;
+        var left = (actor.Ours ? 0 : Bounds.Width / 2) + half + 2;
+        var middle = Math.Clamp(actor.Place.X, left, Math.Max(left, Bounds.Width - half - 2));
+        var y = Math.Clamp(actor.Body.Y - height - (actor.Ours && actor.Is("stunned") ? 16 : 4), 2, Math.Max(2, Bounds.Height - height - 2));
+        double Above(double top)
         {
-            y = other.Y - height - 1;
+            while (top >= 2 && taken.FirstOrDefault(other => other.Intersects(new Rect(middle - (reach / 2), top, reach, height))) is { Height: > 0 } other)
+                top = other.Y - height - 1;
+            return top;
         }
 
-        if (y < 2)
+        var preferred = y;
+        y = Above(y);
+        // In a crowd try to keep at least the health bar. Prefer full labels on hover.
+        if (y < 2 && !full && !actor.Ours && bar && stripHeight > 0)
         {
-            y = 2;
+            height -= stripHeight;
+            preferred += stripHeight;
+            stripHeight = 0;
+            y = Above(preferred);
+        }
+        if (y < 2 && (!actor.Ours || middle - reach / 2 < PeopleBounds.Right || _signs.Count > 0))
+        {
+            // No space above. Keep the selected and hovered labels readable instead
+            // of stacking the rest of a crowd on top of them at the upper edge.
+            y = preferred;
+            while (taken.FirstOrDefault(other => other.Intersects(new Rect(middle - (reach / 2), y, reach, height))) is { Height: > 0 } below)
+                y = below.Bottom + 1;
+            // Keep the first label pushed just below the warnings, even on a narrow panel.
+            var underSigns = _signs.Count > 0 && y == _signs[0].Box.Bottom + 1;
+            if (!actor.Ours && !actor.Current && actor != _hover && !underSigns && y + height > actor.Body.Y)
+            {
+                actor.Label = default;
+                return;
+            }
+            // A second row of hazards can leave room for only the name and health bar.
+            // Keep conditions in the hover tip instead of clamping their icons over a warning.
+            var bottom = Bounds.Height - 2;
+            if (stripHeight > 0 && (bar || name is not null) && y + height > bottom &&
+                _signs.Any(sign => sign.Box.Intersects(new Rect(middle - reach / 2, bottom - height, reach, height))))
+            {
+                height -= stripHeight;
+                stripHeight = 0;
+            }
+            y = Math.Min(y, Math.Max(2, bottom - height));
         }
 
+        y = Math.Max(2, y);
         actor.Label = new Rect(middle - (reach / 2), y, reach, height);
         taken.Add(actor.Label);
-        foreach (var label in new[] { words, name })
+        if (stripHeight > 0)
         {
-            if (label is null)
+            var x = middle - stripWidth / 2;
+            context.DrawRectangle(Plate, null, new Rect(x - 4, y, stripWidth + 8, stripHeight), 2, 2);
+            for (var i = 0; i < count; i++)
             {
-                continue;
+                HudTheme.Art(context, actor.Icons[i].Art, x + 1, y + 1, (step - 2) / 40.0);
+                x += step;
             }
+            if (words is not null) context.DrawText(words, new Point(x, y + (stripHeight - words.Height) / 2));
+            y += stripHeight;
+        }
 
-            var x = middle - (label.Width / 2);
-            context.DrawRectangle(Plate, null, new Rect(x - 4, y, label.Width + 8, label.Height), 2, 2);
-            context.DrawText(label, new Point(x, y));
-            y += label.Height;
+        if (name is not null)
+        {
+            var x = middle - name.Width / 2;
+            context.DrawRectangle(Plate, null, new Rect(x - 4, y, name.Width + 8, name.Height), 2, 2);
+            context.DrawText(name, new Point(x, y));
+            y += name.Height;
         }
 
         if (bar)
         {
             var box = new Rect(middle - (width / 2), y + 1, width, 13);
             HudTheme.Meter(context, box, MeterStyle.Health, string.Empty, string.Empty, actor.Health, 0, showPercent: false);
-            var text = HudTheme.Label(actor.HealthText, HudTheme.Bold, 12, HudTheme.White, width - 4);
+            var text = HudTheme.Label(actor.HealthText, HudTheme.Bold, width < 56 ? 10 : 12, HudTheme.White, width - 4);
             context.DrawText(text, new Point(middle - (text.Width / 2), box.Center.Y - (text.Height / 2)));
         }
     }
@@ -922,32 +1125,44 @@ public sealed class BattleScene : Control
         _actors.FirstOrDefault(actor => actor.LeftAt is null && actor.Label.Contains(point)) ??
         _actors.Where(actor => actor.LeftAt is null && actor.Body.Contains(point)).MaxBy(actor => actor.Place.Y);
 
+    private string? HazardAt(Point point) => _signs.FirstOrDefault(sign => sign.Box.Contains(point)).Tip;
+
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
-        var over = At(e.GetPosition(this));
-        if (over != _hover)
-        {
-            _hover = over;
-            Cursor = over is null || (over.Ours && over.Id != BattleReader.Me) ? Cursor.Default : HudTheme.Hand;
-            InvalidateVisual();
-        }
+        var point = e.GetPosition(this);
+        var tip = HazardAt(point);
+        SetHover(e.Source == this && tip is null ? At(point) : null, tip);
     }
 
     protected override void OnPointerExited(PointerEventArgs e)
     {
         base.OnPointerExited(e);
-        _hover = null;
+        SetHover(null);
+    }
+
+    private void SetHover(Actor? over, string? hazardTip = null)
+    {
+        if (over == _hover && hazardTip == _hazardTip) return;
+        _hover = over;
+        _hazardTip = hazardTip;
+        if (over is null && hazardTip is null) ToolTip.SetIsOpen(this, false);
+        ToolTip.SetTip(this, hazardTip ?? over?.ConditionTip);
+        Cursor = over is null || (over.Ours && over.Id != BattleReader.Me) ? Cursor.Default : HudTheme.Hand;
         InvalidateVisual();
     }
 
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
-        if (At(e.GetPosition(this)) is not { } actor)
+        if (e.Source != this) return;
+        var point = e.GetPosition(this);
+        if (HazardAt(point) is not null)
         {
+            e.Handled = true;
             return;
         }
+        if (At(point) is not { } actor) return;
 
         var button = e.GetCurrentPoint(this).Properties;
         if (actor.Id == BattleReader.Me)

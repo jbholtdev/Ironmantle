@@ -23,11 +23,11 @@ public sealed class RoomList : HudWidget
     private static readonly IBrush Head = HudTheme.Solid("#14181D");
     private static readonly IBrush Hostile = HudTheme.Solid("#FF9A9A");
     private static readonly IBrush Condition = HudTheme.Solid("#F3BD63");
-    private static readonly IBrush Warning = HudTheme.Solid("#FFC64D");
+    internal static readonly IBrush Warning = HudTheme.Solid("#FFC64D");
     private static readonly IBrush Harmless = HudTheme.Solid("#7F8B9B");
 
     // Each is drawn in a square of 14.
-    private static readonly Geometry HazardIcon = Geometry.Parse("F0 M7,0.5 L14,13.5 H0 Z M6.1,4.8 V9.2 H7.9 V4.8 Z M6.1,10.4 V12 H7.9 V10.4 Z");
+    internal static readonly Geometry HazardIcon = Geometry.Parse("F0 M7,0.5 L14,13.5 H0 Z M6.1,4.8 V9.2 H7.9 V4.8 Z M6.1,10.4 V12 H7.9 V10.4 Z");
     private static readonly Geometry MonsterIcon = Geometry.Parse("M4,0.5 C3.8,5 2.8,9.5 0.5,13.5 C4.4,10 6,5.5 5.8,0.5 Z M8.4,0.5 C8.2,5 7.2,9.5 4.9,13.5 C8.8,10 10.4,5.5 10.2,0.5 Z M12.8,0.5 C12.6,5 11.6,9.5 9.3,13.5 C13,10 14.4,5.5 14,0.5 Z");
     private static readonly Geometry DeadIcon = Geometry.Parse("F0 M7,0.5 C3.4,0.5 1,2.9 1,6 C1,8 2,9.4 3.6,10.2 V13.5 H10.4 V10.2 C12,9.4 13,8 13,6 C13,2.9 10.6,0.5 7,0.5 Z M3.2,5 H6 V8 H3.2 Z M8,5 H10.8 V8 H8 Z");
     private static readonly Geometry HarmlessIcon = Geometry.Parse("F0 M7,2.5 L11.5,7 L7,11.5 L2.5,7 Z M7,4.9 L4.9,7 L7,9.1 L9.1,7 Z");

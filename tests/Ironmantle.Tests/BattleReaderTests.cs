@@ -10,6 +10,9 @@ public class BattleReaderTests
     private const string Foe = "<pushBold/>a <a exist='31' noun='troll'>forest troll</a><popBold/>";
     private const string Roll = "  AS: +424 vs DS: +137 with AvD: +35 + d100 roll: +11 = +333";
     private const string Hit = "   ... and hits for 46 points of damage!";
+    private const string Prompt = "<prompt>&gt;</prompt>";
+    private const string Ready = "<spell>Spirit Warding I</spell>";
+    private const string Cast = "<spell>None</spell><castTime value='123'/>";
 
     private readonly GameStreamReader _reader;
     private readonly List<BattleAct> _acts = [];
@@ -26,12 +29,70 @@ public class BattleReaderTests
         };
         _reader.PromptSeen += battle.OnPrompt;
         _reader.CreatureRead += battle.OnHealth;
+        _reader.CastTimeStarted += battle.OnCastTime;
+        _reader.SpellReleased += battle.OnSpellReleased;
         battle.Acted += _acts.Add;
         battle.Damaged += (id, amount) => _damage.Add((id, amount));
         Feed($"<component id='room objs'>You also see {Foe}.</component>", "<crtrStatus exist='31' health='150' maxhealth='150'/>");
     }
 
     private void Feed(params string[] lines) => _reader.Feed(string.Join('\n', lines) + "\n");
+
+    [AvaloniaTheory]
+    [InlineData("You gesture at " + Ally + ".")]
+    [InlineData("You channel toward " + Ally + ".")]
+    [InlineData("You cast Spirit Warding I on Brielle.")]
+    public void An_ally_buff_survives_other_mentions_and_a_selected_enemy(string direction)
+    {
+        Feed("<dialogData id='combat'><dropDownBox id='dDBTarget' content_value='#31'/></dialogData>",
+            Ready, Prompt, Cast, direction, $"{Ally} is surrounded by a pale glow.", $"You glance at {Foe}.", Prompt);
+        Assert.Equal(new BattleAct(BattleReader.Me, "ally", ArtLibrary.AnySpell), Assert.Single(_acts));
+    }
+
+    [AvaloniaFact]
+    public void A_gesture_before_the_cast_tags_is_remembered_for_only_one_prompt()
+    {
+        Feed(Ready, Prompt, $"You gesture at {Ally}.", Cast, Prompt, Ready, Prompt, Cast, "You gesture.", Prompt);
+        Assert.Equal(["ally", BattleReader.Me], _acts.Select(act => act.To));
+    }
+
+    [AvaloniaFact]
+    public void An_explicit_self_buff_ignores_a_later_enemy_mention()
+    {
+        Feed(Ready, Prompt, Cast, "You gesture at yourself.", $"You notice {Foe}.", Prompt);
+        Assert.Equal(new BattleAct(BattleReader.Me, BattleReader.Me, ArtLibrary.AnySpell), Assert.Single(_acts));
+    }
+
+    [AvaloniaTheory]
+    [InlineData("You gesture at <a exist='-9' noun='Jessa'>Jessa</a>.")]
+    [InlineData("You gesture at Jessa.")]
+    [InlineData("You gesture at " + Ally + ".\nYour spell fizzles!")]
+    [InlineData("You gesture at " + Ally + ".\n<nav rm='14'/>")]
+    public void Unresolved_failed_or_left_behind_buffs_do_not_fall_back_to_the_caster(string direction)
+    {
+        Feed(Ready, Prompt, Cast, direction, $"You glance at {Ally}.", Prompt);
+        Assert.Empty(_acts);
+    }
+
+    [AvaloniaFact]
+    public void A_preparation_or_a_release_without_cast_time_does_not_cast()
+    {
+        Feed(Ready, "<castTime value='123'/>", $"You gesture at {Ally}.", Prompt,
+            "<spell>None</spell>", Prompt, $"You gesture at {Ally}.", Prompt);
+        Assert.Empty(_acts);
+    }
+
+    [AvaloniaFact]
+    public void An_area_spell_reaches_each_creature_once_and_keeps_all_damage()
+    {
+        const string other = "<pushBold/>a <a exist='32' noun='orc'>dark orc</a><popBold/>";
+        Feed($"<component id='room objs'>You also see {Foe} and {other}.</component>",
+            "<spell>Cone of Elements</spell>", Prompt, Cast, $"You gesture at {Foe}.", Roll, Hit,
+            $"You weave twin beams of fire and water at {other}!", Roll, Hit, Hit, Prompt);
+        Assert.Equal(["31", "32"], _acts.Select(act => act.To));
+        Assert.All(_acts, act => Assert.NotNull(act.Effect));
+        Assert.Equal([("31", 46), ("32", 46), ("32", 46)], _damage);
+    }
 
     [AvaloniaTheory]
     [InlineData("You rush", "Pearly light flares up suddenly from within you, lending strength and focus to your attack!", BattleReader.Me)]

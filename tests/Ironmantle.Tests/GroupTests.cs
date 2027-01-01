@@ -12,6 +12,102 @@ namespace Ironmantle.Tests;
 public class GroupTests
 {
     [AvaloniaFact]
+    public void A_named_incantation_keeps_both_the_spell_and_its_recipient()
+    {
+        var previous = Environment.GetEnvironmentVariable("IRONMANTLE_LIBRARY");
+        try
+        {
+            Environment.SetEnvironmentVariable("IRONMANTLE_LIBRARY", Path.Combine(HelpTests.Repository, "Library"));
+            ArtLibrary.Reload();
+            using var vm = new MainWindowViewModel([]);
+            vm.ActivateCharacter("Arlen");
+            vm.Game.RoomId = "7";
+            vm.OnMember(new GroupMember { Name = "Mallow", Id = "ally", RoomId = "7" });
+            var acts = new List<BattleAct>();
+            vm.Battle.Acted += acts.Add;
+            vm.ReceiveText("<castTime value='123'/>You cast Spirit Warding I on Mallow...\n<prompt>&gt;</prompt>\n");
+            Assert.Equal(new BattleAct(BattleReader.Me, "ally", "101"), Assert.Single(acts));
+            Assert.Equal("ally", vm.OwnStatus().Cast?.Target);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("IRONMANTLE_LIBRARY", previous);
+            ArtLibrary.Reload();
+        }
+    }
+
+    [AvaloniaFact]
+    public void One_buff_shows_the_same_caster_and_recipient_in_three_windows()
+    {
+        using var caster = new MainWindowViewModel([]);
+        using var recipient = new MainWindowViewModel([]);
+        using var observer = new MainWindowViewModel([]);
+        caster.ActivateCharacter("Arlen");
+        recipient.ActivateCharacter("Brielle");
+        observer.ActivateCharacter("Corwin");
+        caster.Game.RoomId = recipient.Game.RoomId = observer.Game.RoomId = "7";
+        var source = caster.OwnStatus();
+        var patient = recipient.OwnStatus();
+        caster.OnMember(patient);
+        caster.OnMember(observer.OwnStatus());
+        recipient.OnMember(source);
+        observer.OnMember(source);
+        observer.OnMember(patient);
+        var here = new List<BattleAct>();
+        var there = new List<BattleAct>();
+        var nearby = new List<BattleAct>();
+        caster.Battle.Acted += here.Add;
+        recipient.Battle.Acted += there.Add;
+        observer.Battle.Acted += nearby.Add;
+
+        const string link = "<a exist='-2' noun='Brielle'>Brielle</a>";
+        caster.ReceiveText("<spell>Spirit Warding I</spell><prompt>&gt;</prompt>\n" +
+            $"<spell>None</spell><castTime value='123'/>You gesture at {link}.\n" +
+            $"You notice <a exist='-3'>Corwin</a>.\n<prompt>&gt;</prompt>\n");
+        recipient.ReceiveText("<a exist='-1'>Arlen</a> gestures at you.\n<prompt>&gt;</prompt>\n");
+        observer.ReceiveText($"<a exist='-1'>Arlen</a> gestures at {link}.\n<prompt>&gt;</prompt>\n");
+        var shared = caster.OwnStatus();
+        Assert.Equal(patient.Id, shared.Cast?.Target);
+        foreach (var window in new[] { recipient, observer })
+        {
+            window.OnMember(shared);
+            window.OnMember(shared with { Mana = 60 });
+            Assert.Null(window.OwnStatus().Cast);
+        }
+        var effect = shared.Cast!.Effect;
+        Assert.Equal(new BattleAct(BattleReader.Me, patient.Id, effect), Assert.Single(here));
+        Assert.Equal(new BattleAct(source.Id, BattleReader.Me, effect), Assert.Single(there));
+        Assert.Equal(new BattleAct(source.Id, patient.Id, effect), Assert.Single(nearby));
+
+        recipient.Game.RoomId = "8";
+        observer.OnMember(recipient.OwnStatus());
+        var next = shared with { Cast = shared.Cast with { At = shared.Cast.At.AddSeconds(1) } };
+        recipient.OnMember(next);
+        observer.OnMember(next);
+        Assert.Single(there);
+        Assert.Single(nearby);
+    }
+
+    [AvaloniaFact]
+    public void An_ambiguous_or_departed_ally_never_redirects_the_buff()
+    {
+        using var vm = new MainWindowViewModel([]);
+        vm.ActivateCharacter("Arlen");
+        vm.Game.RoomId = "7";
+        var ally = new GroupMember { Name = "Brielle", Id = "one", RoomId = "7" };
+        vm.OnMember(ally);
+        vm.OnMember(ally with { Id = "two" });
+        const string cast = "<spell>Spirit Warding I</spell><spell>None</spell><castTime value='123'/>You gesture at <a exist='-2'>Brielle</a>.\n";
+        vm.ReceiveText(cast + "<prompt>&gt;</prompt>\n");
+        Assert.Null(vm.OwnStatus().Cast);
+        vm.OnMember(ally with { Id = "two", RoomId = "8" });
+        vm.ReceiveText(cast);
+        vm.OnMember(ally with { RoomId = "8" });
+        vm.ReceiveText("<prompt>&gt;</prompt>\n");
+        Assert.Null(vm.OwnStatus().Cast);
+    }
+
+    [AvaloniaFact]
     public void Expanded_group_shares_vitals_mind_and_deduplicated_active_effects()
     {
         using var vm = new MainWindowViewModel([]);

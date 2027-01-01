@@ -40,8 +40,9 @@ public sealed partial class MainWindowViewModel
         _group.Start();
     }
 
-    private void OnMember(GroupMember member)
+    internal void OnMember(GroupMember member)
     {
+        GroupCast? incoming = null;
         if (member.Gone || member.Name.Length == 0)
         {
             if (_members.Remove(member.Id, out var left))
@@ -56,7 +57,7 @@ public sealed partial class MainWindowViewModel
             _members[member.Id] = member;
             if (!isNew && member.Cast is { } cast && cast.At != before!.Cast?.At)
             {
-                ShowCast(member, cast);
+                incoming = cast;
             }
 
             if (isNew)
@@ -74,6 +75,22 @@ public sealed partial class MainWindowViewModel
         GroupMembers = _members.Values.OrderBy(other => other.Name, StringComparer.OrdinalIgnoreCase).ToList();
         NameSilentWindows();
         GroupChanged?.Invoke();
+        if (incoming is not null) ShowCast(member, incoming);
+    }
+
+    // Names in the story refer to characters here. Never choose between duplicate windows.
+    private string? BattleMember(string name)
+    {
+        if (IsMe(name)) return BattleReader.Me;
+        if (Game.RoomId.Length == 0) return null;
+        string? id = null;
+        foreach (var member in GroupMembers)
+        {
+            if (member.RoomId != Game.RoomId || !IsNamed(member, name)) continue;
+            if (id is not null) return null;
+            id = member.Id;
+        }
+        return id;
     }
 
     /// <summary>Other windows only see the words of a cast, not which spell it was, so tell them.</summary>
@@ -91,6 +108,9 @@ public sealed partial class MainWindowViewModel
         if (member.RoomId.Length > 0 && member.RoomId == Game.RoomId)
         {
             var target = cast.Target.Length == 0 ? member.Id : cast.Target == _group.Id ? BattleReader.Me : cast.Target;
+            if (target != BattleReader.Me && target != member.Id && !Game.Creatures.Any(foe => foe.Id == target)
+                && !Game.CreatureStates.ContainsKey(target) && !GroupMembers.Any(other => other.Id == target && other.RoomId == Game.RoomId))
+                return;
             Battle.Show(new BattleAct(member.Id, target, cast.Effect));
         }
     }
@@ -128,6 +148,14 @@ public sealed partial class MainWindowViewModel
     {
         Hud.HideDead = hide;
         QueueHudSave();
+        GroupChanged?.Invoke();
+    }
+
+    public void SetShowBattleCompass(bool show)
+    {
+        Hud.ShowBattleCompass = show;
+        _savePending = true;
+        SaveHud();
         GroupChanged?.Invoke();
     }
 
@@ -186,6 +214,7 @@ public sealed partial class MainWindowViewModel
         var now = DateTime.UtcNow;
         return new GroupMember
         {
+            Id = _group.Id,
             Name = CharacterName,
             Health = health.Percent,
             HealthText = health.Text,
