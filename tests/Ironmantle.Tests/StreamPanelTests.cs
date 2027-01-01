@@ -12,6 +12,15 @@ namespace Ironmantle.Tests;
 
 public class StreamPanelTests
 {
+    // HudView queues a save on construction. Give each test a fresh profile so disposal cannot change the shared defaults.
+    private static MainWindowViewModel FreshCharacter(string name)
+    {
+        new HudSettings().Save(name);
+        var vm = new MainWindowViewModel([]);
+        vm.ActivateCharacter(name);
+        return vm;
+    }
+
     private static string Text(FeedLineViewModel line) => string.Concat(line.Segments.Select(segment => segment.Text));
 
     [AvaloniaTheory]
@@ -19,7 +28,7 @@ public class StreamPanelTests
     [InlineData("<stream id='thoughts'>", "</stream>")]
     public void Help_and_General_follow_the_thought_stream(string start, string end)
     {
-        using var vm = new MainWindowViewModel([]);
+        using var vm = FreshCharacter("Merallis");
         vm.Hud.Layout = new DockLayout { Center = [DockGroup.Of("story")], Right = [DockGroup.Of("thoughts", "notes")] };
         var dock = new HudView(vm).Dock;
         vm.FeedLines.Clear();
@@ -40,7 +49,7 @@ public class StreamPanelTests
     [AvaloniaFact]
     public void Mentioning_Help_in_ordinary_text_does_not_change_its_destination()
     {
-        using var vm = new MainWindowViewModel([]);
+        using var vm = FreshCharacter("Ondris");
         vm.Hud.Layout = new DockLayout { Center = [DockGroup.Of("story")], Right = [DockGroup.Of("thoughts"), DockGroup.Of("speech")] };
         _ = new HudView(vm);
         vm.FeedLines.Clear();
@@ -59,7 +68,14 @@ public class StreamPanelTests
     [InlineData("death", "deaths", true)]
     public void The_menu_changes_only_new_lines_in_that_panel(string stream, string panel, bool startsOn)
     {
-        using var vm = new MainWindowViewModel([]);
+        var defaults = HudSettings.Load(null).TimestampedPanels;
+        CheckTimestampToggle(stream, panel, startsOn);
+        Assert.Equal(defaults.Order(), HudSettings.Load(null).TimestampedPanels.Order());
+    }
+
+    private static void CheckTimestampToggle(string stream, string panel, bool startsOn)
+    {
+        using var vm = FreshCharacter("Livren");
         vm.Hud.Layout = new DockLayout { Center = [DockGroup.Of("story", "unified", panel)] };
         var view = new HudView(vm);
         vm.FeedLines.Clear();
@@ -91,10 +107,8 @@ public class StreamPanelTests
     [AvaloniaFact]
     public void Each_character_remembers_independent_timestamp_choices()
     {
-        using var vm = new MainWindowViewModel([]);
-        new HudSettings().Save("Velna");
+        using var vm = FreshCharacter("Velna");
         new HudSettings().Save("Adris");
-        vm.ActivateCharacter("Velna");
         var view = new HudView(vm);
         foreach (var id in new[] { "speech", "story", "unified", "announce" })
         {
@@ -121,8 +135,7 @@ public class StreamPanelTests
         {
             var folder = Setup.Folder("stream-times");
             new LogSettings { Folder = folder, On = true, Times = false, Thoughts = false, ThoughtsFile = true }.Save();
-            using var vm = new MainWindowViewModel([]);
-            vm.ActivateCharacter("Vethrin");
+            using var vm = FreshCharacter("Vethrin");
             vm.Hud.Layout = new DockLayout { Center = [DockGroup.Of("story", "thoughts", "arrivals")] };
             var view = new HudView(vm);
             Timestamp(view, "thoughts").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
