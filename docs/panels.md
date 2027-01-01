@@ -24,9 +24,9 @@ The two small icons at the top right hide and show a whole dock.
 
 - **Move:** drag a panel's tab. If it has no tab, drag the thin grip at its left edge.
 - **Stack:** drop it on another panel, and they share one place with tabs.
-- **Side by side:** drop it at the left or right edge of another panel.
+- **Side by side:** drag to the left or right edge of another panel, halfway down. Drop when half the panel lights up. In either side dock, widen the dock first if there isn't room for two panels.
 - **Float:** drag it outside the window, or double-click its tab. It becomes a window of its own.
-- **Resize:** drag the bar between two panels. Double-click the bar to fit.
+- **Resize:** drag the bar between two panels. Double-click a vertical bar between panels to give them equal widths. Double-click a horizontal bar to fit.
 - **Fold:** press the **–** at the right of the tabs. **+** opens it again.
 
 When there are more tabs than fit, arrows appear at both ends.

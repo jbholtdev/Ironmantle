@@ -82,8 +82,8 @@ public sealed class HudPanel(string id, string title, string shelf, string about
 
 /// <summary>
 /// Left dock, centre and right dock. Each holds a stack of panel groups; drag a tab or a brass grip to
-/// move a panel, drop it on another group to tab them together, or outside the window to float it. In
-/// the centre a panel dropped on another's left or right edge sits beside it.
+/// move a panel, drop it on another group to tab them together, or outside the window to float it.
+/// Drop on a panel's left or right edge to sit beside it if the dock has room.
 /// </summary>
 public sealed class HudDock : Grid
 {
@@ -1282,7 +1282,7 @@ public sealed class HudDock : Grid
                     return new Drop(name, below ? after : first, false, new Rect(box.X, (below ? box.Bottom : box.Y) - 3, box.Width, 6));
                 }
 
-                if (y > 22 && Same(name, "center"))
+                if (y > 22 && (Same(name, "center") || (!IsSlim(group) && box.Width >= 2 * LeastWidth + Splitter)))
                 {
                     var across = (at.X - box.X) / Math.Max(1, box.Width);
                     var down = y / Math.Max(1, box.Height);
