@@ -81,7 +81,7 @@ public sealed class BattleScene : Decorator
     private bool _placed;
     private RoomScene? _scene;
     private bool _fighting;
-    private int _hiddenDead;
+    private FormattedText? _deadCount;
     private DateTime _nextAct;
     private DateTime _hitAt;
     private Actor? _hover;
@@ -269,7 +269,7 @@ public sealed class BattleScene : Decorator
         }
 
         _hostile.UnionWith(_game.TargetIds);
-        _hiddenDead = 0;
+        var hiddenDead = 0;
         foreach (var foe in _game.Creatures)
         {
             var known = _actors.Find(actor => actor.Id == foe.Id);
@@ -278,7 +278,7 @@ public sealed class BattleScene : Decorator
             if (actor.Is("dead") && _vm.Hud.HideDead)
             {
                 // One that dies in view fades away; the rest never appear.
-                _hiddenDead++;
+                hiddenDead++;
                 actor.LeftAt = leaving ?? now;
                 if (known is null)
                 {
@@ -303,6 +303,7 @@ public sealed class BattleScene : Decorator
         }
 
         if (_hover is not null && !seen.Contains(_hover)) SetHover(null);
+        _deadCount = hiddenDead > 0 ? HudTheme.Label($"Dead: {hiddenDead}", HudTheme.Bold, 15, HudTheme.Gold) : null;
 
         // The last place stays up until a fight starts here, so walking about does not flicker.
         // A room with a scene of its own shows it at once.
@@ -672,6 +673,16 @@ public sealed class BattleScene : Decorator
     internal Rect PeopleBounds => new(_compass.IsVisible ? _compass.Bounds.Right + 4 : 6, 6,
         Math.Ceiling(Math.Max(_others.Width, _hidden.Width)) + 12, _others.Height + _hidden.Height + 4);
 
+    internal Rect DeadBounds(double width)
+    {
+        if (_deadCount is not { } count) return default;
+        var box = new Rect(width - count.Width - 18, 6, count.Width + 12, count.Height + 4);
+        var people = PeopleBounds;
+        var compass = _compass.IsVisible ? _compass.Bounds : default;
+        return box.Intersects(people) || box.Intersects(compass)
+            ? box.WithY(Math.Max(people.Bottom, compass.Bottom) + 3) : box;
+    }
+
     public override void Render(DrawingContext context)
     {
         var now = DateTime.UtcNow;
@@ -702,10 +713,9 @@ public sealed class BattleScene : Decorator
         context.DrawRectangle(CountBack, null, people, 3, 3);
         context.DrawText(_others, new Point(people.X + 6, people.Y + 2));
         context.DrawText(_hidden, new Point(people.X + 6, people.Y + 2 + _others.Height));
-        if (_hiddenDead > 0)
+        if (_deadCount is { } count)
         {
-            var count = HudTheme.Label($"Dead: {_hiddenDead}", HudTheme.Bold, 15, HudTheme.Gold);
-            var box = new Rect(all.Width - count.Width - 18, 6, count.Width + 12, count.Height + 4);
+            var box = DeadBounds(all.Width);
             taken.Add(box);
             context.DrawRectangle(CountBack, null, box, 3, 3);
             context.DrawText(count, new Point(box.X + 6, box.Y + 2));

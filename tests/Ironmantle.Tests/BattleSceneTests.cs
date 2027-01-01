@@ -34,6 +34,37 @@ public class BattleSceneTests
         Assert.Equal("Bound, Rooted, Asleep", other.Words);
     }
 
+    [AvaloniaTheory]
+    [InlineData(180, true)]
+    [InlineData(120, false)]
+    [InlineData(286, true)]
+    public void Dead_count_moves_below_the_header_only_when_needed(int width, bool compass)
+    {
+        using var vm = new MainWindowViewModel([]);
+        vm.ActivateCharacter("Emrin");
+        vm.Hud.ShowBattleCompass = compass;
+        vm.Hud.HideDead = true;
+        vm.ReceiveText("<component id='room objs'><pushBold/><a exist='31' noun='troll'>forest troll</a><popBold/></component>\n" +
+                       "<crtrStatus exist='31' dead='1'/>\n");
+        var field = new BattleScene(vm, (_, _) => { }, _ => { });
+        var window = new Window { Content = field, Width = width, Height = 260 };
+        try
+        {
+            window.Show();
+            using var frame = window.CaptureRenderedFrame();
+            var dead = field.DeadBounds(field.Bounds.Width);
+            Assert.True(dead.Width > 0);
+            Assert.Equal(width - 6, dead.Right, 6);
+            Assert.False(dead.Intersects(field.PeopleBounds));
+            if (width < 200) Assert.True(dead.Top > field.PeopleBounds.Bottom);
+            else Assert.Equal(6, dead.Top);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
     [AvaloniaFact]
     public void Room_counts_follow_players_group_and_hiding_independently_of_targeting()
     {
