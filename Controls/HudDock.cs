@@ -1330,6 +1330,10 @@ public sealed class HudDock : Grid
         if (target is not null && (drop.Join || drop.Side != 0))
         {
             KeepHeight(id, target);
+            if (drop.Zone != "center")
+            {
+                KeepSideWidths(id, target, drop.Side != 0);
+            }
         }
 
         if (drop.Join && target is not null)
@@ -1376,6 +1380,33 @@ public sealed class HudDock : Grid
         }
 
         Commit();
+    }
+
+    /// <summary>Keep neighbouring columns at their measured widths when a side cell splits or absorbs a column.</summary>
+    private void KeepSideWidths(string id, DockGroup target, bool split)
+    {
+        var row = _zones.SelectMany(zone => zone.Rows).First(cells => cells.Any(cell => cell.Group == target));
+        var source = row.Find(cell => cell.Group != target && Visible(cell.Group).SequenceEqual([id]));
+        if (!split && source.Group is null)
+        {
+            return;
+        }
+
+        // A departing column frees its divider. A new column pays for its divider out of the target.
+        var change = (source.Group is null ? 0 : Splitter) - (split ? Splitter : 0);
+        var available = row.Sum(cell => cell.View.Bounds.Width) + change;
+        var width = row.First(cell => cell.Group == target).View.Bounds.Width + (source.View?.Bounds.Width ?? 0) + change;
+
+        // Keep the row's weight stable across repeated moves. Bound the scale so even a minimum-width
+        // column in a very wide dock still has a share above the saved layout's 0.01 lower limit.
+        var unit = Math.Clamp(available / row.Sum(cell => cell.Group.Share), 2 * LeastWidth, 50 * LeastWidth);
+        foreach (var (group, view) in row)
+        {
+            if (group != source.Group)
+            {
+                group.Share = Math.Max(0.02, (group == target ? width : view.Bounds.Width) / unit);
+            }
+        }
     }
 
     /// <summary>
