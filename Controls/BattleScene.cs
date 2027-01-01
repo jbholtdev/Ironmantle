@@ -716,7 +716,7 @@ public sealed class BattleScene : Decorator
         _signs.Clear();
         if (_hazards.Length == 0 || width < 40) return;
 
-        const int gap = 3, minimum = 56, more = 32;
+        const int gap = 3, minimum = 56, more = 36;
         var available = space.Width + gap;
         var shown = _hazards.Length;
         if (shown > 1 && shown * minimum > available)
@@ -1012,6 +1012,8 @@ public sealed class BattleScene : Decorator
         }
     }
 
+    internal Rect LabelBounds(string id) => _actors.Find(actor => actor.Id == id)?.Label ?? default;
+
     private void DrawLabel(DrawingContext context, Actor actor, bool crowded, List<Rect> taken)
     {
         var full = !crowded || actor.Current || actor == _hover || (actor.Ours && Bounds.Width >= 420);
@@ -1049,7 +1051,7 @@ public sealed class BattleScene : Decorator
 
         var preferred = y;
         y = Above(y);
-        // In a crowd try to keep at least the health bar. A hover always gets the full label.
+        // In a crowd try to keep at least the health bar. Prefer full labels on hover.
         if (y < 2 && !full && !actor.Ours && bar && stripHeight > 0)
         {
             height -= stripHeight;
@@ -1071,7 +1073,16 @@ public sealed class BattleScene : Decorator
                 actor.Label = default;
                 return;
             }
-            y = Math.Min(y, Math.Max(2, Bounds.Height - height - 2));
+            // A second row of hazards can leave room for only the name and health bar.
+            // Keep conditions in the hover tip instead of clamping their icons over a warning.
+            var bottom = Bounds.Height - 2;
+            if (stripHeight > 0 && (bar || name is not null) && y + height > bottom &&
+                _signs.Any(sign => sign.Box.Intersects(new Rect(middle - reach / 2, bottom - height, reach, height))))
+            {
+                height -= stripHeight;
+                stripHeight = 0;
+            }
+            y = Math.Min(y, Math.Max(2, bottom - height));
         }
 
         y = Math.Max(2, y);
@@ -1114,11 +1125,13 @@ public sealed class BattleScene : Decorator
         _actors.FirstOrDefault(actor => actor.LeftAt is null && actor.Label.Contains(point)) ??
         _actors.Where(actor => actor.LeftAt is null && actor.Body.Contains(point)).MaxBy(actor => actor.Place.Y);
 
+    private string? HazardAt(Point point) => _signs.FirstOrDefault(sign => sign.Box.Contains(point)).Tip;
+
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
         var point = e.GetPosition(this);
-        var tip = _signs.FirstOrDefault(sign => sign.Box.Contains(point)).Tip;
+        var tip = HazardAt(point);
         SetHover(e.Source == this && tip is null ? At(point) : null, tip);
     }
 
@@ -1142,10 +1155,14 @@ public sealed class BattleScene : Decorator
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
-        if (e.Source != this || At(e.GetPosition(this)) is not { } actor)
+        if (e.Source != this) return;
+        var point = e.GetPosition(this);
+        if (HazardAt(point) is not null)
         {
+            e.Handled = true;
             return;
         }
+        if (At(point) is not { } actor) return;
 
         var button = e.GetCurrentPoint(this).Properties;
         if (actor.Id == BattleReader.Me)

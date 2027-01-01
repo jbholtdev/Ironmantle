@@ -35,6 +35,81 @@ public class BattleSceneTests
     }
 
     [AvaloniaTheory]
+    [InlineData(150, false)]
+    [InlineData(150, true)]
+    [InlineData(120, true)]
+    public void Hazard_signs_and_overflow_block_both_buttons_only_inside_the_signs(int width, bool selected)
+    {
+        using var vm = new MainWindowViewModel([]);
+        vm.ActivateCharacter("Sarnel");
+        vm.Hud.ShowBattleCompass = true;
+        var trolls = Enumerable.Range(31, 3).Select(id => $"<pushBold/><a exist='{id}' noun='troll'>forest troll</a><popBold/>");
+        var mist = Enumerable.Range(100, 16).Select(id => $"<a exist='{id}' noun='cloud'>rolling mist cloud</a>");
+        void Room(IEnumerable<string> objects) => vm.ReceiveText($"<component id='room objs'>You also see {string.Join(", ", objects)}.</component>\n");
+        Room(trolls.Concat(mist));
+        foreach (var id in Enumerable.Range(31, 3))
+            vm.ReceiveText($"<crtrStatus exist='{id}' hostile='1' stunned='1' health='84' maxhealth='120'/>\n");
+
+        if (selected)
+            vm.ReceiveText("<dialogData id='combat'><dropDownBox id='dDBTarget' content_value='#32,#33,#31'/></dialogData>\n");
+        var menus = new List<string>();
+        var looks = 0;
+        var field = new BattleScene(vm, (foe, _) => menus.Add(foe.Id), _ => Assert.Fail("Unexpected compass command"));
+        field.LookRequested += () => looks++;
+        var window = new Window { Content = field, Width = width, Height = 120 };
+        void ClickBoth(Point point)
+        {
+            window.MouseMove(point);
+            foreach (var button in new[] { MouseButton.Left, MouseButton.Right })
+            {
+                window.MouseDown(point, button);
+                window.MouseUp(point, button);
+            }
+        }
+
+        try
+        {
+            window.Show();
+            using var frame = window.CaptureRenderedFrame();
+            if (Environment.GetEnvironmentVariable("IRONMANTLE_BATTLE_PICTURES") is { Length: > 0 } folder)
+                frame!.Save(Path.Combine(folder, $"overlap-{width}-{selected}.png"));
+            var first = new Point(28, 81);
+            var overflow = new Point(field.HazardSigns[^1].Box.Left + 2, 75);
+            Assert.True(field.HazardSigns[0].Box.Contains(first));
+            Assert.True(field.HazardSigns[^1].Box.Contains(overflow));
+            var before = vm.StatusLines.Count;
+            ClickBoth(first);
+            ClickBoth(overflow);
+            Assert.Equal(field.HazardSigns[^1].Tip, ToolTip.GetTip(field));
+            Assert.Empty(menus);
+            Assert.Equal(0, looks);
+            Assert.Equal(before, vm.StatusLines.Count);
+
+            if (selected)
+            {
+                var label = field.LabelBounds("32");
+                Assert.True(label.Height >= 14);
+                Assert.DoesNotContain(field.HazardSigns, sign => sign.Box.Intersects(label));
+                window.MouseMove(label.Center);
+                Assert.Equal("Stunned", ToolTip.GetTip(field));
+                return;
+            }
+
+            Room(trolls);
+            using var clear = window.CaptureRenderedFrame();
+            ClickBoth(first);
+            ClickBoth(overflow);
+            Assert.Equal(["32"], menus);
+            Assert.Equal(2, looks);
+            Assert.True(vm.StatusLines.Count > before);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaTheory]
     [InlineData(630, 275, false)]
     [InlineData(630, 275, true)]
     [InlineData(286, 160, true)]
