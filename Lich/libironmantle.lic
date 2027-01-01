@@ -4,7 +4,7 @@
             author: jbholtdev
               game: GemStone
               tags: ironmantle, library, group, healing
-           version: 0.6
+           version: 0.7
 
   Lets scripts read the state of every character playing in Ironmantle on this PC (wounds, scars,
   health, mana, conditions, roundtime and room), put their own panels in Ironmantle, and send
@@ -120,6 +120,7 @@
            One character there made it look as if nobody was in Ironmantle
     v0.5 - Forms: panels written down in the script itself, with groups and tabs
     v0.6 - A form asks again when a busy computer is slow to answer
+    v0.7 - Ironmantle.panel accepts an optional width: argument to set the initial width of a new pop-up
 =end
 
 require 'json'

@@ -12,6 +12,7 @@ New here? Download Ironmantle-1.2.13.msi and run it. That's the only file you ne
 - **Menu > Search Logs** finds text across the local log files you select.
 - **Menu > Combat Reports** opens a local report in your browser. Compare hunts, characters or gear. Before your next hunt, open **Logging settings** in that menu and turn on **Keep a log of the game** and **Raw game XML**.
 - **Search saved inventory.** With C# scripts enabled, type `#invdb` to browse Lich's saved inventory across characters or `#invdb katana` to find an item.
+- Lich script authors can download `libironmantle.lic` 0.7 from this release to set a new pop-up's initial width with the optional `width:` argument to `Ironmantle.panel`.
 
 ## Fixed
 
