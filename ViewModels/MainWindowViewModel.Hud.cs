@@ -57,6 +57,31 @@ public sealed partial class MainWindowViewModel
 
     public HudSettings Hud { get; private set; } = new();
 
+    public bool HasHudCharacter => !string.IsNullOrWhiteSpace(HudCharacter);
+    public string UiScaleScope => HasHudCharacter ? $"For {HudCharacter} only" : "Sign in to set UI Scale for a character.";
+    public int UiScale => HasHudCharacter ? Hud.UiScale : 100;
+    public bool CanShrinkUi => HasHudCharacter && UiScale > HudSettings.SmallestUiScale;
+    public bool CanGrowUi => HasHudCharacter && UiScale < HudSettings.LargestUiScale;
+
+    public void SetUiScale(int percent)
+    {
+        if (!HasHudCharacter) return;
+        var old = Hud.UiScale;
+        Hud.UiScale = percent;
+        if (Hud.UiScale == old) return;
+        NotifyUiScale();
+        QueueHudSave();
+    }
+
+    private void NotifyUiScale()
+    {
+        OnPropertyChanged(nameof(UiScale));
+        OnPropertyChanged(nameof(UiScaleScope));
+        OnPropertyChanged(nameof(HasHudCharacter));
+        OnPropertyChanged(nameof(CanShrinkUi));
+        OnPropertyChanged(nameof(CanGrowUi));
+    }
+
     /// <summary>Who hits whom, for the Battlefield panel.</summary>
     public BattleReader Battle { get; private set; } = null!;
 
@@ -232,6 +257,7 @@ public sealed partial class MainWindowViewModel
         _hudCharacter = _startupOptions.CharacterName;
         MarkHud();
         Hud = HudSettings.Load(_hudCharacter);
+        HudLoaded += NotifyUiScale;
         RefreshVisibleKeyBindings();
         _reader = new GameStreamReader(Game);
         _reader.LineReady += OnLine;

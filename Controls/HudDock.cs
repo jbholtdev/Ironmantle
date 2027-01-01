@@ -59,7 +59,7 @@ public sealed class HudPanel(string id, string title, string shelf, string about
     public Func<IEnumerable<Control>>? SmallOptions { get; init; }
 
     /// <summary>A panel with something in its strip shows it even when there is no other tab.</summary>
-    public bool NeedsStrip => HeaderTools is not null || Menu is not null;
+    public bool NeedsStrip => Id == "story" || HeaderTools is not null || Menu is not null;
 
     /// <summary>First opens across the top of the middle at this height, instead of in a side dock.</summary>
     public double? TopHeight { get; init; }
@@ -108,6 +108,7 @@ public sealed class HudDock : Grid
 
     private readonly Dictionary<string, TextBlock> _tabLabels = [];
     private readonly Dictionary<string, Window> _windows = [];
+    private double _scale = 1;
     private readonly List<(string Zone, Control View, List<List<(DockGroup Group, Control View)>> Rows)> _zones = [];
     private DockLayout _layout;
 
@@ -134,6 +135,7 @@ public sealed class HudDock : Grid
         Children.Add(_footer);
         AddHandler(GotFocusEvent, (_, e) => _typing = e.Source as Control, handledEventsToo: true);
         AttachedToVisualTree += (_, _) => RestoreWindows();
+        SizeChanged += (_, _) => FitSides();
         Rebuild();
     }
 
@@ -144,6 +146,8 @@ public sealed class HudDock : Grid
 
     /// <summary>A panel in its own window was moved or resized.</summary>
     public Action? WindowMoved { get; set; }
+
+    internal Action<Window>? StoryWindowOpened { get; set; }
 
     /// <summary>Where you want panels that have no place yet: "largest", "popup", or anything else for the usual one.</summary>
     public Func<string>? NewPanels { get; set; }
@@ -247,6 +251,14 @@ public sealed class HudDock : Grid
             return;
         }
 
+        // The saved return position of a floating Story may have expired.
+        if (id == "story")
+        {
+            _layout.Center.Insert(0, DockGroup.Of(id));
+            Commit();
+            return;
+        }
+
         if (_panels.TryGetValue(id, out var wide) && wide.TopHeight is { } height)
         {
             _layout.Center.Insert(0, DockGroup.Sized(height, id));
@@ -255,6 +267,13 @@ public sealed class HudDock : Grid
         }
 
         if (wide?.UnderStory == true)
+        {
+            _layout.Center.Add(DockGroup.Of(id));
+            Commit();
+            return;
+        }
+
+        if (wide?.BesideStory == true && _layout.Floating.ContainsKey("story"))
         {
             _layout.Center.Add(DockGroup.Of(id));
             Commit();
@@ -346,7 +365,7 @@ public sealed class HudDock : Grid
         var screen = game.Screens.ScreenFromWindow(game)?.WorkingArea;
         var most = screen is { } area ? area.Width / game.RenderScaling : 1400;
         var (width, height) = (Math.Clamp(size.Width, 220, Math.Max(220, Math.Min(1400, most))), Math.Clamp(size.Height, 0, 900));
-        var middle = this.PointToScreen(new Point((Bounds.Width - width) / 2, Math.Max(0, (Bounds.Height - Math.Max(height, 300)) / 2)));
+        var middle = this.PointToScreen(new Point((Bounds.Width - width / _scale) / 2, Math.Max(0, (Bounds.Height - Math.Max(height, 300) / _scale) / 2)));
         if (screen is { } room)
         {
             // Wider than the game, it could start off the side of the screen.
@@ -363,7 +382,11 @@ public sealed class HudDock : Grid
     /// <summary>Takes a panel out of the dock, or opens it, over the middle of the game.</summary>
     public void PopUp(string id)
     {
-        if (_panels.TryGetValue(id, out var panel) && !_windows.ContainsKey(id))
+        if (id == "story")
+        {
+            Float(id, null);
+        }
+        else if (_panels.TryGetValue(id, out var panel) && !_windows.ContainsKey(id))
         {
             ShowPopUp(panel);
         }
@@ -421,6 +444,23 @@ public sealed class HudDock : Grid
         Commit();
     }
 
+    /// <summary>Available from Panels even if the Story window is minimized or off screen.</summary>
+    internal void ReturnStory()
+    {
+        if (_windows.Remove("story", out var floating))
+        {
+            floating.Close();
+        }
+
+        if (!_layout.Center.Any(group => group.Tabs.Contains("story")))
+        {
+            _layout.Remove("story");
+            _layout.Closed.Remove("story");
+        }
+
+        Dock("story");
+    }
+
     public void ToggleSide(bool left)
     {
         if (left)
@@ -430,6 +470,13 @@ public sealed class HudDock : Grid
         else
         {
             _layout.HideRight = !_layout.HideRight;
+        }
+
+        if ((left ? _layout.HideLeft : _layout.HideRight) &&
+            (left ? _layout.Left : _layout.Right).Any(group => group.Tabs.Contains("story")))
+        {
+            ReturnStory();
+            return;
         }
 
         Commit();
@@ -470,7 +517,7 @@ public sealed class HudDock : Grid
     private IEnumerable<string> Visible(DockGroup group) => group.Tabs.Where(_panels.ContainsKey);
 
     /// <summary>A saved layout can name a script window that isn't open; skip to one that exists.</summary>
-    private string Front(DockGroup group) => _panels.ContainsKey(group.Active) ? group.Active : Visible(group).First();
+    private string Front(DockGroup group) => group.Tabs.Contains(group.Active) && _panels.ContainsKey(group.Active) ? group.Active : Visible(group).First();
 
     private bool IsSlim(DockGroup group) => Visible(group).Count() == 1 && _panels[Front(group)].Shape == PanelShape.Slim;
 
@@ -480,6 +527,11 @@ public sealed class HudDock : Grid
 
     public void Rebuild()
     {
+        if (_panels.ContainsKey("story"))
+        {
+            _layout.EnsureStory();
+        }
+
         using var focus = new KeptFocus(this);
         using var hold = new Held(_panels.Values);
         foreach (var panel in _panels.Values)
@@ -525,6 +577,41 @@ public sealed class HudDock : Grid
         Grid.SetColumnSpan(_overlay, ColumnDefinitions.Count);
         Grid.SetRowSpan(_overlay, 2);
         Children.Add(_overlay);
+        FitSides();
+    }
+
+    // A small window (or a large UI) can leave no room for Story and the command box.
+    // Constrain only the displayed columns so the saved widths return when there's room.
+    private void FitSides()
+    {
+        if (Bounds.Width <= 0) return;
+        var sides = _zones.Count - 1;
+        var center = _zones[0].Zone == "left" ? 2 : 0;
+        var middle = Bounds.Width - sides * Splitter;
+        var space = Math.Max(150 * sides, middle - 196);
+        if (_zones[0].Zone == "left")
+        {
+            ColumnDefinitions[0].MaxWidth = Math.Max(space / sides, space - _layout.RightWidth);
+            middle -= _layout.LeftWidth;
+        }
+
+        if (_zones[^1].Zone == "right")
+        {
+            ColumnDefinitions[^1].MaxWidth = Math.Max(space / sides, space - _layout.LeftWidth);
+            middle -= _layout.RightWidth;
+        }
+
+        // Below this width the compass crowds out the vitals and command line.
+        var across = sides > 0 && middle < 430;
+        Grid.SetColumn(_footer, across ? 0 : center);
+        Grid.SetColumnSpan(_footer, across ? ColumnDefinitions.Count : 1);
+        foreach (var child in Children)
+        {
+            if (child != _footer && child != _overlay && child != _parked && Grid.GetColumn(child) != center)
+            {
+                Grid.SetRowSpan(child, across ? 1 : 2);
+            }
+        }
     }
 
     private void AddColumn(Control view, GridLength width, int rows = 2)
@@ -584,6 +671,30 @@ public sealed class HudDock : Grid
         }
 
         _zones.Add((name, stack, built));
+        if (name == "center" && built.Count == 0 && _panels.ContainsKey("story"))
+        {
+            var restore = HudTheme.FlatButton("Return Story here", ReturnStory, "hud-choice");
+            restore.HorizontalAlignment = HorizontalAlignment.Center;
+            restore.VerticalAlignment = VerticalAlignment.Center;
+            return new Grid { Children = { stack, restore } };
+        }
+
+        if (name != "center" && stack.HasWholePanels)
+        {
+            // A short side dock must still give access to every action button and panel.
+            var scroll = new ScrollViewer { Content = stack };
+            scroll.SizeChanged += (_, _) => stack.SetViewport(scroll.Bounds.Height);
+            // Bringing each active tab into view horizontally must not scroll down the dock.
+            stack.AddHandler(RequestBringIntoViewEvent, (_, e) =>
+            {
+                if (e.Source is Visual target && target.FindAncestorOfType<TabStrip>() is not null)
+                {
+                    e.Handled = true;
+                }
+            });
+            return scroll;
+        }
+
         return stack;
     }
 
@@ -674,14 +785,17 @@ public sealed class HudDock : Grid
             header.Children.Add(tools);
         }
 
-        var fold = HudTheme.FlatButton(group.Shut ? "+" : "–", () =>
+        if (!tabs.Contains("story"))
         {
-            group.Shut = !group.Shut;
-            Commit();
-        }, "hud-fold");
-        ToolTip.SetTip(fold, group.Shut ? "Expand" : "Collapse");
-        Grid.SetColumn(fold, 2);
-        header.Children.Add(fold);
+            var fold = HudTheme.FlatButton(group.Shut ? "+" : "–", () =>
+            {
+                group.Shut = !group.Shut;
+                Commit();
+            }, "hud-fold");
+            ToolTip.SetTip(fold, group.Shut ? "Expand" : "Collapse");
+            Grid.SetColumn(fold, 2);
+            header.Children.Add(fold);
+        }
 
         var frame = new DockPanel();
         var headerBox = new Border { Child = header, Background = HudTheme.Header, BorderBrush = HudTheme.BrassDark, BorderThickness = new Thickness(0, 0, 0, 1), Height = 22 };
@@ -744,8 +858,14 @@ public sealed class HudDock : Grid
             BorderBrush = active ? HudTheme.Brass : HudTheme.Clear,
             BorderThickness = new Thickness(0, 0, 0, 2)
         };
+        if (panel.Id == "story")
+        {
+            ToolTip.SetTip(tab, "Drag to move, double-click for a separate window, or right-click for options");
+        }
+
         MakeHandle(tab, panel.Id, () =>
         {
+            if (active && !group.Shut) return;
             group.Active = panel.Id;
             group.Shut = false;
             Commit();
@@ -762,7 +882,7 @@ public sealed class HudDock : Grid
         bar.PointerPressed += (_, e) =>
         {
             from = e.GetPosition(this).X;
-            width = left ? _layout.LeftWidth : _layout.RightWidth;
+            width = (left ? ColumnDefinitions[0] : ColumnDefinitions[^1]).ActualWidth;
             e.Pointer.Capture(bar);
         };
         bar.PointerMoved += (_, e) =>
@@ -773,7 +893,9 @@ public sealed class HudDock : Grid
             }
 
             var change = (e.GetPosition(this).X - from) * (left ? 1 : -1);
-            var next = Math.Round(Math.Clamp(width + change, 150, Math.Max(150, Bounds.Width * 0.45)));
+            var limit = Math.Min(Bounds.Width * 0.45, (left ? ColumnDefinitions[0] : ColumnDefinitions[^1]).MaxWidth);
+            if (limit <= 150) return;
+            var next = Math.Round(Math.Clamp(width + change, 150, limit));
             var now = left ? _layout.LeftWidth : _layout.RightWidth;
             if (next == now)
             {
@@ -798,6 +920,8 @@ public sealed class HudDock : Grid
                 _layout.RightWidth = next;
                 ColumnDefinitions[^1].Width = new GridLength(next);
             }
+
+            FitSides();
         }
     }
 
@@ -940,22 +1064,22 @@ public sealed class HudDock : Grid
         _ = panel.Content;
         var items = panel.Menu?.Invoke(handle).ToList() ?? [];
         items.AddRange(panel.SmallOptions?.Invoke() ?? []);
-        if (!Same(panel.Id, "story"))
+        if (items.Count > 0)
         {
-            if (items.Count > 0)
-            {
-                items.Add(new Separator());
-            }
+            items.Add(new Separator());
+        }
 
-            items.Add(Item("Open in its own window", () => Float(panel.Id, null)));
+        items.Add(Item("Open in its own window", () => Float(panel.Id, null)));
+        if (panel.Id != "story")
+        {
             items.Add(Item("Close this panel", () => Close(panel.Id)));
+        }
+        else if (!_layout.Center.Any(group => group.Tabs.Contains("story")))
+        {
+            items.Add(Item("Return Story to center", ReturnStory));
         }
 
         AddHelp(items, panel);
-        if (items.Count == 0)
-        {
-            return;
-        }
 
         var flyout = new MenuFlyout { Placement = PlacementMode.Pointer };
         items.ForEach(item => flyout.Items.Add(item));
@@ -1003,7 +1127,8 @@ public sealed class HudDock : Grid
                 return;
             }
 
-            if (e.ClickCount == 2 && !Same(id, "story"))
+            // After a drag the new tab can start at exactly the same screen position.
+            if (e.ClickCount == 2 && !_dragMoved)
             {
                 Float(id, null);
                 e.Handled = true;
@@ -1053,7 +1178,7 @@ public sealed class HudDock : Grid
             {
                 Place(id, _drop);
             }
-            else if (!new Rect(Bounds.Size).Contains(at) && !Same(id, "story"))
+            else if (!new Rect(Bounds.Size).Contains(at))
             {
                 Float(id, this.PointToScreen(at));
             }
@@ -1109,9 +1234,14 @@ public sealed class HudDock : Grid
         foreach (var (name, view, rows) in _zones)
         {
             var zone = Box(view);
-            if (at.X < zone.X || at.X > zone.Right || rows.Count == 0)
+            if (at.X < zone.X || at.X > zone.Right)
             {
                 continue;
+            }
+
+            if (rows.Count == 0)
+            {
+                return new Drop(name, 0, false, zone);
             }
 
             var list = ListFor(name);
@@ -1197,12 +1327,6 @@ public sealed class HudDock : Grid
             return;
         }
 
-        // The centre always keeps at least one panel for the story to sit with.
-        if (_layout.Center.Count == 1 && _layout.Center[0].Tabs.Count == 1 && _layout.Center[0].Tabs[0] == id && drop.Zone != "center")
-        {
-            return;
-        }
-
         if (target is not null && (drop.Join || drop.Side != 0))
         {
             KeepHeight(id, target);
@@ -1277,9 +1401,21 @@ public sealed class HudDock : Grid
 
     // ---- floating -------------------------------------------------------------------------
 
+    internal void ScaleWindows(double factor)
+    {
+        _scale = factor;
+        foreach (var window in _windows.Values)
+        {
+            if (window.Content is LayoutTransformControl zoom)
+            {
+                zoom.LayoutTransform = new ScaleTransform(factor, factor);
+            }
+        }
+    }
+
     private void Float(string id, PixelPoint? at)
     {
-        if (!_panels.TryGetValue(id, out var panel) || _windows.ContainsKey(id))
+        if (!_panels.TryGetValue(id, out var panel) || _windows.ContainsKey(id) || TopLevel.GetTopLevel(this) is not Window { IsVisible: true })
         {
             return;
         }
@@ -1344,22 +1480,37 @@ public sealed class HudDock : Grid
         // Layout work still waiting here for something that is already in another window would be an error.
         UpdateLayout();
         panel.Unread = 0;
+
+        // A window dragged to a screen edge, or saved on a larger monitor, must still have a reachable title bar.
+        if (panel.Id == "story" && owner.Screens.ScreenFromPoint(new PixelPoint(bounds.X, bounds.Y)) is { } screen)
+        {
+            var area = screen.WorkingArea;
+            bounds.Width = Math.Clamp(bounds.Width, 220, Math.Max(220, area.Width / screen.Scaling));
+            bounds.Height = Math.Clamp(bounds.Height, 100, Math.Max(100, area.Height / screen.Scaling - 40));
+            bounds.X = Math.Clamp(bounds.X, area.X, Math.Max(area.X, area.Right - (int)(bounds.Width * screen.Scaling)));
+            bounds.Y = Math.Clamp(bounds.Y, area.Y, Math.Max(area.Y, area.Bottom - (int)((bounds.Height + 40) * screen.Scaling)));
+        }
+
         var window = new Window
         {
             Title = panel.Title,
             Width = bounds.Width,
-            MinWidth = 120,
-            MinHeight = 24,
+            MinWidth = panel.Id == "story" ? 220 : 120,
+            MinHeight = panel.Id == "story" ? 100 : 24,
             Position = new PixelPoint(bounds.X, bounds.Y),
             WindowStartupLocation = WindowStartupLocation.Manual,
             ShowInTaskbar = false,
             Icon = owner.Icon,
 
             // It must not take the typing away in the middle of a fight.
-            ShowActivated = !bounds.PopUp
+            ShowActivated = !bounds.PopUp && panel.Id != "story"
         };
         var frame = new Border { Child = panel.Content, Background = HudTheme.Dock };
-        window.Content = bounds.PopUp || panel.NeedsStrip ? WithStrip(panel, frame, bounds.PopUp) : frame;
+        window.Content = new LayoutTransformControl
+        {
+            LayoutTransform = new ScaleTransform(_scale, _scale),
+            Child = bounds.PopUp || panel.NeedsStrip ? WithStrip(panel, frame, bounds.PopUp || panel.Id == "story") : frame
+        };
         if (bounds.Height > 0)
         {
             window.Height = bounds.Height;
@@ -1393,6 +1544,11 @@ public sealed class HudDock : Grid
             }
         };
         _windows[panel.Id] = window;
+        if (panel.Id == "story")
+        {
+            StoryWindowOpened?.Invoke(window);
+        }
+
         window.Show(owner);
         window.PositionChanged += (_, _) => Moved();
         var guard = new SizeGuard(window);
@@ -1464,6 +1620,16 @@ internal sealed class ZoneStack : Panel
     private const double Least = 40;
 
     private readonly List<Item> _items = [];
+    private double _viewport = 800;
+
+    public bool HasWholePanels => _items.Any(item => item.Whole);
+
+    public void SetViewport(double height)
+    {
+        if (_viewport == height) return;
+        _viewport = height;
+        InvalidateMeasure();
+    }
 
     private sealed class Item(Control view, ZoneRole role, DockGroup? group, double size, bool whole)
     {
@@ -1495,7 +1661,7 @@ internal sealed class ZoneStack : Panel
     protected override Size MeasureOverride(Size available)
     {
         var width = double.IsFinite(available.Width) ? available.Width : 250;
-        var total = double.IsFinite(available.Height) ? available.Height : 800;
+        var total = double.IsFinite(available.Height) ? available.Height : _viewport;
         var free = new Size(width, double.PositiveInfinity);
 
         foreach (var item in _items)
@@ -1544,8 +1710,14 @@ internal sealed class ZoneStack : Panel
         }
 
         var fillers = _items.Where(item => item.Fills).ToList();
-        var spare = total - _items.Sum(item => item.Height);
         var wanted = fillers.Count * Least * 2;
+        if (double.IsInfinity(available.Height))
+        {
+            // Keep non-scrolling panels whole. The surrounding side dock scrolls only if necessary.
+            total = Math.Max(total, wanted + _items.Sum(item => item.Whole ? item.Height : Math.Min(item.Height, Least)));
+        }
+
+        var spare = total - _items.Sum(item => item.Height);
         foreach (var whole in new[] { false, true })
         {
             if (spare >= wanted)
