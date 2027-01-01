@@ -9,6 +9,7 @@ public enum ProfileSection
     Highlights,
     KeyBindings,
     Aliases,
+    Variables,
     Game,
     Themes,
     Logging,

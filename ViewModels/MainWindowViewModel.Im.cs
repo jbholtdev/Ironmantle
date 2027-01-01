@@ -37,6 +37,12 @@ public sealed partial class MainWindowViewModel
         "!im alias list",
         "  Put --global after add or remove for all characters. In a command,",
         "  \\? is whatever you type after the name, and \\r starts another command.",
+        "!im variable $container=blue backpack   set a value for this character",
+        "!im variable --global $container=cloak  set a default for all characters",
+        "!im variable list                       show shared and personal values",
+        "!im variable remove [--global] $container",
+        "  In commands and aliases, each recipient uses their own value first.",
+        "  Type $$ for a literal $. Names ignore case. Unknown names stay as typed.",
         "The command can be anything you could type there: look, ;go2 bank, .eg sword"
     ];
 
@@ -88,6 +94,10 @@ public sealed partial class MainWindowViewModel
 
                 case "group":
                     RunImGroup(rest);
+                    return;
+
+                case "variable":
+                    RunImVariable(rest);
                     return;
 
                 case "alias":
@@ -333,7 +343,7 @@ public sealed partial class MainWindowViewModel
         {
             foreach (var line in lines)
             {
-                await RunCommandAsync(line);
+                await RunCommandAsync(line, playerCommand: true);
             }
         }
     }

@@ -1,0 +1,61 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hud="using:Ironmantle.Controls"
+             xmlns:vm="using:Ironmantle.ViewModels"
+             x:Class="Ironmantle.Views.VariablesPage"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="12">
+        <StackPanel Spacing="6">
+            <TextBlock Text="Variables" Classes="title" />
+            <TextBlock Text="In commands and aliases, each character uses their own value first. Choose All characters to set a shared default."
+                       Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" />
+            <TextBlock Text="!im variable $container=blue backpack" Classes="mono" Foreground="{hud:Themed #F6E3B4}" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <TextBlock Classes="metric-label" Text="Scope" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" MinWidth="160" ItemsSource="{Binding VariableScopes}"
+                      SelectedItem="{Binding VariableScope}" />
+            <Button Grid.Column="2" Classes="login-secondary" Content="New" Command="{Binding NewVariableCommand}" />
+        </Grid>
+
+        <Panel Grid.Row="2">
+            <ListBox Classes="rows" ItemsSource="{Binding VariableRows}" SelectedItem="{Binding SelectedVariable}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:VariableRow">
+                        <Grid ColumnDefinitions="2*,3*,Auto" ColumnSpacing="10" Background="Transparent">
+                            <TextBlock Classes="mono" Text="{Binding Name}" Foreground="{hud:Themed #F6E3B4}"
+                                       TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Name}" />
+                            <TextBlock Grid.Column="1" Text="{Binding Value}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Value}" />
+                            <TextBlock Grid.Column="2" Text="{Binding Note}" Foreground="{hud:Themed #D3AB58}" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock IsVisible="{Binding !VariableRows.Count}" Text="No variables in this scope."
+                       Foreground="{hud:Themed #95A0AF}" Margin="14,12" />
+        </Panel>
+
+        <Border Grid.Row="3" Classes="profile-card">
+            <Grid ColumnDefinitions="2*,3*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Name" Classes="metric-label" />
+                    <TextBox Watermark="$container" Text="{Binding VariableKey}" IsReadOnly="{Binding HasSelectedVariable}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="6">
+                    <TextBlock Text="Value" Classes="metric-label" />
+                    <TextBox Watermark="blue backpack" Text="{Binding VariableValue}" />
+                </StackPanel>
+                <TextBlock Grid.Row="1" Grid.ColumnSpan="2"
+                           Text="Try put gem in my $container. Type $$ for a literal dollar sign. Names ignore case."
+                           Foreground="{hud:Themed #A4A9B0}" TextWrapping="Wrap" />
+                <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                    <Button Classes="login-primary" Content="Save" Command="{Binding SaveVariableCommand}" />
+                    <Button Classes="login-danger" Content="Remove" Command="{Binding RemoveVariableCommand}" IsEnabled="{Binding HasSelectedVariable}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TextBlock Grid.Row="4" Text="{Binding VariableNote}" Foreground="{hud:Themed #F6E3B4}" TextWrapping="Wrap" MinHeight="19" />
+    </Grid>
+</UserControl>

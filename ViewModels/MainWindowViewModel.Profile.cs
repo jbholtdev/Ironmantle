@@ -118,6 +118,7 @@ public sealed partial class MainWindowViewModel
         ProfileSection.Highlights => "Highlights",
         ProfileSection.KeyBindings => "Key Bindings",
         ProfileSection.Aliases => "Aliases",
+        ProfileSection.Variables => "Variables",
         ProfileSection.Game => "Game settings",
         ProfileSection.Themes => "Themes",
         ProfileSection.Logging => "Logging",
@@ -206,6 +207,7 @@ public sealed partial class MainWindowViewModel
         InitializeNewScript();
         InitializeHighlights();
         InitializeAliases();
+        InitializeVariables();
         InitializeGameSettings();
         InitializeLogs();
         InitializeBackups();
@@ -232,6 +234,10 @@ public sealed partial class MainWindowViewModel
         else if (section == ProfileSection.Aliases)
         {
             ReloadAliases();
+        }
+        else if (section == ProfileSection.Variables)
+        {
+            ReloadVariables();
         }
         else if (section == ProfileSection.Flags)
         {
@@ -267,6 +273,7 @@ public sealed partial class MainWindowViewModel
         OnPropertyChanged(nameof(IsHighlightsSectionVisible));
         OnPropertyChanged(nameof(IsKeyBindingsSectionVisible));
         OnPropertyChanged(nameof(IsAliasesSectionVisible));
+        OnPropertyChanged(nameof(IsVariablesSectionVisible));
         OnPropertyChanged(nameof(IsGameSectionVisible));
         OnPropertyChanged(nameof(IsThemesSectionVisible));
         OnPropertyChanged(nameof(IsLoggingSectionVisible));
@@ -376,6 +383,7 @@ public sealed partial class MainWindowViewModel
         ProfileSection.Highlights => "docs/customize.md#highlights",
         ProfileSection.KeyBindings => "docs/customize.md#key-bindings",
         ProfileSection.Aliases => "docs/customize.md#aliases",
+        ProfileSection.Variables => "docs/groups.md#send-commands-to-your-other-characters",
         ProfileSection.Game => "docs/customize.md#fonts-and-story-colors",
         ProfileSection.Themes => "docs/customize.md#themes",
         ProfileSection.Logging => "docs/saving.md#keep-a-log",
