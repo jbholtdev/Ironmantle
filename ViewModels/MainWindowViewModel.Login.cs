@@ -238,7 +238,7 @@ public partial class MainWindowViewModel
         });
     }
 
-    private async Task UseLinkAsync(IGameLink link, string character, string host, int port)
+    internal async Task UseLinkAsync(IGameLink link, string character, string host, int port)
     {
         await ResetClientAsync();
         link.ChunkReceived += OnChunkReceived;

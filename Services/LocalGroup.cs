@@ -146,9 +146,9 @@ public sealed class LocalGroup : IAsyncDisposable
             .OrderBy(member => member.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
-    public void SendCommand(string from, IEnumerable<string> windows, string command)
+    public void SendCommand(string from, IEnumerable<string> windows, string command, bool playerCommand = true)
     {
-        var message = new GroupCommand(from, windows.ToList(), command);
+        var message = new GroupCommand(from, windows.ToList(), command) { PlayerCommand = playerCommand };
         lock (_seats)
         {
             if (IsHost)

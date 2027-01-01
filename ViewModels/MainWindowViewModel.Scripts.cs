@@ -678,12 +678,12 @@ public sealed partial class MainWindowViewModel : IScriptHost
     {
         foreach (var line in ExpandAlias(command))
         {
-            await RunCommandAsync(line);
+            await RunCommandAsync(line, playerCommand: true);
         }
     }
 
     /// <summary>Sends a command as it is. ".name" and "#name" start a script here, and "!im" goes to your other characters.</summary>
-    private async Task RunCommandAsync(string command)
+    private async Task RunCommandAsync(string command, bool playerCommand = false)
     {
         if (command.Length > 1 && command[0] == '.' && char.IsLetterOrDigit(command[1]))
         {
@@ -699,8 +699,23 @@ public sealed partial class MainWindowViewModel : IScriptHost
 
         if (command.StartsWith(ImPrefix, StringComparison.OrdinalIgnoreCase) && (command.Length == ImPrefix.Length || command[ImPrefix.Length] == ' '))
         {
-            RunImCommand(command[ImPrefix.Length..].Trim());
+            RunImCommand(command[ImPrefix.Length..].Trim(), playerCommand);
             return;
+        }
+
+        // Both typed scripts and C# scripts call this method too. Only the player's game lines
+        // (including those addressed here by !im) get variables, after all routing decisions.
+        if (playerCommand)
+        {
+            try
+            {
+                command = CommandVariables.Expand(VariableCharacter, command);
+            }
+            catch (Exception ex) when (IsVariableError(ex))
+            {
+                Im($"Command not sent. Could not expand variables: {ex.Message}");
+                return;
+            }
         }
 
         await SendRawCommandAsync(command, appendLocalEcho: true);

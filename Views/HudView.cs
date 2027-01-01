@@ -555,6 +555,7 @@ public sealed partial class HudView : Grid, ILinkClicks
                 Item("Scripts...", _vm.OpenProfileScriptsCommand),
                 Item("Key bindings...", _vm.OpenProfileKeyBindingsCommand),
                 Item("Aliases...", _vm.OpenProfileAliasesCommand),
+                Item("Variables...", _vm.OpenProfileVariablesCommand),
                 Item("Game menu...", _vm.OpenGameMenuCommand),
                 reset,
                 new Separator(),

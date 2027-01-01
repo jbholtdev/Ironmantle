@@ -222,6 +222,7 @@ public sealed partial class MainWindowViewModel
         OnPropertyChanged(nameof(OtherKeyBindingSet));
         ReloadHighlights();
         ReloadAliases();
+        ReloadVariables();
         _listPending = false;
         _lichRunning = [];
         _scriptFeed = null;

@@ -37,10 +37,16 @@ public sealed partial class MainWindowViewModel
         "!im alias list",
         "  Put --global after add or remove for all characters. In a command,",
         "  \\? is whatever you type after the name, and \\r starts another command.",
+        "!im variable $container=blue backpack   set a value for this character",
+        "!im variable --global $container=cloak  set a default for all characters",
+        "!im variable list                       show shared and personal values",
+        "!im variable remove [--global] $container",
+        "  In commands and aliases, each recipient uses their own value first.",
+        "  Type $$ for a literal $. Names ignore case. Unknown names stay as typed.",
         "The command can be anything you could type there: look, ;go2 bank, .eg sword"
     ];
 
-    private void RunImCommand(string text)
+    private void RunImCommand(string text, bool playerCommand)
     {
         var (word, rest) = Cut(text);
         try
@@ -69,11 +75,11 @@ public sealed partial class MainWindowViewModel
                     return;
 
                 case "all":
-                    ImSend(GroupMembers, rest, self: true);
+                    ImSend(GroupMembers, rest, self: true, playerCommand);
                     return;
 
                 case "others":
-                    ImSend(GroupMembers, rest, self: false);
+                    ImSend(GroupMembers, rest, self: false, playerCommand);
                     return;
 
                 case "current" or "currentgroup" or "currentall" or "currentgroupall":
@@ -83,11 +89,15 @@ public sealed partial class MainWindowViewModel
                         return;
                     }
 
-                    ImSendToParty(rest, word.EndsWith("all", StringComparison.OrdinalIgnoreCase));
+                    ImSendToParty(rest, word.EndsWith("all", StringComparison.OrdinalIgnoreCase), playerCommand);
                     return;
 
                 case "group":
-                    RunImGroup(rest);
+                    RunImGroup(rest, playerCommand);
+                    return;
+
+                case "variable":
+                    RunImVariable(rest);
                     return;
 
                 case "alias":
@@ -106,7 +116,7 @@ public sealed partial class MainWindowViewModel
 
             if (word.StartsWith('@') || word.StartsWith("group:", StringComparison.OrdinalIgnoreCase))
             {
-                ImSendToGroup(word[(word.IndexOfAny(['@', ':']) + 1)..], rest);
+                ImSendToGroup(word[(word.IndexOfAny(['@', ':']) + 1)..], rest, playerCommand);
                 return;
             }
 
@@ -127,7 +137,7 @@ public sealed partial class MainWindowViewModel
             }
             else
             {
-                ImSend(matches, rest, self: matches.Count == 0);
+                ImSend(matches, rest, self: matches.Count == 0, playerCommand);
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
@@ -220,7 +230,7 @@ public sealed partial class MainWindowViewModel
         }
     }
 
-    private void RunImGroup(string text)
+    private void RunImGroup(string text, bool playerCommand)
     {
         var (action, rest) = Cut(text);
         var (group, tail) = Cut(rest);
@@ -255,12 +265,12 @@ public sealed partial class MainWindowViewModel
                 return;
 
             case "send" when group.Length > 0:
-                ImSendToGroup(group, tail);
+                ImSendToGroup(group, tail, playerCommand);
                 return;
 
             // ;lb style: !im group mids look
             case not "" when rest.Length > 0 && SavedGroups.Load(scripts).ContainsKey(action):
-                ImSendToGroup(action, rest);
+                ImSendToGroup(action, rest, playerCommand);
                 return;
 
             default:
@@ -269,7 +279,7 @@ public sealed partial class MainWindowViewModel
         }
     }
 
-    private void ImSendToGroup(string group, string command)
+    private void ImSendToGroup(string group, string command, bool playerCommand)
     {
         var names = SavedGroups.Load(LichScriptsFolder).GetValueOrDefault(group);
         if (names is null)
@@ -278,10 +288,10 @@ public sealed partial class MainWindowViewModel
             return;
         }
 
-        ImSend(GroupMembers.Where(member => names.Contains(member.Name, StringComparer.OrdinalIgnoreCase)).ToList(), command, self: names.Any(IsMe));
+        ImSend(GroupMembers.Where(member => names.Contains(member.Name, StringComparer.OrdinalIgnoreCase)).ToList(), command, self: names.Any(IsMe), playerCommand);
     }
 
-    private void ImSend(IReadOnlyList<GroupMember> to, string command, bool self)
+    private void ImSend(IReadOnlyList<GroupMember> to, string command, bool self, bool playerCommand)
     {
         if (command.Length == 0)
         {
@@ -297,14 +307,14 @@ public sealed partial class MainWindowViewModel
 
         if (to.Count > 0)
         {
-            _group.SendCommand(CharacterName, to.Select(member => member.Id), command);
+            _group.SendCommand(CharacterName, to.Select(member => member.Id), command, playerCommand);
         }
 
         var names = to.Select(member => member.Name).Concat(self ? [CharacterName] : []);
         Im($"to {string.Join(", ", names)}: {command}");
         if (self)
         {
-            RunFromIm(command);
+            RunFromIm(command, playerCommand);
         }
     }
 
@@ -313,10 +323,10 @@ public sealed partial class MainWindowViewModel
         // No line breaks: one message is one command.
         var text = command.Text.ReplaceLineEndings(" ").Trim();
         Im($"from {command.From}: {text}");
-        RunFromIm(text);
+        RunFromIm(text, command.PlayerCommand);
     }
 
-    private void RunFromIm(string command)
+    private void RunFromIm(string command, bool playerCommand)
     {
         // Each character uses its own aliases, which may hide an !im.
         var lines = ExpandAlias(command);
@@ -333,12 +343,12 @@ public sealed partial class MainWindowViewModel
         {
             foreach (var line in lines)
             {
-                await RunCommandAsync(line);
+                await RunCommandAsync(line, playerCommand);
             }
         }
     }
 
-    private void ImSendToParty(string command, bool self) => AskParty(names =>
+    private void ImSendToParty(string command, bool self, bool playerCommand) => AskParty(names =>
     {
         if (names is null)
         {
@@ -346,7 +356,7 @@ public sealed partial class MainWindowViewModel
             return;
         }
 
-        ImSend(GroupMembers.Where(member => names.Contains(member.Name, StringComparer.OrdinalIgnoreCase)).ToList(), command, self);
+        ImSend(GroupMembers.Where(member => names.Contains(member.Name, StringComparer.OrdinalIgnoreCase)).ToList(), command, self, playerCommand);
     });
 
     private bool IsMe(string name) => name.Equals(CharacterName, StringComparison.OrdinalIgnoreCase);

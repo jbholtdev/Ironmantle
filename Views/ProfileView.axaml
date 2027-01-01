@@ -88,10 +88,16 @@
                                           Content="Key Bindings"
                                           IsChecked="{Binding IsKeyBindingsSectionVisible}"
                                           Command="{Binding OpenProfileKeyBindingsCommand}" />
-                            <ToggleButton Classes="window-chip"
-                                          Content="Aliases"
-                                          IsChecked="{Binding IsAliasesSectionVisible}"
-                                          Command="{Binding OpenProfileAliasesCommand}" />
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                                <ToggleButton Classes="window-chip"
+                                              Padding="8,0" Content="Aliases"
+                                              IsChecked="{Binding IsAliasesSectionVisible}"
+                                              Command="{Binding OpenProfileAliasesCommand}" />
+                                <ToggleButton Grid.Column="1" Classes="window-chip"
+                                              Padding="8,0" Content="Variables"
+                                              IsChecked="{Binding IsVariablesSectionVisible}"
+                                              Command="{Binding OpenProfileVariablesCommand}" />
+                            </Grid>
                             <ToggleButton Classes="window-chip"
                                           Content="Game settings"
                                           IsChecked="{Binding IsGameSectionVisible}"
@@ -156,6 +162,8 @@
                         <views:HighlightsPage IsVisible="{Binding IsHighlightsSectionVisible}" />
 
                         <views:AliasesPage IsVisible="{Binding IsAliasesSectionVisible}" />
+
+                        <views:VariablesPage IsVisible="{Binding IsVariablesSectionVisible}" />
 
                         <Grid IsVisible="{Binding IsKeyBindingsSectionVisible}"
                               RowDefinitions="Auto,Auto,Auto,*,Auto"
