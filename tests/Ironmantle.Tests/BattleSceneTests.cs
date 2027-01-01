@@ -3,7 +3,9 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
+using Avalonia.VisualTree;
 using Ironmantle.Controls;
+using Ironmantle.Models;
 using Ironmantle.ViewModels;
 
 namespace Ironmantle.Tests;
@@ -33,12 +35,64 @@ public class BattleSceneTests
     }
 
     [AvaloniaTheory]
+    [InlineData(630, 275)]
+    [InlineData(286, 160)]
+    public void Compass_follows_the_character_and_leaves_the_rest_of_the_scene_clickable(int width, int height)
+    {
+        using var vm = new MainWindowViewModel([]);
+        var name = $"Merra{width}";
+        vm.ActivateCharacter(name);
+        var commands = new List<string>();
+        var field = new BattleScene(vm, (_, _) => { }, commands.Add);
+        var window = new Window { Content = field, Width = width, Height = height };
+        try
+        {
+            window.Show();
+            var rose = Assert.Single(field.GetVisualDescendants().OfType<CompassRose>());
+            Assert.False(rose.IsEffectivelyVisible);
+            vm.SetShowBattleCompass(true);
+            Assert.True(HudSettings.Load(name).ShowBattleCompass);
+            vm.ReceiveText("<compass><dir value='n'/><dir value='out'/></compass>\n");
+            using var frame = window.CaptureRenderedFrame();
+            Assert.True(rose.IsEffectivelyVisible);
+            Assert.Equal(new Point(4, 4), rose.TranslatePoint(default, window));
+            var end = rose.TranslatePoint(new Point(88, 62), window)!.Value;
+            Assert.InRange(end.Y, 34, Math.Min(66, height * 0.25 + 5));
+            Assert.Same(field, window.InputHitTest(new Point(end.X + 5, 16)));
+
+            foreach (var (at, direction) in new[] { (new Point(31, 9), "north"), (new Point(74, 30), "out") })
+            {
+                var point = rose.TranslatePoint(at, window)!.Value;
+                window.MouseMove(point);
+                Assert.Equal(direction, ToolTip.GetTip(rose));
+                Assert.Same(HudTheme.Hand, rose.Cursor);
+                window.MouseDown(point, MouseButton.Left);
+                window.MouseUp(point, MouseButton.Left);
+            }
+            Assert.Equal(["north", "out"], commands);
+            vm.ActivateCharacter("Corwen");
+            Assert.False(rose.IsEffectivelyVisible);
+            vm.ActivateCharacter(name);
+            Assert.True(rose.IsEffectivelyVisible);
+            vm.SetShowBattleCompass(false);
+            Assert.False(rose.IsEffectivelyVisible);
+            Assert.False(HudSettings.Load(name).ShowBattleCompass);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaTheory]
     [InlineData(630, 275, 2, "<component id='room objs'>You see nothing.</component>")]
     [InlineData(286, 160, 7, "<nav rm='8'/>")]
-    public void Battlefield_draws_conditions_and_clears_hover_when_creatures_leave(int width, int height, int count, string change)
+    [InlineData(286, 160, 7, "<nav rm='8'/>", true)]
+    public void Battlefield_draws_conditions_and_clears_hover_when_creatures_leave(int width, int height, int count, string change, bool compass = false)
     {
         using var vm = new MainWindowViewModel([]);
         vm.ActivateCharacter("Selvi");
+        vm.Hud.ShowBattleCompass = compass;
         vm.ReceiveText("<nav rm='7'/>\n");
         var ids = Enumerable.Range(31, count).ToArray();
         var foes = ids.Select(id => $"<pushBold/>a <a exist='{id}' noun='troll'>forest troll</a><popBold/>");
@@ -46,7 +100,7 @@ public class BattleSceneTests
         foreach (var id in ids)
             vm.ReceiveText($"<crtrStatus exist='{id}' health='99' maxhealth='150' stunned='1' prone='1' bleeding='1' webbed='1' hostile='1'/>\n");
         vm.ReceiveText($"<dialogData id='combat'><dropDownBox id='dDBTarget' content_value='#{string.Join(",#", ids)}'/></dialogData>\n");
-        var field = new BattleScene(vm, (_, _) => { });
+        var field = new BattleScene(vm, (_, _) => { }, _ => { });
         var window = new Window { Content = field, Width = width, Height = height };
         var theme = new Avalonia.Themes.Fluent.FluentTheme();
         Application.Current!.Styles.Add(theme);

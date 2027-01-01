@@ -21,7 +21,7 @@ public sealed partial class HudView
 
     private Control BuildBattle()
     {
-        var scene = new BattleScene(_vm, (foe, click) => ShowMenu(foe.Id, foe.Name.Split(' ')[^1], foe.Name, click));
+        var scene = new BattleScene(_vm, (foe, click) => ShowMenu(foe.Id, foe.Name.Split(' ')[^1], foe.Name, click), Send);
         scene.LookRequested += () => ShowLooks(scene, PlacementMode.Pointer);
         return scene;
     }
@@ -43,6 +43,7 @@ public sealed partial class HudView
     [
         .. TargetingOptions(),
         new Separator(),
+        Tick("Show compass", _vm.Hud.ShowBattleCompass, _vm.SetShowBattleCompass, "Adds a compass in the top left of the Battlefield"),
         Tick("Hide friendlies", _vm.Hud.HideFriendlies, _vm.SetHideFriendlies, "Familiars, spirits, pets, escorts and shopkeepers"),
         Tick("Hide dead", _vm.Hud.HideDead, _vm.SetHideDead, "Dead creatures. While they are hidden, the corner shows how many there are."),
         new Separator(),

@@ -4,6 +4,7 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Media.Immutable;
@@ -18,7 +19,7 @@ namespace Ironmantle.Controls;
 /// The fight drawn out: you and your other characters on the left, creatures on the right. It only
 /// redraws on a clock while something is moving.
 /// </summary>
-public sealed class BattleScene : Control
+public sealed class BattleScene : Decorator
 {
     private const double FeetLine = 700.0 / 768;
     private const double Human = 6;
@@ -68,6 +69,7 @@ public sealed class BattleScene : Control
     private readonly GameState _game;
     private readonly Action<Foe, PointerEventArgs> _menu;
     private readonly DispatcherTimer _timer;
+    private readonly Viewbox _compass;
     private readonly List<Actor> _actors = [];
     private readonly List<Floater> _floaters = [];
     private readonly List<Burst> _bursts = [];
@@ -83,11 +85,20 @@ public sealed class BattleScene : Control
     private Actor? _hover;
     private long _idleFrame;
 
-    public BattleScene(MainWindowViewModel vm, Action<Foe, PointerEventArgs> menu)
+    public BattleScene(MainWindowViewModel vm, Action<Foe, PointerEventArgs> menu, Action<string> send)
     {
         _vm = vm;
         _game = vm.Game;
         _menu = menu;
+        _compass = new Viewbox
+        {
+            Child = new CompassRose(_game, send),
+            StretchDirection = StretchDirection.DownOnly,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Top,
+            IsVisible = vm.Hud.ShowBattleCompass
+        };
+        Child = _compass;
         _timer = new DispatcherTimer(Fast, DispatcherPriority.Background, (_, _) => OnTick());
         _timer.Stop();
         ClipToBounds = true;
@@ -167,11 +178,19 @@ public sealed class BattleScene : Control
         base.OnDetachedFromVisualTree(e);
     }
 
-    protected override Size MeasureOverride(Size available) =>
-        new(double.IsFinite(available.Width) ? available.Width : 480, double.IsFinite(available.Height) ? available.Height : 280);
+    // Only the rose takes input. The rest of the sky stays available to the scene.
+    private static Size CompassSpace(Size size) => new(size.Width * 0.30, size.Height * 0.25);
+
+    protected override Size MeasureOverride(Size available)
+    {
+        var size = new Size(double.IsFinite(available.Width) ? available.Width : 480, double.IsFinite(available.Height) ? available.Height : 280);
+        _compass.Measure(CompassSpace(size));
+        return size;
+    }
 
     protected override Size ArrangeOverride(Size size)
     {
+        _compass.Arrange(new Rect(new Point(4, 4), CompassSpace(size)));
         Arrange(size, jump: true);
         return size;
     }
@@ -207,6 +226,7 @@ public sealed class BattleScene : Control
 
     private void Refresh()
     {
+        _compass.IsVisible = _vm.Hud.ShowBattleCompass;
         var now = DateTime.UtcNow;
         if (_room != _game.RoomId)
         {
@@ -655,6 +675,7 @@ public sealed class BattleScene : Control
         // Labels go on last so that no creature hides another's health.
         var crowded = _actors.Count(actor => !actor.Ours) > 6 || Bounds.Width < 420;
         var taken = new List<Rect>();
+        if (_compass.IsVisible) taken.Add(_compass.Bounds);
         if (_hiddenDead > 0)
         {
             var count = HudTheme.Label($"Dead: {_hiddenDead}", HudTheme.Bold, 15, HudTheme.Gold);
@@ -934,7 +955,7 @@ public sealed class BattleScene : Control
             stripHeight = 0;
             y = Above(preferred);
         }
-        if (y < 2 && !actor.Ours)
+        if (y < 2 && (!actor.Ours || _compass.IsVisible && _compass.Bounds.Intersects(new Rect(middle - reach / 2, 2, reach, height))))
         {
             // No space above. Keep the selected and hovered labels readable instead
             // of stacking the rest of a crowd on top of them at the upper edge.
@@ -992,7 +1013,7 @@ public sealed class BattleScene : Control
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
-        SetHover(At(e.GetPosition(this)));
+        SetHover(e.Source == this ? At(e.GetPosition(this)) : null);
     }
 
     protected override void OnPointerExited(PointerEventArgs e)
@@ -1014,7 +1035,7 @@ public sealed class BattleScene : Control
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
-        if (At(e.GetPosition(this)) is not { } actor)
+        if (e.Source != this || At(e.GetPosition(this)) is not { } actor)
         {
             return;
         }

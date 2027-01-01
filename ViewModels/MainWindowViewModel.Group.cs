@@ -151,6 +151,14 @@ public sealed partial class MainWindowViewModel
         GroupChanged?.Invoke();
     }
 
+    public void SetShowBattleCompass(bool show)
+    {
+        Hud.ShowBattleCompass = show;
+        _savePending = true;
+        SaveHud();
+        GroupChanged?.Invoke();
+    }
+
     /// <summary>A burst of game text becomes one message.</summary>
     private void QueueGroupStatus()
     {

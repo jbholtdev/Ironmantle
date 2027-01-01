@@ -403,6 +403,9 @@ public sealed class HudSettings
     /// <summary>Leaves dead creatures out of the Battlefield panel and shows how many there are instead.</summary>
     public bool HideDead { get; set; }
 
+    /// <summary>Also shows a compass in the top left of the Battlefield.</summary>
+    public bool ShowBattleCompass { get; set; }
+
     /// <summary>Share clicks in Battlefield and Room with linked characters shown in Group.</summary>
     public bool GroupTargeting { get; set; }
 
