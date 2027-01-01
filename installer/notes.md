@@ -1,19 +1,20 @@
-New here? Download Ironmantle-1.2.12.msi and run it. That's the only file you need. Then click "Get artwork" on the login screen to download the Battlefield art (about 1.7 GB, one time). Windows may warn about an unknown publisher: click "More info", then "Run anyway".
+New here? Download Ironmantle-1.2.13.msi and run it. That's the only file you need. Then click "Get artwork" on the login screen to download the Battlefield art (about 1.7 GB, one time). Windows may warn about an unknown publisher: click "More info", then "Run anyway".
+
+**Playing several characters?** Run the same build in every linked window so script output with dollar signs reaches each character exactly as written.
 
 ## New
 
-- **See everyone's bounty in the Group panel.** Each of your characters with a bounty gets a **B** in a circle.
-  - Blue means they're working on it, and the circle fills up as the count goes. Green is done, grey is not started yet, and red is failed.
-  - Point at the character to see what the bounty is.
-  - Don't want them? Untick **Show bounties** in the panel's ☰ menu.
-- **Search your loot.** Type at the top of the Loot panel to show only the lines with those words. Esc clears it.
-- **Add your own right-click menu items.** Each one starts one of your C# scripts on the player, creature or item you clicked.
-  - Press **Right-click menus...** on the Built-in scripts tab to add one, or let a script do it.
-  - They show up in the story, and in the Room, Battlefield and Group panels.
-  - The [guide](https://github.com/jbholtdev/Ironmantle/blob/main/csharp-scripts.md#right-click-menus) has an example.
+- **Menu > Variables** lets you use names like `$container` in commands and aliases. Set a default under **All characters** and override it for individual characters. Each window uses its own value, even for group commands.
+- **Panels > Layout** lets you save, import and export panel arrangements. All your characters can use a saved layout and rearrange their own copy. Adjust **UI Scale** for each character under **Panels** or **Game settings**.
+- **Story** can open in its own window. Choose **Panels > Story** to bring it back. Open **Panels > Unified Story** to play from one tab that combines your characters' stories and shows shared lines once. Set how far you can scroll back under **Game settings > Story history**.
+- **Battlefield** shows room hazards, counts of other and hidden players, and icons for creature conditions. Turn on **Show compass** in its ☰ menu. In a crowd, click a creature's name or health bar to target it.
+- **Group > ☰ > Group layout** offers two new portrait views with vital bars. Turn on **Group targeting** in Group, Room or Battlefield to share target clicks with linked characters shown in Group, even in other rooms.
+- **Menu > Search Logs** finds text across the local log files you select.
+- **Menu > Combat Reports** opens a local report in your browser. Compare hunts, characters or gear. Before your next hunt, open **Logging settings** in that menu and turn on **Keep a log of the game** and **Raw game XML**.
+- **Search saved inventory.** With C# scripts enabled, type `#invdb` to browse Lich's saved inventory across characters or `#invdb katana` to find an item.
 
 ## Fixed
 
-- **The Voln bar moves while you hunt.** It used to change only when you logged in. Now it moves with every undead you release, and your next login corrects it. In a group it's an estimate that gets better as it learns your usual share.
-- **Script windows get their title bar back when you let them go.** Sometimes a window stayed without one, and then it couldn't be moved or resized.
-- **Forms in Lich scripts open on a busy computer.** They could give up when Ironmantle was slow to answer. This needs the new `libironmantle.lic` from this release.
+- Group tracks items lost from both hands when you're disarmed. The warning stays until you recover both items or clear it.
+- Battlefield shows targeted buffs on the character who received them and clears the tooltip when a creature leaves.
+- Closed panels reopen where you left them. Story returns to the center if its saved position is gone.
