@@ -35,6 +35,91 @@ public class BattleSceneTests
     }
 
     [AvaloniaTheory]
+    [InlineData(630, 275, false)]
+    [InlineData(630, 275, true)]
+    [InlineData(286, 160, true)]
+    [InlineData(286, 160, false)]
+    [InlineData(180, 260, true)]
+    [InlineData(120, 260, false)]
+    [InlineData(120, 260, true)]
+    public void Hazard_signs_preserve_duplicates_reveal_long_names_and_clear_on_navigation(int width, int height, bool compass)
+    {
+        using var vm = new MainWindowViewModel([]);
+        vm.ActivateCharacter("Tressa");
+        vm.Hud.ShowBattleCompass = compass;
+        vm.Hud.HideDead = true;
+        vm.Hud.Look = "cleric/male_1";
+        vm.ReceiveText("<nav rm='7'/>\n");
+        var menus = new List<string>();
+        var field = new BattleScene(vm, (foe, _) => menus.Add(foe.Id), _ => Assert.Fail("Unexpected command"));
+        var window = new Window { Content = field, Width = width, Height = height };
+        void Room(params string[] names)
+        {
+            var entries = names.Select((name, i) => $"<a exist='{i+100}' noun='cloud'>{name}</a>");
+            vm.ReceiveText($"<component id='room objs'>You also see {string.Join(", ", entries)}.</component>\n");
+        }
+        try
+        {
+            window.Show();
+            Assert.Empty(field.HazardSigns);
+            const string longName = "billowing cloud of shimmering violet sparks";
+            Room(longName);
+            var single = Assert.Single(field.HazardSigns);
+            Assert.False(single.Box.Intersects(field.PeopleBounds));
+            window.MouseMove(single.Box.Center);
+            Assert.Equal(longName, ToolTip.GetTip(field));
+            window.MouseDown(single.Box.Center, MouseButton.Right);
+            window.MouseUp(single.Box.Center, MouseButton.Right);
+            Assert.Empty(menus);
+
+            Room("mist", "mist");
+            Assert.Null(ToolTip.GetTip(field));
+            if (width >= 286) Assert.Equal(["mist", "mist"], field.HazardSigns.Select(sign => sign.Tip));
+            Room();
+            Assert.Empty(field.HazardSigns);
+
+            var many = Enumerable.Range(1, 16).Select(i => $"cloud {i}").ToArray();
+            vm.ReceiveText("<crtrStatus exist='31' dead='1'/>\n");
+            vm.ReceiveText("<component id='room objs'><pushBold/><a exist='31' noun='troll'>forest troll</a><popBold/>, " +
+                "<pushBold/><a exist='32' noun='troll'>forest troll</a><popBold/>, " +
+                string.Join(", ", many.Select((name, i) => $"<a exist='{i+100}' noun='cloud'>{name}</a>")) + ".</component>\n" +
+                "<crtrStatus exist='32' hostile='1' health='84' maxhealth='120' stunned='1'/>\n");
+            using var frame = window.CaptureRenderedFrame();
+            Assert.NotNull(frame);
+            if (Environment.GetEnvironmentVariable("IRONMANTLE_BATTLE_PICTURES") is { Length: > 0 } folder)
+                frame.Save(Path.Combine(folder, $"hazards-{width}-{compass}.png"));
+            var signs = field.HazardSigns;
+            Assert.Equal(many, signs.SelectMany(sign => sign.Tip.Split('\n')));
+            foreach (var sign in signs)
+            {
+                Assert.False(sign.Box.Intersects(field.PeopleBounds));
+                Assert.False(sign.Box.Intersects(field.DeadBounds(width)));
+                Assert.InRange(sign.Box.Right, 0, width);
+            }
+            var troll = new Point(width * 0.745, height * 0.90);
+            window.MouseMove(troll);
+            Assert.Equal("Stunned", ToolTip.GetTip(field));
+            window.MouseDown(troll, MouseButton.Right);
+            window.MouseUp(troll, MouseButton.Right);
+            Assert.Equal(["32"], menus);
+            var last = signs[^1];
+            window.MouseMove(last.Box.Center);
+            Assert.Equal(last.Tip, ToolTip.GetTip(field));
+            Assert.Contains(many[^1], last.Tip);
+            vm.ReceiveText("<nav rm='9'/>\n");
+            Assert.Empty(vm.Game.Hazards);
+            Assert.Empty(field.HazardSigns);
+            Assert.Null(ToolTip.GetTip(field));
+            Room("blue cloud");
+            Assert.Equal("blue cloud", Assert.Single(field.HazardSigns).Tip);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaTheory]
     [InlineData(180, true)]
     [InlineData(120, false)]
     [InlineData(286, true)]

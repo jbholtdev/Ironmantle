@@ -567,6 +567,7 @@ public sealed partial class GameStreamReader(GameState state)
                 state.RoomId = Attr("rm");
                 state.Setting = null;
                 state.CreatureStates.Clear();
+                state.Hazards.Clear();
                 ForgetHiding();
                 state.Touch(HudTopic.Room);
                 RoomChanged?.Invoke();
