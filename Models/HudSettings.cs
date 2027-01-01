@@ -189,6 +189,48 @@ public sealed class DockLayout
     public bool Contains(string id) =>
         Floating.ContainsKey(id) || Zones.Any(zone => zone.Any(group => group.Tabs.Contains(id)));
 
+    /// <summary>Keep a single reachable Story, including in layouts saved before it could float.</summary>
+    internal void EnsureStory()
+    {
+        var homes = Zones.SelectMany(zone => zone).Where(group => group.Tabs.Contains("story")).ToList();
+        if (homes.Count == 0 && Floating.TryGetValue("story", out var bounds) &&
+            bounds is { Width: > 0 and <= 16384, Height: > 0 and <= 16384 })
+        {
+            // A temporary pop-up disappears when closed. Story must always dock again.
+            bounds.PopUp = false;
+            if (Closed.TryGetValue("story", out var place) && (place is not { With: not null, Share: > 0.01 and < 100 }
+                || place.Height is <= 0 or > 16384))
+            {
+                Closed.Remove("story");
+            }
+
+            return;
+        }
+
+        Floating.Remove("story");
+        Closed.Remove("story");
+        if (homes.Count != 1 || homes[0].Tabs.Count(id => id == "story") != 1)
+        {
+            Remove("story");
+            Center.Insert(0, DockGroup.Of("story"));
+            return;
+        }
+
+        var home = homes[0];
+        home.Shut = false;
+        if (home.Height is < 40 or > 16384) home.Height = null;
+        if (Left.Contains(home))
+        {
+            HideLeft = false;
+            if (LeftWidth is < 150 or > 16384) LeftWidth = 252;
+        }
+        else if (Right.Contains(home))
+        {
+            HideRight = false;
+            if (RightWidth is < 150 or > 16384) RightWidth = 262;
+        }
+    }
+
     /// <summary>Takes a panel out of every group, dropping groups it leaves empty.</summary>
     public void Remove(string id)
     {
@@ -203,7 +245,7 @@ public sealed class DockLayout
                     continue;
                 }
 
-                group.Tabs.RemoveAt(index);
+                group.Tabs.RemoveAll(tab => tab == id);
                 if (group.Active == id)
                 {
                     group.Active = group.Tabs.Count == 0 ? string.Empty : group.Tabs[Math.Min(index, group.Tabs.Count - 1)];
@@ -669,10 +711,7 @@ public sealed class HudSettings
             Layout.Remove("society");
         }
 
-        if (!Layout.Contains("story"))
-        {
-            Layout.Center.Insert(0, DockGroup.Of("story"));
-        }
+        Layout.EnsureStory();
 
         StorySize = Math.Clamp(StorySize, 11, 20);
         return this;

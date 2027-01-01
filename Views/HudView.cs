@@ -775,7 +775,18 @@ public sealed partial class HudView : Grid, ILinkClicks
         Grid.SetColumn(title, 1);
         Grid.SetColumn(about, 2);
         row.Children.AddRange([dot, title, about]);
-        var button = new Button { Content = row, Focusable = false, Classes = { "hud-row" }, IsEnabled = panel.Id != "story" };
+        var button = new Button { Content = row, Focusable = false, Classes = { "hud-row" } };
+        if (panel.Id == "story")
+        {
+            about.Text = _dock.Layout.Center.Any(group => group.Tabs.Contains("story")) ? "Show in center" : "Return to center";
+            button.Click += (_, _) =>
+            {
+                _picker.IsVisible = false;
+                _dock.ReturnStory();
+            };
+            return button;
+        }
+
         button.Click += (_, _) =>
         {
             _dock.Toggle(panel.Id);

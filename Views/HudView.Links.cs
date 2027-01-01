@@ -20,17 +20,22 @@ public sealed partial class HudView
 
     public void Follow(FeedLinkSegmentViewModel link) => _vm.FollowLink(link);
 
+    // A floating text panel has its own coordinate system and owns its own menus.
+    private Control MenuHost(PointerEventArgs click) =>
+        click.Source is Visual source && TopLevel.GetTopLevel(source) is Window window && window != TopLevel.GetTopLevel(this) ? window : this;
+
     public void ShowMenu(FeedLinkSegmentViewModel link, PointerEventArgs click)
     {
-        var at = click.GetPosition(this);
+        var host = MenuHost(click);
+        var at = click.GetPosition(host);
         if (link.Url is { Length: > 0 } address)
         {
-            OpenMenu(at, [Item("Open in browser", () => _vm.FollowLink(link)), Item("Copy address", () => Copy(address))]);
+            OpenMenu(at, [Item("Open in browser", () => _vm.FollowLink(link)), Item("Copy address", () => Copy(address))], host);
         }
         else if (link.Command is { Length: > 0 } command)
         {
             // Exits and suggested commands do one thing, and what they carry as an id is your own character.
-            OpenMenu(at, [Item(command, () => _vm.FollowLink(link))]);
+            OpenMenu(at, [Item(command, () => _vm.FollowLink(link))], host);
         }
         else if (link.ObjectId is { Length: > 0 } id)
         {
@@ -48,8 +53,11 @@ public sealed partial class HudView
         }
     }
 
-    public void ShowCopyMenu(string text, PointerEventArgs click) =>
-        OpenMenu(click.GetPosition(this), [Item("Copy", () => Copy(text))]);
+    public void ShowCopyMenu(string text, PointerEventArgs click)
+    {
+        var host = MenuHost(click);
+        OpenMenu(click.GetPosition(host), [Item("Copy", () => Copy(text))], host);
+    }
 
     /// <summary>Copies the selected game text. False if there is none.</summary>
     public bool CopySelection()
@@ -67,12 +75,13 @@ public sealed partial class HudView
 
     private void ShowMenu(string objectId, string noun, string name, PointerEventArgs click)
     {
-        var at = click.GetPosition(this);
+        var host = MenuHost(click);
+        var at = click.GetPosition(host);
         var clicked = _vm.WhatIs(objectId, noun, name);
         _vm.AskForMenu(objectId, noun, items =>
         {
             var own = ScriptItems(clicked);
-            OpenMenu(at, [Note(name), .. own, new Separator(), .. items.Count > 0 ? Arrange(items) : [Note("The game offers nothing for this.")]]);
+            OpenMenu(at, [Note(name), .. own, new Separator(), .. items.Count > 0 ? Arrange(items) : [Note("The game offers nothing for this.")]], host);
         });
     }
 
@@ -95,8 +104,11 @@ public sealed partial class HudView
         return own;
     }
 
-    private void OpenMenu(Point at, IEnumerable<Control> items)
+    private void OpenMenu(Point at, IEnumerable<Control> items, Control? host = null)
     {
+        host ??= this;
+        if (host is Window { IsVisible: false }) return;
+
         var flyout = new MenuFlyout
         {
             Placement = PlacementMode.AnchorAndGravity,
@@ -110,8 +122,8 @@ public sealed partial class HudView
             flyout.Items.Add(item);
         }
 
-        FlyoutBase.SetAttachedFlyout(this, flyout);
-        flyout.ShowAt(this);
+        FlyoutBase.SetAttachedFlyout(host, flyout);
+        flyout.ShowAt(host);
     }
 
     /// <summary>The game's groups in order with a line between them, each followed by its submenus.</summary>

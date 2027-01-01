@@ -151,11 +151,6 @@ internal sealed class LayoutLibrary(string folder)
             }
         }
 
-        if (!panels.Contains("story"))
-        {
-            throw new InvalidDataException("The Story panel needs a place in a dock.");
-        }
-
         foreach (var (id, bounds) in layout.Floating)
         {
             if (string.IsNullOrWhiteSpace(id) || !panels.Add(id) || bounds is null
@@ -164,6 +159,11 @@ internal sealed class LayoutLibrary(string folder)
             {
                 throw new InvalidDataException("Invalid or duplicate floating panel.");
             }
+        }
+
+        if (!panels.Contains("story") || layout.Floating.GetValueOrDefault("story") is { PopUp: true })
+        {
+            throw new InvalidDataException("Story needs a dock or a window of its own.");
         }
 
         // A popped-out panel can have both a window and a remembered dock position.

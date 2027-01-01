@@ -57,6 +57,37 @@ public partial class MainWindow : Window
         viewModel.HudLoaded += () => _place.Use(viewModel.HudCharacter);
         Hud = new HudView(viewModel);
         Hud.CommandBox.AddHandler(KeyDownEvent, CommandBox_OnKeyDown, RoutingStrategies.Tunnel);
+
+        // Typing while reading a detached Story still goes through the one command box,
+        // including its history, hotkeys, selection and Enter handler.
+        Hud.Dock.StoryWindowOpened = story =>
+        {
+            story.AddHandler(KeyDownEvent, (_, e) =>
+            {
+                if (!PlayingNow || e.Source is not Visual source || GetTopLevel(source) != story || e.Key == Key.F4 && e.KeyModifiers == KeyModifiers.Alt)
+                {
+                    return;
+                }
+
+                if (e.Key is not (Key.PageUp or Key.PageDown or Key.LeftShift or Key.RightShift or Key.LeftCtrl or Key.RightCtrl or Key.LeftAlt or Key.RightAlt))
+                {
+                    Activate();
+                    Hud.CommandBox.Focus();
+                }
+
+                var key = new KeyEventArgs { RoutedEvent = KeyDownEvent, Key = e.Key, KeyModifiers = e.KeyModifiers, PhysicalKey = e.PhysicalKey, KeySymbol = e.KeySymbol };
+                Hud.CommandBox.RaiseEvent(key);
+                e.Handled = key.Handled;
+            }, RoutingStrategies.Tunnel);
+            story.AddHandler(TextInputEvent, (_, e) =>
+            {
+                if (!PlayingNow || string.IsNullOrEmpty(e.Text)) return;
+                Activate();
+                Hud.CommandBox.Focus();
+                Hud.CommandBox.RaiseEvent(new TextInputEventArgs { RoutedEvent = TextInputEvent, Text = e.Text });
+                e.Handled = true;
+            }, RoutingStrategies.Tunnel);
+        };
         HudHost.Content = Hud;
         Login.UpdateHost.Content = Hud.LoginUpdateNotice;
         viewModel.AlertRaised += _ =>
