@@ -109,7 +109,8 @@ public sealed class HudDock : Grid
     private readonly Dictionary<string, TextBlock> _tabLabels = [];
     private readonly Dictionary<string, Window> _windows = [];
     private double _scale = 1;
-    private readonly List<(string Zone, Control View, List<List<(DockGroup Group, Control View)>> Rows)> _zones = [];
+    private sealed record DockColumn(DockGroup Head, Control View, List<(DockGroup Group, Control View)> Cells);
+    private readonly List<(string Zone, Control View, List<List<DockColumn>> Rows)> _zones = [];
     private DockLayout _layout;
 
     private string? _dragging;
@@ -140,7 +141,7 @@ public sealed class HudDock : Grid
     }
 
     /// <summary>Where a dragged panel would land. Side is -1 or 1 for left or right of the group at At.</summary>
-    private sealed record Drop(string Zone, int At, bool Join, Rect Mark, int Side = 0);
+    private sealed record Drop(string Zone, int At, bool Join, Rect Mark, int Side = 0, int Vertical = 0);
 
     public DockLayout Layout => _layout;
 
@@ -329,7 +330,7 @@ public sealed class HudDock : Grid
     /// <summary>The group that takes up most of the window. Just after a change nothing has a size yet; the story's is the best guess then.</summary>
     private DockGroup? Largest() => _zones
         .Where(zone => zone.View.IsVisible)
-        .SelectMany(zone => zone.Rows.SelectMany(row => row))
+        .SelectMany(zone => zone.Rows.SelectMany(row => row).SelectMany(column => column.Cells))
         .Where(cell => !cell.Group.Shut && Visible(cell.Group).Any() && !IsSlim(cell.Group))
         .OrderByDescending(cell => cell.View.Bounds.Width * cell.View.Bounds.Height)
         .ThenByDescending(cell => cell.Group.Tabs.Contains("story"))
@@ -649,25 +650,26 @@ public sealed class HudDock : Grid
     private Control BuildZone(string name, List<DockGroup> groups)
     {
         var stack = new ZoneStack { Background = Same(name, "center") ? HudTheme.Ground : HudTheme.Dock };
-        var built = new List<List<(DockGroup, Control)>>();
-        var shown = Rows(groups).Select(row => row.Where(group => Visible(group).Any()).ToList()).Where(row => row.Count > 0).ToList();
-        for (var i = 0; i < shown.Count; i++)
+        var built = BuildColumns(groups);
+        var previousThin = false;
+        for (var i = 0; i < built.Count; i++)
         {
-            // The first group of a row holds the row's height.
-            var row = shown[i];
+            var columns = built[i];
+            var row = columns.SelectMany(column => column.Cells).Select(cell => cell.Group).ToList();
+            var thin = row.All(IsThin);
             if (i > 0)
             {
-                var thin = row.All(IsThin) || shown[i - 1].All(IsThin);
-                stack.Add(thin ? Rule() : RowSplitter(stack, shown[i - 1][0], row[0]), ZoneRole.Divider, null, thin ? 3 : Splitter);
+                var rule = thin || previousThin;
+                stack.Add(rule ? Rule() : RowSplitter(stack, built[i - 1][0].Head, columns[0].Head), ZoneRole.Divider, null, rule ? 3 : Splitter);
             }
 
-            var views = row.Select(group => (group, BuildGroup(group))).ToList();
+            previousThin = thin;
             var role = row.All(group => group.Shut) ? ZoneRole.Shut
                 : row.All(IsSlim) ? ZoneRole.Slim
                 : row.Any(group => !group.Shut && _panels[Front(group)].Shape == PanelShape.Grow) ? ZoneRole.Grow
                 : ZoneRole.Fit;
-            stack.Add(views.Count == 1 ? views[0].Item2 : BuildRow(views), role, row[0], 22, row.Any(group => !group.Shut && _panels[Front(group)].Shape == PanelShape.Whole));
-            built.Add(views);
+            stack.Add(columns.Count == 1 ? columns[0].View : BuildRow(columns), role, columns[0].Head, 22,
+                row.Any(group => !group.Shut && _panels[Front(group)].Shape == PanelShape.Whole));
         }
 
         _zones.Add((name, stack, built));
@@ -698,37 +700,73 @@ public sealed class HudDock : Grid
         return stack;
     }
 
-    /// <summary>Splits a dock's list into rows: a group marked as beside joins the row of the one before it.</summary>
-    private static List<List<DockGroup>> Rows(List<DockGroup> groups)
+    /// <summary>Read the flat layout in row, column, then top-to-bottom order. Keep missing scripts in their own columns.</summary>
+    private List<List<DockColumn>> BuildColumns(List<DockGroup> groups)
     {
-        var rows = new List<List<DockGroup>>();
-        foreach (var group in groups)
+        var rows = new List<List<DockColumn>>();
+        for (var i = 0; i < groups.Count;)
         {
-            if (group.Beside && rows.Count > 0)
+            var head = groups[i];
+            if (rows.Count == 0 || !head.Beside)
             {
-                rows[^1].Add(group);
+                rows.Add([]);
             }
-            else
+
+            var cells = new List<(DockGroup Group, Control View)>();
+            do
             {
-                rows.Add([group]);
+                var group = groups[i++];
+                if (Visible(group).Any()) cells.Add((group, BuildGroup(group)));
+            } while (i < groups.Count && groups[i].Below);
+
+            if (cells.Count > 0)
+            {
+                rows[^1].Add(new DockColumn(head, cells.Count == 1 ? cells[0].View : BuildStack(cells), cells));
             }
         }
 
+        rows.RemoveAll(row => row.Count == 0);
         return rows;
     }
 
-    private Grid BuildRow(List<(DockGroup Group, Control View)> views)
+    private Grid BuildStack(List<(DockGroup Group, Control View)> cells)
+    {
+        var grid = new Grid();
+        for (var i = 0; i < cells.Count; i++)
+        {
+            var (group, view) = cells[i];
+            if (i > 0)
+            {
+                var previous = cells[i - 1].Group;
+                var fixedSize = previous.Shut || group.Shut || IsSlim(previous) || IsSlim(group);
+                Put(fixedSize ? Rule() : CellSplitter(grid, previous, group, vertical: true), new GridLength(Splitter));
+            }
+
+            Put(view, group.Shut || IsSlim(group) ? GridLength.Auto : new GridLength(group.StackShare ?? 1, GridUnitType.Star));
+        }
+
+        return grid;
+
+        void Put(Control part, GridLength height)
+        {
+            grid.RowDefinitions.Add(new RowDefinition(height));
+            Grid.SetRow(part, grid.RowDefinitions.Count - 1);
+            grid.Children.Add(part);
+        }
+    }
+
+    private Grid BuildRow(List<DockColumn> views)
     {
         var grid = new Grid();
         for (var i = 0; i < views.Count; i++)
         {
             if (i > 0)
             {
-                Put(ColumnSplitter(grid, views[i - 1].Group, views[i].Group), new GridLength(Splitter));
+                Put(CellSplitter(grid, views[i - 1].Head, views[i].Head, vertical: false), new GridLength(Splitter));
             }
 
-            var (group, view) = views[i];
-            if (group.Shut || IsSlim(group))
+            var (group, view, cells) = views[i];
+            if (cells.All(cell => cell.Group.Shut || IsSlim(cell.Group)))
             {
                 view.VerticalAlignment = VerticalAlignment.Top;
             }
@@ -973,16 +1011,22 @@ public sealed class HudDock : Grid
         }
     }
 
-    private Control ColumnSplitter(Grid row, DockGroup left, DockGroup right)
+    private Control CellSplitter(Grid grid, DockGroup first, DockGroup second, bool vertical)
     {
-        var bar = MakeSplitter(StandardCursorType.SizeWestEast, HudTheme.Across("#0A0C0F", "#4A4029"));
-        double from = 0, width = 0, both = 0;
+        var bar = vertical
+            ? MakeSplitter(StandardCursorType.SizeNorthSouth, HudTheme.Down("#0A0C0F", "#4A4029"))
+            : MakeSplitter(StandardCursorType.SizeWestEast, HudTheme.Across("#0A0C0F", "#4A4029"));
+        double from = 0, size = 0, both = 0;
+        double Weight(DockGroup group) => vertical ? group.StackShare ?? 1 : group.Share;
+        double Position(PointerEventArgs e) => vertical ? e.GetPosition(this).Y : e.GetPosition(this).X;
+        int Index() => vertical ? Grid.GetRow(bar) : Grid.GetColumn(bar);
+        double SizeAt(int index) => vertical ? grid.RowDefinitions[index].ActualHeight : grid.ColumnDefinitions[index].ActualWidth;
         bar.PointerPressed += (_, e) =>
         {
-            var at = Grid.GetColumn(bar);
-            from = e.GetPosition(this).X;
-            width = row.ColumnDefinitions[at - 1].ActualWidth;
-            both = width + row.ColumnDefinitions[at + 1].ActualWidth;
+            var at = Index();
+            from = Position(e);
+            size = SizeAt(at - 1);
+            both = size + SizeAt(at + 1);
             e.Pointer.Capture(bar);
         };
         bar.PointerMoved += (_, e) =>
@@ -992,33 +1036,43 @@ public sealed class HudDock : Grid
                 return;
             }
 
-            var least = Math.Min(LeastWidth, both / 2);
-            var next = Math.Clamp(width + e.GetPosition(this).X - from, least, both - least);
-            var share = (left.Share + right.Share) * next / both;
-            var now = left.Share;
+            var least = Math.Min(vertical ? LeastDropped : LeastWidth, both / 2);
+            var next = Math.Clamp(size + Position(e) - from, least, both - least);
+            var share = (Weight(first) + Weight(second)) * next / both;
+            var now = Weight(first);
             if (share == now)
             {
                 return;
             }
 
-            _guard.Step($"{string.Join(" + ", left.Tabs)} to {next:0} wide, beside {string.Join(" + ", right.Tabs)}", () => GiveUp(e.Pointer, () => Share(now)));
+            _guard.Step($"{string.Join(" + ", first.Tabs)} to {next:0} {(vertical ? "high" : "wide")}", () => GiveUp(e.Pointer, () => Share(now)));
             Share(share);
         };
         bar.PointerReleased += (_, e) => Release(e);
         bar.DoubleTapped += (_, _) =>
         {
-            Share((left.Share + right.Share) / 2);
+            Share((Weight(first) + Weight(second)) / 2);
             _changed();
         };
-        ToolTip.SetTip(bar, "Drag to resize, double-click for equal widths");
+        ToolTip.SetTip(bar, vertical ? "Drag to resize, double-click for equal heights" : "Drag to resize, double-click for equal widths");
         return bar;
 
-        void Share(double first)
+        void Share(double part)
         {
-            var at = Grid.GetColumn(bar);
-            (left.Share, right.Share) = (first, left.Share + right.Share - first);
-            row.ColumnDefinitions[at - 1].Width = new GridLength(left.Share, GridUnitType.Star);
-            row.ColumnDefinitions[at + 1].Width = new GridLength(right.Share, GridUnitType.Star);
+            var at = Index();
+            var rest = Weight(first) + Weight(second) - part;
+            if (vertical)
+            {
+                (first.StackShare, second.StackShare) = (part, rest);
+                grid.RowDefinitions[at - 1].Height = new GridLength(part, GridUnitType.Star);
+                grid.RowDefinitions[at + 1].Height = new GridLength(rest, GridUnitType.Star);
+            }
+            else
+            {
+                (first.Share, second.Share) = (part, rest);
+                grid.ColumnDefinitions[at - 1].Width = new GridLength(part, GridUnitType.Star);
+                grid.ColumnDefinitions[at + 1].Width = new GridLength(rest, GridUnitType.Star);
+            }
         }
     }
 
@@ -1156,7 +1210,7 @@ public sealed class HudDock : Grid
             }
 
             _dragMoved = true;
-            _drop = FindDrop(at);
+            _drop = FindDrop(at, e.KeyModifiers.HasFlag(KeyModifiers.Shift));
             ShowMark(_drop?.Mark);
         };
         handle.PointerReleased += (_, e) =>
@@ -1213,7 +1267,7 @@ public sealed class HudDock : Grid
     private Rect Box(Control view) =>
         view.TranslatePoint(default, this) is { } corner ? new Rect(corner, view.Bounds.Size) : default;
 
-    private Drop? FindDrop(Point at)
+    private Drop? FindDrop(Point at, bool wholeRow)
     {
         if (!new Rect(Bounds.Size).Contains(at))
         {
@@ -1253,30 +1307,30 @@ public sealed class HudDock : Grid
                     continue;
                 }
 
-                var (group, groupView) = rows[i].LastOrDefault(cell => at.X >= Box(cell.View).X, rows[i][0]);
+                var column = rows[i].LastOrDefault(col => at.X >= Box(col.View).X, rows[i][0]);
+                var (group, groupView) = column.Cells.LastOrDefault(cell => at.Y >= Box(cell.View).Y, column.Cells[0]);
                 var box = Box(groupView);
-                if (rows[i].Count > 1)
+                if (rows[i].Count > 1 && column.Cells.Count == 1)
                 {
                     // A folded or one-line panel is shorter than the row it is in.
                     box = new Rect(box.X, line.Y, box.Width, line.Height);
                 }
 
-                // Above and below count for the whole row, beside for one panel in it.
                 var index = list.IndexOf(group);
-                var first = list.IndexOf(rows[i][0].Group);
-                while (list[first].Beside && first > 0)
+                var first = list.IndexOf(rows[i][0].Head);
+                while (first > 0 && !list[first].StartsRow)
                 {
                     first--;
                 }
 
-                var after = list.IndexOf(rows[i][^1].Group) + 1;
-                while (after < list.Count && list[after].Beside)
+                var after = list.IndexOf(rows[i][^1].Head) + 1;
+                while (after < list.Count && !list[after].StartsRow)
                 {
                     after++;
                 }
 
                 var y = at.Y - box.Y;
-                if (rows[i].Count == 1 && IsSlim(group))
+                if (rows[i].Count == 1 && column.Cells.Count == 1 && IsSlim(group))
                 {
                     var below = y > box.Height / 2;
                     return new Drop(name, below ? after : first, false, new Rect(box.X, (below ? box.Bottom : box.Y) - 3, box.Width, 6));
@@ -1290,8 +1344,20 @@ public sealed class HudDock : Grid
                     if (edge < 0.22 && edge < Math.Min(down, 1 - down))
                     {
                         var leftward = across < 0.5;
-                        return new Drop(name, index, false, new Rect(leftward ? box.X : box.X + (box.Width / 2), box.Y, box.Width / 2, box.Height), leftward ? -1 : 1);
+                        var bounds = Box(column.View);
+                        return new Drop(name, list.IndexOf(column.Head), false,
+                            new Rect(leftward ? box.X : box.Center.X, bounds.Y, box.Width / 2, bounds.Height), leftward ? -1 : 1);
                     }
+                }
+
+                // A top or bottom drop stays in the target column. Shift keeps full-width rows available.
+                if (!wholeRow && (rows[i].Count > 1 || column.Cells.Count > 1) && !group.Shut && !IsSlim(group)
+                    && box.Height >= 2 * LeastDropped + Splitter && y > 22 && (y > box.Height * 0.7 || y < box.Height * 0.3))
+                {
+                    var below = y > box.Height / 2;
+                    var height = Math.Max(LeastDropped, (box.Height - Splitter) * 0.3);
+                    return new Drop(name, index, false, new Rect(box.X, below ? box.Bottom - height : box.Y, box.Width, height),
+                        Vertical: below ? 1 : -1);
                 }
 
                 if (y > 22 && y > box.Height * 0.7)
@@ -1322,17 +1388,17 @@ public sealed class HudDock : Grid
             return;
         }
 
-        if (drop.Side != 0 && (target is null || (target.Tabs.Count == 1 && target.Tabs[0] == id)))
+        if ((drop.Side != 0 || drop.Vertical != 0) && (target is null || (target.Tabs.Count == 1 && target.Tabs[0] == id)))
         {
             return;
         }
 
-        if (target is not null && (drop.Join || drop.Side != 0))
+        if (target is not null && (drop.Join || drop.Side != 0 || drop.Vertical != 0))
         {
             KeepHeight(id, target);
-            if (drop.Zone != "center")
+            if (drop.Vertical == 0)
             {
-                KeepSideWidths(id, target, drop.Side != 0);
+                KeepColumnWidths(id, target, drop.Side != 0);
             }
         }
 
@@ -1347,12 +1413,21 @@ public sealed class HudDock : Grid
         {
             // Hold the place with a marker, since removing the panel can shift the list.
             var marker = DockGroup.Of(id + "\n");
-            if (drop.Side != 0)
+            var insert = drop.At;
+            if (drop.Vertical != 0)
+            {
+                SplitColumn(id, target!, marker, drop);
+                if (drop.Vertical > 0) insert++;
+            }
+            else if (drop.Side != 0)
             {
                 target!.Share = marker.Share = target.Share / 2;
                 if (drop.Side > 0)
                 {
                     marker.Beside = true;
+                    // Insert after the entire column, including panels stacked below the target.
+                    insert++;
+                    while (insert < list.Count && list[insert].Below) insert++;
                 }
                 else
                 {
@@ -1365,7 +1440,7 @@ public sealed class HudDock : Grid
                 }
             }
 
-            list.Insert(Math.Min(drop.Side > 0 ? drop.At + 1 : drop.At, list.Count), marker);
+            list.Insert(Math.Min(insert, list.Count), marker);
             _layout.Remove(id);
             marker.Tabs[0] = marker.Active = id;
         }
@@ -1382,29 +1457,61 @@ public sealed class HudDock : Grid
         Commit();
     }
 
-    /// <summary>Keep neighbouring columns at their measured widths when a side cell splits or absorbs a column.</summary>
-    private void KeepSideWidths(string id, DockGroup target, bool split)
+    private static bool InColumn(DockColumn column, DockGroup group) =>
+        column.Head == group || column.Cells.Any(cell => cell.Group == group);
+
+    private void SplitColumn(string id, DockGroup target, DockGroup marker, Drop drop)
     {
-        var row = _zones.SelectMany(zone => zone.Rows).First(cells => cells.Any(cell => cell.Group == target));
-        var source = row.Find(cell => cell.Group != target && Visible(cell.Group).SequenceEqual([id]));
-        if (!split && source.Group is null)
+        var column = _zones.SelectMany(zone => zone.Rows).SelectMany(row => row).First(col => InColumn(col, target));
+        var available = 0d;
+        foreach (var (group, view) in column.Cells)
+        {
+            if (group.Shut || IsSlim(group)) continue;
+            var height = view.Bounds.Height;
+            if (group == target) available += height - Splitter;
+            else if (Visible(group).SequenceEqual([id])) available += height + Splitter;
+            else group.StackShare = Math.Max(1, height);
+        }
+
+        // Use measured sizes as weights so splitting one cell leaves its other neighbours alone.
+        marker.StackShare = drop.Mark.Height;
+        target.StackShare = Math.Max(1, available - drop.Mark.Height);
+        marker.Share = column.Head.Share;
+        marker.Below = true;
+        if (drop.Vertical < 0 && !target.Below)
+        {
+            // The new top panel now owns this column's width and any explicit row height.
+            marker.Below = false;
+            (marker.Beside, target.Beside) = (target.Beside, false);
+            (marker.Height, target.Height) = (target.Height, null);
+            target.Below = true;
+        }
+    }
+
+    /// <summary>Keep neighbouring columns at their measured widths when a cell splits or absorbs a column.</summary>
+    private void KeepColumnWidths(string id, DockGroup target, bool split)
+    {
+        var row = _zones.SelectMany(zone => zone.Rows).First(columns => columns.Any(column => InColumn(column, target)));
+        var destination = row.First(column => InColumn(column, target));
+        var source = row.Find(column => column != destination && column.Cells.Count == 1 && Visible(column.Cells[0].Group).SequenceEqual([id]));
+        if (!split && source is null)
         {
             return;
         }
 
         // A departing column frees its divider. A new column pays for its divider out of the target.
-        var change = (source.Group is null ? 0 : Splitter) - (split ? Splitter : 0);
+        var change = (source is null ? 0 : Splitter) - (split ? Splitter : 0);
         var available = row.Sum(cell => cell.View.Bounds.Width) + change;
-        var width = row.First(cell => cell.Group == target).View.Bounds.Width + (source.View?.Bounds.Width ?? 0) + change;
+        var width = destination.View.Bounds.Width + (source?.View.Bounds.Width ?? 0) + change;
 
         // Keep the row's weight stable across repeated moves. Bound the scale so even a minimum-width
         // column in a very wide dock still has a share above the saved layout's 0.01 lower limit.
-        var unit = Math.Clamp(available / row.Sum(cell => cell.Group.Share), 2 * LeastWidth, 50 * LeastWidth);
-        foreach (var (group, view) in row)
+        var unit = Math.Clamp(available / row.Sum(column => column.Head.Share), 2 * LeastWidth, 50 * LeastWidth);
+        foreach (var column in row)
         {
-            if (group != source.Group)
+            if (column != source)
             {
-                group.Share = Math.Max(0.02, (group == target ? width : view.Bounds.Width) / unit);
+                column.Head.Share = Math.Max(0.025, (column == destination ? width : column.View.Bounds.Width) / unit);
             }
         }
     }
@@ -1422,8 +1529,8 @@ public sealed class HudDock : Grid
 
         foreach (var (_, view, rows) in _zones)
         {
-            if (view is ZoneStack stack && rows.Find(row => row.Any(cell => cell.Group == target)) is { } row &&
-                row[0].Group is { Height: null } first && !row.All(cell => cell.Group.Shut) && !stack.IsFilling(first))
+            if (view is ZoneStack stack && rows.Find(row => row.Any(column => InColumn(column, target))) is { } row &&
+                row[0].Head is { Height: null } first && !row.SelectMany(column => column.Cells).All(cell => cell.Group.Shut) && !stack.IsFilling(first))
             {
                 first.Height = Math.Max(LeastDropped, stack.HeightOf(first));
             }

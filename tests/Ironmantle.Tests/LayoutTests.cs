@@ -60,6 +60,32 @@ public class LayoutTests
     }
 
     [Fact]
+    public void Saving_a_column_stack_keeps_the_library_readable_in_older_windows()
+    {
+        var folder = Setup.Folder("shared-stacks");
+        var library = new LayoutLibrary(folder);
+        var path = Path.Combine(folder, "layouts.json");
+        var stack = Reading();
+        stack.Center.Insert(1, new DockGroup { Tabs = ["battle"], Active = "battle", Below = true, StackShare = 240 });
+        library.Save("Original", Reading());
+        var old = File.ReadAllText(path);
+        Assert.Equal("Original (2)", library.Save("Original", stack));
+        Assert.Equal(old, File.ReadAllText(path));
+        var exported = Path.Combine(folder, "stack.json");
+        library.Export(exported, "Original", stack);
+        Assert.Equal("Original (3)", library.Import(exported));
+        Assert.Throws<IOException>(() => library.Export(Path.Combine(folder, "layouts-stacked.json"), "Invalid", stack));
+        library.Save("Another", Reading());
+        var layouts = library.Read();
+        Assert.Equal(4, layouts.Count);
+        Assert.True(layouts["Original (2)"].Center[1].Below);
+        Assert.Equal(240, layouts["Original (3)"].Center[1].StackShare);
+        Assert.DoesNotContain("StackShare", File.ReadAllText(path));
+        stack.Center[1].StackShare = -4;
+        Assert.Throws<InvalidDataException>(() => library.Save("Invalid", stack));
+    }
+
+    [Fact]
     public async Task Simultaneous_saves_preserve_every_window_including_name_conflicts()
     {
         var folder = Setup.Folder("layouts");

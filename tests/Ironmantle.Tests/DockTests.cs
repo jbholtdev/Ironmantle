@@ -223,19 +223,163 @@ public class DockTests
         Settle();
     }
 
-    private Rect DragExp(Point to)
+    private Rect DragExp(Point to) => DragTab("Exp", to);
+
+    private Rect DragTab(string name, Point to, RawInputModifiers modifiers = RawInputModifiers.None)
     {
-        var tab = _window.GetVisualDescendants().OfType<TextBlock>().Single(text => text.Text == "Exp");
+        var tab = _window.GetVisualDescendants().OfType<TextBlock>().Single(text => text.Text == name);
         var from = tab.TranslatePoint(new Point(3, 5), _window)!.Value;
         _window.MouseDown(from, MouseButton.Left);
         _window.MouseMove(from + new Point(0, 25));
-        _window.MouseMove(to);
+        _window.MouseMove(to, modifiers);
         var mark = _dock.Children.OfType<Canvas>().Single().Children.Single();
         Assert.True(mark.IsVisible);
         var preview = new Rect(Canvas.GetLeft(mark), Canvas.GetTop(mark), mark.Width, mark.Height);
         _window.MouseUp(to, MouseButton.Left);
         Settle();
         return preview;
+    }
+
+    private Rect Frame(string label)
+    {
+        var text = _window.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Text == label);
+        var frame = text.GetVisualAncestors().OfType<DockPanel>().First();
+        return new Rect(frame.TranslatePoint(default, _window)!.Value, frame.Bounds.Size);
+    }
+
+    private void ShowBattle()
+    {
+        void Add(string id, string title, PanelShape shape) =>
+            _dock.AddPanel(new HudPanel(id, title, "", "", shape, () => new Border()) { Menu = _ => [] });
+        Add("group", "Group", PanelShape.Fit);
+        Add("battle", "Battlefield", PanelShape.Grow);
+        Add("unified", "Unified Story", PanelShape.Grow);
+        _dock.SetLayout(new DockLayout
+        {
+            Center = [new DockGroup { Tabs = ["group"], Active = "group", Share = 0.04 },
+                new DockGroup { Tabs = ["battle"], Active = "battle", Share = 0.19, Beside = true },
+                DockGroup.Of("script:absent")],
+            Right = [new DockGroup { Tabs = ["story", "notes", "unified"], Active = "unified" }],
+            RightWidth = 240
+        });
+        Settle();
+    }
+
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Story_can_share_only_the_Battlefield_column_and_keep_its_height(bool above)
+    {
+        ShowBattle();
+        var group = Frame("Group");
+        var right = Frame("Unified Story");
+        var battle = Frame("Battlefield");
+        var preview = DragTab("Story", new Point(battle.Center.X, above ? battle.Y + 40 : battle.Bottom - 40));
+        Assert.Equal(battle.X, preview.X);
+        Assert.Equal(battle.Width, preview.Width);
+        Assert.Equal(group, Frame("Group"));
+        Assert.Equal(right, Frame("Unified Story"));
+        Assert.Equal(battle.Width, Frame("Story").Width);
+        Assert.Equal(battle.X, Frame("Story").X);
+        Assert.InRange(Math.Abs(Frame("Story").Height - preview.Height), 0, 1);
+        var top = above ? "Story" : "Battlefield";
+        var bottom = above ? "Battlefield" : "Story";
+        Assert.Equal(Frame(top).Bottom + 5, Frame(bottom).Y);
+        Assert.Equal(battle.Bottom, Frame(bottom).Bottom);
+        Assert.True(_dock.IsShowing("unified"));
+        Assert.True(_dock.IsShowing("story"));
+
+        var from = new Point(battle.Center.X, Frame(top).Bottom + 2);
+        var to = from + new Point(0, 35);
+        var oldHeight = Frame(top).Height;
+        _window.MouseDown(from, MouseButton.Left);
+        _window.MouseMove(to);
+        _window.MouseUp(to, MouseButton.Left);
+        Settle();
+        Assert.Equal(oldHeight + 35, Frame(top).Height);
+        Assert.Equal(group, Frame("Group"));
+        var story = Frame("Story");
+        var library = new LayoutLibrary(Setup.Folder("stacked"));
+        library.Save("Battle", _dock.Layout);
+        _dock.SetLayout(library.Read()["Battle"]);
+        Settle();
+        Assert.Equal(story, Frame("Story"));
+        _dock.Close("battle");
+        Settle();
+        Assert.Equal(battle, Frame("Story"));
+        _dock.Open("battle");
+        Settle();
+        Assert.Equal(story, Frame("Story"));
+        Assert.Equal(group, Frame("Group"));
+        Assert.Equal(right, Frame("Unified Story"));
+
+        DragTab("Story", right.Center);
+        Assert.Equal(battle, Frame("Battlefield"));
+        Assert.Equal(group, Frame("Group"));
+        Assert.Equal(right, Frame("Story"));
+        Assert.False(_dock.IsShowing("unified"));
+    }
+
+    [AvaloniaFact]
+    public void A_nested_panel_can_float_return_and_receive_a_tab()
+    {
+        ShowBattle();
+        var group = Frame("Group");
+        var battle = Frame("Battlefield");
+        DragTab("Story", new Point(battle.Center.X, battle.Bottom - 45));
+        var story = Frame("Story");
+        _dock.PopUp("story");
+        Settle();
+        Assert.Single(_window.OwnedWindows);
+        Assert.Equal(battle, Frame("Battlefield"));
+        _dock.DockAgain("story");
+        Settle();
+        Assert.Equal(story, Frame("Story"));
+        DragTab("Notes", story.Center);
+        Assert.True(_dock.IsShowing("notes"));
+        Assert.False(_dock.IsShowing("story"));
+        Assert.Equal(story, Frame("Notes"));
+        Assert.Equal(group, Frame("Group"));
+        Assert.Equal(["story", "notes"], _dock.Layout.Center[2].Tabs);
+        _dock.Open("story");
+        Settle();
+        Assert.Equal(story, Frame("Story"));
+    }
+
+    [AvaloniaFact]
+    public void A_vertical_split_in_a_side_dock_keeps_its_neighbour_full_height()
+    {
+        var notes = DockGroup.Of("notes");
+        notes.Beside = true;
+        ShowSide(false, 500, DockGroup.Of("map"), notes);
+        var before = _notes.Bounds.Size;
+        var map = Frame("Map");
+        var preview = DragExp(new Point(map.Center.X, map.Bottom - 45));
+        Assert.Equal(map.Width, preview.Width);
+        Assert.Equal(before, _notes.Bounds.Size);
+        Assert.Equal(Frame("Map").Bottom + 5, Frame("Exp").Y);
+        var bar = new Point(map.Center.X, Frame("Map").Bottom + 2);
+        for (var i = 0; i < 2; i++)
+        {
+            _window.MouseDown(bar, MouseButton.Left);
+            _window.MouseUp(bar, MouseButton.Left);
+        }
+        Settle();
+        Assert.InRange(Math.Abs(Frame("Map").Height - Frame("Exp").Height), 0, 1);
+        Assert.Equal(before, _notes.Bounds.Size);
+    }
+
+    [AvaloniaFact]
+    public void Shift_drag_still_inserts_a_whole_row_below_shared_panels()
+    {
+        ShowBattle();
+        var group = Frame("Group");
+        var battle = Frame("Battlefield");
+        var preview = DragTab("Story", new Point(battle.Center.X, battle.Bottom - 35), RawInputModifiers.Shift);
+        Assert.Equal(group.X, preview.X);
+        Assert.Equal(battle.Right, preview.Right);
+        Assert.Equal(preview.Width, Frame("Story").Width);
+        Assert.True(Frame("Group").Bottom < Frame("Story").Y);
     }
 
     [AvaloniaTheory]
