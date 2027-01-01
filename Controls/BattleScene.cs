@@ -98,7 +98,7 @@ public sealed class BattleScene : Control
     /// <summary>You were clicked: the way to pick another picture.</summary>
     public event Action? LookRequested;
 
-    private sealed class Actor(string id)
+    internal sealed class Actor(string id)
     {
         public string Id { get; } = id;
 
@@ -521,7 +521,9 @@ public sealed class BattleScene : Control
 
     // ---- where they stand -----------------------------------------------------------------
 
-    private void Arrange(Size size, bool jump)
+    private void Arrange(Size size, bool jump) => ArrangeFormation(_actors, size, jump);
+
+    internal static void ArrangeFormation(List<Actor> actors, Size size, bool jump)
     {
         if (size.Width < 40 || size.Height < 40)
         {
@@ -531,13 +533,14 @@ public sealed class BattleScene : Control
         var width = StageWidth(size);
         var start = (size.Width - width) / 2;
         var person = Person(size);
-        var party = _actors.Where(actor => actor.Ours).ToList();
-        var others = _actors.Where(actor => !actor.Ours).OrderBy(actor => actor.Bystander).ToList();
+        var party = actors.Where(actor => actor.Ours).ToList();
+        var others = actors.Where(actor => !actor.Ours).OrderBy(actor => actor.Bystander).ToList();
         var ours = MeasureSide(party, person);
         var theirs = MeasureSide(others, person);
         var (left, right) = SideWidths(width, ours);
-        Stand(party, size, start + width * 0.01, left, ours, jump);
-        Stand(others, size, start + width * 0.99 - right, right, theirs, jump);
+        // Match the party's scale unless the creatures need to shrink further to fit.
+        var partyFit = Stand(party, size, start + width * 0.01, left, ours, jump);
+        Stand(others, size, start + width * 0.99 - right, right, theirs, jump, partyFit);
     }
 
     // Keep the same party formation as creatures arrive and leave, even between fights.
@@ -563,13 +566,13 @@ public sealed class BattleScene : Control
         return actors.Sum(actor => actor.Slot);
     }
 
-    private static void Stand(List<Actor> actors, Size size, double left, double space, double natural, bool jump)
+    private static double Stand(List<Actor> actors, Size size, double left, double space, double natural, bool jump, double maxFit = 1)
     {
-        if (actors.Count == 0) return;
+        if (actors.Count == 0) return maxFit;
         // They stand side by side in turn, each a step further back than the last, so that nobody is
         // right behind anybody else. The deeper the crowd, the more neighbours may overlap.
         var rows = Rows(actors.Count);
-        var fit = Math.Min(1, space / natural);
+        var fit = Math.Min(maxFit, space / natural);
         var spare = (space - natural * fit) / (actors.Count + 1);
         var x = left + spare;
         for (var i = 0; i < actors.Count; i++)
@@ -584,6 +587,8 @@ public sealed class BattleScene : Control
                 actor.Place = actor.Goal;
             }
         }
+
+        return fit;
     }
 
     /// <summary>
