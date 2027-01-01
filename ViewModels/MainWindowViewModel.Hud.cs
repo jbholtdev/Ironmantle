@@ -39,9 +39,6 @@ public sealed partial class MainWindowViewModel
     // These repeat text the story already has, or lists that only make sense in their own panel.
     private static readonly HashSet<string> PanelOnly = ["speech", "society", "bounty", "ambient", "loot", "spellbook", "inventory"];
 
-    // Panels whose lines say when they came.
-    private static readonly HashSet<string> Timed = ["arrivals", "deaths"];
-
     private readonly Dictionary<string, ObservableCollection<FeedLineViewModel>> _streams = new(StringComparer.OrdinalIgnoreCase);
     private GameStreamReader _reader = null!;
     private string? _hudCharacter;
@@ -386,7 +383,7 @@ public sealed partial class MainWindowViewModel
             ? !IsPanelShowing(panel)
             : !PanelOnly.Contains(panel) && !IsPanelOpen(panel);
         LogTab(panel, line);
-        AddLine(StreamLines(panel), Timed.Contains(panel) ? WithTime(line) : line);
+        AddLine(StreamLines(panel), Hud.TimestampedPanels.Contains(panel) ? WithTime(line) : line);
         if (copyToStory)
         {
             _alreadyLogged = true;

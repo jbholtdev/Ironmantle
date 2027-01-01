@@ -188,7 +188,7 @@ public sealed partial class HudView : Grid, ILinkClicks
             _panels[id] = new HudPanel(id, title, shelf, about, shape, build) { Menu = menu, HeaderTools = tools };
 
         void AddText(string id, string title, string shelf, string about, Func<Control> build) =>
-            _panels[id] = new HudPanel(id, title, shelf, about, PanelShape.Grow, build) { SmallOptions = () => ArrowOption(id) };
+            _panels[id] = new HudPanel(id, title, shelf, about, PanelShape.Grow, build) { SmallOptions = () => TextOptions(id) };
 
         void Stream(string id, string title, string shelf, string about, string empty)
         {
@@ -202,7 +202,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         {
             Menu = UnifiedOptions,
             BesideStory = true,
-            SmallOptions = () => ArrowOption(unified)
+            SmallOptions = () => TextOptions(unified)
         };
         CountUnread(unified, _vm.StreamLines(unified));
         Stream("thoughts", "Thoughts", "Streams", "The thought net", "No thoughts yet.");
@@ -304,7 +304,7 @@ public sealed partial class HudView : Grid, ILinkClicks
         yield return Tick("Room descriptions", !_vm.Hud.UnifiedHidesRooms, _vm.SetUnifiedRooms, "Each room once, for whoever walks in first");
     }
 
-    private IEnumerable<Control> ArrowOption(string id)
+    private IEnumerable<Control> TextOptions(string id)
     {
         yield return Tick(
             "Jump to Newest",
@@ -316,6 +316,15 @@ public sealed partial class HudView : Grid, ILinkClicks
                 _vm.QueueHudSave();
             },
             "An arrow that shows while you are scrolled up. Click it to go to the newest line.");
+
+        if (HudSettings.CanTimestamp(id))
+        {
+            yield return Tick("Timestamps", _vm.Hud.TimestampedPanels.Contains(id), on =>
+            {
+                _ = on ? _vm.Hud.TimestampedPanels.Add(id) : _vm.Hud.TimestampedPanels.Remove(id);
+                _vm.QueueHudSave();
+            }, "Show the local time on new messages in this panel.");
+        }
     }
 
     private void ApplyArrows()
