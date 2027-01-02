@@ -410,7 +410,9 @@ public sealed class BattleScene : Decorator
     {
         static string Normalize(string flag) => flag.ToLowerInvariant() switch
         {
-            "lying" => "prone", "bound" => "immobile", "asleep" => "sleeping",
+            "immobile" or "bound" or "bind" or "held" => "immobile",
+            "root" or "rooted" => "rooted",
+            "lying" => "prone", "asleep" => "sleeping",
             "dazed" => "disoriented", "calm" => "calmed", var other => other
         };
         var words = status.Split([' ', ',', '.', '(', ')'], StringSplitOptions.RemoveEmptyEntries).Select(Normalize);
@@ -421,8 +423,9 @@ public sealed class BattleScene : Decorator
     {
         if (flags.Contains("dead")) return (StateStrip.InEffect(["DEAD"]), string.Empty);
         var icons = StateStrip.InEffect(flags.Select(flag => flag.ToUpperInvariant()).ToList());
-        // Keep the old descriptions for conditions without a Group icon.
-        var words = Conditions.Where(item => item.Flag is "immobile" or "rooted" or "sleeping" or "disoriented" or "calmed")
+        if (flags.Contains("immobile")) icons.Add(("Bound", HudArt.Bound));
+        if (flags.Contains("rooted")) icons.Add(("Rooted", HudArt.Rooted));
+        var words = Conditions.Where(item => item.Flag is "sleeping" or "disoriented" or "calmed")
             .Where(item => flags.Contains(item.Flag)).Select(item => item.Word);
         return (icons, string.Join(", ", words));
     }

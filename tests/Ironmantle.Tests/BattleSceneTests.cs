@@ -25,13 +25,89 @@ public class BattleSceneTests
     [AvaloniaFact]
     public void A_dead_creature_only_shows_dead_and_unmapped_conditions_keep_their_meaning()
     {
-        var (icons, words) = BattleScene.CreatureConditions(BattleScene.CreatureFlags(["hidden", "lying"], "dead"));
+        var (icons, words) = BattleScene.CreatureConditions(BattleScene.CreatureFlags(["hidden", "lying", "rooted", "held"], "dead"));
         Assert.Same(HudArt.Dead, Assert.Single(icons).Art);
         Assert.Empty(words);
         var flags = BattleScene.CreatureFlags(["rooted", "sleeping"], "flying undead, bound, asleep, invisible");
         var other = BattleScene.CreatureConditions(flags);
-        Assert.Same(HudArt.Invis, Assert.Single(other.Icons).Art);
-        Assert.Equal("Bound, Rooted, Asleep", other.Words);
+        Assert.Same(HudArt.Invis, other.Icons[0].Art);
+        Assert.Equal(["Invisible", "Bound", "Rooted"], other.Icons.Select(icon => icon.Name));
+        Assert.Equal("Asleep", other.Words);
+    }
+
+    [AvaloniaTheory]
+    [InlineData("root", "Rooted")]
+    [InlineData("rooted", "Rooted")]
+    [InlineData("immobile", "Bound")]
+    [InlineData("bound", "Bound")]
+    [InlineData("bind", "Bound")]
+    [InlineData("held", "Bound")]
+    public void Each_creature_condition_has_one_icon_from_either_or_both_sources(string flag, string name)
+    {
+        var art = name == "Rooted" ? HudArt.Rooted : HudArt.Bound;
+        var upper = flag.ToUpperInvariant();
+        foreach (var flags in new[]
+        {
+            BattleScene.CreatureFlags([upper], ""),
+            BattleScene.CreatureFlags([], $"({upper})"),
+            BattleScene.CreatureFlags([flag, upper], $"{name}, {upper}.")
+        })
+        {
+            var (icons, words) = BattleScene.CreatureConditions(flags);
+            var icon = Assert.Single(icons);
+            Assert.Same(art, icon.Art);
+            Assert.Equal(name, icon.Name);
+            Assert.Empty(words);
+        }
+    }
+
+    [AvaloniaFact]
+    public void Partial_matches_do_not_count_and_the_icons_are_only_for_creatures()
+    {
+        var flags = BattleScene.CreatureFlags(["unbound", "uprooted"], "roots, binding, earthbound, withheld");
+        Assert.Empty(BattleScene.CreatureConditions(flags).Icons);
+        Assert.Empty(StateStrip.InEffect(["ROOTED", "IMMOBILE", "BOUND", "HELD"]));
+    }
+
+    [AvaloniaTheory]
+    [InlineData(630, 19)]
+    [InlineData(360, 15)]
+    public void Bound_and_rooted_share_one_label_and_the_hover_tracks_changing_conditions(int width, int size)
+    {
+        using var vm = new MainWindowViewModel([]);
+        vm.ActivateCharacter("Velnor");
+        void Room(string status) => vm.ReceiveText($"<component id='room objs'>You see <pushBold/>a <a exist='31' noun='troll'>forest troll</a><popBold/>{status}.</component>\n");
+        void State(string flags) => vm.ReceiveText($"<crtrStatus exist='31' hostile='1' {flags}/>\n");
+        Room(" (bound, rooted)");
+        State("held='1' root='1'");
+        var field = new BattleScene(vm, (_, _) => { }, _ => { });
+        var window = new Window { Content = field, Width = width, Height = 240 };
+        try
+        {
+            window.Show();
+            using var frame = window.CaptureRenderedFrame();
+            Assert.NotNull(frame);
+            if (Environment.GetEnvironmentVariable("IRONMANTLE_BATTLE_PICTURES") is { Length: > 0 } folder)
+                frame.Save(Path.Combine(folder, $"conditions-{size}.png"));
+            var label = field.LabelBounds("31");
+            Assert.True(label.Height >= size + 2);
+            window.MouseMove(label.Center);
+            Assert.Equal("Bound, Rooted", ToolTip.GetTip(field));
+            Assert.Same(HudTheme.Hand, field.Cursor);
+
+            State("stunned='1' webbed='1' dazed='1' calm='1'");
+            Assert.Equal("Stunned, Webbed, Bound, Rooted, Dazed, Calm", ToolTip.GetTip(field));
+            Room("");
+            Assert.Equal("Stunned, Webbed, Dazed, Calm", ToolTip.GetTip(field));
+            State("bind='1' rooted='1'");
+            Assert.Equal("Bound, Rooted", ToolTip.GetTip(field));
+            State("");
+            Assert.Null(ToolTip.GetTip(field));
+        }
+        finally
+        {
+            window.Close();
+        }
     }
 
     [AvaloniaTheory]
