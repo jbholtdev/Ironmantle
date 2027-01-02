@@ -236,8 +236,7 @@ public static class AssistPlanner
         AssistKind.Rally => TimeSpan.FromSeconds(Math.Max(30, settings.Wait)),
         // The spell itself does nothing for ten seconds.
         AssistKind.Surge => TimeSpan.FromSeconds(Math.Max(11, settings.Wait)),
-        // One cast takes away one poison or disease, and a cast can fail. Three quick ones, just over the
-        // three seconds a cast takes, and then no more mana than the setting allows.
+        // One cast may not be enough. Cap the first three waits for a teammate's cure at four seconds.
         _ when IsCure(kind) && !isGuest && times <= 3 => TimeSpan.FromSeconds(Math.Min(4, settings.Wait)),
         // Only the room's text tells how a guest is, and that may be old. Ease off when it does not change.
         _ => TimeSpan.FromSeconds(isGuest ? Math.Min(300, settings.Wait * Math.Pow(2, Math.Min(times, 8))) : settings.Wait)

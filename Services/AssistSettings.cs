@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Ironmantle.Services;
 
 /// <summary>What your characters do for each other when somebody in the group is in trouble. Shared by all windows.</summary>
 public sealed class AssistSettings
 {
-    public const int ShortestWait = 5;
+    public const double ShortestWait = 0.1;
     public const int LongestWait = 120;
 
     public bool On { get; set; }
@@ -39,7 +40,25 @@ public sealed class AssistSettings
     public bool OpenGroup { get; set; } = true;
 
     /// <summary>Seconds before the same help is given to the same person again.</summary>
-    public int Wait { get; set; } = 10;
+    [JsonIgnore]
+    public double Wait
+    {
+        get => WaitSeconds ?? WholeSeconds;
+        set
+        {
+            var seconds = double.IsNaN(value) ? 10 : Math.Clamp(value, ShortestWait, LongestWait);
+            WholeSeconds = Math.Max(5, Math.Ceiling(seconds));
+            WaitSeconds = seconds == WholeSeconds ? null : seconds;
+        }
+    }
+
+    // Older windows expect an integer named Wait, with a five-second minimum. Read the two
+    // fields independently so the precise value wins in either order.
+    [JsonInclude, JsonPropertyName(nameof(Wait))]
+    private double WholeSeconds { get; set; } = 10;
+
+    [JsonInclude, JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    private double? WaitSeconds { get; set; }
 
     /// <summary>Characters who never help. They still get help.</summary>
     public List<string> Excluded { get; set; } = [];
@@ -67,7 +86,7 @@ public sealed class AssistSettings
 
     public AssistSettings Repair()
     {
-        Wait = Math.Clamp(Wait, ShortestWait, LongestWait);
+        Wait = WaitSeconds ?? WholeSeconds;
         Excluded = (Excluded ?? []).Where(name => !string.IsNullOrWhiteSpace(name)).Select(name => name.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).ToList();
         return this;
     }

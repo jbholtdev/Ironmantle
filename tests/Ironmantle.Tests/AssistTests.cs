@@ -88,6 +88,41 @@ public class AssistTests
     }
 
     [Fact]
+    public void A_half_second_wait_expires_at_500_milliseconds_if_the_helper_is_free()
+    {
+        var settings = new AssistSettings { On = true, Wait = 0.5 };
+        var helper = Who("Mera");
+        var patient = Who("Tirlen", "PRONE");
+        var until = Now + AssistPlanner.Rest(settings, AssistKind.Pull, 1, isGuest: false);
+        Assert.Equal(Now.AddMilliseconds(500), until);
+        var tried = new Dictionary<(string, AssistKind), AssistTry> { [(patient.Name, AssistKind.Pull)] = new(helper.Name, until, 1) };
+        Assert.Empty(AssistPlanner.Plan(settings, [helper], [patient], tried, until.AddTicks(-1)));
+        Assert.Equal(AssistKind.Pull, Assert.Single(AssistPlanner.Plan(settings, [helper], [patient], tried, until)).Kind);
+        Assert.Empty(AssistPlanner.Plan(settings, [helper with { RoundtimeEnds = until.AddSeconds(1) }], [patient], tried, until));
+        Assert.Empty(AssistPlanner.Plan(settings, [helper with { CastEnds = until.AddSeconds(1) }], [patient], tried, until));
+    }
+
+    [Fact]
+    public void A_short_retry_wait_keeps_the_other_timing_rules()
+    {
+        var settings = new AssistSettings { Wait = 0.5 };
+        double Seconds(AssistKind kind, int times = 1, bool guest = false) => AssistPlanner.Rest(settings, kind, times, guest).TotalSeconds;
+
+        Assert.Equal(1, AssistPlanner.Delay(AssistKind.Pull).TotalSeconds);
+        Assert.Equal(0.25, AssistPlanner.Delay(AssistKind.Unstun).TotalSeconds);
+        Assert.Equal(30, Seconds(AssistKind.Rally));
+        Assert.Equal(11, Seconds(AssistKind.Surge));
+        Assert.Equal(0.5, Seconds(AssistKind.Unstun, 3));
+        Assert.Equal(0.5, Seconds(AssistKind.Unstun, 4));
+        Assert.Equal(1, Seconds(AssistKind.Unstun, 1, guest: true));
+        Assert.Equal(2, Seconds(AssistKind.Pull, 2, guest: true));
+        settings.Wait = 7.25;
+        Assert.Equal(4, Seconds(AssistKind.Unweb, 3));
+        Assert.Equal(7.25, Seconds(AssistKind.Unweb, 4));
+        Assert.Equal(300, Seconds(AssistKind.Pull, 8, guest: true));
+    }
+
+    [Fact]
     public void Each_helper_does_one_thing_at_a_time() =>
         Assert.Equal("Cid Unstun Ann, Dee Pull Bob", Plan(new(), [Who("Ann", "STUNNED"), Who("Bob", "PRONE"), Who("Cid", "", "50/50", 108), Who("Dee")]));
 

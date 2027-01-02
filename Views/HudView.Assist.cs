@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
@@ -43,6 +44,31 @@ public sealed partial class HudView
         return button;
     }
 
+    internal NumericUpDown AssistWait()
+    {
+        var wait = new NumericUpDown
+        {
+            Minimum = (decimal)AssistSettings.ShortestWait,
+            Maximum = AssistSettings.LongestWait,
+            Increment = 0.1m,
+            NumberFormat = NumberFormatInfo.InvariantInfo,
+            ParsingNumberStyle = NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign,
+            ClipValueToMinMax = true,
+            Value = (decimal)_vm.Assist.Wait,
+            Width = 110,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        wait.ValueChanged += (_, e) =>
+        {
+            if (e.NewValue is { } seconds)
+            {
+                _vm.ChangeAssist(now => now.Wait = (double)seconds);
+            }
+        };
+        ToolTip.SetTip(wait, "Wait 0.1 to 120 seconds before repeating the same help for the same person. Type .5 for half a second. Roundtime and spell limits still apply.");
+        return wait;
+    }
+
     private void ShowAssist(Control from)
     {
         var settings = _vm.Assist;
@@ -73,21 +99,12 @@ public sealed partial class HudView
         Title("Optional");
         Check("Stunned or webbed: Troubadour's Rally (1040)", "40 mana. Only when two or more are stunned or webbed, or nobody knows the smaller spell, and at most every 30 seconds.", settings.Rally, (now, on) => now.Rally = on);
 
-        var wait = new NumericUpDown { Value = settings.Wait, Minimum = AssistSettings.ShortestWait, Maximum = AssistSettings.LongestWait, Increment = 5, FormatString = "0", Width = 110, VerticalAlignment = VerticalAlignment.Center };
-        wait.ValueChanged += (_, e) =>
-        {
-            if (e.NewValue is { } seconds)
-            {
-                _vm.ChangeAssist(now => now.Wait = (int)seconds);
-            }
-        };
-        ToolTip.SetTip(wait, "For the same help to the same person. Cures for stuns, webs, poison and disease are first tried three times, 4 seconds apart.");
         body.Children.Add(new StackPanel
         {
             Orientation = Orientation.Horizontal,
             Spacing = 8,
             Margin = new Thickness(0, 8, 0, 0),
-            Children = { new TextBlock { Text = "Seconds before trying again", VerticalAlignment = VerticalAlignment.Center }, wait }
+            Children = { new TextBlock { Text = "Seconds before trying again", VerticalAlignment = VerticalAlignment.Center }, AssistWait() }
         });
 
         Title("Exclude");
