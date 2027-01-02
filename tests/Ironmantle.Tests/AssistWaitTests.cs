@@ -43,6 +43,7 @@ public class AssistWaitTests
                 Dispatcher.UIThread.RunJobs();
             }
 
+            Assert.Equal(0.1m, wait.Minimum);
             Assert.Equal(10m, wait.Value);
             Type(".5");
             Assert.Equal(0.5m, wait.Value);
@@ -60,10 +61,30 @@ public class AssistWaitTests
             Assert.Equal(0.6, AssistSettings.Load().Wait);
             Type("2.75");
             Assert.Equal(2.75, AssistSettings.Load().Wait);
+            Type("2.759");
+            Assert.Equal(2.75m, wait.Value);
+            Assert.Equal("2.75", input.Text);
+            Assert.Equal(2.75, AssistSettings.Load().Wait);
+            window.MouseDown(point, MouseButton.Left);
+            window.MouseUp(point, MouseButton.Left);
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(2.85m, wait.Value);
+            Assert.Equal(2.85, AssistSettings.Load().Wait);
+            Type("1.15");
+            Assert.Equal(1.15m, wait.Value);
+            Assert.Equal(1.15, AssistSettings.Load().Wait);
             Type("0.5");
             Assert.Equal(0.5, AssistSettings.Load().Wait);
+            Type("0.19");
+            Assert.Equal(0.19m, wait.Value);
+            Assert.Equal(0.19, AssistSettings.Load().Wait);
+            Type("0.199");
+            Assert.Equal(0.19m, wait.Value);
+            Assert.Equal("0.19", input.Text);
+            Assert.Equal(0.19, AssistSettings.Load().Wait);
             Type("0");
             Assert.Equal(0.1m, wait.Value);
+            Assert.Equal(0.1, AssistSettings.Load().Wait);
             Type("121");
             Assert.Equal(120m, wait.Value);
         }
@@ -81,6 +102,8 @@ public class AssistWaitTests
     [InlineData("""{"Wait":0.5}""", 0.5)]
     [InlineData("""{"Wait":5,"WaitSeconds":0.5}""", 0.5)]
     [InlineData("""{"WaitSeconds":0.5,"Wait":5}""", 0.5)]
+    [InlineData("""{"Wait":2.759}""", 2.75)]
+    [InlineData("""{"WaitSeconds":1.159,"Wait":5}""", 1.15)]
     [InlineData("""{"Wait":0}""", 0.1)]
     [InlineData("""{"WaitSeconds":-1}""", 0.1)]
     [InlineData("""{"WaitSeconds":0.001}""", 0.1)]
@@ -88,6 +111,17 @@ public class AssistWaitTests
     [InlineData("""{"Wait":300}""", 120)]
     public void Old_and_new_files_use_the_most_precise_wait_within_limits(string json, double expected) =>
         Assert.Equal(expected, JsonSerializer.Deserialize<AssistSettings>(json)!.Repair().Wait);
+
+    [Theory]
+    [InlineData(2.759, 2750)]
+    [InlineData(1.15, 1150)]
+    [InlineData(0.19, 190)]
+    [InlineData(0.001, 100)]
+    public void The_planner_uses_whole_hundredths_of_a_second(double wait, int milliseconds)
+    {
+        var settings = new AssistSettings { Wait = wait };
+        Assert.Equal(TimeSpan.FromMilliseconds(milliseconds), AssistPlanner.Rest(settings, AssistKind.Pull, 1, isGuest: false));
+    }
 
     private sealed record OlderSettings(int Wait, bool Rally, bool Pull, string[] Excluded);
 
@@ -111,6 +145,11 @@ public class AssistWaitTests
             Assert.Equal(0.5, restored.Wait);
             Assert.True(restored.Rally);
             Assert.Equal(["Olryn"], restored.Excluded);
+
+            restored.Wait = 12.759;
+            restored.Save();
+            Assert.Equal(12.75, AssistSettings.Load().Wait);
+            Assert.Equal(13, JsonSerializer.Deserialize<OlderSettings>(File.ReadAllText(AssistSettings.FilePath))!.Wait);
 
             restored.Wait = 12;
             restored.Save();

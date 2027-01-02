@@ -48,13 +48,13 @@ public sealed partial class HudView
     {
         var wait = new NumericUpDown
         {
-            Minimum = (decimal)AssistSettings.ShortestWait,
+            Minimum = AssistSettings.ShortestWait,
             Maximum = AssistSettings.LongestWait,
             Increment = 0.1m,
             NumberFormat = NumberFormatInfo.InvariantInfo,
             ParsingNumberStyle = NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign,
             ClipValueToMinMax = true,
-            Value = (decimal)_vm.Assist.Wait,
+            Value = _vm.Assist.RetrySeconds,
             Width = 110,
             VerticalAlignment = VerticalAlignment.Center
         };
@@ -62,10 +62,17 @@ public sealed partial class HudView
         {
             if (e.NewValue is { } seconds)
             {
-                _vm.ChangeAssist(now => now.Wait = (double)seconds);
+                var limited = AssistSettings.LimitWait(seconds);
+                if (limited != seconds)
+                {
+                    wait.Value = limited;
+                    return;
+                }
+
+                _vm.ChangeAssist(now => now.RetrySeconds = limited);
             }
         };
-        ToolTip.SetTip(wait, "Wait 0.1 to 120 seconds before repeating the same help for the same person. Type .5 for half a second. Roundtime and spell limits still apply.");
+        ToolTip.SetTip(wait, "Wait 0.1 to 120 seconds before repeating the same help for the same person. Type .5 for half a second. Extra digits after two decimal places are dropped. Roundtime and spell limits still apply.");
         return wait;
     }
 

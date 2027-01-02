@@ -10,7 +10,7 @@ namespace Ironmantle.Services;
 /// <summary>What your characters do for each other when somebody in the group is in trouble. Shared by all windows.</summary>
 public sealed class AssistSettings
 {
-    public const double ShortestWait = 0.1;
+    public const decimal ShortestWait = 0.1m;
     public const int LongestWait = 120;
 
     public bool On { get; set; }
@@ -43,10 +43,20 @@ public sealed class AssistSettings
     [JsonIgnore]
     public double Wait
     {
+        get => (double)RetrySeconds;
+        set => RetrySeconds = double.IsNaN(value) ? 10 : (decimal)Math.Clamp(value, 0, LongestWait);
+    }
+
+    // Keep the control, file and retry timer in decimal units so 1.15 never becomes 1.14.
+    internal static decimal LimitWait(decimal value) =>
+        decimal.Round(Math.Clamp(value, ShortestWait, LongestWait), 2, MidpointRounding.ToZero);
+
+    internal decimal RetrySeconds
+    {
         get => WaitSeconds ?? WholeSeconds;
         set
         {
-            var seconds = double.IsNaN(value) ? 10 : Math.Clamp(value, ShortestWait, LongestWait);
+            var seconds = LimitWait(value);
             WholeSeconds = Math.Max(5, Math.Ceiling(seconds));
             WaitSeconds = seconds == WholeSeconds ? null : seconds;
         }
@@ -55,10 +65,10 @@ public sealed class AssistSettings
     // Older windows expect an integer named Wait, with a five-second minimum. Read the two
     // fields independently so the precise value wins in either order.
     [JsonInclude, JsonPropertyName(nameof(Wait))]
-    private double WholeSeconds { get; set; } = 10;
+    private decimal WholeSeconds { get; set; } = 10;
 
     [JsonInclude, JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    private double? WaitSeconds { get; set; }
+    private decimal? WaitSeconds { get; set; }
 
     /// <summary>Characters who never help. They still get help.</summary>
     public List<string> Excluded { get; set; } = [];
@@ -86,7 +96,7 @@ public sealed class AssistSettings
 
     public AssistSettings Repair()
     {
-        Wait = WaitSeconds ?? WholeSeconds;
+        RetrySeconds = WaitSeconds ?? WholeSeconds;
         Excluded = (Excluded ?? []).Where(name => !string.IsNullOrWhiteSpace(name)).Select(name => name.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).ToList();
         return this;
     }
