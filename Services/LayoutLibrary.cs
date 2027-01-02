@@ -26,19 +26,33 @@ internal sealed class LayoutLibrary(string folder)
     private sealed record LayoutFile(string Format, int Version, string Name, DockLayout Layout);
 
     private readonly string _path = Path.Combine(folder, "layouts.json");
+    // Older clients reject the entire file if even one layout has unknown fields.
+    private readonly string _stackedPath = Path.Combine(folder, "layouts-stacked.json");
 
     public static LayoutLibrary Shared { get; } = new(AppPaths.Root);
 
     public Dictionary<string, DockLayout> Read()
     {
+        var layouts = ReadFile(_path);
+        foreach (var (name, layout) in ReadFile(_stackedPath))
+        {
+            // An older client may have since saved a layout under the same name.
+            layouts.Add(UniqueName(layouts, name), layout);
+        }
+
+        return layouts;
+    }
+
+    private static Dictionary<string, DockLayout> ReadFile(string path)
+    {
         var layouts = new Dictionary<string, DockLayout>(StringComparer.OrdinalIgnoreCase);
-        if (!File.Exists(_path))
+        if (!File.Exists(path))
         {
             return layouts;
         }
 
         // Allow a writer to swap in the next version while we finish reading this one.
-        using var file = new FileStream(_path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+        using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         var saved = JsonSerializer.Deserialize<List<LayoutFile>>(file, Options) ?? throw new InvalidDataException("Empty layout library.");
         foreach (var item in saved)
         {
@@ -51,6 +65,21 @@ internal sealed class LayoutLibrary(string folder)
 
         return layouts;
     }
+
+    private static string UniqueName(Dictionary<string, DockLayout> layouts, string name)
+    {
+        var unique = name;
+        for (var i = 2; layouts.ContainsKey(unique); i++)
+        {
+            var suffix = $" ({i})";
+            unique = name[..Math.Min(name.Length, MaxName - suffix.Length)].TrimEnd() + suffix;
+        }
+        return unique;
+    }
+
+    private static bool Stacked(DockLayout layout) =>
+        layout.Zones.SelectMany(zone => zone).Any(group => group.Below || group.StackShare.HasValue)
+        || layout.Closed.Values.Any(place => place.Below || place.LeadsColumn || place.StackShare.HasValue);
 
     public string Save(string name, DockLayout layout)
     {
@@ -74,16 +103,12 @@ internal sealed class LayoutLibrary(string folder)
         try
         {
             var layouts = Read();
-            var unique = name;
-            for (var i = 2; layouts.ContainsKey(unique); i++)
-            {
-                var suffix = $" ({i})";
-                unique = name[..Math.Min(name.Length, MaxName - suffix.Length)].TrimEnd() + suffix;
-            }
-
+            var unique = UniqueName(layouts, name);
+            var stacked = Stacked(layout);
             layouts.Add(unique, layout);
-            var saved = layouts.Select(pair => new LayoutFile(Format, Version, pair.Key, pair.Value));
-            AppPaths.WriteWhole(_path, JsonSerializer.SerializeToUtf8Bytes(saved, Options));
+            var saved = layouts.Where(pair => Stacked(pair.Value) == stacked)
+                .Select(pair => new LayoutFile(Format, Version, pair.Key, pair.Value));
+            AppPaths.WriteWhole(stacked ? _stackedPath : _path, JsonSerializer.SerializeToUtf8Bytes(saved, Options));
             return unique;
         }
         finally
@@ -94,7 +119,7 @@ internal sealed class LayoutLibrary(string folder)
 
     public void Export(string path, string name, DockLayout layout)
     {
-        if (string.Equals(Path.GetFullPath(path), Path.GetFullPath(_path), StringComparison.OrdinalIgnoreCase))
+        if (IsLibrary(path))
         {
             throw new IOException("Choose a file outside the layout library.");
         }
@@ -104,9 +129,12 @@ internal sealed class LayoutLibrary(string folder)
         AppPaths.WriteWhole(path, JsonSerializer.SerializeToUtf8Bytes(item, Options));
     }
 
+    private bool IsLibrary(string path) =>
+        new[] { _path, _stackedPath }.Any(file => string.Equals(Path.GetFullPath(path), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase));
+
     public string Import(string path)
     {
-        if (string.Equals(Path.GetFullPath(path), Path.GetFullPath(_path), StringComparison.OrdinalIgnoreCase))
+        if (IsLibrary(path))
         {
             throw new IOException("Choose an exported layout file outside the layout library.");
         }
@@ -145,7 +173,8 @@ internal sealed class LayoutLibrary(string folder)
         foreach (var group in layout.Zones.SelectMany(zone => zone))
         {
             if (group is not { Tabs.Count: > 0 } || !group.Tabs.Contains(group.Active)
-                || !GroupSize(group.Height, group.Share) || group.Tabs.Any(id => string.IsNullOrWhiteSpace(id) || !panels.Add(id)))
+                || !GroupSize(group.Height, group.Share, group.StackShare) || (group.Below && group.Beside)
+                || group.Tabs.Any(id => string.IsNullOrWhiteSpace(id) || !panels.Add(id)))
             {
                 throw new InvalidDataException("Invalid panel group or duplicate tab.");
             }
@@ -170,13 +199,14 @@ internal sealed class LayoutLibrary(string folder)
         foreach (var (id, place) in layout.Closed)
         {
             if (string.IsNullOrWhiteSpace(id) || place is not { Zone: >= 0 and <= 2, At: >= 0, Tab: >= 0, With: not null }
-                || place.With.Any(string.IsNullOrWhiteSpace) || !GroupSize(place.Height, place.Share))
+                || place.With.Any(string.IsNullOrWhiteSpace) || !GroupSize(place.Height, place.Share, place.StackShare))
             {
                 throw new InvalidDataException("Invalid closed panel position.");
             }
         }
 
         static bool Size(double value) => value is > 0 and <= 16384;
-        static bool GroupSize(double? height, double share) => (height is null || Size(height.Value)) && share is > 0.01 and < 100;
+        static bool GroupSize(double? height, double share, double? stackShare) =>
+            (height is null || Size(height.Value)) && share is > 0.01 and < 100 && (stackShare is null || Size(stackShare.Value));
     }
 }

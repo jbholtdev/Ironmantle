@@ -24,9 +24,10 @@ The two small icons at the top right hide and show a whole dock.
 
 - **Move:** drag a panel's tab. If it has no tab, drag the thin grip at its left edge.
 - **Stack:** drop it on another panel, and they share one place with tabs.
-- **Side by side:** drop it at the left or right edge of another panel.
+- **Side by side:** drag to the left or right edge of another panel, halfway down. Drop when half the panel lights up. In either side dock, widen the dock first if there isn't room for two panels.
+- **Above or below** — In a row with several columns, drag a tab near the top or bottom of the other panel, away from its corners. For example, drag Story to the bottom center of Battlefield. Release when the gold preview covers only the bottom of Battlefield. Hold Shift while dragging to span the entire row instead.
 - **Float:** drag it outside the window, or double-click its tab. It becomes a window of its own.
-- **Resize:** drag the bar between two panels. Double-click the bar to fit.
+- **Resize:** drag the bar between two panels. Double-click a vertical bar for equal widths, a bar inside a column for equal heights, or a full-row bar to fit.
 - **Fold:** press the **–** at the right of the tabs. **+** opens it again.
 
 When there are more tabs than fit, arrows appear at both ends.
@@ -52,6 +53,10 @@ Text panels have **Jump to Newest** there. When it's on, a round arrow appears w
 | Announcements | Gamewide announcements |
 | Familiar | What your familiar sees |
 | Atmospherics | Ambient messages |
+
+Right-click the tab or grip of **Thoughts**, **Arrivals** or **Deaths** and choose **Timestamps** to show the local time on new messages. Each character has a separate choice for each panel. Arrivals and Deaths start with timestamps on. Thoughts starts with them off.
+
+When **Thoughts**, **Arrivals** or **Deaths** is closed, folded, behind another tab or in a hidden dock, new messages also appear in **Story**. You can still read them in the panel when you bring it back.
 
 A number on a tab in the background counts the lines you haven't seen.
 

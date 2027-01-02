@@ -29,6 +29,17 @@ public sealed class DockGroup
     /// <summary>How much of a shared row's width it gets, compared with its neighbours.</summary>
     public double Share { get; set; } = 1;
 
+    /// <summary>Continues the previous column vertically within the same row.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Below { get; set; }
+
+    /// <summary>Relative height within a column. Height remains the size of the entire row.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? StackShare { get; set; }
+
+    [JsonIgnore]
+    public bool StartsRow => !Beside && !Below;
+
     public static DockGroup Of(params string[] tabs) => new() { Tabs = [.. tabs], Active = tabs[0] };
 
     public static DockGroup Sized(double height, params string[] tabs)
@@ -76,6 +87,15 @@ public sealed class ClosedPlace
 
     /// <summary>The group after it shared its row.</summary>
     public bool Leads { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Below { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool LeadsColumn { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? StackShare { get; set; }
 }
 
 public sealed class DockLayout
@@ -113,7 +133,10 @@ public sealed class DockLayout
                 Height = group.Height,
                 Beside = group.Beside,
                 Share = group.Share,
-                Leads = at + 1 < groups.Count && groups[at + 1].Beside
+                Leads = group.StartsRow && at + 1 < groups.Count && groups[at + 1].Beside,
+                Below = group.Below,
+                LeadsColumn = !group.Below && at + 1 < groups.Count && groups[at + 1].Below,
+                StackShare = group.StackShare
             };
             break;
         }
@@ -144,11 +167,19 @@ public sealed class DockLayout
             var group = DockGroup.Of(id);
             group.Height = place.Height;
             group.Share = place.Share;
-            group.Beside = at > 0 && (place.Beside || next?.Beside == true);
+            group.Below = at > 0 && place.Below;
+            group.Beside = !group.Below && at > 0 && (place.Beside || next?.Beside == true);
+            group.StackShare = place.StackShare;
             groups.Insert(at, group);
 
-            // It led a row that its neighbour has taken over.
-            if (place.Leads && next is not null)
+            // Put a promoted neighbour back in its old column or row.
+            if (place.LeadsColumn && next is not null)
+            {
+                next.Below = true;
+                next.Beside = false;
+                next.Height = null;
+            }
+            else if (place.Leads && next is not null && !next.Below)
             {
                 next.Beside = true;
                 next.Height = null;
@@ -266,7 +297,15 @@ public sealed class DockLayout
                 continue;
             }
 
-            if (zone[i] is { Beside: false } first && i + 1 < zone.Count && zone[i + 1].Beside)
+            if (zone[i] is { Below: false } head && i + 1 < zone.Count && zone[i + 1].Below)
+            {
+                var promoted = zone[i + 1];
+                promoted.Below = false;
+                promoted.Beside = head.Beside;
+                promoted.Share = head.Share;
+                promoted.Height = head.Height;
+            }
+            else if (zone[i] is { StartsRow: true } first && i + 1 < zone.Count && zone[i + 1].Beside)
             {
                 zone[i + 1].Beside = false;
                 zone[i + 1].Height = first.Height;
@@ -278,6 +317,7 @@ public sealed class DockLayout
         if (zone.Count > 0)
         {
             zone[0].Beside = false;
+            zone[0].Below = false;
         }
     }
 
@@ -521,6 +561,13 @@ public sealed class HudSettings
     /// <summary>Above or below the usual size makes all of this character's game text that much bigger or smaller.</summary>
     public double StorySize { get; set; } = UsualTextSize;
 
+    /// <summary>Panels that put the local time in front of new messages.</summary>
+    public HashSet<string> TimestampedPanels { get; set; } = UsualTimestamps();
+
+    private static HashSet<string> UsualTimestamps() => ["arrivals", "deaths"];
+
+    internal static bool CanTimestamp(string panel) => panel is "thoughts" or "arrivals" or "deaths";
+
     /// <summary>Text panels that show an arrow back to the newest line while you are scrolled up.</summary>
     public HashSet<string> NewestArrows { get; set; } = UsualArrows();
 
@@ -651,6 +698,8 @@ public sealed class HudSettings
         LooseWindows ??= [];
         NewPanels ??= string.Empty;
         UnifiedWithout ??= [];
+        TimestampedPanels ??= UsualTimestamps();
+        TimestampedPanels.RemoveWhere(panel => !CanTimestamp(panel));
         NewestArrows ??= UsualArrows();
         if (!KnowsUnifiedArrow)
         {
@@ -672,6 +721,7 @@ public sealed class HudSettings
         foreach (var place in Layout.Closed.Values.Where(place => place is not null))
         {
             place.With ??= [];
+            if (place.StackShare is <= 0 or > 16384) place.StackShare = null;
         }
 
         foreach (var gone in Layout.Floating.Where(panel => panel.Value is null).Select(panel => panel.Key).ToList())
@@ -690,6 +740,8 @@ public sealed class HudSettings
             foreach (var group in zone)
             {
                 group.Share = group.Share is > 0.01 and < 100 ? group.Share : 1;
+                if (group.Below) group.Beside = false;
+                if (group.StackShare is <= 0 or > 16384) group.StackShare = null;
             }
 
             foreach (var group in zone.Where(group => !group.Tabs.Contains(group.Active)))
