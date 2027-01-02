@@ -561,6 +561,13 @@ public sealed class HudSettings
     /// <summary>Above or below the usual size makes all of this character's game text that much bigger or smaller.</summary>
     public double StorySize { get; set; } = UsualTextSize;
 
+    /// <summary>Panels that put the local time in front of new messages.</summary>
+    public HashSet<string> TimestampedPanels { get; set; } = UsualTimestamps();
+
+    private static HashSet<string> UsualTimestamps() => ["arrivals", "deaths"];
+
+    internal static bool CanTimestamp(string panel) => panel is "thoughts" or "arrivals" or "deaths";
+
     /// <summary>Text panels that show an arrow back to the newest line while you are scrolled up.</summary>
     public HashSet<string> NewestArrows { get; set; } = UsualArrows();
 
@@ -691,6 +698,8 @@ public sealed class HudSettings
         LooseWindows ??= [];
         NewPanels ??= string.Empty;
         UnifiedWithout ??= [];
+        TimestampedPanels ??= UsualTimestamps();
+        TimestampedPanels.RemoveWhere(panel => !CanTimestamp(panel));
         NewestArrows ??= UsualArrows();
         if (!KnowsUnifiedArrow)
         {

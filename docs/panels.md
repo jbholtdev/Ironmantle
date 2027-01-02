@@ -54,6 +54,10 @@ Text panels have **Jump to Newest** there. When it's on, a round arrow appears w
 | Familiar | What your familiar sees |
 | Atmospherics | Ambient messages |
 
+Right-click the tab or grip of **Thoughts**, **Arrivals** or **Deaths** and choose **Timestamps** to show the local time on new messages. Each character has a separate choice for each panel. Arrivals and Deaths start with timestamps on. Thoughts starts with them off.
+
+When **Thoughts**, **Arrivals** or **Deaths** is closed, folded, behind another tab or in a hidden dock, new messages also appear in **Story**. You can still read them in the panel when you bring it back.
+
 A number on a tab in the background counts the lines you haven't seen.
 
 ### Character

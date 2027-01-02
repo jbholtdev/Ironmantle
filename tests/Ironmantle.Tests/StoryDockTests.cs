@@ -71,6 +71,109 @@ public class StoryDockTests
         Assert.True(dock.IsShowing("speech"));
     }
 
+    private static void Stream(MainWindowViewModel vm, string stream, string text) =>
+        vm.ReceiveText($"<pushStream id=\"{stream}\"/>{text}\n<popStream/>\n");
+
+    private static string Text(FeedLineViewModel line) => string.Concat(line.Segments.Select(segment => segment.Text));
+
+    [AvaloniaTheory]
+    [InlineData("thoughts", "thoughts")]
+    [InlineData("logons", "arrivals")]
+    [InlineData("death", "deaths")]
+    public void Story_receives_each_line_only_if_its_panel_is_hidden_when_it_arrives(string stream, string panel)
+    {
+        using var vm = new MainWindowViewModel([]);
+        var group = DockGroup.Of("notes", panel);
+        vm.Hud.Layout = new DockLayout { Center = [DockGroup.Of("story", "unified")], Right = [group] };
+        var view = new HudView(vm);
+        var dock = view.Dock;
+        var window = new Window { Content = view, Width = 950, Height = 620 };
+        try
+        {
+            window.Show();
+            Dispatcher.UIThread.RunJobs();
+            vm.FeedLines.Clear();
+            vm.StreamLines("unified").Clear();
+            Stream(vm, stream, "Other tab");
+            dock.Open(panel);
+            Stream(vm, stream, "Selected");
+            group.Shut = true;
+            dock.Rebuild();
+            Stream(vm, stream, "Folded");
+            dock.Open(panel);
+            Stream(vm, stream, "Unfolded");
+            dock.ToggleSide(left: false);
+            Stream(vm, stream, "Dock hidden");
+            dock.ToggleSide(left: false);
+            Stream(vm, stream, "Dock restored");
+            dock.Close(panel);
+            Stream(vm, stream, "Closed");
+            dock.Open(panel);
+            Stream(vm, stream, "Reopened");
+            dock.PopUp(panel);
+            Assert.Single(window.OwnedWindows);
+            Stream(vm, stream, "Floating");
+            dock.DockAgain(panel);
+
+            string[] expected = ["Other tab", "Folded", "Dock hidden", "Closed"];
+            Assert.Equal(expected, vm.FeedLines.Select(Text));
+            Assert.Equal(expected, vm.StreamLines("unified").Select(Text));
+            var history = vm.StreamLines(panel);
+            Assert.Equal(["Other tab", "Selected", "Folded", "Unfolded", "Dock hidden", "Dock restored", "Closed", "Reopened", "Floating"],
+                history.Select(line => line.Segments[^1].Text));
+            Assert.All(history, line => Assert.Equal(panel == "thoughts" ? 1 : 2, line.Segments.Count));
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Other_streams_keep_their_existing_rules_for_inactive_and_closed_panels()
+    {
+        using var vm = new MainWindowViewModel([]);
+        vm.Hud.Layout = new DockLayout { Center = [DockGroup.Of("story", "announce", "familiar", "speech")] };
+        var dock = new HudView(vm).Dock;
+        vm.FeedLines.Clear();
+        foreach (var (stream, panel) in new[] { ("announcements", "announce"), ("familiar", "familiar"), ("speech", "speech") })
+        {
+            Stream(vm, stream, $"Inactive {panel}");
+            dock.Close(panel);
+            Stream(vm, stream, $"Closed {panel}");
+            Assert.Equal([$"Inactive {panel}", $"Closed {panel}"], vm.StreamLines(panel).Select(Text));
+        }
+
+        Assert.Equal(["Closed announce", "Closed familiar"], vm.FeedLines.Select(Text));
+    }
+
+    [AvaloniaFact]
+    public void A_hidden_stream_is_logged_once_even_when_also_shown_in_Story()
+    {
+        var previous = LogSettings.Load();
+        try
+        {
+            var folder = Setup.Folder("hidden-streams");
+            new LogSettings { Folder = folder, On = true, Times = false }.Save();
+            using var vm = new MainWindowViewModel([]);
+            vm.ActivateCharacter("Elvane");
+            vm.Hud.Layout = new DockLayout { Center = [DockGroup.Of("story", "thoughts", "arrivals", "deaths")] };
+            _ = new HudView(vm);
+            foreach (var stream in new[] { "thoughts", "logons", "death" })
+            {
+                Stream(vm, stream, $"Hidden {stream}");
+            }
+
+            vm.FlushLogs();
+            var file = StoryLog.PathFor(folder, "Elvane", string.Empty, DateTime.Now, false);
+            Assert.Equal(["Hidden thoughts", "Hidden logons", "Hidden death"], File.ReadLines(file).Where(line => line.StartsWith("Hidden ")));
+        }
+        finally
+        {
+            previous.Save();
+        }
+    }
+
     private static void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 
     [AvaloniaFact]
