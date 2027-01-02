@@ -86,6 +86,10 @@ Your characters can help each other without you switching windows. They pull up 
 
 **Set it up:** open **☰ > Group Assist...**. You choose what they do, how long to wait before trying the same thing again, and who never helps. Under **Who can cure** you see which of the spells each character knows.
 
+**Seconds before trying again** sets how long to wait before repeating the same help for the same person. The default is 10 seconds. Type a value from 0.1 to 120, such as `.5` for half a second, or use the arrows to change it by a tenth. This setting applies to all your windows.
+
+Group Assist checks every 0.4 seconds. A shorter wait does not speed up the first attempt or skip roundtime, casting or spell limits. The first three waits for a cure on one of your own characters are capped at four seconds. Adrenal Surge waits at least 11 seconds and Rally at least 30.
+
 Good to know:
 
 - They help everyone in their in-game group who is in the same room.
