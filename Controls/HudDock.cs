@@ -966,15 +966,23 @@ public sealed class HudDock : Grid
     private Control RowSplitter(ZoneStack stack, DockGroup above, DockGroup below)
     {
         var bar = MakeSplitter(StandardCursorType.SizeNorthSouth, HudTheme.Down("#0A0C0F", "#4A4029"));
-        double from = 0, height = 0;
-        DockGroup sized = above;
+        double from = 0, height = 0, partnerHeight = 0;
+        DockGroup sized = above, partner = below;
         var direction = 1;
+        var bothGrow = false;
+        var resizeBoth = false;
         bar.PointerPressed += (_, e) =>
         {
-            // Resize the neighbour that isn't filling the leftover space.
-            (sized, direction) = stack.IsFilling(above) && !stack.IsFilling(below) ? (below, -1) : (above, 1);
+            // Keep a lone flexible neighbour automatic so it still fills the dock when the window changes size.
+            (sized, partner, direction) = stack.IsFilling(above) && !stack.IsFilling(below)
+                ? (below, above, -1) : (above, below, 1);
             from = e.GetPosition(this).Y;
             height = stack.HeightOf(sized);
+            partnerHeight = stack.HeightOf(partner);
+            bothGrow = stack.CanGrow(above) && stack.CanGrow(below);
+
+            // With another flexible row, changing just one size moves unrelated dividers too.
+            resizeBoth = bothGrow && stack.HasOtherFiller(above, below);
             e.Pointer.Capture(bar);
         };
         bar.PointerMoved += (_, e) =>
@@ -984,29 +992,37 @@ public sealed class HudDock : Grid
                 return;
             }
 
-            var next = Math.Round(Math.Clamp(height + ((e.GetPosition(this).Y - from) * direction), 40, Math.Max(40, stack.Bounds.Height * 0.8)));
-            var (group, now) = (sized, sized.Height);
-            if (next == now)
+            var total = height + partnerHeight;
+            var minimum = resizeBoth ? ZoneStack.Least : ZoneStack.LeastFill;
+            var max = bothGrow ? total - minimum : stack.Bounds.Height * 0.8;
+            var next = Math.Round(Math.Clamp(height + ((e.GetPosition(this).Y - from) * direction),
+                Math.Min(height, ZoneStack.Least), Math.Max(max, height)));
+            var (group, other) = (sized, partner);
+            var (now, otherNow) = (group.Height, other.Height);
+            if (next == (now ?? height))
             {
                 return;
             }
 
-            _guard.Step($"{string.Join(" + ", group.Tabs)} to {next} high", () => GiveUp(e.Pointer, () => Set(group, now)));
-            Set(group, next);
+            _guard.Step($"{string.Join(" + ", group.Tabs)} to {next} high",
+                () => GiveUp(e.Pointer, () => Set(group, now, other, otherNow)));
+            Set(group, next, other, resizeBoth ? total - next : otherNow);
         };
         bar.PointerReleased += (_, e) => Release(e);
         bar.DoubleTapped += (_, _) =>
         {
             sized.Height = null;
+            if (bothGrow) partner.Height = null;
             stack.InvalidateMeasure();
             _changed();
         };
         ToolTip.SetTip(bar, "Drag to resize, double-click to fit");
         return bar;
 
-        void Set(DockGroup group, double? next)
+        void Set(DockGroup group, double? next, DockGroup other, double? otherNext)
         {
             group.Height = next;
+            other.Height = otherNext;
             stack.InvalidateMeasure();
         }
     }
@@ -1755,7 +1771,8 @@ internal enum ZoneRole
 /// <summary>Stacks a dock's groups, giving spare height to the panels that grow and never overflowing.</summary>
 internal sealed class ZoneStack : Panel
 {
-    private const double Least = 40;
+    internal const double Least = 40;
+    internal const double LeastFill = Least * 2;
 
     private readonly List<Item> _items = [];
     private double _viewport = 800;
@@ -1793,6 +1810,11 @@ internal sealed class ZoneStack : Panel
     }
 
     public bool IsFilling(DockGroup group) => _items.Any(item => item.Group == group && item.Fills);
+
+    public bool CanGrow(DockGroup group) => _items.Any(item => item.Group == group && item.Role == ZoneRole.Grow);
+
+    public bool HasOtherFiller(DockGroup first, DockGroup second) =>
+        _items.Any(item => item.Fills && item.Group != first && item.Group != second);
 
     public double HeightOf(DockGroup group) => _items.First(item => item.Group == group).Height;
 
@@ -1848,7 +1870,7 @@ internal sealed class ZoneStack : Panel
         }
 
         var fillers = _items.Where(item => item.Fills).ToList();
-        var wanted = fillers.Count * Least * 2;
+        var wanted = fillers.Count * LeastFill;
         if (double.IsInfinity(available.Height))
         {
             // Keep non-scrolling panels whole. The surrounding side dock scrolls only if necessary.
@@ -1878,9 +1900,13 @@ internal sealed class ZoneStack : Panel
             }
         }
 
-        foreach (var item in fillers)
+        // Round cumulative boundaries so fixing two rows cannot shift a third by a rounding pixel.
+        var allocated = 0d;
+        for (var i = 0; i < fillers.Count; i++)
         {
-            item.Height = Math.Max(0, spare / fillers.Count);
+            var end = Math.Round(Math.Max(0, spare) * (i + 1) / fillers.Count);
+            fillers[i].Height = end - allocated;
+            allocated = end;
         }
 
         foreach (var item in _items)
