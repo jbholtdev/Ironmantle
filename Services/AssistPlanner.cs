@@ -231,14 +231,20 @@ public static class AssistPlanner
     public static TimeSpan Delay(AssistKind kind) => TimeSpan.FromMilliseconds(IsCure(kind) ? 250 : 1000);
 
     /// <summary>How long to leave it before trying the same again.</summary>
-    public static TimeSpan Rest(AssistSettings settings, AssistKind kind, int times, bool isGuest) => kind switch
+    public static TimeSpan Rest(AssistSettings settings, AssistKind kind, int times, bool isGuest)
     {
-        AssistKind.Rally => TimeSpan.FromSeconds(Math.Max(30, settings.Wait)),
-        // The spell itself does nothing for ten seconds.
-        AssistKind.Surge => TimeSpan.FromSeconds(Math.Max(11, settings.Wait)),
-        // One cast may not be enough. Cap the first three waits for a teammate's cure at four seconds.
-        _ when IsCure(kind) && !isGuest && times <= 3 => TimeSpan.FromSeconds(Math.Min(4, settings.Wait)),
-        // Only the room's text tells how a guest is, and that may be old. Ease off when it does not change.
-        _ => TimeSpan.FromSeconds(isGuest ? Math.Min(300, settings.Wait * Math.Pow(2, Math.Min(times, 8))) : settings.Wait)
-    };
+        var wait = settings.RetrySeconds;
+        var seconds = kind switch
+        {
+            AssistKind.Rally => Math.Max(30, wait),
+            // The spell itself does nothing for ten seconds.
+            AssistKind.Surge => Math.Max(11, wait),
+            // One cast may not be enough. Cap the first three waits for a teammate's cure at four seconds.
+            _ when IsCure(kind) && !isGuest && times <= 3 => Math.Min(4, wait),
+            // Only the room's text tells how a guest is, and that may be old. Ease off when it does not change.
+            _ when isGuest => Math.Min(300, wait * (1 << Math.Clamp(times, 0, 8))),
+            _ => wait
+        };
+        return TimeSpan.FromMilliseconds((long)(seconds * 1000));
+    }
 }
